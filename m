@@ -1,58 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1795906921;
-	b=TSjA71FZ9ZDAis8I6Rk6oHu7Znrk7Ta/wyUPg5Ke7m6DxSAvMwPOneq67HFA8yzw3D6c
-	 1goWs8W7JK9bFfdAKibN3GJgbquYrJS1f26gY2lCpK1kf4RAHPn6qSku/DYIr6GLwQ4xl
-	 ovl0eZm5xmFD8+qvyUXw2xjqwC7y0E3NLf0yu1bcgQxY+O59mMdbBpjqw7gTWvIW2eRuP
-	 kGmbJXEijehRiJZ6mGNUl6fyjxEtvCW0sulHsqnEjIrOoXjB3KFN6YrAIkY+XYvw1xmj+
-	 F9dsEYe1lxFYP40WlP5gpjDpkMmVex6ITYb2IUz2wFlN5OERI7tkJjUY96rmwfpuZyQ==
+	b=oxReRcUELq3XwzES8SwIxwRxFEK3ULa0BtDQtyD0GRyV38ttmbI7Wf9YGBtHImx8k++K
+	 6Cj0sQ7OhnycVDtLGNyB/Ku2snDSniEj0KKyepgOwV3yB0NUj0b3nobEMSaNcuIUkcECu
+	 k1rij5dlIhmPkCKYahyYFNI2JJ5LjTqev5yrRwoU5moyv3OfKJqo5+EHva+G5Ichv9O4g
+	 8p33BiI1vILjpV8ErmmBZQHhJuRERlWY2n+oNPjhxbG4HvrkbF3DzRNv0bAt9dxpApJFB
+	 Ex9D2LzcYruILILsPm+dVznCBYomoGBM7dShgY/7G7ic4RcFiCNsJwhJ+Q9Vaknlp0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795906921;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=QmvkBrtrH2O+jjCSf/h2HIykHfHHHBru7ffhr1zPAkI=;
-	b=AT6Ego34y77MuGet6R9GSng/p9FpTM8vYBJ8kMWg9C7hboTUPSFMIZ4rtZMTzQjpFe4v
-	 yNJRIJO2z3tGiE6eo7cavU/6gKdpzf+zlccrG8DlZUxJX9q2TLuyQgDNX8hVplNuhAG94
-	 gtwmUfDpIW7okISp0ySmaEf6jve5bZlpRYF08GO+qyfTkqGB46hW/VGJb64UPKYNSXsEo
-	 LKzeQjVodBh0JyUm7H7eZ9s8ps1Ywj0qDGVd4AdeXEh/t1STu1+02tCVfTPC/+NB8f6Tf
-	 sqIcK3NagZn1K90aI0i/ad6ncwwDzWiA4mBri8S3rSGxP6ovWTu26lQNYMORqr/JKYg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=reAiNa8j2DlSNO0P3PxBUkgyd7/F7pvKjNQN8jQWdhM=;
+	b=3K9TjiSPrdzybL7e9umvAsI4zHFkFyyi1RAWpDYS6A3qfS1vGFHyUPD59XFYYwbfnikH
+	 O9sHHhEjR/HfQSu/8HDK4g2m+J4PdKkvFoQErhtwdRWEpLeOLnyEMHM9JZQQAS8xmZsdz
+	 mz/OJ8KxrFKESJDzXH0x2UmFTk1ZY1jfxjyIxmglN4TBLviu6klOY+2v+7mDHN8ENkqzQ
+	 /5ZNh4VxRnm13FwHBJ41SCCn+CAqYs5QjxubecuEfntyi/Mdxo5V8dL3DPKJulOz+Op2u
+	 76vbmZbacgza3lAfk+N6RIYgvx/4wp06k/hijhpE1lXIhxL9hEeNrtrRVKk+qLWCwZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ektxQW6w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9EnPSyo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E44ED606A31C;
-	Sat, 28 Nov 2026 23:02:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E83A606A324
+	for <damon@lists.linux.dev>; Sat, 28 Nov 2026 23:02:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ektxQW6w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A7F61F000C1;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9EnPSyo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B3E631F00893;
 	Sat, 28 Nov 2026 23:02:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1795906920;
-	bh=QmvkBrtrH2O+jjCSf/h2HIykHfHHHBru7ffhr1zPAkI=;
-	h=From:To:Cc:Subject:Date;
-	b=ektxQW6wqh1kMw1f2pfhTwXFz29lixwLnCsw1YBY6dDAl9yyYIHHaNnCIZAoeZE+Q
-	 r+F1qQ9vR6IpO7T0AMmGDRyqE8/w0D3YZ8X+3FjEEo8QBTu8SrK1W/5NMDtpDsLmLU
-	 QiqaZDKU7/GqWgsr+y34cTsywJpPkeCaSVsFidyCto3Tn7gZOA0Eti6Qtye+4A+tbX
-	 TdoHJ8Gd4KfZcs8mPn/bdZhvT4XK6ByjTLopY4e+4TCIp0YWqg5BTZ7A6JnYtCN9+Z
-	 ZH4lfzY0zxnQL4GtKjWbFKTA+QUCL4znBuJOjGpgXpsl65YUqQNYCUhObp4GlMuhEl
-	 WqThUxk75iTmw==
+	bh=reAiNa8j2DlSNO0P3PxBUkgyd7/F7pvKjNQN8jQWdhM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=U9EnPSyoyJuMfz8kkNIdYbb79Fl0ZqwLUaeVM704RK4O3MQ19x09Pyv5+r+83t2QO
+	 ma3vIYfMKTJSDmskxkqmpaBaghyJi5ieA+fshufg4yb8fHBKeF2AO0T2Rdigv+WKnP
+	 wZ9M4k8IhO84s7KYuRIvTd9cMpcE9OnAs9LSLSqJ5JGshY3/ehc3tk4gQfAIhWdPf9
+	 RvFFm3Szh8HFBeBv+2dpPwYFSfwugS/BJs+hzxd1tocxfB02FzNFKsRoAeZVEbs35p
+	 ZVpwCso4lL+4068rILi9LeBFj6rL802t1dsDajvYpQ9vrDATJWx/0FOK67idM+r+w+
+	 6AI97TaD4qXvw==
 From: SJ Park <sj@kernel.org>
 To: 
 Cc: SJ Park <sj@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	Brendan Higgins <brendan.higgins@linux.dev>,
-	David Gow <davidgow@davidgow.net>,
 	damon@lists.linux.dev,
-	kunit-dev@googlegroups.com,
-	linux-kselftest@vger.kernel.org,
 	linux-mm@kvack.org
-Subject: [RFC PATCH 0/2] mm/damon/Kconfig: update documentation for features and kunit scopes
-Date: Sat, 28 Nov 2026 15:01:50 -0800
-Message-ID: <20261128230153.590355-1-sj@kernel.org>
+Subject: [RFC PATCH 1/2] mm/damon/Kconfig: update for features other than access monitoring
+Date: Sat, 28 Nov 2026 15:01:51 -0800
+Message-ID: <20261128230153.590355-2-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261128230153.590355-1-sj@kernel.org>
+References: <20261128230153.590355-1-sj@kernel.org>
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -64,22 +62,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-At the beginning, DAMON was doing only data access monitoring.  DAMON
-evolved a lot to do many more works in addition to the access
-monitoring.  Kconfig documentation is not updated for the fact.  It also
-does not clearly explain the kunit test scopes.
+DAMON was initially introduced as a data access monitoring tool.  It has
+been extended for access-aware system operations with DAMOS.  Recently
+it has further extended for general data attributes monitoring and
+attributes aware operations.  The Kconfig documentation is still
+introducing DAMON as a data access monitoring framework.  Update the
+documentation.
 
-Update the documentation for all features via patch 1.  Clarify the
-kunit test scope via patch 2.
+Signed-off-by: SJ Park <sj@kernel.org>
+---
+ mm/damon/Kconfig | 23 +++++++++++------------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
 
-SJ Park (2):
-  mm/damon/Kconfig: update for features other than access monitoring
-  mm/damon/Kconfig: clarify kunit scope of kunit configs
-
- mm/damon/Kconfig | 33 ++++++++++++++++-----------------
- 1 file changed, 16 insertions(+), 17 deletions(-)
-
-
-base-commit: 23cd682622886800b912219e307cf46a99f69c10
+diff --git a/mm/damon/Kconfig b/mm/damon/Kconfig
+index a33f21c56347..651b4fd1a844 100644
+--- a/mm/damon/Kconfig
++++ b/mm/damon/Kconfig
+@@ -1,13 +1,12 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ 
+-menu "Data Access Monitoring"
++menu "Data access/attribute monitoring and operation"
+ 
+ config DAMON
+-	bool "DAMON: Data Access Monitoring Framework"
++	bool "Build DAMON core"
+ 	help
+-	  This builds a framework that allows kernel subsystems to monitor
+-	  access frequency of each memory region. The information can be useful
+-	  for performance-centric DRAM level memory management.
++	  This builds the core of DAMON, which allows efficient data
++	  access/attribute monitoring and operations.
+ 
+ 	  See https://www.kernel.org/doc/html/latest/mm/damon/index.html for
+ 	  more information.
+@@ -36,22 +35,22 @@ config DAMON_KUNIT_TEST
+ 	  If unsure, say N.
+ 
+ config DAMON_VADDR
+-	bool "Data access monitoring operations for virtual address spaces"
++	bool "DAMON operation set for virtual address spaces"
+ 	depends on DAMON && MMU
+ 	select PAGE_IDLE_FLAG
+ 	default DAMON
+ 	help
+-	  This builds the default data access monitoring operations for DAMON
+-	  that work for virtual address spaces.
++	  This builds the default DAMON operation set that works for virtual
++	  address spaces.
+ 
+ config DAMON_PADDR
+-	bool "Data access monitoring operations for the physical address space"
++	bool "DAMON operation set for the physical address space"
+ 	depends on DAMON && MMU
+ 	select PAGE_IDLE_FLAG
+ 	default DAMON
+ 	help
+-	  This builds the default data access monitoring operations for DAMON
+-	  that works for the physical address space.
++	  This builds the default DAMON operation set that works for the
++	  physical address space.
+ 
+ config DAMON_VADDR_KUNIT_TEST
+ 	bool "Test for DAMON operations" if !KUNIT_ALL_TESTS
+@@ -83,7 +82,7 @@ config DAMON_SYSFS
+ 	default DAMON
+ 	help
+ 	  This builds the sysfs interface for DAMON.  The user space can use
+-	  the interface for arbitrary data access monitoring.
++	  the interface for data access/attribute monitoring and operations.
+ 
+ config DAMON_SYSFS_KUNIT_TEST
+ 	bool "Test for damon sysfs interface" if !KUNIT_ALL_TESTS
 -- 
 2.47.3
