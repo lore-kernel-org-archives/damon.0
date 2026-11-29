@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795979668;
-	b=Kn6U1NTgsfjpoitBpVUGlciszuM/legQdMbUNoIwbLiAcSQ3u1Si2st2wOafghg5mipJ
-	 b/bn0AS4Yb1eXl3exeDn4WYm9421xv8aU/+hHs+2huihiJmUYAPIvjHC9p5vAvJNESH60
-	 mrOBhpxqswJlIv3vxIa3iskjtaTWnnNbB0J7CJV6qdrShg1YU+yrVd79BbA9rBr2nwASz
-	 sUYGXGUBB5qy/MBlfXG/mcAsyK+NMAdvE5ck3nnpy2JhyttasxdWWQh0nCPybS6DbT9H/
-	 AaO+wyqyAijCuWchJLMFq5Ys7KlRBBLYpw/7URaVIMlnpKdpAWIu13iuX4yxTDxePTQ==
+	t=1795980073;
+	b=Owcbx9/hPYXBKK8urgR9UiCq0k3aADThwauWoV46stUiKxxSP5vqINDJpdmf/gmgNLzG
+	 KOofJZrb/sVnd2sft7OKo+jxTA9QeKPm5jpuWMSVL5MgZnZRj4GIQ3dePQX47Vrf4NrDZ
+	 FRyE0hiwwhHjZAIx4mcsJb8kTfdbBgdFeJkLCCSbFyR7r0UlWR/Myd3NJsPKtk7ReMV8s
+	 b+3gVf74mo4UPjE2xLYTtRYxn8NbJN4GoebAhVIcU3Jy0J2ggm4JYQfgRYgPiXbMJt1Ae
+	 5lj+vYJ2xC9GuO8T52pogiOEZdRseP/1Y23+/0idZdBM7O0Mml6fdbCI+2pQ16ZI6kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795979668;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=8lVKxz+joDnLLPhPNumm7n+A9qO/X3N0kzgx0OjgHtM=;
-	b=B6cMiXe8gt8E7mol4cDNQwPaRTBOQvlWjfb4a2rMuibLLris/PbSI/uiVcOJ59HyacPi
-	 MNetqbx+dGhMWlVfNoZP3b+bQ4czLwlEahthFZbqKVqekH8UUYtTme6JsCFuMvKg4n+Jv
-	 ZhqWfgqMQMx/AIqrkfUjXUn1LoAvHArannusy/uHDS4YIZ3/GpMicFag37rIA6oIGHFuX
-	 flRoazmhDfFoi/lsB0E02gH1c96MCSkuAAbevuhSqfnw8t60bF/+oTKkydIso4wfs7kis
-	 QC4HSf3VTFwGO1RdjEptMfpuVHofiNhpolpjf3pTmJa2gWdtc1qYzMhBFJNVE9gAg3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795980073;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=0Nla1nacwDi+AXHzXbYgXSrsBdvn4UgAQJGr0DhFHpg=;
+	b=nyHCBZcp2yXM6j03nvzRfZuExXu17jeHND9JflZkWYurs9Qd+z6tOUlf+cOmMKoU74yD
+	 jzE5C1Nmz4HNqSinqgVLcqbT/PzgW7HrXgo557aRWuZWEwof9ze11Lz3i5Hc0tD/e+BLi
+	 DG5kapgp6RPKhEJFIJbJMMx1TCB1KgGyzvVWE8bMQhzx+0g4Ri5RX+0WYSw7BDp939euY
+	 +M4OLpAO4yOWmNzkqoZarytCpYcBj6vjv29kV2nkJiLN2uTLaptCacHtBsxY7NQXqxp9V
+	 qGHNzACMSme+4+u4InaBMV/pGjlJrb5VxMomDQpdK1yDCKidwDlPmmEQE67tYa497aA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hcdYPolu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O905snsS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BEE4606A325
-	for <damon@lists.linux.dev>; Sun, 29 Nov 2026 19:14:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 251F9606A31C
+	for <damon@lists.linux.dev>; Sun, 29 Nov 2026 19:21:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hcdYPolu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B19A11F0092B;
-	Sun, 29 Nov 2026 19:14:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O905snsS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 885C81F000C1;
+	Sun, 29 Nov 2026 19:21:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795979667;
-	bh=8lVKxz+joDnLLPhPNumm7n+A9qO/X3N0kzgx0OjgHtM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hcdYPoluOSoa1jtcP6INI6FlMAOMpYBI8GCpLuBmK4AYpu4TxnO1n5rHdqg1bKWpS
-	 xBNYpcgDdS01Lhz9RJWlBQgsikRwXDLhksyCnWlsSTqR+4wGhxlRinGySpR/P4ZkKP
-	 M2Az4IsTEaxAafePJ+HiIlXDg7Vcg4pqo525lcl0yANN2Ah0//aQ7nA1HQY71Jo6K0
-	 HHdaAUQ1+5FAnwWrhvEH5nAH1J1iREUsa9pymKyEVBsEOTBaiXc9bYyAhe1COoEPP9
-	 ngeNG34Dhcr/gRf7fUkP/sR2UTQ+FpFv1ykPphH24cb//ZZG5clug7rseNCXVkZ0qe
-	 hjBSIcejMFa7Q==
-From: SJ Park <sj@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: SJ Park <sj@kernel.org>,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org
-Subject: [PATCH 7/7] mm/damon: update file intro comments to call DAMON just DAMON
-Date: Sun, 29 Nov 2026 11:14:15 -0800
-Message-ID: <20261129191416.92575-8-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
+	s=k20260515; t=1795980072;
+	bh=0Nla1nacwDi+AXHzXbYgXSrsBdvn4UgAQJGr0DhFHpg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=O905snsSXPPszq8VHymJTb+mE0zgpEM/LjNad+tny/BAiBtEEYc+vLUmeGhuoIbTd
+	 D+DKKIYJz6AF4jP30ZOogM42ttiOkxmysHjTMPyYoPJPKKs4+6oj9Ro+EFVrzWtLuC
+	 ILMfUXIfmqZd8ffWcTWS//aXTDsV4oQZS/mJI+aqhyghdmASkvb1ft0KcdR5Vi4biG
+	 ptarApl7m8B3mHbfSY5BjQp5AcBTsUTzE8xP76KAlVLeTx0Fa+CeBl3h4C7Lrtfhmx
+	 6bVvTIP/V8hw/FfQMq2L8sQrVmFSIGazooFM6DpdYgBtHG3rDUBE0J1HVFgPemghUG
+	 4oHPdDMusJOuQ==
+Message-ID: <sashiko-outbox-239951@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 0/7] mm/damon: various improvements/cleanups for code,
+ tests and comments
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "SJ Park" <sj@kernel.org>
+Cc: damon@lists.linux.dev
 In-Reply-To: <20261129191416.92575-1-sj@kernel.org>
 References: <20261129191416.92575-1-sj@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 29 Nov 2026 19:21:12 +0000
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -58,108 +59,9 @@ List-Subscribe: <mailto:damon+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-DAMON source file intro comments call DAMON as Data Access Monitor.
-Since the introduction of DAMOS, DAMON has been somewhat more than a
-Data Access Monitor.  Update the comments to call it just DAMON.  Also
-some of the comments are not appropriate.  Update those together.
+Sashiko has reviewed this 7-patch series and found no issues.
 
-Signed-off-by: SJ Park <sj@kernel.org>
----
- mm/damon/core.c              | 2 +-
- mm/damon/ops-common.c        | 2 +-
- mm/damon/ops-common.h        | 2 +-
- mm/damon/tests/core-kunit.h  | 2 +-
- mm/damon/tests/paddr-kunit.h | 2 +-
- mm/damon/tests/sysfs-kunit.h | 2 +-
- mm/damon/tests/vaddr-kunit.h | 2 +-
- 7 files changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index 5eac19ed99b1..cccd9910a963 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0
- /*
-- * Data Access Monitor
-+ * DAMON Core
-  */
- 
- #define pr_fmt(fmt) "damon: " fmt
-diff --git a/mm/damon/ops-common.c b/mm/damon/ops-common.c
-index 2216a0023154..38720794c9fc 100644
---- a/mm/damon/ops-common.c
-+++ b/mm/damon/ops-common.c
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0
- /*
-- * Common Code for Data Access Monitoring
-+ * Common Code for DAMON Operation Set
-  */
- 
- #include <linux/hugetlb.h>
-diff --git a/mm/damon/ops-common.h b/mm/damon/ops-common.h
-index ee2705825100..aabcf09ff501 100644
---- a/mm/damon/ops-common.h
-+++ b/mm/damon/ops-common.h
-@@ -1,6 +1,6 @@
- /* SPDX-License-Identifier: GPL-2.0 */
- /*
-- * Common Code for Data Access Monitoring
-+ * Common Code for DAMON Operation Set
-  */
- 
- #include <linux/damon.h>
-diff --git a/mm/damon/tests/core-kunit.h b/mm/damon/tests/core-kunit.h
-index 4446574a3565..73c3bd6a9612 100644
---- a/mm/damon/tests/core-kunit.h
-+++ b/mm/damon/tests/core-kunit.h
-@@ -1,6 +1,6 @@
- /* SPDX-License-Identifier: GPL-2.0 */
- /*
-- * Data Access Monitor Unit Tests
-+ * DAMON Core Unit Tests
-  */
- 
- #ifdef CONFIG_DAMON_KUNIT_TEST
-diff --git a/mm/damon/tests/paddr-kunit.h b/mm/damon/tests/paddr-kunit.h
-index 2b11f0e67a12..547e1b3c989f 100644
---- a/mm/damon/tests/paddr-kunit.h
-+++ b/mm/damon/tests/paddr-kunit.h
-@@ -1,6 +1,6 @@
- /* SPDX-License-Identifier: GPL-2.0 */
- /*
-- * Data Access Monitor Unit Tests
-+ * DAMON Physical Address Space Operation Set Unit Tests
-  */
- 
- #ifdef CONFIG_DAMON_PADDR_KUNIT_TEST
-diff --git a/mm/damon/tests/sysfs-kunit.h b/mm/damon/tests/sysfs-kunit.h
-index 16373ba751db..c2bba2e01301 100644
---- a/mm/damon/tests/sysfs-kunit.h
-+++ b/mm/damon/tests/sysfs-kunit.h
-@@ -1,6 +1,6 @@
- /* SPDX-License-Identifier: GPL-2.0 */
- /*
-- * Data Access Monitor Unit Tests
-+ * DAMON sysfs Interface Unit Tests
-  */
- 
- #ifdef CONFIG_DAMON_SYSFS_KUNIT_TEST
-diff --git a/mm/damon/tests/vaddr-kunit.h b/mm/damon/tests/vaddr-kunit.h
-index d61b503e319a..979e459327bf 100644
---- a/mm/damon/tests/vaddr-kunit.h
-+++ b/mm/damon/tests/vaddr-kunit.h
-@@ -1,6 +1,6 @@
- /* SPDX-License-Identifier: GPL-2.0 */
- /*
-- * Data Access Monitor Unit Tests
-+ * DAMON Virtual Address Space Operation Set Unit Tests
-  */
- 
- #ifdef CONFIG_DAMON_VADDR_KUNIT_TEST
--- 
-2.47.3
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261129191416.9257=
+5-1-sj@kernel.org
