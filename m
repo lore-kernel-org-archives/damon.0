@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795978923;
-	b=pa9apUJShWLDjNVdo+WBYjY90hVBsRPC0ureQDLFrvvGFt1/wHQQqDSl/AdWaC/EYbq2
-	 5Y583TcmLsaBfxP4SPDRlRFs5jSpPPoXiJXb0+XH/Coc6mT9J2nRHgxsz5y42xWXH5EUP
-	 91xwV2mi7V7ZThSJrtIOjHjLZLIkfZxs886m2Otd0voQI0Y/7FGtlysC4+qfcqawes5cJ
-	 SX6OiyQp+NaDwIl3IPs4F5MPB8e8G3nN0wrHnJo1lOAB2PdE9eJYbSRFl3VYexLfbEU9V
-	 8KSzwt/vybqYl6vp10mNYP/E6cnU9AMNsvnx7td3CXavvCnQPRRA3iIXE/OOonOuUGQ==
+	t=1795979309;
+	b=xp75euRb+Gd0cOguH9vwR5/XDTN7zckwQgXQmG8i9wzNpXMM7yDHd2GQLtFo3gv3hI03
+	 KUUraA0o3MaOawKWGhWJt+K2sOGp6uOQ5ybR7NIK3PidV12oQVn0V4L96A55SaE9A27ag
+	 ezOSLf7sJXak7DGwsKG1+QFlEsYXC5ZoNOdyPZDe66vQNTRpzOdEQQYmk2kVfk8Vh/kq6
+	 fuPwDV9rVR6CUHk+RCmU6UF2g6lBT0Cx1M1eQQmEsaD5ZJJX8b5JGg3BRHQ/TwTWaXdEA
+	 4l67GC3TOb/B3o4cv/uWqNrjgIVuEy8qCQL68Q5CRidsqzGzYObMYQ8XidhKdLLZsCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795978923;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795979309;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=eNnoulXFSNo9RrdByho+CB58413wbEr5p3UDSSApc+Q=;
-	b=Lk1PgdLP12CHQ8G6Il7bDTQZqDrrNCE65OP5+9QQSq6XxwoPNqQiQTid0w+QN6JdtItn
-	 3MHuR5eLWHZY1gew3Z8PnG9cHWfGXPzDxhhLCgZt1fQfZzUb4wiCkmw1nQzzmJHWYVUua
-	 vhsyFeVo/cTc9yc7cDHJzGP23QXm5+xy3s0sb80mekrULuRfHldLOELkUBlKDwCTm4Ga7
-	 9umSfJEP+pO2N4fwWcwlS68UbOtV9ntxmrWTJhL4S/SPe5Eugz6k3HXemkQEtIUeshA0u
-	 +JnB3t2IPoI+/MQPEwV7esIWwNFCg2inK7v/78Puw7iA+Vq1qAifpluNG7+98HDn3zQ==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=oh6Ilx9xsAu2ipGboV71grCrNvNdR5HeSw+DvJd9QrM=;
+	b=buX7RA6cAubGM1PVnIRxdBCmjGyGEU08m8TIWQsPr3v/xWjC1jde4yKWvl3yF2TxLV2u
+	 qM2sqlZn1XAVS+X9DsDqKv9eveV4Dp1uNNPiJ+5oqdSJryeePFogE+9pPff/op73Vt5n8
+	 g2tg6fXYqITPxQBSbyl3d32FsYgM/g1wz5UDqRkf7f6k4u7pYBmlY9y2EgS6cpMpp6i5b
+	 oBzKASwt+WAVwZQo0PIvWPpy5yoVtb13Oz6juEAheuYkreInOKjtp3WNcGHvAVz3u3n/A
+	 lzOaXTXq6PM6Vu2oOnP09nxrvsbBEeUe1uwgb2D5m5Qxliw685Ooa6snpsxQh7CbJjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="og7kQPR/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OdcSOUp+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83481606A327
-	for <damon@lists.linux.dev>; Sun, 29 Nov 2026 19:02:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DBBC606A31C;
+	Sun, 29 Nov 2026 19:08:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=og7kQPR/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F0D81F00897;
-	Sun, 29 Nov 2026 19:02:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OdcSOUp+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D10501F00896;
+	Sun, 29 Nov 2026 19:08:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795978923;
-	bh=eNnoulXFSNo9RrdByho+CB58413wbEr5p3UDSSApc+Q=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=og7kQPR/c0EIhlPovki0nHB43U2PbxSW0kBVSu0nbgsb+AE4fb6/wgoJeGL2klNfO
-	 flxnzIzKlfU0TENWDGqHDNRz2M3PYsD+QzUL0OqwDl5E4tnst+2kE0D3EQblJxdQ8Y
-	 WwQAfs4kkWREkVUu44anRCBNOp6CcKxJ712fJPZYVEQZb84Yhj2/mf0aH+BpYroFfK
-	 u64X+jmim08BzNg0skjebqXR08wXNIFQBavhaVm2zp4xPlHIJ/K0CsBsHJgaljdspL
-	 Ae7psdW6s0zgRON91CM4HQ189SHWb4Bvt3m0YAuccGu1othDNgjYO2ODAMJy2lv9u4
-	 k+kRIvV0TRA7A==
+	s=k20260515; t=1795979309;
+	bh=oh6Ilx9xsAu2ipGboV71grCrNvNdR5HeSw+DvJd9QrM=;
+	h=From:To:Cc:Subject:Date;
+	b=OdcSOUp+4K5jtamx3DAaOGiNe/ovtQZBq7hPUCsZSxzd4YN0Opo6hbvptybG/lTjS
+	 g7jYQWwLekTxK8t9XM33DdNiy5/lVmpeViXhCouySay/3fEdDExFDCQclS11iqdPRW
+	 sxiLKysPSmJw7BFPgdqy842CS2PTDx8FRAExfe7bI7b1vISFQ4fbkyUBp6H9kL37Rj
+	 b0ADldCkjboteIBDv5h+zf07IMILrsHaN0/idGKZNUGXQdx9I6Ky13WOYTgb2FpHin
+	 NHy+PEe1vyZCaQfqaBOcFP0Pd03ON9HFrUbqE5dSpK/rqHlG/Ufzjcul/lxwpPtMSh
+	 8lKkUL6x0/ZwA==
 From: SJ Park <sj@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: SJ Park <sj@kernel.org>,
+	Brendan Higgins <brendan.higgins@linux.dev>,
+	David Gow <davidgow@davidgow.net>,
 	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	Enze Li <lienze@kylinos.cn>,
-	Lian Wang <lianux.mm@gmail.com>
-Subject: [PATCH 4/4] mm/damon/sysfs: remove damon_sysfs_cmd_strs and NR_DAMON_SYSFS_CMDS
-Date: Sun, 29 Nov 2026 11:01:51 -0800
-Message-ID: <20261129190152.89889-5-sj@kernel.org>
+	kunit-dev@googlegroups.com,
+	linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org
+Subject: [PATCH 0/2] mm/damon/Kconfig: update documentation for features and kunit scopes
+Date: Sun, 29 Nov 2026 11:08:14 -0800
+Message-ID: <20261129190821.91390-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261129190152.89889-1-sj@kernel.org>
-References: <20261129190152.89889-1-sj@kernel.org>
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -63,44 +63,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Remove damon_sysfs_cmd_strs and NR_DAMON_SYSFS_CMDS, which are not being
-used.
+At the beginning, DAMON was doing only data access monitoring.  DAMON
+evolved a lot to do many more works in addition to the access
+monitoring.  Kconfig documentation is not updated for the fact.  It also
+does not clearly explain the kunit test scopes.
 
-Reviewed-by: Enze Li <lienze@kylinos.cn>
-Reviewed-by: Lian Wang <lianux.mm@gmail.com>
-Signed-off-by: SJ Park <sj@kernel.org>
----
- mm/damon/sysfs.c | 18 ------------------
- 1 file changed, 18 deletions(-)
+Update the documentation for all features via patch 1.  Clarify the
+kunit test scope via patch 2.
 
-diff --git a/mm/damon/sysfs.c b/mm/damon/sysfs.c
-index 5a91a1c3e438..1ae072675ba3 100644
---- a/mm/damon/sysfs.c
-+++ b/mm/damon/sysfs.c
-@@ -2234,24 +2234,6 @@ enum damon_sysfs_cmd {
- 	 * intervals.
- 	 */
- 	DAMON_SYSFS_CMD_UPDATE_TUNED_INTERVALS,
--	/*
--	 * @NR_DAMON_SYSFS_CMDS: Total number of DAMON sysfs commands.
--	 */
--	NR_DAMON_SYSFS_CMDS,
--};
--
--/* Should match with enum damon_sysfs_cmd */
--static const char * const damon_sysfs_cmd_strs[] = {
--	"on",
--	"off",
--	"commit",
--	"commit_schemes_quota_goals",
--	"update_schemes_stats",
--	"update_schemes_tried_bytes",
--	"update_schemes_tried_regions",
--	"clear_schemes_tried_regions",
--	"update_schemes_effective_quotas",
--	"update_tuned_intervals",
- };
- 
- struct damon_sysfs_cmd_name {
+Changes from RFC
+- RFC: https://lore.kernel.org/20261128230153.590355-1-sj@kernel.org
+- Fix inconsistent prompt: s/Kunit/KUnit/
+- Collect R-b: from Enze Li.
+- Rebase to the latest mm-new.
+- Drop RFC tag.
+
+SJ Park (2):
+  mm/damon/Kconfig: update for features other than access monitoring
+  mm/damon/Kconfig: clarify kunit scope of kunit configs
+
+ mm/damon/Kconfig | 33 ++++++++++++++++-----------------
+ 1 file changed, 16 insertions(+), 17 deletions(-)
+
+
+base-commit: b7ee96f81dbca196a4aed69e280a444e8369dac2
 -- 
 2.47.3
