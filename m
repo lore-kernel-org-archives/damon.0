@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.59
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795915016;
-	b=ux2NN8MVCIYrbo/3hRMwhSpH2s1u2lNzjx8nx0/bC2WGYp0KwIqgUnJI5Fmn+mGResMr
-	 E0yyIjHGQPh9qD8+s2L1zCsCL+sg+/cRp5AVfh4LKg3KezQDsmfBLKIF8tRlAwEtulM8K
-	 QQba7nEK4lkdGo5OlBGtyGfp5vTIB3scrclF+zeDyM8i6zrOC2BmgarpwsORjDRwY4GHu
-	 SHeK528jF9bNDT70fikyqjoxC8+mwxR1f81Y8qSrvpenUZIMeJb34dFpKWuQWpHRHOR77
-	 MkFyw+MyRZf0x0yv7SAHByh2mu/4yfAIy4WoemIXbx25ECdSiT5ZeAE+vh60jucZIoQ==
+	t=1795917630;
+	b=jrYp3/q7F0s9+WSWKqaseBFCixQXpjQ8yOWcLnA+RIZLBMPkcb/VTk8xL6qSkohTih1q
+	 GoC8aGj7CURsfnhYJYgE0EvNzH5XYGumiPYKf3xbBBUDnmSPZFagZ1C7h6yulauHF+Qi0
+	 Q4hqBUYFzGi0BpUxkD/T9/GmgWbuUXE1TyiXp50YhdIl9OLlRPh6M1qYsXABwTFBNWctV
+	 WJiSgfhRbLE/+6thXIbf0XWfkO7mA3XlAv2axKEbTZF5ELJpXBt+vGJq0f61tEaiOLjW3
+	 13inAgHKbX7tgc2GQZh7m8A9jJlV8hbmWdpFY4A671W3fVzIfEvT4Xjh3pkPQdnSnrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795915016;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795917630;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=VG5GrFXUlrVZR6mc+6DNCUQNeY4E97sZBx1ggVMH00k=;
-	b=EgQoJ4JrfSXmIGdCgpLt9Ewg2q1yxoZQ4UsX1NJ6ZN2mb2o60sqAKBDWqfJjGWrBFCPK
-	 ARB/LOOBMiD+bzWz5AdE7fHr1xCRLxgBWNHmJ34pLE4MKCe7Doiz37VCX+VlFoXjZ2Szs
-	 cju13dEdLl2xs/08rXP0j/6MfneVSfcO/dRLS4wpW/0mmWtC0rDxiZzubal81Az7M8i2V
-	 FrB+0KwAibbvUwvpybZgJGiwLupGCyAYX1Lcnp2EyxAqT2FrJ+ouwLLQES1cXbc0NdVtu
-	 elvVHSpeq7XNtsay05J/sn11Y1JaeMGMaTv5T2hIGzkV3PZPOhxdJwy9hUhEx5uPwtA==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=DRvYc0T1zZts3cfq2IhCZmKtTnGF7ARiV/bz06CzB9s=;
+	b=ORjsj4iLPqEZsdE0pusBt7JJGT5ezz1zIHXrxWUcZ0NK3iF6ZCUogx1VAfHAFdGIYXr8
+	 PoBflnDtdX2xR5Q9zrVtJYsoPegXNhzW20rx0W9At8EBt0I7ClIEy2feEc4oCR225x/SY
+	 vVHzFok1ZJdQQFOeeaudg3jWxcRAEYMZ7l8t89dw0Hzto/0TOGCGAqp6iaszSAFsZRlXb
+	 Yo9JCOW6RB/g3G74sCY8QHosdvAueRLXLxM9hm4hlkBMEfoi3FuMHxxQUAiE+l6LTf+jU
+	 jXKtNyRhUL4t34baT4+t7PgXMs4J9e7qCsdu1mEsuQgc+v9RtiC1ifqD4Geyq/7/LIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lLyoYweI;
-	arc=none smtp.remote-ip=91.218.175.59
-Received: from mta0.migadu.com (out-59.mta0.migadu.com [91.218.175.59])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lu0+dpm8;
+	arc=none smtp.remote-ip=91.218.175.51
+Received: from mta0.migadu.com (out-51.mta0.migadu.com [91.218.175.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52755606A31C
-	for <damon@lists.linux.dev>; Sun, 29 Nov 2026 01:16:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52755606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5E07606A31C
+	for <damon@lists.linux.dev>; Sun, 29 Nov 2026 02:00:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5E07606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lLyoYweI
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lu0+dpm8
 X-Envelope-To: damon@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=cfKYzT4pciPIRheJ0TMNsDauphdS1583A02zfV/AGcA=;
+DKIM-Signature: a=rsa-sha256; bh=Z6+UGli538mfhIPhIp4SXrn7ab639Kiq6kQwhS5tx8E=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1795915013; v=1; x=1796519813;
- b=lLyoYweIkmEovZW/hJ6DJUp0UQh9xMRT9la41d1y80uBvul7TEhXd6x4HpwZ46uA8K8qvZrd
- ihFrKZEgT9GU0o2FJdDQ+oelSCn4WQb53JGQsXAVMjv0ksYmFosGyNGxKaXtCADGNLJ0ZUJ/7Kb
- ILTGNZse+Eb1yJP/n+wWfGJQ=
+ t=1795917627; v=1; x=1796522427;
+ b=lu0+dpm8yc2nECvM3KbZFEDlLYba6Zf+u4LUiyKp9rxLWi37slT6G1u13TeWdw7wt8o8ECLL
+ e0xKcr1LENCnrvo6fO8TX7BFbKE63S4DyQQUDnxe0kn4r6gvqJkPjr8FMLL4/5zrH7xFpo06SJf
+ xSGpUBXXkrDQN0RwtPxrlBoM=
 X-Envelope-To: damon@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 16d1140ea530c317;
-	Sun, 29 Nov 2026 01:16:53 +0000
-X-Mizu-Trace-ID: 16d1140ea530c317
+Received: by mta11.migadu.com with ESMTPS id 2bc8921b53da02d8;
+	Sun, 29 Nov 2026 02:00:27 +0000
+X-Mizu-Trace-ID: 2bc8921b53da02d8
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <14084089-ace3-4c4c-85f1-60f02a721284@linux.dev>
-Date: Sun, 29 Nov 2026 09:16:46 +0800
+From: Enze Li <enze.li@linux.dev>
+To: sj@kernel.org,
+	shuah@kernel.org
+Cc: damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org,
+	Enze Li <lienze@kylinos.cn>
+Subject: [PATCH] selftests/damon/sysfs_memcg_path_leak: use common check_dependencies()
+Date: Sun, 29 Nov 2026 10:00:03 +0800
+Message-ID: <20261129020003.45921-1-enze.li@linux.dev>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -58,29 +66,45 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v2 4/4] mm/damon/sysfs: remove damon_sysfs_cmd_strs
- and NR_DAMON_SYSFS_CMDS
-To: SJ Park <sj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, damon@lists.linux.dev,
- linux-mm@kvack.org, Lian Wang <lianux.mm@gmail.com>
-References: <20261128222959.585723-1-sj@kernel.org>
- <20261128222959.585723-5-sj@kernel.org>
-Content-Language: en-US
-From: Enze Li <enze.li@linux.dev>
-In-Reply-To: <20261128222959.585723-5-sj@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 2026/11/29 06:29, SJ Park wrote:
-> Remove damon_sysfs_cmd_strs and NR_DAMON_SYSFS_CMDS, which are not being
-> used.
-> 
-> Reviewed-by: Lian Wang <lianux.mm@gmail.com>
-> Signed-off-by: SJ Park <sj@kernel.org>
+From: Enze Li <lienze@kylinos.cn>
 
-Reviewed-by: Enze Li <lienze@kylinos.cn>
+The sysfs_memcg_path_leak test is the only DAMON selftest shell script
+that does not source _common.sh.  Instead it open-codes the root
+permission check that check_dependencies() already provides.
 
-Thanks,
-Enze
+Source _common.sh and call check_dependencies() to drop the duplicate.
+
+Signed-off-by: Enze Li <lienze@kylinos.cn>
+---
+ tools/testing/selftests/damon/sysfs_memcg_path_leak.sh | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/tools/testing/selftests/damon/sysfs_memcg_path_leak.sh b/tools/testing/selftests/damon/sysfs_memcg_path_leak.sh
+index d407dddb879e..23e4940d7843 100755
+--- a/tools/testing/selftests/damon/sysfs_memcg_path_leak.sh
++++ b/tools/testing/selftests/damon/sysfs_memcg_path_leak.sh
+@@ -1,14 +1,12 @@
+ #!/bin/bash
+ # SPDX-License-Identifier: GPL-2.0
+ 
++source _common.sh
++
+ # Kselftest framework requirement - SKIP code is 4.
+ ksft_skip=4
+ 
+-if [ $EUID -ne 0 ]
+-then
+-	echo "Run as root"
+-	exit $ksft_skip
+-fi
++check_dependencies
+ 
+ damon_sysfs="/sys/kernel/mm/damon/admin"
+ if [ ! -d "$damon_sysfs" ]
+
+base-commit: 23cd682622886800b912219e307cf46a99f69c10
+-- 
+2.53.0
 
