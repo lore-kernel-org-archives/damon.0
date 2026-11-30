@@ -1,78 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.170
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796075655;
-	b=Qt+D/ZNQXOiPC/YPmb4SFDeOImAypInECzs8t3F1it/0vog/QVcAZYlOq4ufqbI+8mZV
-	 /uQHueXT5LiyZ/emBw4fi6ex1K5obiop+YQACwXU0ufjO5g+2QSYQ3A+TSU592hWqFWuo
-	 OKdcuz6EOd0ruzmteca1G9kHPybq1TvNHdA17nm+9tM5uyXNGgeUQ8+CPiBIaltXxa0iF
-	 YGT++j5q0QuPfX6A5YT7iwPnXLmBSJnYcMF9LPU+W0YZnikaNZ8+3r/UtBlQtntogd7g3
-	 HKLIB985a3lRHajr2hxX5/jguE7/VbpPOuehYpyRwjKN9PP0rggsl4K2+g/d5in7TGw==
+	t=1796076091;
+	b=N57vWt8XEPlWYNOYB62Th11cU3QdXZnBCAvFqqS4w15u2of7c8Fcg8UDhTqjdqT2DSaj
+	 /9zD216F40HIrVq2j/JzuQSJMvV2BI7FPyLaoMjGIZV500wRzRnuZE03TLR7y0jFSPB/M
+	 AicVCyIHWI2MmUYLw9NjoxIduLZl2a6DrR23/ZDrfCIEJBbt8780SJVR5ohGaGHCjGaUv
+	 GhdOeJI6B38ksvvNQFUFEQEcmtkrr3hBsnn8eR/5H51S8zE9+/NDz/Q89VpBA9zaa0nft
+	 Aj+bXhO/0ritGgXeXl3zeCJOg2+wtJGOqCzm9f59qnNr3UtYa6jEwCsYLK/Xfld0Vvg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796075655;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ylhqx+eLMYmSFKojX+LMWuoVeOpicGCnsLUVEp7kLXE=;
-	b=wAmvfQm6HiDwK+zDpOJSZ7fkp6rM5VOU0wWH/cRVlYAT46biStgbk9MJjeHZ62JI7A3H
-	 ywhYJunPN3GHBma/8TE7ax9kw5L1CwLWGTVoNzoLJbGl4VDu9RwzmLYRk9TCCoC4qaYHa
-	 SSaakj3dEDwXFmr9ICHnhy8iEnS4sD0Z9JD86PhgkcXvxCuGaxgdpFXth/nfbew+IBnL9
-	 RgPjsXpwOsjOzQMW2ALTuG6NJ1WWiv2HtDKoOe/Sp0oJx/OV9PlX9+gU9soIpWudu1XVE
-	 YnQFx7U/Ph1PtKDkn5DijJxlpYKiXQMqC8m5CKowveuog8kzEB2AoT3747BOtxWC8MQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796076091;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=PXW32BjBYh29vpoghcMPNRmHTfIsWL5I8l+ToXPP2Mo=;
+	b=PbJo+cB4166x3P6GJrmlYbCmbfn5umhfVxxKyYEIGRINuPhP3vbR85Sva0mrbEMQex1F
+	 8I2llJPyBtGXt8ehWgaHth+EZAugsk4QbkZc+fMVVzK/MHlJa7pjxKQ3MM7xXG42G/YMR
+	 qbG+M15/hLvxdTe5+7h7aea3aD2lqPxoDfTwftEWjRFupB+bi1etNrBpaTGo3tMzSkU76
+	 v8ysDi5El+oxYLrjOcPq8IFBRwwoiX1iZHImbStiAOYR6IGCxMNRM+5WHGlDv43UTE+Ww
+	 D9dT+u+7s8GjfEhj41c8dk5AJFT6P3o6zVwpM/Nw0bkq7oLypZcTex/Kak6oe7EjecQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQUvgc32;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F27BB606A320
-	for <damon@lists.linux.dev>; Mon, 30 Nov 2026 21:54:14 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KQUvgc32
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796075654;
-	b=nXFoBOiZMCA3EMxT0XAvdIAFDkiwEMfTN+Nctm+U+hlOIWIJRhdgjuKMqpEePtt3gsIU
-	 4a7Zh4SOJHjWlph6y2W7oFKdDIKNPeHVDfrez6Kq7MrgU5wYgIPjkfEhLw3a9VEt7IWuF
-	 Zz/HryqYia+ObB9bxY8EVj5+gItLdSiyEQfVVhRgS5UmMCSj/04db+IZZNWqScD4MV0gu
-	 XiPTD3Y+CR3Saoa73JUpFZYFDIK6rHtGbQ4jPAdaJN41wlCjq0thDgV8+958Kma5guB49
-	 LbgOd6VLiq9WDj1/TWWqWAS7RZ6eCYutZgeOnmXGrB6HyJWkUrMpBgtiedIOB5XqHIQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796075654;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ylhqx+eLMYmSFKojX+LMWuoVeOpicGCnsLUVEp7kLXE=;
-	b=KPVPuQ9hEX0Cg+khjxsAg+2RPl0vTKrZlRcRt37VZt+ONN9H5rhLJY9Ekl8Rc0MG/mHH
-	 1KpTMc0ilCn3PABs/qRWHQnXMzO9bFT7EOYyE3mjeDsYdFbOlxvs1h1PexmoD+DYCy0Q0
-	 FZzqo4dUk2t0thTEMZG8ShQeA92lavvlJNZ3JpwMBtTwr3nXn/p+413LFn/EGH8etoIKA
-	 cevSN/eLhblB9RHeb6fQNlTHZAFJCmZ5WhCfHpTpxRdsN37YW0N0A28DF/LSU6LKDryhS
-	 vturSjWrrC/A1GyOGslsFQ068/fMqvdKLPa17LP5JaLK+VFJ8gllfEXZZJGbj2h6iBA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=crusoe.ai;
+	spf=pass smtp.mailfrom=crusoe.ai;
+	dkim=pass header.d=crusoe.ai header.i=@crusoe.ai header.a=rsa-sha256 header.s=google header.b=BFKgMIHa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.170
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3F7A01F000C1;
-	Mon, 30 Nov 2026 21:54:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796075654;
-	bh=ylhqx+eLMYmSFKojX+LMWuoVeOpicGCnsLUVEp7kLXE=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=KQUvgc32vt9jDW94pcpA3tJbtpeoQtXRUDtCvDZbsdf2SQbTDwjt4GHc13p51QJtL
-	 EfMjNfjJe+AUcFAiKME82M3CeutT4mZnbAlFv+4RBLKIxMURv7LM8a/dIHgDYTJZ5U
-	 FU6CE3/MaWICzWFb0pJSvJd6rboB05LiOuo6RZY6DKsS6G7Akti1cWkKTRAUEbvbQS
-	 qe7PxxHKp6EbIJTOPsA2o3DYTX0NGstyQWykiffz2s5gCOnOLsFZACVtKuKZRit3mJ
-	 nq0u9YYRK9adUkZMAZb9FUSZ0KZ5EfaoDeaWdpC5QWwhvsHRHHwkWyP1j0crIRtCy4
-	 B0T0U+lldL+nw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C4BDC4E9FE;
-	Mon, 30 Nov 2026 21:54:09 +0000 (UTC)
-From: Arijit Desai via B4 Relay <devnull+arijit.desai.crusoe.ai@kernel.org>
-Date: Mon, 30 Nov 2026 21:53:45 +0000
-Subject: [PATCH] mm/damon/reclaim: use age_ms filter for min_age
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A7DD606A31A
+	for <damon@lists.linux.dev>; Mon, 30 Nov 2026 22:01:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A7DD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=crusoe.ai
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crusoe.ai
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=crusoe.ai header.i=@crusoe.ai header.a=rsa-sha256 header.s=google header.b=BFKgMIHa
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3ae417eb235so93549991fa.3
+        for <damon@lists.linux.dev>; Mon, 30 Nov 2026 14:01:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796076089; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JJLonJgN0FqyU10wHe+hWYeEah8H5LYEGzbXPnaF3HweG3ZD5kxu8QHRvkXm4iC0zi
+         68VxE6Q4Ia+GmgQz6RR+pp5H3TrGlgEsk9T2WWePmDnRFyl2eEEvMjQvgmvIj7ikAlyH
+         rA3WCTkLcpNqJwlueHdjdOdpjMp5JoEIdZYkBnQ/oThT25A5musHz6Nq3iQaYMYoxfUi
+         GuLWHXuvlxGyIFCY8AywgGGf/SBIaIVrYs2UMkRXQyaNoD0erxpJ0rfVbF/i3Bvx+Oma
+         lEm8CJwA8SVo8oNmRh08+aWlwJNU+WX+ZV22YdEVTv28/5gdocKgokpp65G1tmAHy1XZ
+         atkA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=PXW32BjBYh29vpoghcMPNRmHTfIsWL5I8l+ToXPP2Mo=;
+        fh=ULbxzszw5JWPfwL3s/MEGT6kT/5PTdBbd9Ve2Hmo/+Q=;
+        b=qIOwMRGtU/uM+qIUbctRTSgFPY2awy+LQCutGhtUBkbZxIPqAQAabFYmnZ29GwTD+t
+         sIC+RH+znp1vPoHExNUU/CN56y3X2GbU88wuUKRXa6rfpOOgX/wsdCX9gy/8GCViLGtH
+         irNdownZoHuHFc6MK8xjPu64XL2pgdKsOBRfuEyGHosi1tipAMe+WpEBo6l3v/peLif1
+         id7Kqk23RpW46Lfj8m4XywaWnsovUZT2tR91ExOgKEh9tcdOw6rfBPXEEs8+0eLM9ewy
+         m3dFfZZCstVb0p3QZjTLFuj9VV0Y1DZHJK+BRc7x6xkfjjjjmb+/Y9BBGIipQiffqIz4
+         z/Pw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=crusoe.ai; s=google; t=1796076089; x=1796680889; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PXW32BjBYh29vpoghcMPNRmHTfIsWL5I8l+ToXPP2Mo=;
+        b=BFKgMIHazNZ1OlN5ToAX/oK/P2f3u+1PagxmElbljf2Gog4ODt9u9CBEubfCVFggGa
+         O5M0+lnmy/Xjoa4Ehyjwb7krd1bPOuYHtOwRkOCKOTY0/edSAZdnqaaCTznfBioR6h3E
+         a/2AZhrGNFEwIwKbFoWMSyUmzRopdY6Qhdyiwsa+mNY3pIr67mgsCB+n/Gr0xozRr3hB
+         Yqd2WYXyQ4iXjJGBd0J3b5kjvHWvnPgZloxFVq/AVbO7bwl/fYnxLMr8zKuupd9D3XbV
+         zSdDPDOC4FdSM6K06e48XsyvVzgrPMIV2X8KPb5j6D+fDJQr2yOfFMhl5mI/jhWQiadS
+         +GCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796076089; x=1796680889;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=PXW32BjBYh29vpoghcMPNRmHTfIsWL5I8l+ToXPP2Mo=;
+        b=XaLmqcxXkRcR0oUW78kjDOdLXQ35omLIItW3Lb0Zd5MWEyoxCZWrUbgsZXJgTjABQI
+         DQ+xw0YU3JFe0kW7wBzAwRVyY3E7xnmhgjtQb6KZLPntHVAAjGJkEZcz0xPje8013VZz
+         PvpfOETSt+1cUgeWxe5VHA/JN9MNNa1K/+bf4bkfw2B8XtTj+SM2ja7m/MyENwtp2ZGG
+         U15s9toVulWNfeQGLPcfvSROYN+FBZmsu2x5A8D6sr7lbQI8yQRU0FDTTeTaIGpuKEAy
+         99MZcvbQvC+iTuRTkCxjh4uNoyAK+FMc8gtiNXQMxbKIZJbuqfMtsgH9Epw0r424YWc0
+         kzRw==
+X-Gm-Message-State: APuU4Z+dTQY8QX1NjYDkajaT43hQ4Xkq9Ry21t3es9PPwcHGps5VVDPK
+	79ttiVqJIN18JzT4gS5NZwg9ccHvfUpXCP/n1heoinVm+b6LVfdUn3TIB9Og55JgJ7KmPs1Knf1
+	AZ/eiXN4164x5L2XE573FWqHrJaqbLMIID3i8xOyQ9A==
+X-Gm-Gg: AZFdTZfVNUsZnvwwlGXqvOpyfx+zPCFkk63s3baDAQ4xseqL5jBf3dHnasX5abJasns
+	Q9JEK4G5QfSCl5pLfxXjSVbjDkWCNP2RXWy0P5Tkn0g2MVMCfWkqedNI/4VjqTN2tpbQlAZbnRa
+	vFqE4kmO8NqtixqZFSXUA+g/ZC4gYesik/o9ocMLmqTL4gNSRluj4eEhrUBDs4ASav4aKp8Hz5P
+	A0ArMV6gJpvwPbmSagWhS9JhZG45eg4NCUyYW5TNI9Tnp6eJUUNwfgf4lJb/PC/szF0zMxVeQ9i
+	zvJrO7OGxh4ceNSH7yzSA70lqOEIW97AgvIdhNnjaG/30hHfC/3PMuxzraXO6GItDwuZmpEybkb
+	3FP2x5FqlxYOBHM5meUBiveF/SKWEnse5vO/p1wQ=
+X-Received: by 2002:a05:651c:4186:b0:3ac:efb1:6def with SMTP id
+ 38308e7fff4ca-3ae7f9f7df0mr94315161fa.12.1796076089295; Mon, 30 Nov 2026
+ 14:01:29 -0800 (PST)
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -82,150 +99,101 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261130-damon-reclaim-age-ms-v1-1-595659163211@crusoe.ai>
-X-B4-Tracking: v=1; b=H4sIAGjwDWsC/yXMywqDQAyF4VeRrBvIWKzYVyldzCVqxBnLpC2C+
- O6O7fKDc/4NlLOwwr3aIPNXVJZUYC4V+NGmgVFCMdRU34y5EgYbl4SZ/Wwloi2DqEjUdn3jHVM
- wUK6vzL2sv+zj+bd+3MT+fbZg3w9H9zgxeAAAAA==
-X-Change-ID: 20261130-damon-reclaim-age-ms-0079f5cbe0d1
-To: SJ Park <sj@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
-Cc: damon@lists.linux.dev, linux-mm@kvack.org, 
- Arijit Desai <arijit.desai@crusoe.ai>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796075649; l=5093;
- i=arijit.desai@crusoe.ai; s=20261130; h=from:subject:message-id;
- bh=LdF+QuirIhJzIn3yy0UgtjQsetGFQ6EAujPWgFqD3GY=;
- b=LHhd6xA1kS4LmVCRmqnqABInyQJalxWWuiJPWOY4dBFAQubnW6yWX44zvW3Q53iaD9Yk7WuRD
- O8/6X8KlEVKBSQN73b8OS3Fe1XKb37zWuutxVzllkENuq6psh9FyAsq
-X-Developer-Key: i=arijit.desai@crusoe.ai; a=ed25519;
- pk=fhZ7RksdC2CoJKc9JE6T3wo7VKQBq4PybPWqWa0K248=
-X-Endpoint-Received: by B4 Relay for arijit.desai@crusoe.ai/20261130 with
- auth_id=1704
-X-Original-From: Arijit Desai <arijit.desai@crusoe.ai>
-Reply-To: arijit.desai@crusoe.ai
-Content-Transfer-Encoding: 7bit
-
 From: Arijit Desai <arijit.desai@crusoe.ai>
+Date: Mon, 30 Nov 2026 14:01:17 -0800
+X-Gm-Features: Aa3M54p_32gKQhjoOHHIt48eCTYUJpvSWkFtVehQg6RBwijSzK6giQ5-TjU1AT0
+Message-ID: <CAFb32_CXuUi=ntyNqKCS7ZPmqQbayLdHQuFNGgZs=VLxqSHskg@mail.gmail.com>
+Subject: Re: Wrong example command for auto-tuned DAMON-based proactive
+ reclamation, and solution/workarounds
+To: sj@kernel.org
+Cc: damon@lists.linux.dev, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-DAMON_RECLAIM converts its min_age parameter (in microseconds) into
-DAMOS min_age_region, which is in aggregation intervals, once when the
-parameters are applied.  When autotune_monitoring_intervals is enabled,
-the conversion uses the initial 100 ms aggregation interval, but the
-auto-tuning soon grows the interval.  The region age threshold therefore
-stays at the same number of aggregation intervals while each interval
-becomes much longer.  For the default min_age of 120 seconds, the
-threshold becomes 1,200 aggregation intervals, which is about 2.5 hours
-once the aggregation interval grows to about 7.5 seconds.  As a result,
-DAMON_RECLAIM reclaims almost nothing in that setup.
+Hi SJ,
 
-Use a DAMOS_FILTER_TYPE_AGE_MS filter that rejects regions younger than
-min_age instead, and set min_age_region to zero.  The filter compares
-the region age converted with the current aggregation interval, so it
-stays correct while the intervals change.  For fixed intervals, the
-behavior is unchanged.  Regions rejected by the filter are not charged
-to the quota and do not count as tried regions.
+(Replying to https://lore.kernel.org/damon/20261122202258.161562-1-sj@kernel.org/
+,
+as the original mail did not reach my inbox.)
 
-Keep accepting any min_age, as before.  If min_age is smaller than a
-millisecond, add no filter, so every region is old enough.
+On Sun, 22 Nov 2026 12:22:57 -0800 SJ Park <sj@kernel.org> wrote:
 
-Tested on a 16 vCPU / 62 GiB VM with a cold anonymous buffer plus 1 GiB
-of hot anonymous memory, autotune_monitoring_intervals=Y, min_age=120 s
-and watermarks forced active:
+> A right approach to utilize DAMON for auto-tuned proactive reclamation
+> would be using 'age_ms' DAMOS fitler [6] instead of the age threshold
+> (--damos_age).
 
-  kernel     cold buffer  10 min result
-  unpatched  8 GiB        no region tried, nothing paged out
-  unpatched  48 GiB       no region tried, nothing paged out
-  patched    48 GiB       nothing paged out before 181 s, then
-                          steady pageout (~1 GiB swapped out by
-                          600 s, limited by the time quota)
+[...]
 
-The same age_ms filter based min_age was also tested with a DAMOS
-pageout scheme set up via the DAMON sysfs interface, on a vLLM CPU
-inference workload (3B model, 32 concurrent users, intervals
-auto-tuning, min_age 120 s, 4 runs per setup).  Compared to no DAMON,
-it reduced the vLLM worker's resident memory by about 1.8 GiB (of
-18.4 GiB), at a cost of 0.2% output throughput and 0.3% inter-token
-latency.  With the classic LRU instead of MGLRU, it reduced 1.55 GiB at
-0.1% throughput and 0.1% latency cost.  The same scheme with min_age
-converted to aggregation intervals once, as DAMON_RECLAIM does now,
-reduced only 0.06 GiB.
+> Workaround 2: Small coldness threshold
 
-The DAMON kunit tests pass.
+I tested both the age_ms filter and a small coldness threshold on a
+vLLM CPU inference workload.  Both work as expected.  Sharing the
+results below.
 
-An AI coding assistant (Claude Code) helped write this patch and the
-changelog, and ran the tests above.  I reviewed the change and the
-test results.
+Setup
+=====
 
-Link: https://lore.kernel.org/20261121015324.83753-1-sj@kernel.org
-Signed-off-by: Arijit Desai <arijit.desai@crusoe.ai>
----
- mm/damon/reclaim.c | 25 +++++++++++++++++++++----
- 1 file changed, 21 insertions(+), 4 deletions(-)
+- VMs: 16 vCPU, 62 GiB, mm-new 7d1a16abe4cc, 16 GiB swap file, zswap
+  off.
+- Workload: vLLM v0.34.0 CPU, a 3B model in BF16, 8 GiB KV cache.  32
+  concurrent users, 96 requests, about 1,700 prompt and 256 output
+  tokens each.
+- DAMON (damo 3.4.6): DAMOS pageout on the vLLM worker process, access
+  rate 0%, intervals auto-tuning, 256 MiB/s space quota, and a
+  some_mem_psi_us quota goal.
+- Setups:
+  - as-is: --damos_age 2m (converted to 1,200 aggregation intervals),
+    PSI goal 1 ms/s.
+  - small threshold: min age of 2 aggregation intervals (set via
+    sysfs), PSI goal 0.5 ms/s.
+  - age_ms: min age 0, plus a reject age_ms filter for 0-119,999 ms,
+    PSI goal 1 ms/s.
+- 4 runs per setup.  Each change is against no DAMON on the same VM.
 
-diff --git a/mm/damon/reclaim.c b/mm/damon/reclaim.c
-index a84cea070..f46822656 100644
---- a/mm/damon/reclaim.c
-+++ b/mm/damon/reclaim.c
-@@ -164,7 +164,7 @@ DEFINE_DAMON_MODULES_DAMOS_STATS_PARAMS(damon_reclaim_stat,
- static struct damon_ctx *ctx;
- static struct damon_target *target;
- 
--static struct damos *damon_reclaim_new_scheme(unsigned long aggr_interval)
-+static struct damos *damon_reclaim_new_scheme(void)
- {
- 	struct damos_access_pattern pattern = {
- 		/* Find regions having PAGE_SIZE or larger size */
-@@ -173,8 +173,8 @@ static struct damos *damon_reclaim_new_scheme(unsigned long aggr_interval)
- 		/* and not accessed at all */
- 		.min_nr_accesses = 0,
- 		.max_nr_accesses = 0,
--		/* for min_age or more micro-seconds */
--		.min_age_region = min_age / aggr_interval,
-+		/* min_age is applied via a DAMOS_FILTER_TYPE_AGE_MS filter */
-+		.min_age_region = 0,
- 		.max_age_region = UINT_MAX,
- 	};
- 
-@@ -227,7 +227,7 @@ static int damon_reclaim_apply_parameters(void)
- 		goto out;
- 
- 	err = -ENOMEM;
--	scheme = damon_reclaim_new_scheme(attrs.aggr_interval);
-+	scheme = damon_reclaim_new_scheme();
- 	if (!scheme)
- 		goto out;
- 	damon_set_schemes(param_ctx, &scheme, 1);
-@@ -249,6 +249,23 @@ static int damon_reclaim_apply_parameters(void)
- 		damos_add_quota_goal(&scheme->quota, goal);
- 	}
- 
-+	/*
-+	 * Reject regions younger than min_age.  Use an age_ms filter rather
-+	 * than min_age_region, because the latter is in aggregation intervals
-+	 * and becomes wrong once intervals auto-tuning changes the aggregation
-+	 * interval.  Keep the old behavior of accepting any min_age; values
-+	 * smaller than a millisecond make every region old enough.
-+	 */
-+	if (min_age >= USEC_PER_MSEC) {
-+		filter = damos_new_filter(DAMOS_FILTER_TYPE_AGE_MS, true,
-+				false);
-+		if (!filter)
-+			goto out;
-+		filter->range_min = 0;
-+		filter->range_max = min_age / USEC_PER_MSEC - 1;
-+		damos_add_filter(scheme, filter);
-+	}
-+
- 	if (skip_anon) {
- 		filter = damos_new_filter(DAMOS_FILTER_TYPE_ANON, true, false);
- 		if (!filter)
+Results with MGLRU
+==================
 
----
-base-commit: 7d1a16abe4cc5dccd21e3d6262e44433a5885d27
-change-id: 20261130-damon-reclaim-age-ms-0079f5cbe0d1
+                     as-is    small threshold   age_ms
+  output tokens/s    +0.2%    -0.7%             -0.2%
+  inter-token lat.   -0.2%    +0.9%             +0.3%
+  worker RSS         -0.06G   -2.54G            -1.80G
+  swapped out        0.20G    3.13G             1.93G
+  swapped in         0        0.028G            0.003G
+  some memory PSI    0        0                 0
 
-Best regards,
---  
-Arijit Desai <arijit.desai@crusoe.ai>
+No DAMON: 26.5 output tokens/s, 18.4 GiB worker RSS.
 
+The small threshold pages out more, but also pages out some memory
+that is still used now and then, so ~10x more comes back from swap.
+The age_ms filter gets about 70% of the savings at under a third of
+the cost.
 
+Memory PSI stayed 0 in every run, even with swap-ins, so the PSI goal
+never throttled DAMOS.  As far as I can tell, that's because
+MADV_PAGEOUT-ed folios under MGLRU don't keep PG_workingset, so their
+refaults aren't counted as memory stalls.
+
+Results with the classic LRU
+============================
+
+                     small threshold   age_ms
+  output tokens/s    -0.3%             -0.1%
+  inter-token lat.   +0.4%             +0.1%
+  worker RSS         -1.70G            -1.55G
+  swapped out        1.76G             1.65G
+  swapped in         0.003G            0.002G
+  some memory PSI    10-30 ms/run      ~20 ms/run
+  quota at max       24% of time       51% of time
+
+Here the PSI goal works and throttles DAMOS, so the small threshold's
+cost drops to about the age_ms filter's level.  The age_ms filter does
+well with both LRUs, since it doesn't rely on the PSI goal to avoid
+hot memory.
+
+Note that "worker RSS" is memory unmapped from the process.  Much of it
+stays in the swap cache for a while before it is actually freed.
+
+I'm also sending a patch that makes DAMON_RECLAIM apply its min_age
+via an age_ms filter, as you suggested.
+
+Thanks,
+Arijit
