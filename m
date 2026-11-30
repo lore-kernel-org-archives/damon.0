@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795998452;
-	b=xPqw2Rt+t1H8V9WlFHxloa914+4xaAcdjDRJ/o1L99OBOkBNzvUmY1g4gA07WfuqsVU2
-	 rSPsE1saF1PpVG4VFthifeN8KbJGmmLFQPAGS2zS7Tlz465wuPwcIX27R4cE4meYcK1B7
-	 yhNfT4q8Yge4Z17gLtR5aLBHliVmMCf+0XHPx6Ij4E6K4G5MmyhaQxucasxWspgSu36jD
-	 b4MjCLf8jTRc3fY0M4DQs4QdF+G353zHtXq56CC174UXEosoqhWz2bgWxz+J8MKuIbHyg
-	 syHtdi+tXrCbbN8L4vF3SuD9ijoB/4r+mOw7DNuBGV7DhBXOm0nTimbVz+548ajXPxQ==
+	t=1795998453;
+	b=DOcnNkfCm8pxSpSV3qe0DudWq0Jz1lirHU0BArxpYGRvRVlGSn4u7jon8gqHipIlg9ai
+	 Y2boVXBCG3RoAzd69Gb5/Ameu5ORLkFLUd4DDZBOlOA+Qkp04nrchW6CtNMdxjMxNWYWz
+	 m7WtmGBnT5IJg360qB/IJ3fpSYjX9JXlUtys0Xep4VcBKcNO7YWcIKYzIx49Bkx4M0O7S
+	 BYjqFW9wPUlYqyLQc+YL6JU53o6qMZNvFFvyHbqoEZtvmd7feTwvZFGfvZcLeXsAEPexW
+	 l4N9km461fVQu3RIOnnYuge/qJijE0KtH+c/DBz1kUAnDK0UdtxjSmgpySvjczIlBog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795998452;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795998453;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=XE3tWb/7v5GE0bef0JLVKjRBjEzTEfyf2u7HkcM37sg=;
-	b=zSwYazsa8ll9R5b3HcCAgWAuBhQLwNkA6lEBGGUkKECSZ5ab7FUWVboWoetLqzlXFN3v
-	 qvfj7/muLi3TNIYm/EW6dpr43viWmVnckb53aj40EvaR3AvJM8ansXqia0A0DwcgdzBGX
-	 VI2F17WjgFQ0H4pjkO8sgOqRnYsN3aRzNagnOgDSKHzdJojtsIzng9dzI9ERx58quvn78
-	 zGrhU88s0Zthvom9Sa6QVkS/ig8sPSh2K/1w9lrfyS7pKgZdBO8pByH/8f3LTXsVn4PiN
-	 dJp2YxzcYo0/mGxcw9pM+Gh+5E61Q20pmnuOxx2BDhsD7T92lJQhutGHSZdcjHdLoXg==
+	bh=ezVx9WHrIP3TeGvih2bAYqGR5Rnw/hkJhU/plw4IDN8=;
+	b=F8L5NTDnKdm5zyjj5UA2S+6Lk18oX45lO4VFfQo36s2yx2cuvhcDlIy7WHdLtMAWquT4
+	 XjdOc07fQTaNdOCTCaQZ+Z6koTa1RijhGX6BfHhQDJRu4C9vpCJYZlUZLjaFMHloaxeUC
+	 ybNd8JCXiWgEYCw4R8+4rA5IrYxOJPVtfdFa+x/A1KmbRk7RrP36jioaCTfGWXn1dmnlZ
+	 2pVeOz3W/UlLdwG9OvfJtxOeSXoNpoGuTK5AeVu+9JhnvABgicyYyvyYphu/5DZNaDCsj
+	 I9yEOEGIHUd2wFkWZV08lJEjziY8NoyAHm5+tkYkMilC/cz/u2gcp/Lm6bEi1EVurlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLE9kGE1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SZfF4jWr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1FFA606A31C
-	for <damon@lists.linux.dev>; Mon, 30 Nov 2026 00:27:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E24C606A31C
+	for <damon@lists.linux.dev>; Mon, 30 Nov 2026 00:27:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLE9kGE1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 633BC1F000C1;
-	Mon, 30 Nov 2026 00:27:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SZfF4jWr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12C6A1F00896;
+	Mon, 30 Nov 2026 00:27:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795998452;
-	bh=XE3tWb/7v5GE0bef0JLVKjRBjEzTEfyf2u7HkcM37sg=;
+	s=k20260515; t=1795998453;
+	bh=ezVx9WHrIP3TeGvih2bAYqGR5Rnw/hkJhU/plw4IDN8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OLE9kGE1RM0HmXPGFBPUC74qio5Fpt+oPy4zSkB62e/p1wpxFfLNvP+fRWve3vXtt
-	 poU5rZfOCQCN1jAYKd6idYOijsakusD1Xvt5fT8ijnVIkj6D7Tjljzwlt8TjSQYtZz
-	 uKwAGR62A2ani2BC3vjOudJuyP7e+hYaeM2W5F6VX9/nFhTGMyJ6C2EAirrxjgDp4K
-	 qI6zQ/Jf5FgRe6xX9ktnl9FtWrCJyWxMFqSQ+VkcUzbIurcNHMCVTU0O3ZohmSDDnL
-	 GYkq+MZHRJDepGC2icbZ7KYq8c6SOcDYpEiWU5GQIxJjHhkQGbcPzQoBLqeWXeOo8S
-	 WVpFkjzaWB3NQ==
-Message-ID: <sashiko-outbox-240158@kernel.org>
+	b=SZfF4jWrfzfj/7fSR9iCHe62gBeFlOHE1fWIZwtpclBTBAntR74xqDeUDwndNCtQt
+	 lp9j5RoEEH7KbVAo4vUnZ4pZSDhTRfloUag+jNIbYK42SNf2a/PabLQfD6M+U4eTW3
+	 ilcGETHg1HwX09tle5prdhdywGI0ajCEyw5SdaGc+VSGomMqppFsXQKdUvoCj4R50o
+	 u5j8bLz/uRa3SKZcBzJGIN69su7LjNbYF5/IWTgg9ijfUeLHyc5HBSRSfRLEbwa9By
+	 oP3gi18NYpxzBZJFWqd8/MLtbn08gmBDEoGyX+U/XWye+YzNm+hymX8TCpZMSnQGoL
+	 DEdCQbyGIFoAQ==
+Message-ID: <sashiko-outbox-240159@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 2/2] mm/damon/ops-common: use probe hits weighted
- sum for hotness
+Subject: Re: [RFC PATCH 0/2] mm/damon: improve DAMOS quota region
+ prioritization in attr-only mode
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "SJ Park" <sj@kernel.org>
-Cc: "Andrew Morton" <akpm@linux-foundation.org>, damon@lists.linux.dev, linux-mm@kvack.org
-In-Reply-To: <20261130001530.173703-3-sj@kernel.org>
+Cc: damon@lists.linux.dev
+In-Reply-To: <20261130001530.173703-1-sj@kernel.org>
 References: <20261130001530.173703-1-sj@kernel.org>
- <20261130001530.173703-3-sj@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 30 Nov 2026 00:27:31 +0000
+Date: Mon, 30 Nov 2026 00:27:32 +0000
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -61,64 +60,14 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm/damon: unnormalized probe weight sum in damon_hot_score()
---
+Sashiko has finished reviewing this 2-patch series:
 
-commit a023b890f9f2134b02ad0d5476f73b5146e1e76b
-Author: SJ Park <sj@kernel.org>
+- Patch 1: no issues found.
+- Patch 2 ("mm/damon/ops-common: use probe hits weighted sum for..."): 1
+  potential issue (1 Medium)
 
-mm/damon/ops-common: use probe hits weighted sum for hotness
-
-This commit uses the moving weighted sum of probe hits instead of the
-access frequency counter in damon_hot_score() when DAMON runs with probe
-weights configured.
-
-> diff --git a/mm/damon/ops-common.c b/mm/damon/ops-common.c
-> index 2216a0023154f..9197ead1c96b0 100644
-> --- a/mm/damon/ops-common.c
-> +++ b/mm/damon/ops-common.c
-> @@ -168,6 +168,7 @@ void damon_hugetlb_mkold(pte_t *pte, struct mm_struct=
- *mm,
->  int damon_hot_score(struct damon_ctx *c, struct damon_region *r,
->  			struct damos *s)
->  {
-> +	unsigned int nr_events;
->  	int freq_subscore;
->  	u64 age_in_sec;
->  	int age_in_log, age_subscore;
-> @@ -175,8 +176,12 @@ int damon_hot_score(struct damon_ctx *c, struct damo=
-n_region *r,
->  	unsigned int age_weight =3D s->quota.weight_age;
->  	int hotness;
-> =20
-> -	freq_subscore =3D mult_frac(damon_nr_accesses_mvsum(r, c),
-> -			DAMON_MAX_SUBSCORE,
-> +	if (damon_has_probe_weights(c))
-> +		nr_events =3D damon_probe_hits_wsum(r, false, true, c);
-> +	else
-> +		nr_events =3D damon_nr_accesses_mvsum(r, c);
-> +
-> +	freq_subscore =3D mult_frac(nr_events, DAMON_MAX_SUBSCORE,
->  			damon_nr_samples_per_aggr(&c->attrs));
-
-[Severity: Medium]
-Does freq_subscore also need to be divided by the sum of probe->weight
-when damon_has_probe_weights(c) is true?
-
-damon_probe_hits_wsum() multiplies each probe's hit count by
-probe->weight, so its maximum value per aggregation interval is
-damon_nr_samples_per_aggr(&c->attrs) * sum(probe->weight) rather than
-damon_nr_samples_per_aggr(&c->attrs).  Dividing only by
-damon_nr_samples_per_aggr(&c->attrs) scales freq_subscore up to
-DAMON_MAX_SUBSCORE * sum(probe->weight), which overpowers age_subscore
-(in [0, DAMON_MAX_SUBSCORE]) and saturates hotness at DAMOS_MAX_SCORE
-even at low hit rates whenever the total probe weight exceeds 1.  For
-large probe weights allowed by damon_valid_probe_params(), the subsequent
-32-bit signed arithmetic on freq_subscore and hotness can also overflow
-and clamp hotness to 0.
+A detailed review has been sent as a separate reply to patch 2.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130001530.1737=
-03-1-sj@kernel.org?part=3D2
+03-1-sj@kernel.org
