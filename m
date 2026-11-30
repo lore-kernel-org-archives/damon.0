@@ -1,54 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1795997739;
-	b=P0bftxFkltC+ND2vV5mebPZJ1omY972MSPkUDB6YDnnywJED9E/G5BUlbtwux0rnMUoH
-	 GzNOU9ylrEjqHTdC8dUqtXdyRn4rArZ9totO/jipIyaLYlTA1KNQiaCjLyb/FpAhP4Nyh
-	 MD/Eg1qM6VOY4Ao/+ZwVKT6dAbw2yWpTWW69ucwRog5z4WkPtY/ZV9r3uA/bSDdWM8v4M
-	 V5pCpTOMpaWWVHrd/W9dmG+fXJdV121qpedUz4ikKEMSKuKsC3BzRhIip6ytmphuSoGZC
-	 IhtfodiIc3bbH5M+H0TtLztOLqmk67BKR/yVxmgo0TQySABLGnf6OzLsEmYPebyvCfA==
+	b=eWXb9VHN+itaLLFw7qRbU1AW2FkfLInfTfWpiVoc1Gh7Po0iUFm/fs+oNakiToxmRnVQ
+	 eaiF90xhWCA/NsKSDz8ob1dzCXvwmPkogrAL2BU9VGtn1xQij9PgM4fH+7cp34qA5FlU1
+	 Qyl7lVH5y+mxBFCOAXr1aiQIH+Hi+sgYD9fZg3I2i8kyZgSJULYcuRbiugS5g7pY3l5LD
+	 xIcIXTqIqf5MlKgMaCTFRttj2DjsKH8SOZpx3wNoqy8hfuispZVIbQ8hPUPd9GB4xYUTv
+	 JYn2/pDQXUfGUWd5X7M9xmM7yeNjOWppialhS0SAVrEKo+84ZTnH0uuImSi3t250MuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1795997739;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=lxhcMhnMfe+7fcTlMzZeIRzD9JihL5zE8EWLY9bkRoY=;
-	b=SUPUtMM9HpBZ+gWG+9dMxBBk8pcTgXqW/Y9amEyC8UlR//XRfji6Ov9DQjw/x94S5ayc
-	 Id8bzcubPqG2ckyyRtJsgZG1TazZNrZggppTcdiL5/fSWGpdW90rtIe2KfXJKKVOHPPUZ
-	 GPFKDvk+RXMgNpKVicsp91gtkvAKDA1XPBIgIMV7rt0prTVtsVO4sUR+zENAO9GsVI7QF
-	 I8tMyhHn9lhUsWNVeH7l13DtK7Vef4hgEn+yML3OQkjaaZ+NPEvdgNBCM6LCFYA96MpRj
-	 hOKWABhs1nm+Kmbi1FgAfuOnoRnqwMxj45FI5QoAyEx1HYfDvvozijMFbqrC080K9Dw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=rwcmFTJIsFsNcc14xjyx5xWoF+UDgJFol4tuhMzfeXo=;
+	b=IrU3JupsLBfg/n8dgz79zG1PTus9iDylFanbT+QUyHvUzS9edmkeyoOc3RYtQAOXZp1M
+	 3ge981AIWhELz0osaRX8wXfY1qovhPx4o4LDE4rw7i08ZHXNpHfviwcpOWyVs9V8eU8pS
+	 u6ZYKOPp3s99LkQTasL7knkPjaZRprgTfva/t0bjRq0aM3eEgUf9wB6Fj0+WAvk+PYBt3
+	 EvnxarFzbSPWEiaXEdRfQpBAIfqk++HcpceIRjnkMmH2IA3btvT+30Kz5sfQdLtY8QqPD
+	 28n83L6JU9Ly2CsmOPcteH+5a6a6M3MqwCPo/xDTwxtFyaHc4Ua5Idjqc3M/EqdXAUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NgMe7ZMI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ga4WQJKB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6031606A31C
-	for <damon@lists.linux.dev>; Mon, 30 Nov 2026 00:15:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83DB0606A31C
+	for <damon@lists.linux.dev>; Mon, 30 Nov 2026 00:15:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NgMe7ZMI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A49A61F000C1;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ga4WQJKB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E89701F00896;
 	Mon, 30 Nov 2026 00:15:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795997738;
-	bh=lxhcMhnMfe+7fcTlMzZeIRzD9JihL5zE8EWLY9bkRoY=;
-	h=From:To:Cc:Subject:Date;
-	b=NgMe7ZMIUxGjvky1s0c61tQxjwtRp5gHYhdzfO3F8pvE5WELILBjO+5QIQI9E7+CJ
-	 GqSyIwrS3jPAz7BYAOBBv84FsDl3RWwfAx7EKyhT2TttSLny0uaMBeNpl3//hYdLl6
-	 62TfLU7eDvEZSK78CMRK0N+1IshcyTe2GjGJSaG8tVP9g05+mqw9eYkm/kKBbF+Exq
-	 RfocTr1mVbtPjmQqDEyeGC/7X1yDhVetcIJcVvp5CReOWZsYV1qLamz4RZgvS0je5H
-	 35zMq38IO5KKWDwVvtLiWtXqyl4kOqCEOpIOPBFlu0SSfMrxdOmnpYVeQvsuSU344a
-	 fP9ItlVDGDbbg==
+	s=k20260515; t=1795997739;
+	bh=rwcmFTJIsFsNcc14xjyx5xWoF+UDgJFol4tuhMzfeXo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Ga4WQJKBfXx7VZDfck5lgym72qzvpeOrKVq7fSFmcW1xeYWbHvCASHn34sbF0LTkM
+	 K9xek3Dw5UDR3kv7Zm9gdwDSGUBPztidP23kpgAJsuybQJyc+kuFw4jTyi/Clk0kuz
+	 F6NEIYoHURuBfyxESjekFe2XRLWAdi4IlncAAFI/73xyM6RdUeDAl/hUiwhHsX9l3J
+	 KsB3wvPE79ItL0dp7VZA8c/aw8rK3PphLP9l9hGloLGm5bwhNFHI3bjx1j1nbyBwX4
+	 VgYZAXIGjTUKLyo+l1hiQvh6q6a//dFppGidwt4ITxKvEo8cut1SntPUGU4kuBMcT9
+	 Xd7ZbMDlgTkeA==
 From: SJ Park <sj@kernel.org>
 To: 
 Cc: SJ Park <sj@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
 	damon@lists.linux.dev,
 	linux-mm@kvack.org
-Subject: [RFC PATCH 0/2] mm/damon: improve DAMOS quota region prioritization in attr-only mode
-Date: Sun, 29 Nov 2026 16:15:27 -0800
-Message-ID: <20261130001530.173703-1-sj@kernel.org>
+Subject: [RFC PATCH 1/2] mm/damon/core: expose damon_has_probe_weights()
+Date: Sun, 29 Nov 2026 16:15:28 -0800
+Message-ID: <20261130001530.173703-2-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261130001530.173703-1-sj@kernel.org>
+References: <20261130001530.173703-1-sj@kernel.org>
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -60,24 +62,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-DAMOS quota's region prioritization is not aware of the data attributes
-only monitoring mode.  As a result, it becomes useless in the mode.
-Improve it to be aware of it and use the attributes monitoring results.
+When a DAMON context is configured with data attribute probe weights, it
+runs in attributes only monitoring mode.  In the mode, the traditional
+page idleness based access monitoring is skipped.
 
-Introduce a core API function for knowing if it is in the mode, via
-patch 1.  Update the prioritization score calculation to use the
-attributes monitoring results in the mode, via patch 2.
+Users could manually do effectively the same thing in more flexible
+ways. They can use a set_pgidle probe prep and a pgidle_unset probe
+filter, with flexible setup of additional probes.  The API callers
+should use the probe_hits instead of the traditional access frequency
+counter (nr_acceses), though.  Some callers such as DAMOS quota region
+prioritization score logic would need to be aware of the mode.  There is
+no core API for knowing if it is in the mode, though.  Expose
+damon_has_probe_weights(), which is effectively working for the purpose,
+to DAMON core API callers.
 
-SJ Park (2):
-  mm/damon/core: expose damon_has_probe_weights()
-  mm/damon/ops-common: use probe hits weighted sum for hotness
-
+Signed-off-by: SJ Park <sj@kernel.org>
+---
  include/linux/damon.h | 1 +
  mm/damon/core.c       | 2 +-
- mm/damon/ops-common.c | 9 +++++++--
- 3 files changed, 9 insertions(+), 3 deletions(-)
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-
-base-commit: b7ee96f81dbca196a4aed69e280a444e8369dac2
+diff --git a/include/linux/damon.h b/include/linux/damon.h
+index 45c82f536da5..99f57add0106 100644
+--- a/include/linux/damon.h
++++ b/include/linux/damon.h
+@@ -1195,6 +1195,7 @@ bool damon_initialized(void);
+ int damon_start(struct damon_ctx **ctxs, int nr_ctxs, bool exclusive);
+ void damon_stop(struct damon_ctx **ctxs, int nr_ctxs);
+ bool damon_is_running(struct damon_ctx *ctx);
++bool damon_has_probe_weights(struct damon_ctx *ctx);
+ int damon_kdamond_pid(struct damon_ctx *ctx);
+ 
+ int damon_call(struct damon_ctx *ctx, struct damon_call_control *control);
+diff --git a/mm/damon/core.c b/mm/damon/core.c
+index 5eac19ed99b1..96a95f06eb73 100644
+--- a/mm/damon/core.c
++++ b/mm/damon/core.c
+@@ -271,7 +271,7 @@ static struct damon_probe *damon_nth_probe(int n, struct damon_ctx *ctx)
+ 	return NULL;
+ }
+ 
+-static bool damon_has_probe_weights(struct damon_ctx *c)
++bool damon_has_probe_weights(struct damon_ctx *c)
+ {
+ 	struct damon_probe *p;
+ 
 -- 
 2.47.3
