@@ -1,100 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796061751;
-	b=iZE+/Hfmd1qMgAPx7tmznyvTY7CNS4G1weXjr8aH6gTD9MFXEzTHCStXpvS+LPQcYrhN
-	 d/l89fOU7l7aDNwfq/YKIWlmZIbGMYii3C+Zh3v9ekvXg41jqTvHsp6i64/EF6toCz9+d
-	 pOd/IlQChrwJje9cOlIVs85GjIWx0nPd/GJ0q44MjZ6ZOeGUfFtLjejNN0PabE1UYHGe3
-	 XW9YiPy8CWC2NDwKMw0iWr2avqqOx6nG1U0RhHjqM9hlhT6NX3CjcAY6V0RI7x5XkU98F
-	 iV3ctuT+0eqfdHGLdKjjPKTSzQZuunYTsn10KVQrmNGCsgSe25i3ISM74txx+mfKXnw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796061751;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796064095;
+	b=sBT8QNE6GAxtaYKvd2OnP4onL8ClMkHQJEL7xFlZDSG4Zhw1/IjrzA4HKeLOwRjcjZtB
+	 5S1vtqfrqqahWCP5exJ8TY+/OdgcF8/DglnAR3X9f3hKXjmE3UY/6uSAQ62VNL2NQPavj
+	 l7oJ2fr4fvyrhOzCCWN+wi9vjok14Z/ymHeS2sG6IZSz2yVqfm3NUwLFYimHjb5Jo56/r
+	 PtJypjIpCp4bM4Plh0sRrOX55XtxiVVGcEGJ5jj6y2mLpnp1RrE5I58YlfmBRJPBtvU2k
+	 AW/hVqdCWKeMHUn/60KAHl5IZ+p9MQTCMwXOFnIY0TQiikvXpIuA08KLhtu6mxbJ0Ww==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796064095;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=PjI5XzG7hao2m65PsFja2767DpdwF48Q9n/eRuYBQb8=;
-	b=jTFxNTHU9ToPYGWC3Wa9ecfc0abAdH27nFa3Ut/CUmag/2e1lo0m+/QmUTRpUXNikaE7
-	 GQu3tCrBvJHKdOvFegAjGi1kRucPhEbHvezNHACuhnz+wH8WYNokbbmzpH4UOGVRqSfMp
-	 hVpZqQlnq41rlX47sPFyMg3M7J5xVyB0t4nmvabnhBh77zEJm5yYd4hadq7vL/kcg16qC
-	 SYiPpnp3CtTKATRadUf8aGb5EYH/4FFbVWbRJ0G1BVOtO27F8zUnWkoVpkAhNH6b0JlEm
-	 12dLkxp5VUSg8bCpdPdFfr9FuL/JUyf6XlktlckbhSmxKtvMetKeH1Q5cCsIYkaRkvg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a4p950ED;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=EZJe6O18K2umV4KCZxKsTmPZHRlah0z35PXJrLQPdcc=;
+	b=QJn/gmDXpzhB6qf/0X7BJAzPR9ofUUGIDLtGLRn9JAzmmfpHGqyEAW1m+vKKh4YzMsFc
+	 mtNK8scfABhkkyLWmenpWWQSx3B7P1OM6RxpnIupdLvWOwXBAX1rkNj8ID5ovLW+QvzRK
+	 6UokOaUJZcNiZdhhg8bO5yNsh9ywWLM7u/Mw1e1E7KiDWY7dQBgViMazzNzvAZLCYtfTY
+	 7GK+fy8wYf54OvWcYyL9190qQ7za66/K7Jdy2Ws9WVXFZiS7yTFmzbfFBNp+RN6QLnLfM
+	 k3QV7pQV+DN5fubft7lT2Gur1kY5lRGdyFM04MP+6XfFNXfjIi3UI7tlbP7D8eizONA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=Ewj3MrbL;
+	arc=none smtp.remote-ip=209.85.222.50
+Received: from mail-ua1-f50.google.com (mail-ua1-f50.google.com [209.85.222.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA232606A32D
-	for <damon@lists.linux.dev>; Mon, 30 Nov 2026 18:02:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA232606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D634A606A32E
+	for <damon@lists.linux.dev>; Mon, 30 Nov 2026 18:41:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D634A606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a4p950ED
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c515369b627so1209842566b.1
-        for <damon@lists.linux.dev>; Mon, 30 Nov 2026 10:02:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796061749; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gryb5o8RfTzNfqYsUFRKAMaMDz/vhPEggZ6P5SrGf94eRdLV/6PHZ8RRyGJ5WNJ+fj
-         ML19NwJCiPYxsa/Qq86U7obxh1UoEpup5nJZ+JiKqQmva2jcU0DXyRc76kNre0XkU4Ik
-         hpEnWFZe0X4Mkvcp7us/DiZrDm3I9CC+gNFbIQG7ziecb0OSQaEMopoice7+/HamrW+V
-         CoLKMQ03Y0L3LY2bxZ7PNUUYhUTvTqdlaSeDAwzv1u9WhFcSh92vYAgiaZ/spaIIqWrq
-         GNqIW6cOMUTW9BxOukC31zEHfkizWo+PeCIynIItZbu11dql+5v6MrjEnI7fulEyAxEV
-         64gA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=PjI5XzG7hao2m65PsFja2767DpdwF48Q9n/eRuYBQb8=;
-        fh=W9NW4ZyRmkRStF2KZjwPrpCSrBcw1vr+UMwhKqgMoPc=;
-        b=s/sr0NtiiB/Mk/0aRDG0pmfIr/KUCI6MtmqGkH2YLfE+jumwMKFr7Aem2P6aGgx9NV
-         7Zups/NuAA1LwRiXlfk/2MUgkej+iqBxO7k0vZdnY2JN2LvrCKHnSIqACb9nuaQMzLyF
-         1QWOijobhrnH/s4N60Mh1iD0ILHugHI5zf07U7bJqY4mni7+y9vod+5NYIxorRwakkus
-         uHrR7LZJMwHyh8Fz6uWWKPTa3c/lTCV4iXemX9ogLevYCFPg6MJeyQov5k8mxXvp38UE
-         e1NApNWRzK2V/7Dv5jd1hUvwQeqCbWZi4L2k9MobjWIoxjKdwHe3252C44Lr0vQWUThk
-         rUhg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=Ewj3MrbL
+Received: by mail-ua1-f50.google.com with SMTP id a1e0cc1a2514c-99edbaa94b1so770756241.2
+        for <damon@lists.linux.dev>; Mon, 30 Nov 2026 10:41:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796061749; x=1796666549; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=PjI5XzG7hao2m65PsFja2767DpdwF48Q9n/eRuYBQb8=;
-        b=a4p950EDOFMkWZ6wr5P/8wpDWHAkeRTQygeLYpz/sfqlGIqGueY3daCGv7hWFp162B
-         8irbTDsmSYH//NWCyU4ntnYN8297JMiM/RlFa8CLX/Q46bg/KIKmFPvIKig9lcWOa+PK
-         EJNj8Vvuy1FmCVWzun1p/U8ucbvj5UvEs1gKvOfoQwesYo4/kiugs2oMzL2STyrjP/om
-         APPEurzBbWOvKD0sfb0efQdiKsSiAk0XTnMjbXAHquf8WcmaB0ar/6RiO9Syk5y5mYmj
-         0kpxITr50VcOpjbPDMq/5q5+o3ib8L/WZ3AByglrSPmtVPA4zP8why67l/1t3lz1sNN+
-         Y+HA==
+        d=gourry.net; s=google; t=1796064094; x=1796668894; darn=lists.linux.dev;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=EZJe6O18K2umV4KCZxKsTmPZHRlah0z35PXJrLQPdcc=;
+        b=Ewj3MrbLeKTr2jUY2viKOl+GmRqXWW2LoB54zydGlMbbRCMbkxRrE6WPZyOiw05WFD
+         KAq80TkLd8p+AScnpjS7NwcaCeDCHMysW4KIyjb7Qy42vJDTabhp8epD7mH0CQ99w+Z5
+         9VQMghYM/6HghBHnd4yWu5eys64XJ5SKUW0ArMgyKFMsuKDBqKmmzi8shU0n1iaHN+Sx
+         /1p4ZcYjPMQl5TEXtbVbq6kLyfCL9uTvOjDGFLeYHyjM5hqgA74l2dH30/CE2Am7nKSo
+         YWG3wvgE1RvZFCcVLSYBZw+7Nd2S7EPCpQ5OgcB0RfWjQvnEdViHPNvvd2hqTm4WFTGV
+         GUMQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796061749; x=1796666549;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796064094; x=1796668894;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PjI5XzG7hao2m65PsFja2767DpdwF48Q9n/eRuYBQb8=;
-        b=BCQPwds2GDItoItS3gh0kw2cHykoslgGTAlp4thCCsXTnL9zeAeiSQqOWRvAC6qpJ6
-         X8LWqh7SsWGFp0Dc+exZfyYH5WXN23wfUu8XI5kHtMepEDbqd3UrjMAbotbWC0QG7gSu
-         Q4rAU63SuXYDQTswuDSVvqbcB+w/ghBMo0fiIUsih+ubyNWUWCLnpdOFwOkiwoneNDaW
-         8BXMpd/UKZ6HeyCljTULY1G4nmPxoogzSIrEZJwy2wIWOUBnpxlH5iCxkzunBOxl/7nX
-         LQsE4g2zY1+4FMnDOrqPm3gj3WqxcRTPpJVixEwooLSG221qhGN5um2GVTSxpbojF6nn
-         SMaQ==
-X-Forwarded-Encrypted: i=1; AL+hErGKZvTosnhjAy1XleL3nOka/j3yIe1Q8ZzB9yoOmsSuuyltuQzDr/rbEG5oWj3TABbDrFIf2Q==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8xRWsTf5RxcYdOr8O7GCtKgTLLKQVNhZigLhgjHGB5CxdpfOWE
-	tHQ9/pBl448bUHtmiQgn3XhWJirVH3czVP8RhNNq8hEkrZQKQbxcFpaH9ssnLTarwDV31QQn47Z
-	54d8NWHUorVIn+i66IU0GBZObza7rKRQ=
-X-Gm-Gg: AZFdTZcWAA3vD/2oQc3EEicy8CZKm8ewf5SJm51HqkSqVlG1ts9shKqkscbMLmxHlQO
-	hJ0q3mahoZsnYM/qKk0R9zt7o441kPFdHVc35tpFjsKPfe3hXvX0dJgSeAx4OQKdBRr41WD9Nuj
-	pjUNyYmO7y2zNS09YsC820o7HugVpSQ2TrndN1h8UxM32rKRocsONWtoy6v9u/BcNi/toMpdiuH
-	R9Uk9I1zp7STGLmFiFuvsxjhIraZpAfSLHUpMiYtbsnJl20ePO6OX/pnXBJ3ctCoEoX0afKPTm2
-	qALt14nuFoL6wiGD7btXt46mm6Zcyf8tbMJSw3PTRBRwLe9UvX8LM/QCcjRjwBxp3qgYblwIqz5
-	jDFXv9i2BBsVZjwKOiqz2u9RkIIQt8JsF/a5Yerj1gKbJvBO59BlR9TfQ/5GuaebOM0uU7w==
-X-Received: by 2002:a17:906:1553:b0:c50:576f:b39e with SMTP id
- a640c23a62f3a-c513ab0cf13mr1915326066b.26.1796061748703; Mon, 30 Nov 2026
- 10:02:28 -0800 (PST)
+        bh=EZJe6O18K2umV4KCZxKsTmPZHRlah0z35PXJrLQPdcc=;
+        b=Pv/vEJT+H/s4Jc77Xx6aS0snX+7kZPd4OWMKYR17diuco/9JenRQdfAEBctC3uLahc
+         wPtRBf3xp3GeHWM3+BNgi69xHtMn/85hvIdIcTNXQUSueEJJk72g5hO76+/qqAdbv4qO
+         TsAUt5MkAtV0q0coJPaanc+N7GYfrTOxqsWdFgSjStXvpFOhpc8ADBFsEXgDq8KBpZEB
+         EiM0WSQDmORl6QarIZ/LduQpzRcXCVxy5YTyGlQk5qP7YHkOVQbSMalKVu0KqwvMWzMn
+         dVxxqxX7uEn52sDoA68hci6wzvy6nkrGwU6jOhfe0E+4HSt34F7qM8Fg8ZAZJDKJCZK3
+         JGWw==
+X-Forwarded-Encrypted: i=1; AL+hErHzosOIQn1yXcao9gSFrQtWEe0R04KgRAhJvVL4SDTATvZp2s3zFZhEqeOS/iPOjKIazOfotA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+VH9jXJRQ8DMJ/lCCAgofYq3uNCuriDgCjhyP9wjn3Y+B6k3/+
+	qMYjj/bJqOW/CMZXi9b1ySK8dkBCC4BO/ZHbr/hpCPDWvudCNtoUBm2H8KuDfhaAGto=
+X-Gm-Gg: AZFdTZdehvG3S+/C2kAQ0IvpOIWDb+y7W6SGt+ZmHXnFlH7brOmB7TNlt+legmP/5r5
+	qEly1e2IBxseNYfysyz5H0PlqlCAGcr3DuM2gzEBLRKMeP6rYpxBYEb3sp17aRvJvZ/uVSRUC5B
+	lIZTeg98y+2DRfaii9IH486wa7YLzwmSdYsoGuFsaNL6d+lah0XsBBXpH1ObYtUjdK6d92qkYHO
+	t0bmqFl+e58thczdKNeITYnqy+bzkVK0UDVBvX+OGqj4hlcNqXheDJs8R3BfBuYlTYdn1R4bPyp
+	yBxkJ082jwUZN9yXkma43Ur7K/Bp7kj2yMcXM3yCnxkJ/PG4dMUkv2RgtICjuzz35mv8JaO1jfk
+	MJWMoews54K+4tOcddviatp6afOBmyyrPiGwvFbbANGTtXAfGVzOeKLyZHg1zZ7qfi/KmI+Ci7B
+	j6W6nYsGyoJqdIMJjufUCSOhhK9RY8xlIye4GTqlqXKyEy38qYreweAq1fbcbMIb7X2wCcqJabt
+	O6IPa7t05ZRCm7wY22eISDslBda11OR4pYdDBm9fwBN1nfM5UCwP9Mh/a9mt3OyU1Uuls6h7D1d
+	OOYBHwnPfRTrGZposLj4ifOGCtMxr1EnpS0eDJ75FTdTPDE4k9MEfN5bhjiXLVwzu1bfKhNrdEX
+	MG2GjFBk=
+X-Received: by 2002:a05:6102:2ad4:b0:7a7:196a:84ea with SMTP id ada2fe7eead31-7d744311a7fmr20975026137.34.1796064093365;
+        Mon, 30 Nov 2026 10:41:33 -0800 (PST)
+Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349b081csm299192426d6.7.2026.11.30.10.41.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 10:41:32 -0800 (PST)
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -104,197 +89,183 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124-mglru-fg-v6-0-8ffea39934a6@tencent.com>
- <20261124-mglru-fg-v6-17-8ffea39934a6@tencent.com> <CAGsJ_4zuAmNt9xYJdU1dmc06PRsCnDc8H+hV=5vU6oRAyWsSCA@mail.gmail.com>
-In-Reply-To: <CAGsJ_4zuAmNt9xYJdU1dmc06PRsCnDc8H+hV=5vU6oRAyWsSCA@mail.gmail.com>
-From: Kairui Song <ryncsn@gmail.com>
-Date: Tue, 1 Dec 2026 02:01:50 +0800
-X-Gm-Features: Aa3M54r9FNifyaYwFQGYPGZ2Kiva6GpJVv19L4IQB_JBLceAkSEBg8OPIgQSdG0
-Message-ID: <CAMgjq7BL8b6acm_y-0gK5pn+v2g-UQ8s1t-7NTd6ho0iGkJnLQ@mail.gmail.com>
-Subject: Re: [PATCH v6 17/18] mm/mglru: folio LRU refs based active/inactive
- number accounting
-To: Barry Song <baohua@kernel.org>
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
-	Qi Zheng <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
-	Wei Xu <weixugc@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, 
-	Gregory Price <gourry@gourry.net>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Ryan Roberts <ryan.roberts@arm.com>, 
-	Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, Hugh Dickins <hughd@google.com>, 
-	SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, Yu Zhao <yuzhao@google.com>, 
-	Vernon Yang <vernon2gm@gmail.com>, Zicheng Wang <wangzicheng@honor.com>, 
-	Tal Zussman <tz2294@columbia.edu>, Xiang Liu <liuxiang.277@bytedance.com>, 
-	Ehab Ababneh <ehab.ababneh@intel.com>, Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>, 
-	Lian Wang <lianux.mm@gmail.com>, Joanne Koong <joannelkoong@gmail.com>, 
-	Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
-	Maxim Muzafarov <maxmuzaf@gmail.com>, linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, 
-	damon@lists.linux.dev, linux-doc@vger.kernel.org, Tianyi Chen <hi@tychen.cc>, 
-	Ridong Chen <ridong.chen@linux.dev>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 00/60] Private NUMA nodes
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: Yury Norov <ynorov@nvidia.com>
+Cc: "Gregory Price (Meta)" <gourry@gourry.net>, 
+ Yury Norov <yury.norov@gmail.com>, 
+ Rasmus Villemoes <linux@rasmusvillemoes.dk>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Oscar Salvador <osalvador@suse.de>, Johannes Weiner <hannes@cmpxchg.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, 
+ Johan Hovold <johan@kernel.org>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+ Alistair Popple <apopple@nvidia.com>, SJ Park <sj@kernel.org>, 
+ Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
+ Juri Lelli <juri.lelli@redhat.com>, 
+ Vincent Guittot <vincent.guittot@linaro.org>, 
+ Dietmar Eggemann <dietmar.eggemann@arm.com>, 
+ Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, 
+ Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
+ K Prateek Nayak <kprateek.nayak@amd.com>, Kees Cook <kees@kernel.org>, 
+ Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>, 
+ Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, 
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Michal Hocko <mhocko@kernel.org>, David Rientjes <rientjes@google.com>, 
+ Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>, 
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
+ Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Chris Li <chrisl@kernel.org>, 
+ Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, 
+ Youngjun Park <youngjun.park@lge.com>, 
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, 
+ Waiman Long <longman@redhat.com>, Ridong Chen <ridong.chen@linux.dev>, 
+ Tejun Heo <tj@kernel.org>, 
+ =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+ Dan Williams <djbw@kernel.org>, Vishal Verma <vishal.l.verma@intel.com>, 
+ Dave Jiang <dave.jiang@intel.com>, 
+ Alison Schofield <alison.schofield@intel.com>, 
+ Shuah Khan <shuah@kernel.org>, linux-kernel@vger.kernel.org, 
+ linux-mm@kvack.org, linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org, 
+ driver-core@lists.linux.dev, damon@lists.linux.dev, 
+ linux-pm@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
+ linux-kselftest@vger.kernel.org
+In-Reply-To: <awcbCkFUNfBp3ANM@yury>
+References: <20261120-private_nodes_v6-v1-0-74f5f9a115c2@gourry.net>
+ <awMdeK8O-5mffg2m@yury>
+ <179537469194.412063.13456998694958645706.b4-reply@b4>
+ <awNavE8dAGr-amfQ@yury>
+ <179542121527.412063.3452837736734095837.b4-reply@b4>
+ <awcbCkFUNfBp3ANM@yury>
+Date: Mon, 30 Nov 2026 13:41:30 -0500
+Message-Id: <179606409008.412063.14078709203102662193.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On Wed, Nov 25, 2026 at 6:03=E2=80=AFPM Barry Song <baohua@kernel.org> wrot=
-e:
->
-> On Tue, Nov 24, 2026 at 2:53=E2=80=AFAM Kairui Song via B4 Relay
-> <devnull+kasong.tencent.com@kernel.org> wrote:
-> >
-> > From: Kairui Song <kasong@tencent.com>
-> >
-> > Currently the active/inactive LRU sizes exported through /proc/vmstat
-> > and memory.stat are derived from the generation window: folios in the
-> > two newest generations are accounted as active, the rest as inactive.
-> > This causes several problems:
-> >
-> > - Unmapped file folios can stay in older gens despite repeated use,
-> >   so active files can be under-reported, unlike classical LRU.
-> >
-> > - The reading is jumpy: on aging, the second-newest gen, previously
-> >   active, becomes inactive all at once, causing a huge drop of active
-> >   folios without any change in use.
-> >
-> > - The reading is reversed on swapless machines. When swapping is
-> >   disabled or unavailable, MGLRU ages anon by moving the gens directly
-> >   without walking or touching any folio, to reduce the overhead. So
-> >   inactive anon folios can suddenly count as active, or vice versa,
-> >   despite no change in their hotness.
-> >
-> > With frequency guided promotion, hotness is already tracked per folio b=
-y
-> > its referenced count, so we can do folio level accounting instead: a
-> > folio is active once its refs reach LRU_REFS_ACTIVATED (currently
-> > LRU_REFS_PROTECTED).
-> >
-> > On reaching this threshold, folios are accounted to the active part.
-> > On forced per-folio aging or PID protection, refs are capped at
-> > LRU_REFS_WORKINGSET, dropping active folios to the inactive part.
-> > Note that on swapless machines anon refs are not reset by aging (the
-> > shortcut skips the per-folio walk), but the counts no longer oscillate
-> > as the generation indices wrap.
-> >
-> > The accounting is now per folio and lruvec independent, so no size
-> > adjustment is needed when reparenting a dying memcg: the hierarchical
-> > stats keep the counts in the parent automatically.
->
-> I'm still struggling to understand whether the local LRU accounting
-> is correct here. But if there is a bug, it wasn't introduced by
-> this patch.
->
-> [...]
->
-> > @@ -4743,7 +4823,6 @@ static void __lru_gen_reparent_memcg(struct lruve=
-c *child_lruvec, struct lruvec
-> >                                      int zone, int type)
-> >  {
-> >         struct lru_gen_folio *child_lrugen, *parent_lrugen;
-> > -       enum lru_list lru =3D type * LRU_INACTIVE_FILE;
-> >         int gen;
-> >
-> >         child_lrugen =3D &child_lruvec->lrugen;
-> > @@ -4756,8 +4835,6 @@ static void __lru_gen_reparent_memcg(struct lruve=
-c *child_lruvec, struct lruvec
-> >          */
-> >         for (gen =3D 0; gen < MAX_NR_GENS; gen++) {
-> >                 long nr_pages =3D atomic_long_read(&child_lrugen->nr_pa=
-ges[gen][type][zone]);
-> > -               int child_lru_active =3D lru_gen_is_active(child_lruvec=
-, gen) ? LRU_ACTIVE : 0;
-> > -               int parent_lru_active =3D lru_gen_is_active(parent_lruv=
-ec, gen) ? LRU_ACTIVE : 0;
-> >
-> >                 /* Assuming that child pages are colder than parent pag=
-es */
-> >                 list_splice_tail_init(&child_lrugen->folios[gen][type][=
-zone],
-> > @@ -4765,11 +4842,6 @@ static void __lru_gen_reparent_memcg(struct lruv=
-ec *child_lruvec, struct lruvec
-> >
-> >                 atomic_long_set(&child_lrugen->nr_pages[gen][type][zone=
-], 0);
-> >                 atomic_long_add(nr_pages, &parent_lrugen->nr_pages[gen]=
-[type][zone]);
-> > -
-> > -               if (lru_gen_is_active(child_lruvec, gen) !=3D lru_gen_i=
-s_active(parent_lruvec, gen)) {
-> > -                       __update_lru_size(child_lruvec, lru + child_lru=
-_active, zone, -nr_pages);
-> > -                       __update_lru_size(parent_lruvec, lru + parent_l=
-ru_active, zone, nr_pages);
-> > -               }
-> >         }
-> >  }
-> >
->
-> The old code also skips updating the local stats when
-> lru_gen_is_active(child_lruvec, gen) =3D=3D
-> lru_gen_is_active(parent_lruvec, gen), as we skip
-> __update_lru_size() in that case.
->
-> But we do have some code in mm/workingset.c that relies on the
-> local stats:
->
->         if (sc->memcg && shadow_nodes.memcg_aware) {
->                 struct lruvec *lruvec;
->                 int i;
->
->                 mem_cgroup_flush_stats_ratelimited(sc->memcg);
->                 lruvec =3D mem_cgroup_lruvec(sc->memcg, NODE_DATA(sc->nid=
-));
->                 for (pages =3D 0, i =3D 0; i < NR_LRU_LISTS; i++)
->                         pages +=3D lruvec_page_state_local(lruvec,
->                                                          NR_LRU_BASE + i)=
-;
->                 pages +=3D lruvec_page_state_local(
->                         lruvec, NR_SLAB_RECLAIMABLE_B) >> PAGE_SHIFT;
->                 pages +=3D lruvec_page_state_local(
->                         lruvec, NR_SLAB_UNRECLAIMABLE_B) >> PAGE_SHIFT;
->         }
->
-> So unless the local stats are transferred elsewhere during memcg
-> reparenting, this seems to be a pre-existing bug.
->
-> It would be relatively straightforward to fix in the old code.
-> With the new code, would we need to account for active/inactive
-> pages on a folio-by-folio basis during reparenting, or is there
-> still a way to transfer the stats in bulk?
+On 2026-11-25 12:29 -0500, Yury Norov wrote:
+> > 
+> > Patch count is not what we want to be optimizing for here.
+> > 
+> > Your branch carries the same code (+3 lines net actually).
+> 
+> Line count is neither the metrics.
+> 
 
-Hi Barry,
+Right, i'm pointing out it doesn't appreciably reduce complexity.
 
-The local stats do move in bulk, and they're moved after the lists:
-memcg_reparent_objcgs() does the per-node lru_gen_reparent_memcg(),
-then reparent_state_local(). reparent_v2_lruvec_state_local(), which
-reparents NR_LRU_BASE + i for every LRU list (plus the two slab items)
-via reparent_memcg_lruvec_state_local(); v1 does the same through
-reparent_memcg1_lruvec_state_local(). I also added a fix for that in
-this series, and the comment above that function addresses exactly
-your case, without it "the ancestor would only receive the negative
-deltas ... and its local stats would permanently underflow".
+It's the same code just shuffled around.
 
-The reparenting race might look ugly before this series, but there
-will no longer be any race after this commit as the generation number
-is no longer bound to active/inactive counting.
+> > It also broke get_mempolicy(MPOL_F_MEMS_ALLOWED) - it now returns
+> > memoryless nodes even if the system doesn't have a private node.
+> >
+> > > The more important thing is that N_MEMORY and the proposed N_MEMORY_NOALLOC
+> > > is a disjoint, contrary to N_MEMORY and N_MEMORY_COMMON.
+> > 
+> > The proposal here is not novel - version 5 was also disjoint:
+> > https://lore.kernel.org/linux-mm/20260720193431.3841992-5-gourry@gourry.net/
+> 
+> Alright, this is the important piece of information, and it's not
+> highlighted in the cover letter at all.
+> 
+> For the next iteration, please use the [PATCH v7] tag to highlight that
+> there's some history and background for the current design.
+>
 
-The old conditional __update_lru_size() pair wasn't moving totals, it
-only re-bucketed pages whose active/inactive meaning differed between
-the child's and the parent's gen windows. With refs-based accounting
-the bucket is a property of the folio, not of the lruvec, so it no
-longer changes when the folio moves to the parent, the child's local
-counter already holds the right bucket and bulk transfer is enough.
-Nothing needs to be worried or walked per folio.
+I recently shifted my workflow to use b4 prep branches and didn't
+realize it didn't pick up the versioning, this will get fixed.
 
-And here for the lockless updater: it resolves the live ancestor under
-RCU, so its -inactive/+active pair lands on the parent while the
-child's counter still holds the folio, and the later bulk transfer
-cancels it exactly. That's what patch 3's raw signed read keeps
-honest.
+> >    N_MEMORY and N_MEMORY_PRIVATE are mutually exclusive states.
+> > 
+> > I moved away from that because it changes the definition of N_MEMORY.
+> > 
+> > The subset model is easy to understand
+> > 
+> > N_MEMORY               - a node has memory
+> >  -> N_HIGH_MEMORY      - subset of N_MEMORY
+> >  -> N_NORMAL_MEMORY    - subset of N_MEMORY
+> >  -> N_MEMORY_COMMON    - subset of N_MEMORY
+> >  -> N_MEMORY_PRIVATE   - subset of N_MEMORY
+> >                          (COMMON and PRIVATE partition N_MEMORY)
+> >  -> N_MEMORY_<FEATURE> - subset of N_MEMORY
+> >                          all N_MEMORY_COMMON
+> > 			 some N_MEMORY_PRIVATE
+> > 
+> > It's additive. Users pick the set of nodes they want for their purpose
+> > and don't have to cobble sets together or remember special helpers.
+> > Users don't even need to know about private nodes most of the time
+> > (mempolicy being the one major exception here).
+> 
+> Do you support private nodes for HIGH_MEMORY? 
+>
 
-I'll send a v7 shortly and add some comment or commit message on these
-too. Thanks for the review!
+no in-tree architecture supports NUMA=Y and HIGHMEM=y
+
+> 
+> Does it mean that COMMON and PRIVATE is disjoint in this model(s)?
+
+Yes
+
+> If so, the COMMON is excessive.
+
+No.  COMMON is the set of nodes that don't include private.
+
+i.e. the set of nodes services / walkers / etc should use by default
+unless that service explicitely has been made to support private memory.
+
+Without common, anywhere you touch N_MEMORY needs to explicitly exclude
+N_MEMORY_PRIVATE.  Rather than make everyone know that, you have them
+walk N_MEMORY_COMMON instead.
+
+> 
+> I didn't understand the N_MEMORY_<FEATURE> passage. Can you please
+> elaborate on the 'all this, some that' part?
+> 
+
+consider COMPACTION
+
+compaction.c walks N_MEMORY_COMMON by default after the first set of
+conversions.  This means private memory is never touched by compaction.
+
+Later we introduce N_MEMORY_COMPACTION and compaction.c walks
+N_MEMORY_COMPACTION.
+
+A private-memory node-owner then registers the node with compaction
+support and compaction.c is allowed to walk / touch that node's memory
+because the feature gets turned on.
+
+COMMON nodes are automatically opted into every feature (because they're
+common memory - the kernel manages the memory by default).
+
+
+> If common and private is a disjoint, you need a single flag to cover
+> both states. Or I miss something on it?
+> 
+> Also, it looks like the 'COMMON' memory is one that available to MM
+> allocator and other API. Maybe N_MEMORY_MM then, if you still need the
+> name?
+
+N_MEMORY_(MEMORY_MANAGEMENT) lol
+
+N_MEMORY_MANAGED but that's equally confusing. this can be adjusted
+whenever in the series, since it's a big find/replace.  I'm not attached
+to any specific name.
+
+-- 
+~Gregory
+
