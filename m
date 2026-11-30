@@ -1,59 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796052172;
-	b=rPU5s/GM6OL1rF/1UEmXUKas8IIvzYMazleLlG1hluUSOS73omj9jXsMN1Jk7egz0YBl
-	 H5lfYR6oc2vphNpfQeCQPSoPgtX2y+Tni2XH34c7l3B4dDeJJoRBXrPDmgSRC7K1wwFQM
-	 embM8B+E7HKiuiTLrk7Fp5AfgqHcXwRkGozgUFmzHT2tPHkqf41QpTxoXsUAOYJHl3xXI
-	 3ACbwcIQZHEn1uivORMdHSvjxazWEq0HWvGQuo140TDaeMc2nVRnyVTFBX8s+pdkVV34b
-	 16kS2K/rJkaIkZYscDbSUCsFu24sPtC0MFchStnrzUImCpBUzGmAyS0SEO9fdPg8alA==
+	t=1796052771;
+	b=bU0aKO+GwXkfdmHYDbBcrvFyjWxZ0LknWaJhyV5zPSU9BQ7l09NE15YqktcRRbg/ua6O
+	 AAwXIrjvgUgfrO9ylUmcYs2vskGOT9P0x2b/fTBnU+vDjj4hAl0YO3fjEgUn/ZFrFHWwS
+	 C7Cmp2eVaCAZevGq4sw+hGe1wkjkAME+bRabGccu09XfGpIVbMN1Ngx/2CZH75Lhvqz4A
+	 FDfqbpmhATZdEWtyOsSh2TOg7H3en8aki/i/dyk4v+kZnkTKXEks+rN2UfPx2nSEp9mmI
+	 SGnJkryPTMYHqsNAJRZ74pNI4Kty/EqMIPWcJkKEvpmFpciflJmpSCO+Fwj3nmmVf1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052172;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ZgYpm0Tlh1lqOb+pSilzu3Wi25JrRXiOO86hdqxQHr8=;
-	b=ROuJRCjWUDwf8QQ8S6boR8lX6pISrFbRNQroXBlubikayiiyUnRJv3gwn2IlTf0ANLBO
-	 hfcsJKYl+IdjX25S6FL3TnnEF+uluJq/4pqF/15e8jxMXdLgpQju5GQGGrIw7e5rI/fvi
-	 LX9c4i/P3tfFvNyuttW671NHzCbTRhgAH4P8FodsNLSQAmtcBEoLOABUkUatLC+J978np
-	 GsZnUoq231G4Dt9b6f5Xp5D8XpUAJf+xjl1ahUmpM7qQEw2v8sgQUSCpaXcWCVtttiQBd
-	 xS6Gh2mGOOcQ9mqCtcwkJm4NKRmRCC+38NI8Pe9uzTBCXev5qitoIR0T9GenENN4V9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796052771;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=Lt+LgT283Xz+6cP+Vx/30utpPjlEYcNqoGnUcEvY5Z8=;
+	b=mVFvdiPKGENE8nhpgZXBHEvXpZIvwSydwh54CpRvTzLl1xSphbjeMMOgB7Jd5PCjCdw3
+	 ezWCRvIY3F8xF9ntopAvBxxfYKxDnpL6fDPfVGJ+M1qnlnTD5B+63FsZuulX6/TWdAlOq
+	 iCUx/7Ud18pXZ+clo4RTS1c+RS5qO2ktlB18ZDUj/MX5uOXe+7ZqnmGngzt6jQ+l+f1n9
+	 +h1XMAMyo2LkJKqNvjdiUJMzKEJI7ZDZGHPr9b8yiY+1+msF3oEygSc40crm8NMQkmCr2
+	 f1RAkY5zrWaGcMK+h2p1vbHNZcvwpZAYBNl3k4WfonRwJ5nEBHndIRVnUD1c1fABpbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VnyOgGTD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aqFNtxO6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28CAC606A31C;
-	Mon, 30 Nov 2026 15:22:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35460606A33A
+	for <damon@lists.linux.dev>; Mon, 30 Nov 2026 15:32:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VnyOgGTD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E61C51F0089F;
-	Mon, 30 Nov 2026 15:22:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aqFNtxO6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC7D71F00897;
+	Mon, 30 Nov 2026 15:32:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796052171;
-	bh=ZgYpm0Tlh1lqOb+pSilzu3Wi25JrRXiOO86hdqxQHr8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=VnyOgGTDfaovBOo+SdCWTsSsulPbhzXKYfXxeHICiwoT+f+mnCnc2u8mikdfjsSRO
-	 8/1RPr3IY1H6MP2suJCmGqf6p1WNXkxvuufWHTpyemqb3MIITmw6lNLx+DenjZgIso
-	 yAqM+//Vhd7b3UkeJz7yfEvvc00qXWI14eOG8JA9SOQV78Vx2E8l2U/nw9lUXeLkz4
-	 pgn7S9J+BT+PP3AhWFeUuzTIxEcqom21ceTvPw/rbvMSpVngXeXA+kDJd9aRu8xA71
-	 7xFX/cDX7NxsDNQ3eF8wxgBC7LZfUBCJY42yvzQFZpPUIPCLiWEQMYyiUIeyfCv9gW
-	 NtbgJsGRXViDg==
-From: SJ Park <sj@kernel.org>
-To: 
-Cc: SJ Park <sj@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	damon@lists.linux.dev,
-	linux-doc@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: [RFC PATCH 3/3] Docs/mm/damon/design: update node_eligible_mem_bp for changed behavior
-Date: Mon, 30 Nov 2026 07:22:41 -0800
-Message-ID: <20261130152242.90137-4-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261130152242.90137-1-sj@kernel.org>
+	s=k20260515; t=1796052770;
+	bh=Lt+LgT283Xz+6cP+Vx/30utpPjlEYcNqoGnUcEvY5Z8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=aqFNtxO62Go1ndsFctUR3aGMlxqXg5vHQ8bfR7nWpt05usU7pF9xFwUwtw5ZGvnAl
+	 Ct8hd1VbwKLHKu6h6x9qhYvA4WqVAcjb/H575fDcjdEpmIbIWRfew4SdtBFw8YCckq
+	 0JxU+n+GZMHGxgN/yicWnhWwbbtEe7/MgvqbUYPtRIm3sG9DDDtAHRvrOh4IxvW8/X
+	 8ylF6Cv7ArM6U6HTmk0D/OzBCVWUvgXDSxgBRi7nxczrrVDlK/caStJCHj+xNimjbd
+	 cxS5otXxBjuwp3+3A/pBeTrJEbAJGPqfD/f9Vo3Z2EJ+8RUY8MYtZl9h4dEpTl4kAK
+	 UuE/5xqtpLwXA==
+Message-ID: <sashiko-outbox-241501@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH 1/3] Revert "mm/damon/tests/core-kunit: test the
+ size charged for a filter-trimmed region"
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "SJ Park" <sj@kernel.org>
+Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Brendan Higgins" <brendan.higgins@linux.dev>, "David
+ Gow" <davidgow@davidgow.net>, damon@lists.linux.dev, kunit-dev@googlegroups.com, linux-mm@kvack.org
+In-Reply-To: <20261130152242.90137-2-sj@kernel.org>
 References: <20261130152242.90137-1-sj@kernel.org>
+ <20261130152242.90137-2-sj@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 15:32:49 +0000
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -62,33 +61,51 @@ List-Subscribe: <mailto:damon+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-DAMOS quota goal type node_eligible_mem_bp quota was accounting for
-regions that were eligible by only the DAMOS access pattern.  The
-behavior is now changed to also account for DAMOS core filters.  Update
-the document to cover the new behavior.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm/damon: revert removes quota KUnit test
+  damos_test_apply_scheme_quota_sz()
+--
 
-Signed-off-by: SJ Park <sj@kernel.org>
----
- Documentation/mm/damon/design.rst | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+commit 4862262ff70f1be1e1a5ee23327f2295ebc0c57d
+Author: SJ Park <sj@kernel.org>
 
-diff --git a/Documentation/mm/damon/design.rst b/Documentation/mm/damon/design.rst
-index 70baeef7ec91..5d383fb7ba4c 100644
---- a/Documentation/mm/damon/design.rst
-+++ b/Documentation/mm/damon/design.rst
-@@ -774,8 +774,8 @@ auto-tuning mechanism tries to make ``current_value`` of ``complement``-ed
-   (1/10,000).
- - ``inactive_mem_bp``: Inactive to active + inactive (LRU) memory size ratio in
-   bp (1/10,000).
--- ``node_eligible_mem_bp``: Scheme target access pattern-eligible memory ratio
--  of a node in bp (1/10,000).
-+- ``node_eligible_mem_bp``: Scheme action eligible memory ratio of a node in bp
-+  (1/10,000).
- - ``hugepage_mem_bp``: Total huge page to total used memory ratio in bp
-   (1/10,000).
- 
--- 
-2.47.3
+Revert "mm/damon/tests/core-kunit: test the size charged for a filter-trimm=
+ed region"
+
+This commit reverts 1c3352282063 ("mm/damon/tests/core-kunit: test the size
+charged for a filter-trimmed region"), removing its KUnit test cases from
+mm/damon/tests/core-kunit.h.
+
+> diff --git a/mm/damon/tests/core-kunit.h b/mm/damon/tests/core-kunit.h
+> index 73c3bd6a96125..5244ac0ffc285 100644
+> --- a/mm/damon/tests/core-kunit.h
+> +++ b/mm/damon/tests/core-kunit.h
+
+[ ... ]
+
+> @@ -2780,9 +2467,6 @@ static struct kunit_case damon_test_cases[] =3D {
+>  	KUNIT_CASE(damos_test_age_ms_filter_is_core),
+>  	KUNIT_CASE(damos_test_age_ms_filter_interval_changes),
+>  	KUNIT_CASE(damos_test_filter_out),
+> -	KUNIT_CASE(damos_test_apply_scheme_filtered_sz),
+> -	KUNIT_CASE(damos_test_apply_scheme_filter_sz_unchanged),
+> -	KUNIT_CASE(damos_test_apply_scheme_quota_sz),
+
+[Severity: Low]
+Does reverting 1c3352282063 ("mm/damon/tests/core-kunit: test the size
+charged for a filter-trimmed region") in full also drop
+damos_test_apply_scheme_quota_sz(), which does not test core filters?
+
+The commit message says 1c3352282063 ("mm/damon/tests/core-kunit: test
+the size charged for a filter-trimmed region") added two tests that
+duplicate damos_test_filter_out(), but it added three.  The third test,
+damos_test_apply_scheme_quota_sz(), uses no filters and instead tests
+damos_apply_scheme() when c->ops.apply_scheme is NULL, when quota.esz
+splits a region, and when the remaining quota is smaller than a region,
+none of which damos_test_filter_out() covers.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130152242.9013=
+7-1-sj@kernel.org?part=3D1
