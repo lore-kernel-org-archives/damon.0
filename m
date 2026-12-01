@@ -1,57 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796096140;
-	b=lSNMK3kuK6lniEYpSjji7Gw0Zr3JR+UvNxiYzYY53oxn9Cps0b6e6lv9jxmB/Ja/ZT/3
-	 28/vtAmQuQ0E/rxuHn7S9uGgjHMrWqO0Ekh4JrKcIxmNVWfrYOCqcmxRhcEEVzl4ShQCM
-	 iaKvj6hx9B3Hd47FlMht4mfEdnldlZ3zbJp9boT56gxTOnnzkfk56iERlJKdtnpGGlETA
-	 5RouNLiz3YT4LcXF/95JE3A54K8AWB75HIFxapN/WTz9Fb00lbVcqIGiXb6yneWjLgUBA
-	 GP6sVvNcFWpJ2m87wGxyGUON4GsL+Wk0088wJNbuBAgD0UC2yUyK1xpK0LWO59zZA0w==
+	t=1796099238;
+	b=ih2Hw9vrwU4iHO2BWeVOGHD9P7JSsA1bYFx/XCMPK/VNQhzcSYIgz9t/+eEDLgUVP5vE
+	 nY3M43/8HxPWNv0oPTLDdIsP39GwQ4EcV07DNZgAjU3IP2Q8ZyjeoHiCMw0AYUBXGXkLr
+	 VoKM8vOrUNwKoxXdF/P4qCVvoFgouvBzRRQ7+6zP7kyxkggTybLxmTFFF7E+h4CEPIpnJ
+	 guaVwznE8uCuSEHKxHq9YFhkL9zrkWPrEiWBxp8Cuoq4H6tgIe7D+PLXVpceHrQDnlVXx
+	 Bj605T+TVGr6tCIo8FmIulnxArGiw8PHhtGy2O8zdAdUND3PMbpMpE/9LVoAiMx7+DA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796096140;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796099238;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
+	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=TjtCd60MTbVxtIn0jnOBvnD//iQqK2Ccj1oIX6Iyo8E=;
-	b=IK8JwYizBvuwY3Qbc5t9C77MCAUe4mYzkmzYnZ7W579aPc15qwUrc1Xk5mNuBzKu+f4n
-	 3c4UxxUq6CJN3CS36kZocni6f8T3Hzq/+u3zeQaQUTIrMtjD7QO8358Xtoan/2gQt+lOQ
-	 3wivj6iNUusnY+wBz4wpQxjZ7BYxU6Fyk5GdrbjarqY3Ny7EPfErBQ28K4wrcvnFSZ9b1
-	 /4HBHHLsBrTWUwYqbKY2qXKDAJlQLZL4mZvalR3CgpAvodha5WsYIu8FtExEF1FzP+t9d
-	 4929uZVqz243ef4uUnyge9NlUaltDVg0VPLZp4ueh0l5rrehjmoIH4Z1xZt3Gd41zZg==
+	bh=GkDWlNPmYVMwmlEWO2u75lhXZ6aHol2027QpLnpyjcU=;
+	b=b1t46q3PKIwPsC2GTrsJ68gDP1dmNJCvD2ZnWqdiLfMpvj4zlKLG7Zope90m/32WSJgq
+	 7Sdcpw+PoLc8DU9M5Yrqa5Wm0zY85prAye+u9X7MxfGGaV3t9h953jBPY6n7w1JQ81UQ8
+	 8Oct3PdXFoxPF0SJjrhfrynWRpiq5Sy61h9UxlJc1qe80RQPM216fuXova8gfZzedXBk7
+	 h+I/ejZ5S5iooQDvCIN9nGUoofTHYEvmDkQPKBk5/mm/octOKljsTSbgA0LAB4Swuktoh
+	 8N6shWgCEQ1b9buuNpyBGuGZeYmzYSuZZR8KEgVyYcAEc8C9uVHWg6jte5fnSwarf8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q7si5yXZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A2AD606A31A
-	for <damon@lists.linux.dev>; Tue,  1 Dec 2026 03:35:40 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q7si5yXZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 305611F000C1;
-	Tue,  1 Dec 2026 03:35:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796096140;
-	bh=TjtCd60MTbVxtIn0jnOBvnD//iQqK2Ccj1oIX6Iyo8E=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Q7si5yXZf0l3Xrw4N65fiyXgDEOX6CvcU/9KH/xrwmG/bM3v0URvKIJY90v+potdK
-	 PjnlNRs9/pGG5WlB0a6gP35GwTsKuhP9D6gm+3YOjarQmoK1gntWr8ckBgye4x1Yp4
-	 uIj7ASGWx5gG/g9Q5oHAHKdiGtCIwaGtNTA2tP+tw1O6+k4EEvEObCGJo9k6oVC09I
-	 Ph8w8r6B3ex45jrFc7eos8lOjsVGit6wdfKgxcuS1affEGExa052DnM7kf08PQgte0
-	 kKItSFa5fODiZY4sJcAN5V3NQkHiRKO/lKhGj2rh91atTrkuLv/Y2qhOvlids9pfye
-	 1qqbPdqoX8QIQ==
-From: SJ Park <sj@kernel.org>
-To: sashiko-bot@kernel.org
-Cc: SJ Park <sj@kernel.org>,
-	"Andrew Morton" <akpm@linux-foundation.org>,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org
-Subject: Re: [RFC PATCH v2 2/2] mm/damon/ops-common: use probe hits weighted sum for hotness
-Date: Mon, 30 Nov 2026 19:35:32 -0800
-Message-ID: <20261201033533.124395-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-242446@kernel.org>
-References: 
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEE57606A31A
+	for <damon@lists.linux.dev>; Tue,  1 Dec 2026 04:27:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEE57606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 773ddb4aed3f11f19a56ed5b684f684d-20261201
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:19644f38-19cd-4ff9-8b58-b241d8b1dab9,IP:10,
+	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:10
+X-CID-INFO: VERSION:1.3.19,REQID:19644f38-19cd-4ff9-8b58-b241d8b1dab9,IP:10,UR
+	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
+	elease,TS:10
+X-CID-META: VersionHash:7db8b62,CLOUDID:25355c08226c82c86b2111488da4e6b3,BulkI
+	D:261201122708W5NTO68U,BulkQuantity:0,SF:17|19|38|64|66|78|80|81|82|83|102
+	|127|153|841|865|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil
+	,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,
+	DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 773ddb4aed3f11f19a56ed5b684f684d-20261201
+X-User: lienze@kylinos.cn
+Received: from [172.30.70.81] [(39.156.73.11)] by mailgw.kylinos.cn
+	(envelope-from <lienze@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
+	with ESMTP id 242450673; Tue, 01 Dec 2026 12:27:06 +0800
+Message-ID: <4d5c39b5-0927-4e43-88d0-674de10b0356@kylinos.cn>
+Date: Tue, 1 Dec 2026 12:27:03 +0800
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -61,67 +66,51 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 5/7] selftests/damon/damos_apply_interval: remove unused
+ variables
+To: SJ Park <sj@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
+Cc: Shuah Khan <shuah@kernel.org>, damon@lists.linux.dev,
+ linux-kselftest@vger.kernel.org, linux-mm@kvack.org
+References: <20261129191416.92575-1-sj@kernel.org>
+ <20261129191416.92575-6-sj@kernel.org>
+Content-Language: en-US
+From: Enze Li <lienze@kylinos.cn>
+In-Reply-To: <20261129191416.92575-6-sj@kernel.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-On Tue, 01 Dec 2026 03:34:02 +0000 sashiko-bot@kernel.org wrote:
+Hi SJ,
 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [High] mm/damon: inverted damon_has_probe_weights() check in
->   damon_freq_subscore()
-> --
-> 
-> commit b35ce43fc4795559b8ec097cb748e7d0f3b23b29
-> Author: SJ Park <sj@kernel.org>
-> 
-> mm/damon/ops-common: use probe hits weighted sum for hotness
-> 
-> This commit introduces damon_freq_subscore() to compute the frequency
-> subscore in damon_hot_score() from the probe hits weighted sum when
-> DAMON runs in attributes-only monitoring mode.
-> 
-> > diff --git a/mm/damon/ops-common.c b/mm/damon/ops-common.c
-> > index 38720794c9fcf..f7fd35867505c 100644
-> > --- a/mm/damon/ops-common.c
-> > +++ b/mm/damon/ops-common.c
-> > @@ -165,6 +165,25 @@ void damon_hugetlb_mkold(pte_t *pte, struct mm_struct *mm,
-> >  #define DAMON_MAX_SUBSCORE	(100)
-> >  #define DAMON_MAX_AGE_IN_LOG	(32)
-> >  
-> > +static int damon_freq_subscore(struct damon_ctx *c,
-> > +		struct damon_region *r)
-> > +{
-> > +	unsigned int num, denom, samples_per_aggr;
-> > +	struct damon_probe *p;
-> > +
-> > +	samples_per_aggr = damon_nr_samples_per_aggr(&c->attrs);
-> > +	if (!damon_has_probe_weights(c)) {
-> > +		num = damon_probe_hits_wsum(r, false, true, c);
-> > +		denom = 0;
-> > +		damon_for_each_probe(p, c)
-> > +			denom += samples_per_aggr * p->weight;
-> > +	} else {
-> > +		num = damon_nr_accesses_mvsum(r, c);
-> > +		denom = samples_per_aggr;
-> > +	}
-> > +	return mult_frac(num, DAMON_MAX_SUBSCORE, denom);
-> > +}
-> 
-> [Severity: High]
-> Is the damon_has_probe_weights(c) check inverted here?  When no probe has
-> a non-zero weight, damon_has_probe_weights(c) returns false, so denom
-> stays 0 and mult_frac() divides by zero; when probe weights are configured,
-> this takes the else branch and uses damon_nr_accesses_mvsum() instead of
-> damon_probe_hits_wsum().
+I reproduced the flake8 warnings.  Without this patch, running flake8 on
+damos_apply_interval.py gives:
 
-Correct.  I will fix this in the next spin.
+8<------------------------------------------------------
+damos_apply_interval.py:45:5: F841 local variable 'wss_collected' is assigned to but never used
+damos_apply_interval.py:46:5: F841 local variable 'nr_quota_exceeds' is assigned to but never used
+----------------------------------------------------->8
 
+On 11/30/26 03:14, SJ Park wrote:
+> wss_collected and nr_quota_exceeds in damos_apply_interval.py are
+> assigned to but never used.  Remove.
 > 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261201032655.123822-1-sj@kernel.org?part=2
+> The issue is found using flake8.
 > 
+> Signed-off-by: SJ Park <sj@kernel.org>
 
+I also ran the script with this patch applied and it works as expected.
+
+8<------------------------------------------------------
+ok 6 selftests: damon: damos_apply_interval.py
+# timeout set to 45
+# selftests: damon: damos_tried_regions.py
+# 50-th percentile nr_regions: 33
+----------------------------------------------------->8
+
+LGTM, thank you for cleaning this up.
+
+Tested-by: Enze Li <lienze@kylinos.cn>
+Reviewed-by: Enze Li <lienze@kylinos.cn>
 
 Thanks,
-SJ
+Enze
