@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796095629;
-	b=uSsW60tW3rMFC2O/AY85gDactlz/B7jlbVFar8Tth/WUiWqfAS0iq4lizt/u242gjZbp
-	 bJIWVdAPZCqknAmV2P61P0DlWOxGrAip+2X2QiDHmuEUwoLChQrmLWRLK2VREeub5k7fk
-	 JaB5io907P+fohaGqhWV01Cu2e4Wa4OvG+hNCvMtTJf00um4zJzcEdBVXmRZc8hsz4+BE
-	 xbbdoSilxqnhWbuYkLJxyILIc4Eidrq5Fpm7oBDhPFBkhQH/zH+BgmMccLX6/KZ4Qn6U9
-	 qB/XH5a76dDy68076ZjAlgv1iOUniAiufew144TULJoLVTAoiVmTocF8Za8KVWPJRdQ==
+	t=1796096043;
+	b=Afi9+PlflL8zZORRD448I1Mjaip0HZ4cjIzldd8oX6LhFGePWhGOxOal8mEYk+cxnYdS
+	 TDp2/r0txWSF7OmYZlzHEThs/SmMT9vcZmNr5affYwNkrXDD0PySob/vxy28NDtTj1wBN
+	 UK10vwhjZAsMBG28q68foVdV6yD8COKpuFMyy+Rj8ivXYJtvwz005TryPM009HBGgOKjk
+	 4TB2SbhpLKkIua/JKyfhOo3LJSfVbdOly6A/lYBDns/qmGcuqAJ8J4ZZv0v3Ueq/p8fp2
+	 EQkCagVLGOxrsiM/3QkwXyedJC3vnzQSCVxLIEqMqSFCZa68ONHKDyRk6cKDAW1UOXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796095629;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=i0U2z5pCn8NU7/vqAee1AzMfeaRWp36fPifUjtAaYM4=;
-	b=FJjcIiY1dLmFjWw41lS3Aea01RLIuEcmxVWbBMB7oFfPY3y25t2I+4+03di03bKjdNOS
-	 lgiXxT48jI5TrC1B88ouoYxU1iAOsZaEeL/W+5Tg832d3pFqOcy8McFe8coQWE5MPhZd3
-	 ca4vwHEO5t6BEeU5Z7OzI7Q1leEzm4j/E2dwh+iPgesU7pBa3Fxn6ZCko9ZSnjGXyYCgj
-	 JJXP5kZdKBOsxEB3yYgnEcmEKD3zAwolar6DAEsHp+QaKw64bO3SC2itNMKlm+H/rcGE2
-	 fLw9e361DM2Xb6gW9pju6xtFyE5RERw2fgqVM395geYzB7zvgy9UR5XrAEtSvigoAOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796096043;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=/b1uQcjSvQEuTE2RmVYkF3hD9NScPidR0VX0GQwspMk=;
+	b=GtLZvRG4c/khKMASQC9mfLMOKpQ7MBJs2istJMIWSgWur1GmOlC0A2BCaqOlrKweK1BA
+	 vJSTIEUHC2CCc1Dd2AF6x7cHsiHKpjJFl96QQTIY/eGFF7ovg24uGBh33N5YGo9MAs7dK
+	 wogXFUk4Q3M0UqwSoGNVreVSIS8/H0B3d0cjvQCu2dzvJGZvAti/E/unOW3hD84h7rNUI
+	 8AMD4MzoyPSUA5lNqO8rp/xGRuS1quy5/mqXQ8UzFSpWXJ+RoegNgRW4mrHMIcB9x/W5p
+	 7Ps0mSmggzVU8kdZY3Nkx9HecdSZADwm5Kgm2Kye9wigIXouM/dxg4dd93sPXRYN/8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPKqJGN2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chttcT0n;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D319606A327
-	for <damon@lists.linux.dev>; Tue,  1 Dec 2026 03:27:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8267F606A31A
+	for <damon@lists.linux.dev>; Tue,  1 Dec 2026 03:34:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPKqJGN2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30FCC1F00897;
-	Tue,  1 Dec 2026 03:27:09 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=chttcT0n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD42F1F00893;
+	Tue,  1 Dec 2026 03:34:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796095629;
-	bh=i0U2z5pCn8NU7/vqAee1AzMfeaRWp36fPifUjtAaYM4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oPKqJGN2OfK7Z99vbHwoq35QDCqv14IjouNtbcylL4YFDcMKa/Hsnsfp3E7ml4Bqy
-	 rEd9zHIbwXqjDPWFnh+WTMARsLKkjL5mCBC+D1o75j1aXvtQjykkt4sjML0F3NsvXn
-	 Wlp4i3BSBZEFgmL0ptRAk8YVa0+UGm35ChgL35hkJPQ4Di79G3XWlgkxXg95Hy25T9
-	 N77Jgbau6boOrfvaimo6kjiCl2Yby00qAl5YQjznHFIsMbU+mD06W+thnUM7bXT6CQ
-	 ZAa3NhAW3PxAls1OcPA9TewkWrhbG9qcpACCELkd7IBGney3nj0rHXJWNnuXJx0Rfk
-	 D6OLzVkyr8u8Q==
-From: SJ Park <sj@kernel.org>
-To: 
-Cc: SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org
-Subject: [RFC PATCH v2 2/2] mm/damon/ops-common: use probe hits weighted sum for hotness
-Date: Mon, 30 Nov 2026 19:26:53 -0800
-Message-ID: <20261201032655.123822-3-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261201032655.123822-1-sj@kernel.org>
+	s=k20260515; t=1796096043;
+	bh=/b1uQcjSvQEuTE2RmVYkF3hD9NScPidR0VX0GQwspMk=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=chttcT0niY/focnz4T+5JySHbcJUpsd/xqSX55ZC/nw8IbH83qvUoBo0DSLF9/oBC
+	 +AdEj+ARX7IlZ5rdELcmvSGeOliWif3B4YdzRiUo98jaR5WIEENkzKrpNmYUBINWPA
+	 8W84jNDeAETehD4TbjqL4EnQfUv7xiPUqTchKkn7/6M5ET1gPjxhC89Nzr2fZyGtyj
+	 mFRdFem39upipRUbsuDY8u6XXnGeV//wXuyxLMGXqaJWXHtrDpUJL4NWxyuTLTpPaD
+	 LN2lpRwaH/C1b9AmWxPGEeSY3IVUFJ2qin3tVL5uNqc47WKjSWMABWh99M7wOJUT4g
+	 bJhTmkdGvJCRw==
+Message-ID: <sashiko-outbox-242446@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH v2 2/2] mm/damon/ops-common: use probe hits weighted
+ sum for hotness
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "SJ Park" <sj@kernel.org>
+Cc: "Andrew Morton" <akpm@linux-foundation.org>, damon@lists.linux.dev, linux-mm@kvack.org
+In-Reply-To: <20261201032655.123822-3-sj@kernel.org>
 References: <20261201032655.123822-1-sj@kernel.org>
+ <20261201032655.123822-3-sj@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 01 Dec 2026 03:34:02 +0000
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -59,82 +60,57 @@ List-Subscribe: <mailto:damon+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-DAMOS finds memory that is eligible to apply the action, using DAMOS
-core filters and target access pattern.  If the total amount of the
-eligible memory is larger than DAMOS quota, DAMOS selects memory to
-apply the action based on their hotness and the action type.  For
-migrate_hot action, warmer regions are selected.  For migrate_cold
-action, colder regions are selected.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] mm/damon: inverted damon_has_probe_weights() check in
+  damon_freq_subscore()
+--
 
-The hotness is calculated using the age and the access frequency.  The
-frequency is counted in damon_region->nr_accesses.  When DAMON is
-configured with data attribute probes and probe weights, it runs in
-attributes-only monitoring mode.  In the mode, the traditional access
-frequency monitoring is skipped and therefore the access frequency
-counter is not updated.
+commit b35ce43fc4795559b8ec097cb748e7d0f3b23b29
+Author: SJ Park <sj@kernel.org>
 
-The prioritization logic will show all regions as having zero access
-frequency.  For actions that prefer hot regions such as migrate_hot,
-regions of shorter age will be prioritized.  For actions that prefer
-cold regions such as migrate_cold and pageout, regions of longer age
-will be prioritized.  No real access frequency or the attributes
-monitoring results are considered.  It is only chaotic and useless.
+mm/damon/ops-common: use probe hits weighted sum for hotness
 
-In the attribute-only mode, probe hits weighted sum plays the role that
-is similar to that of the traditional access frequency.  The adaptive
-region adjustment logic uses it in the attributes only mode.  Do the
-same for the DAMOS quota region prioritization purpose hotness
-calculation.  Replace the access frequency with the probe hits weighted
-sum for the hotness calculation in the mode.
+This commit introduces damon_freq_subscore() to compute the frequency
+subscore in damon_hot_score() from the probe hits weighted sum when
+DAMON runs in attributes-only monitoring mode.
 
-Signed-off-by: SJ Park <sj@kernel.org>
----
- mm/damon/ops-common.c | 23 ++++++++++++++++++++---
- 1 file changed, 20 insertions(+), 3 deletions(-)
+> diff --git a/mm/damon/ops-common.c b/mm/damon/ops-common.c
+> index 38720794c9fcf..f7fd35867505c 100644
+> --- a/mm/damon/ops-common.c
+> +++ b/mm/damon/ops-common.c
+> @@ -165,6 +165,25 @@ void damon_hugetlb_mkold(pte_t *pte, struct mm_struc=
+t *mm,
+>  #define DAMON_MAX_SUBSCORE	(100)
+>  #define DAMON_MAX_AGE_IN_LOG	(32)
+> =20
+> +static int damon_freq_subscore(struct damon_ctx *c,
+> +		struct damon_region *r)
+> +{
+> +	unsigned int num, denom, samples_per_aggr;
+> +	struct damon_probe *p;
+> +
+> +	samples_per_aggr =3D damon_nr_samples_per_aggr(&c->attrs);
+> +	if (!damon_has_probe_weights(c)) {
+> +		num =3D damon_probe_hits_wsum(r, false, true, c);
+> +		denom =3D 0;
+> +		damon_for_each_probe(p, c)
+> +			denom +=3D samples_per_aggr * p->weight;
+> +	} else {
+> +		num =3D damon_nr_accesses_mvsum(r, c);
+> +		denom =3D samples_per_aggr;
+> +	}
+> +	return mult_frac(num, DAMON_MAX_SUBSCORE, denom);
+> +}
 
-diff --git a/mm/damon/ops-common.c b/mm/damon/ops-common.c
-index 38720794c9fc..f7fd35867505 100644
---- a/mm/damon/ops-common.c
-+++ b/mm/damon/ops-common.c
-@@ -165,6 +165,25 @@ void damon_hugetlb_mkold(pte_t *pte, struct mm_struct *mm,
- #define DAMON_MAX_SUBSCORE	(100)
- #define DAMON_MAX_AGE_IN_LOG	(32)
- 
-+static int damon_freq_subscore(struct damon_ctx *c,
-+		struct damon_region *r)
-+{
-+	unsigned int num, denom, samples_per_aggr;
-+	struct damon_probe *p;
-+
-+	samples_per_aggr = damon_nr_samples_per_aggr(&c->attrs);
-+	if (!damon_has_probe_weights(c)) {
-+		num = damon_probe_hits_wsum(r, false, true, c);
-+		denom = 0;
-+		damon_for_each_probe(p, c)
-+			denom += samples_per_aggr * p->weight;
-+	} else {
-+		num = damon_nr_accesses_mvsum(r, c);
-+		denom = samples_per_aggr;
-+	}
-+	return mult_frac(num, DAMON_MAX_SUBSCORE, denom);
-+}
-+
- int damon_hot_score(struct damon_ctx *c, struct damon_region *r,
- 			struct damos *s)
- {
-@@ -175,9 +194,7 @@ int damon_hot_score(struct damon_ctx *c, struct damon_region *r,
- 	unsigned int age_weight = s->quota.weight_age;
- 	int hotness;
- 
--	freq_subscore = mult_frac(damon_nr_accesses_mvsum(r, c),
--			DAMON_MAX_SUBSCORE,
--			damon_nr_samples_per_aggr(&c->attrs));
-+	freq_subscore = damon_freq_subscore(c, r);
- 
- 	age_in_sec = div_u64((u64)r->age * c->attrs.aggr_interval,
- 			     USEC_PER_SEC);
--- 
-2.47.3
+[Severity: High]
+Is the damon_has_probe_weights(c) check inverted here?  When no probe has
+a non-zero weight, damon_has_probe_weights(c) returns false, so denom
+stays 0 and mult_frac() divides by zero; when probe weights are configured,
+this takes the else branch and uses damon_nr_accesses_mvsum() instead of
+damon_probe_hits_wsum().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201032655.1238=
+22-1-sj@kernel.org?part=3D2
