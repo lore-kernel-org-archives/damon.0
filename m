@@ -1,56 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.246
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796157914;
-	b=aGzD9HfrDLDReFlCQSwA7EM0ffPhb6qAhzyjrVEEPIr9nmSXGpGWfyjbcfcLanqZBwUd
-	 w8QRpxy3bABMONwIhJPnry93AFA+KSoZqNu6wg6GC6/d7SPhIrNVIfNYW84HJhAcjFeqA
-	 daAgEUvhQDah56sG1yhDt/BoB0eCvSpRf9F7d3TLGPlxGzcm95VgXUmSoCz8cqmD3prCv
-	 T9lhz+E+7jS517Ad9twtZMa3SoRRvtyV8wJInbpvUzA0KstErjMGJh8XxYJN/xdm76nSc
-	 sZxX31vCFooFKxQvT1TI1n5j+Kp+jnMEx0L0JGk8yCQEmotV6WgSMHigXLb028JFK9A==
+	t=1796174640;
+	b=wGmANxzujV9gNdMH4VrgsbJgsoVjVP8GUbTDUujF7hvy5q5WDK2MbB9yMjFggQ2FhTWy
+	 mXAZjDSYAFE9n/bVMzNfII5LYrY7A+SpTt9LK+dymNpLIpZprIgZoGSYeslspJ1wLMkQz
+	 FWKKaZb6MIk4NFOp94/u1HgZOXSk4Fg6UDDbPPCUCMKlVAK+4mbf8hVQ0Jy16zvT7bE6F
+	 MSjvWgtsCrsxotc/E8ct6fh1n/1u6MhP6D2ebj8EVrVVB0BNOy+4fSsJgeoSowNhyRRCv
+	 fs7xAX6HzxhuexYsj30zi3i/a64s2Xdu3nzxjJn7BRAWZYIG0xDXMr7tdqpuRb8kzSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796157914;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=raeOq+8cUu/Lbng2PhHzh/KQ9nJNU6+SqeY8RPDjkAE=;
-	b=FUgy1M6bXSXxfRpfXi/+Yobmcgg7b0HIKXXqga2qAcqfQQ+LcdFU1B1ObWT4sht7Cpms
-	 tRaKv8zzAT4nZW5AdbPB5WJtyRleBvlLYbR8nI0zLC3pHERtxM8WCp3n4auZUBlLXVjpD
-	 46eFw8e1tMFIhsBN0VUAbJRSt8A9QuGxb5KksUfBrPnS9EC8QAKYcIynEGHm3G0Ttf5If
-	 YwkxZDbNDpgyYvFDO8ku9gnc0R37rpDABmx2jxukietr9ECvzgBFAHQkMkec6WWA2cBga
-	 iOIC21VsnWBdTuJBGG8TDzeaGoDdX23PqIQ961lWP0BzUhZfdX9YLU00ujKyM3vHx1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796174640;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=5UiQGF4mh+98ZWEQ3q9Y4tthfvazgmSueK2uGmXhHo4=;
+	b=u8HfUypA29fDqXIdgvckbk0U9Lc3j4jqVR0kKnNrSgWMkLDJsOGRlAfGGmy5OV59fCdM
+	 bfB1i+16sk1DaO6hkcfVxNaAUA/YYamdNE+jHhxmmPL3xYRkuJmKitHZ0aKp2yywlt2Bs
+	 BrHBK0x5g3PKf0N3SqtcwUqbF57JJPSPp14XXzVLwbVvJmN6NOof5xdHzxQRTLEuWNB6u
+	 gV3F+omHY5qud9Ce5jn83xSZa3+J8dfCA46OGBEL6wXMQ+ZQ1VxEJGhuhAegFymKsZBBs
+	 IU4qKLOdzCHe9x1AmCwnzZpdfPQm8bw7zNYBIeSIuYoV6EflD38OxgmhRscd2tWhIlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0Nc4+0v;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=o8B8QcLB;
+	arc=none smtp.remote-ip=95.215.58.246
+Received: from mta1.migadu.com (out-246.mta1.migadu.com [95.215.58.246])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9045E60A2608
-	for <damon@lists.linux.dev>; Tue,  1 Dec 2026 20:45:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D679606A329
+	for <damon@lists.linux.dev>; Wed,  2 Dec 2026 01:23:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D679606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l0Nc4+0v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 067661F0092A;
-	Tue,  1 Dec 2026 20:45:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796157914;
-	bh=raeOq+8cUu/Lbng2PhHzh/KQ9nJNU6+SqeY8RPDjkAE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=l0Nc4+0vY80QVDhC3l5KwuB6GwANvgA5RNFYIYfA6xumsQUAE10+GgGwjunrzxi8j
-	 IkX+hYQyYgzxe8Oi5QgLew8Nc185FK0TUd8LEygx2UK0Yp3LPbz9ukqXn7ZmbnKMSJ
-	 g5l+59yxvKxX1jBfyK+Bu8bWlRmwOf/mhq7uozGTPtR6Ckkzd01zudpsvXECayoyhg
-	 H6LnjyLB9tHkINIE+ucV9YnEeKedJfKIcz0DcvFDJsjNjh3hRQrfEAEQQL+6Slzmmk
-	 jDy1RC5ykfHWi89le/sWe9nhisysPVZ8gxpdFRzIqLxGs2BkT74zZoNpGTPcV4T54d
-	 bTF11lmQceSoA==
-Message-ID: <sashiko-outbox-244239@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 00/19] mm/mglru: frequency guided promotion
- (MGLRU-FG) and flag cleanup
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kairui Song" <kasong@tencent.com>
-Cc: damon@lists.linux.dev
-In-Reply-To: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com>
-References: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 20:45:13 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=o8B8QcLB
+X-Envelope-To: damon@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=EK74zyyFlHLuj9qEInX1LctlYjbamp0SQyQAbfLviJU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796174637; v=1; x=1796779437;
+ b=o8B8QcLBdLvU+EQPU1wIjGak9PTSGlywXiLweBlJCudKde5alsOcjtEjTZ/SQ3eMEITjcLBa
+ 6B8hnJwXFVZZWpg00uJM6jv1OU68TwzSqz32w8b0uGpw7YzoOAkUyy+ciZEB6IU98wXKMz8gAER
+ p0Rp+YvEAcCfGsvHpbjCBYr8=
+X-Envelope-To: damon@lists.linux.dev
+Received: by mta11.migadu.com with ESMTPS id 1157fc1b6bf081bf;
+	Wed, 02 Dec 2026 01:23:57 +0000
+X-Mizu-Trace-ID: 1157fc1b6bf081bf
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 2 Dec 2026 09:23:48 +0800
+From: Baoquan He <baoquan.he@linux.dev>
+To: Kairui Song <ryncsn@gmail.com>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>, linux-mm@kvack.org,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Muchun Song <muchun.song@linux.dev>, Qi Zheng <qi.zheng@linux.dev>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Chris Li <chrisl@kernel.org>, Nico Pache <nico.pache@linux.dev>,
+	Usama Arif <usama.arif@linux.dev>, Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>,
+	Gregory Price <gourry@gourry.net>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+	Lance Yang <lance.yang@linux.dev>, Hugh Dickins <hughd@google.com>,
+	SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>,
+	Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>,
+	Zicheng Wang <wangzicheng@honor.com>,
+	Tal Zussman <tz2294@columbia.edu>,
+	Xiang Liu <liuxiang.277@bytedance.com>,
+	Ehab Ababneh <ehab.ababneh@intel.com>,
+	Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>,
+	Lian Wang <lianux.mm@gmail.com>,
+	Joanne Koong <joannelkoong@gmail.com>,
+	Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>,
+	Maxim Muzafarov <maxmuzaf@gmail.com>, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, damon@lists.linux.dev,
+	linux-doc@vger.kernel.org, Tianyi Chen <hi@tychen.cc>,
+	Ridong Chen <ridong.chen@linux.dev>
+Subject: Re: [PATCH v6 14/18] mm/madvise: adapt for LRU refs based operations
+ for MGLRU
+Message-ID: <aw9zJAlZAl3XM2h1@fedora>
+References: <20261124-mglru-fg-v6-0-8ffea39934a6@tencent.com>
+ <20261124-mglru-fg-v6-14-8ffea39934a6@tencent.com>
+ <fe08f69a-0e62-4e4c-b87f-d4f3f9fb2a0b@kernel.org>
+ <CAMgjq7AX66wi8YPqrkqaPQ30YwBoULT6RUEBVY5B+vRLHafSEA@mail.gmail.com>
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -59,18 +102,94 @@ List-Subscribe: <mailto:damon+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAMgjq7AX66wi8YPqrkqaPQ30YwBoULT6RUEBVY5B+vRLHafSEA@mail.gmail.com>
 
-Sashiko has finished reviewing this 19-patch series:
+On 12/02/26 at 02:28am, Kairui Song wrote:
+> On Wed, Nov 25, 2026 at 6:10 PM David Hildenbrand (Arm)
+> <david@kernel.org> wrote:
+> >
+> > On 11/23/26 19:53, Kairui Song via B4 Relay wrote:
+> > > From: Kairui Song <kasong@tencent.com>
+> > >
+> > > For the active/inactive LRU, madvise clears PG_referenced so that one more
+> > > access is not enough to reactivate a folio, and keeps PG_workingset on a
+> > > folio demoted out of the active list so its refault is still accounted as
+> > > a workingset refault (PSI).
+> > >
+> > > MGLRU keeps that history in the folio's refs count instead, which now
+> > > lives in PG_referenced, PG_workingset and LRU_REFS_MASK, so writing to
+> > > those bits directly corrupts the count. The two hints want different
+> > > things:
+> > >
+> > > - MADV_COLD resets the count in folio_deactivate(), which also requests
+> > >   deactivation.
+> > > - MADV_PAGEOUT clears non-workingset refs and caps the rest at
+> > >   LRU_REFS_WORKINGSET after isolation, before handing the folio to
+> > >   reclaim_pages(). The hint marks the folio as cold, so the
+> > >   eviction shadow records the capped count and does not inflate the
+> > >   eviction/refault counters of the hot tiers that drive aging, while
+> > >   folios at or above the workingset threshold keep their PSI
+> > >   classification.
+> > >
+> > > PG_young is cleared for both LRUs as before, so the referenced walk does
+> > > not count stale history as a recent access.
+> > >
+> > > Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
+> > > Tested-by: Andrew Morton <akpm@linux-foundation.org>
+> > > Signed-off-by: Kairui Song <kasong@tencent.com>
+> > > ---
+> > >  mm/madvise.c | 54 ++++++++++++++++++++++++++++++++++++++++--------------
+> > >  1 file changed, 40 insertions(+), 14 deletions(-)
+> > >
+> > > diff --git a/mm/madvise.c b/mm/madvise.c
+> > > index a36cfe98dd81..7e562e78d52a 100644
+> > > --- a/mm/madvise.c
+> > > +++ b/mm/madvise.c
+> > > @@ -360,6 +360,42 @@ static inline int madvise_folio_pte_batch(unsigned long addr, unsigned long end,
+> > >                                    FPB_MERGE_YOUNG_DIRTY);
+> > >  }
+> > >
+> > > +static void madvise_cold_prep_folio(struct folio *folio)
+> > > +{
+> > > +     /*
+> > > +      * VM couldn't reclaim the folio unless we clear PG_young.
+> > > +      * As a side effect, idle-page tracking loses recent referenced history.
+> > > +      */
+> > > +     folio_test_clear_young(folio);
+> > > +
+> > > +     /*
+> > > +      * For the active/inactive LRU, a folio demoted out of the active
+> > > +      * list should have PG_workingset so its refault is still accounted
+> > > +      * as a workingset refault, and the referenced bit always needs to
+> > > +      * be cleared even for inactive folios. For MGLRU, MADV_COLD clears
+> > > +      * refs in folio_deactivate(); MADV_PAGEOUT handles refs after isolation.
+> > > +      */
+> > > +     if (!lru_gen_enabled()) {
+> > > +             folio_clear_lru_refs(folio);
+> > > +             if (folio_test_active(folio))
+> > > +                     folio_set_workingset(folio);
+> > > +     }
+> > > +}
+> >
+> > These are all not things that madvise.c should have to worry about. Can we have
+> > some call into folio/reclaim code that will take care of this?
+> 
+> I tried many times on this and found it's increadibly hard to do so
+> without changing the behavior of CLRU globally, as the whole if
+> (folio_test_active(folio)) then folio_set_workingset(folio) here is
+> actually a "workaround" for CLRU, and we have two LRU...
+> 
+> I managed to reduce the code left in madvise here a little bit,
+> though. I think we can clean this part further, later. It will be part
+> of the work to better seperate CLRU with MGLRU, or making MGLRU the
+> default one.
 
-- Patches 1-13, 15, 16, 18, and 19: no issues found.
-- Patch 14 ("mm/madvise: adapt for LRU refs based operations for..."): 1
-  potential issue (1 Low)
-- Patch 17 ("mm/mglru: make PG_workingset helpers work based on f..."):
-  1 potential issue (1 Medium)
+I agree with both, seperate CLRU with MGLRU, and making MGLRU the
+default one. The latter is being done on mobile phone by default afak, and
+the latter is also also enabled on some distrols and servers.
 
-Detailed reviews have been sent as separate replies to patches 14 and
-17.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202-mglru-fg-v=
-7-0-5965a96d86d0@tencent.com
