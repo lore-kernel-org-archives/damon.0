@@ -1,56 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796224527;
-	b=5e/mMNWrjT2Pq8/ERrvlN+TxwDdZLoBZSqA23ZWja86V7TPDAqoB8dREskHVdKIpZS5I
-	 8hqaslnTZ6f+wt+iOlP80ISj6DerTXuRNvnO3wQYzcSoItP1EGgMy9bcKB2Ntar4DaPJE
-	 36CIDNSqE4OcLROyDKr7DgxauaBPKhcYK4phQoLHzcWltudpGzAIIaVUf52kM5PYI6JuZ
-	 yHEWcIer8sJ/ZmDlbniJ99ihnQ1VVix/VdHl7bf4D6QWaQN1WtDGSRma9InqOONzjNfhZ
-	 /obWsgFH/MnKFRkq0dfPmX8jiThVsG0bEEzUSnG7CCVDIK9YcRAsSQAJxLSRfmCruRQ==
+	b=g+zw4Gc6NCqHYrXoKALziipaVXoZRvKZMaUFn8SShqXQv1e8GhCy4diqpByjgru/NAD3
+	 t1wlDvJhfoQunaKUzf2alRkNH67uYd45tSz1BNJrCVuRjRUv08vMMwZ7AfZAHuLJPDIrH
+	 hteJlme/c86QAJMsCXcDmskApApjxFvyYEYlx6bWuwi9h2ReP5F4mRTwK1jqn+BfpbH1c
+	 YPsgr6Yy+oK/e/x8sEMxXolZ6+wCxAnS751bUzeT9Lis4EdiP3LtPOsflhA9JByLpRB9o
+	 +VHXzaOU8wAWKlotNFYt3P0CufwKU6rhCwOUQdAvJIa71A7yL3sxn8GLBS3CUHzKvPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796224527;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=p8mC3iVE0L7Pq6W3wkZBouRz3rzuWHGN3texZdMyHeQ=;
-	b=csTnUz1cxAKsI1Q0pfQ5DZKAqH6IqE8EIduRpjv1HoWS6Z7Y36sCrbbYXTw1L8ZOIb6W
-	 wZu22nJyBIowbPEUTkC/Yo0kR6RI8DHAS1X9PUw4OJqnoYNldBvlTj7/JsXOzlLOHBmjR
-	 XW3er/OFdf5/7mqkwVRPzCcZpzg+t8axLxnS4Tk9uo6WhKbiRvL0bjiZgyJqAOYIHHKoG
-	 VWtnt3DyJKxGJmVeoDXRTSbOQs+pXe8ur8I7Jp+HCLNPuRuDVMbMGbaOWsfYDuwBAltAs
-	 7EXx/X8DcnFANkTFuFzRZW66ZaADh6XJs+NOOqwMnrNyouv7+pDlnPuiCXvm8hN7clw==
+	bh=VWDJO4XEYr0A8bEu+4CfGEqGvMdquPeaYe6wD/R27YY=;
+	b=gXWVSO6il4RADCAVTws/4hhvvDAHylEYExxn6iX4+9hMEsV5PfL2o9hC2LBnHU8koAcN
+	 F0QFEZnzbJrGXgbthfqU0Qnmi0ryvzl3kDAiDcDo0sZPgqopRQQza+iK6wEn48IldKNyk
+	 JK0HhALe0aRN68HAtPlKRK5fJ6Ivo8lUU+JkD6pZzj84nLfzIljG92cxy/2ilPu4QH/w+
+	 S12Cl0MpM7q+Omzyn/eVT8dLwryVfwmRoqzN6gvMgWoWUikg0CHwy5H+7YoyUcYtLYXMY
+	 5bN5+xX+qTZELmALaaSt1HVm+gK8wg3ATb0HZbG2Vwx4svZVJo7KbBwFBr26g5HFNJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mjN4R5Qh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=leYTUrXn;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41C41606A322;
-	Wed,  2 Dec 2026 15:15:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A4F5606A32C
+	for <damon@lists.linux.dev>; Wed,  2 Dec 2026 15:15:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mjN4R5Qh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B2CF1F000C1;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=leYTUrXn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 070F41F00893;
 	Wed,  2 Dec 2026 15:15:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796224526;
-	bh=p8mC3iVE0L7Pq6W3wkZBouRz3rzuWHGN3texZdMyHeQ=;
+	s=k20260515; t=1796224527;
+	bh=VWDJO4XEYr0A8bEu+4CfGEqGvMdquPeaYe6wD/R27YY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mjN4R5Qh7EM0L4Vzx5xcnxikUtJ8//YhMSsWn+PP68hd8MdDNJivtcrrk9fz7jEzc
-	 9E6awZ8VqwVthcR+GE3rfywFQ34jVyvXuyWX1Fxzrk1Kk69UCyIZ/t4ae4rHrmrAdm
-	 zyeGvUALmx8K8gYbE/lBdGgSvs6yh00sDUUIDqC+pOcUMDMkrgY5yJcPS1Uv1lM1xP
-	 8ao80cmfcYKI0WXlCu7rZba2XvNyqotjsKWk7PtUWxWMSfUmwLqzNPv3yqWe32NDAs
-	 rdtaMqVuc3wE3RuK7d4fRjWqbdg4KaqHDCahYMBIlkeoU0oKFNPjjs2w/dwUp68btR
-	 nfiDLOvZNUeMw==
+	b=leYTUrXnc1nmH5Zh/vqXoKIn3Z7JC38fM6dZk6HmnRNa2tsbeHSXuJrp5Vi7khN7i
+	 LC30l4F8NMu5bm92yho0aaG0eVbPDxagQAFV51DL2V8ntbTP+6cDzEtu/lwkKJ4Rq5
+	 UKHSedLaWq2LOweGwpxCBBoGjt8V1drcKKOO272FQ45oBltsMYXKRMVVL8VGjPGyBi
+	 98qycbZFZ7Ss7566ce8fobxfZg+dSA8EX8uLCGStCmQzjUw6dFuU3P75Ml9CDQuSKE
+	 I41fp8zBerjarw2ywsRzRDHfozB3hxdIMaoiqFLL+zO0VQQoAWVPj8oUjJIZvP6xkZ
+	 3sLZpsIP7Rmag==
 From: SJ Park <sj@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: SJ Park <sj@kernel.org>,
-	Brendan Higgins <brendan.higgins@linux.dev>,
-	David Gow <davidgow@davidgow.net>,
 	damon@lists.linux.dev,
-	kunit-dev@googlegroups.com,
-	linux-kselftest@vger.kernel.org,
 	linux-mm@kvack.org
-Subject: [PATCH 1/3] mm/damon/tests/core-kunit: drop apply_scheme()-internal filter tests
-Date: Wed,  2 Dec 2026 07:15:15 -0800
-Message-ID: <20261202151518.618069-2-sj@kernel.org>
+Subject: [PATCH 2/3] mm/damon/core: apply damos core filter in __damos_valid_target()
+Date: Wed,  2 Dec 2026 07:15:16 -0800
+Message-ID: <20261202151518.618069-3-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261202151518.618069-1-sj@kernel.org>
 References: <20261202151518.618069-1-sj@kernel.org>
@@ -65,246 +61,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Two kunit tests that were introduced by commit 1c3352282063
-("mm/damon/tests/core-kunit: test the size charged for a filter-trimmed
-region"), damos_test_apply_scheme_filter{ed_sz,_sz_unchanged}(), are
-arguably doing duplicated tests.  Those are testing core filter
-functionality in damos_apply_scheme(), only because the filters are
-applied in damos_apply_scheme().  But the core filter functionality is
-already tested by damos_test_filter_out().  Remove the duplicated tests.
+DAMOS access pattern is the primary target region selection method.  It
+uses DAMOS core filters as only secondary filters.  Hence DAMOS core
+filters are applied in damos_apply_scheme() and damos_adjust_quota().
+
+There is no real reason to keep filters as secondary class.  The
+multiple places for core filters application only make it duplicated and
+easy to make mistakes.  Also, users can distinguish target regions based
+on probe_hits using only core filters.  In the attributes only
+monitoring mode, core filters become the primary target region selection
+method for this reason.
+
+Treat DAMOS core filter as the primary method.  Handle it in a single
+place, __damos_valid_target(), which is handling the DAMOS access
+pattern.  Update __damos_valid_target() to receive damon_ctx, to allow
+it access to core filters.
+
+One consequence of this change is that DAMOS_QUOTA_NODE_ELIGIBLE_MEM_BP
+will be aware of the core filters.  It is a sort of behavioral change.
+But it is hard to imagine users who really depend on the old behavior.
+The new behavior is rather more intuitive in my opinion.
 
 Signed-off-by: SJ Park <sj@kernel.org>
 ---
- mm/damon/tests/core-kunit.h | 210 ------------------------------------
- 1 file changed, 210 deletions(-)
+ mm/damon/core.c | 26 +++++++++++++++-----------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
-diff --git a/mm/damon/tests/core-kunit.h b/mm/damon/tests/core-kunit.h
-index 73c3bd6a9612..e7cef4792923 100644
---- a/mm/damon/tests/core-kunit.h
-+++ b/mm/damon/tests/core-kunit.h
-@@ -2007,214 +2007,6 @@ static unsigned long damos_test_apply_scheme_stub(struct damon_ctx *c,
- 	return 0;
+diff --git a/mm/damon/core.c b/mm/damon/core.c
+index 2766ebec0150..6345cbc60bfb 100644
+--- a/mm/damon/core.c
++++ b/mm/damon/core.c
+@@ -2535,12 +2535,20 @@ static noinline_for_stack void kdamond_tune_intervals(struct damon_ctx *c)
+ 	damon_set_attrs(c, &new_attrs);
  }
  
--static void damos_test_apply_scheme_filtered_sz(struct kunit *test)
--{
--	struct damos_access_pattern pattern = {
--		.min_sz_region = 0,
--		.max_sz_region = ULONG_MAX,
--		.min_nr_accesses = 0,
--		.max_nr_accesses = UINT_MAX,
--		.min_age_region = 0,
--		.max_age_region = UINT_MAX,
--	};
--	unsigned long min_sz = DAMON_MIN_REGION_SZ;
--	struct damos_watermarks wmarks = {};
--	struct damos_quota quota = {};
--	struct damon_ctx *c;
--	struct damon_target *t;
--	struct damon_region *r;
--	struct damos_filter *f;
--	struct damos *s;
--
--	c = damon_new_ctx();
--	if (!c)
--		kunit_skip(test, "ctx alloc fail");
--	c->ops.apply_scheme = damos_test_apply_scheme_stub;
--
--	s = damon_new_scheme(&pattern, DAMOS_STAT, 0, &quota, &wmarks,
--			NUMA_NO_NODE);
--	if (!s) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "scheme alloc fail");
--	}
--	damon_add_scheme(c, s);
--
--	t = damon_new_target();
--	if (!t) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "target alloc fail");
--	}
--	damon_add_target(c, t);
--
--	f = damos_new_filter(DAMOS_FILTER_TYPE_ADDR, true, false);
--	if (!f) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "filter alloc fail");
--	}
--	f->addr_range = (struct damon_addr_range){
--		.start = 2 * min_sz,
--		.end = 8 * min_sz
--	};
--	damos_add_filter(s, f);
--	damos_set_filters_default_reject(s);
--
--	/* reject filter, region starting before the range */
--	r = damon_new_region(0, 4 * min_sz);
--	if (!r) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "region alloc fail");
--	}
--	damon_add_region(r, t);
--
--	damos_apply_scheme(c, t, r, s);
--	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 2);
--	KUNIT_EXPECT_EQ(test, r->ar.end, 2 * min_sz);
--	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 2 * min_sz);
--
--	if (damon_nr_regions(t) != 2)
--		goto out;
--	damon_destroy_region(damon_next_region(r), t);
--	damon_destroy_region(r, t);
--	s->stat = (struct damos_stat){};
--
--	/* allow filter, region starting inside the range */
--	f->allow = true;
--	damos_set_filters_default_reject(s);
--	r = damon_new_region(2 * min_sz, 10 * min_sz);
--	if (!r) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "region alloc fail");
--	}
--	damon_add_region(r, t);
--
--	damos_apply_scheme(c, t, r, s);
--	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 2);
--	KUNIT_EXPECT_EQ(test, r->ar.end, 8 * min_sz);
--	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 6 * min_sz);
--
--out:
--	damon_destroy_ctx(c);
--}
--
--static void damos_test_apply_scheme_filter_sz_unchanged(struct kunit *test)
--{
--	struct damos_access_pattern pattern = {
--		.min_sz_region = 0,
--		.max_sz_region = ULONG_MAX,
--		.min_nr_accesses = 0,
--		.max_nr_accesses = UINT_MAX,
--		.min_age_region = 0,
--		.max_age_region = UINT_MAX,
--	};
--	unsigned long min_sz = DAMON_MIN_REGION_SZ;
--	struct damos_watermarks wmarks = {};
--	struct damos_quota quota = {};
--	struct damos_filter *f, *f2;
--	struct damon_ctx *c;
--	struct damon_target *t;
--	struct damon_region *r;
--	struct damos *s;
--
--	c = damon_new_ctx();
--	if (!c)
--		kunit_skip(test, "ctx alloc fail");
--	c->ops.apply_scheme = damos_test_apply_scheme_stub;
--
--	s = damon_new_scheme(&pattern, DAMOS_STAT, 0, &quota, &wmarks,
--			NUMA_NO_NODE);
--	if (!s) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "scheme alloc fail");
--	}
--	damon_add_scheme(c, s);
--
--	t = damon_new_target();
--	if (!t) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "target alloc fail");
--	}
--	damon_add_target(c, t);
--
--	f = damos_new_filter(DAMOS_FILTER_TYPE_ADDR, true, false);
--	if (!f) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "filter alloc fail");
--	}
--	f->addr_range = (struct damon_addr_range){
--		.start = 2 * min_sz, .end = 8 * min_sz};
--	damos_add_filter(s, f);
--	damos_set_filters_default_reject(s);
--
--	/* wholly inside a reject range: not counted at all */
--	r = damon_new_region(4 * min_sz, 6 * min_sz);
--	if (!r) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "region alloc fail");
--	}
--	damon_add_region(r, t);
--
--	damos_apply_scheme(c, t, r, s);
--	KUNIT_EXPECT_EQ(test, s->stat.nr_tried, 0);
--	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 0);
--	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 1);
--
--	/* wholly inside an allow range: counted whole, not split */
--	f->allow = true;
--	damos_set_filters_default_reject(s);
--
--	damos_apply_scheme(c, t, r, s);
--	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 2 * min_sz);
--	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 1);
--
--	/* two filters, each trimming: the size left after both is counted */
--	damon_destroy_region(r, t);
--	s->stat = (struct damos_stat){};
--	f->allow = false;
--	f->addr_range = (struct damon_addr_range){
--		.start = 4 * min_sz, .end = 12 * min_sz};
--	f2 = damos_new_filter(DAMOS_FILTER_TYPE_ADDR, true, false);
--	if (!f2) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "filter alloc fail");
--	}
--	f2->addr_range = (struct damon_addr_range){
--		.start = 2 * min_sz, .end = 3 * min_sz};
--	damos_add_filter(s, f2);
--	damos_set_filters_default_reject(s);
--
--	r = damon_new_region(0, 8 * min_sz);
--	if (!r) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "region alloc fail");
--	}
--	damon_add_region(r, t);
--
--	damos_apply_scheme(c, t, r, s);
--	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 3);
--	KUNIT_EXPECT_EQ(test, r->ar.end, 2 * min_sz);
--	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 2 * min_sz);
--
--	/* a core filter that never splits: counted whole */
--	damos_destroy_filter(f2);
--	damos_destroy_filter(f);
--	f = damos_new_filter(DAMOS_FILTER_TYPE_TARGET, true, true);
--	if (!f) {
--		damon_destroy_ctx(c);
--		kunit_skip(test, "filter alloc fail");
--	}
--	f->target_idx = 0;
--	damos_add_filter(s, f);
--	damos_set_filters_default_reject(s);
--	s->stat = (struct damos_stat){};
--
--	damos_apply_scheme(c, t, r, s);
--	KUNIT_EXPECT_EQ(test, damon_nr_regions(t), 3);
--	KUNIT_EXPECT_EQ(test, r->ar.end, 2 * min_sz);
--	KUNIT_EXPECT_EQ(test, s->stat.sz_tried, 2 * min_sz);
--
--	damon_destroy_ctx(c);
--}
--
- static void damos_test_apply_scheme_quota_sz(struct kunit *test)
++static bool damos_core_filter_out(struct damon_ctx *ctx,
++		struct damon_target *t, struct damon_region *r,
++		struct damos *s);
++
+ static bool __damos_valid_target(struct damon_region *r, struct damos *s,
+-		struct damon_ctx *c)
++		struct damon_ctx *c, struct damon_target *t)
  {
- 	struct damos_access_pattern pattern = {
-@@ -2780,8 +2572,6 @@ static struct kunit_case damon_test_cases[] = {
- 	KUNIT_CASE(damos_test_age_ms_filter_is_core),
- 	KUNIT_CASE(damos_test_age_ms_filter_interval_changes),
- 	KUNIT_CASE(damos_test_filter_out),
--	KUNIT_CASE(damos_test_apply_scheme_filtered_sz),
--	KUNIT_CASE(damos_test_apply_scheme_filter_sz_unchanged),
- 	KUNIT_CASE(damos_test_apply_scheme_quota_sz),
- 	KUNIT_CASE(damon_test_feed_loop_next_input),
- 	KUNIT_CASE(damon_test_set_filters_default_reject),
+ 	unsigned long sz;
+-	unsigned int nr_accesses = damon_nr_accesses_mvsum(r, c);
++	unsigned int nr_accesses;
++
++	if (damos_core_filter_out(c, t, r, s))
++		return false;
+ 
++	nr_accesses = damon_nr_accesses_mvsum(r, c);
+ 	sz = damon_sz_region(r);
+ 	return s->pattern.min_sz_region <= sz &&
+ 		sz <= s->pattern.max_sz_region &&
+@@ -2563,9 +2571,9 @@ static bool damos_quota_is_set(struct damos_quota *quota)
+ }
+ 
+ static bool damos_valid_target(struct damon_ctx *c, struct damon_region *r,
+-		struct damos *s)
++		struct damos *s, struct damon_target *t)
+ {
+-	bool ret = __damos_valid_target(r, s, c);
++	bool ret = __damos_valid_target(r, s, c, t);
+ 
+ 	if (!ret || !damos_quota_is_set(&s->quota) || !c->ops.get_scheme_score)
+ 		return ret;
+@@ -2896,8 +2904,6 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
+ 	}
+ 
+ 	if (c->ops.apply_scheme) {
+-		if (damos_core_filter_out(c, t, r, s))
+-			return;
+ 		sz = damon_sz_region(r);
+ 		if (damos_quota_is_set(quota) &&
+ 				quota->charged_sz + sz > quota->esz) {
+@@ -2957,7 +2963,7 @@ static void damon_do_apply_schemes(struct damon_ctx *c,
+ 				s->max_nr_snapshots <= s->stat.nr_snapshots)
+ 			continue;
+ 
+-		if (damos_valid_target(c, r, s))
++		if (damos_valid_target(c, r, s, t))
+ 			damos_apply_scheme(c, t, r, s);
+ 
+ 		if (damon_is_last_region(r, t))
+@@ -3218,7 +3224,7 @@ static phys_addr_t damos_calc_eligible_bytes(struct damon_ctx *c,
+ 		damon_for_each_region(r, t) {
+ 			phys_addr_t addr, end_addr;
+ 
+-			if (!__damos_valid_target(r, s, c))
++			if (!__damos_valid_target(r, s, c, t))
+ 				continue;
+ 
+ 			/* Convert from core address units to physical bytes */
+@@ -3565,9 +3571,7 @@ static void damos_adjust_quota(struct damon_ctx *c, struct damos *s)
+ 			(DAMOS_MAX_SCORE + 1));
+ 	damon_for_each_target(t, c) {
+ 		damon_for_each_region(r, t) {
+-			if (!__damos_valid_target(r, s, c))
+-				continue;
+-			if (damos_core_filter_out(c, t, r, s))
++			if (!__damos_valid_target(r, s, c, t))
+ 				continue;
+ 			score = c->ops.get_scheme_score(c, r, s);
+ 			c->regions_score_histogram[score] +=
 -- 
 2.47.3
