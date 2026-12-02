@@ -1,24 +1,24 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202733;
-	b=SxIE3ct+tZWBUI36fsqnxgxEUPwul/NEgJz25KETfVyPgxGhqvkjm8IR+sJ2McKPCZ+a
-	 nPD9ddRmiJdpsJ38LLLVRFrCrRh1D5Lmzcf+lAqKy2OWkt8+CPz6OUIHNu4ujt6B5McYG
-	 5gQJ04iPYocY/CVmfpyl62idCdrhhYqMgLNP21kTY6eHMpS72WyL8S9IJwQRrgO5apeYK
-	 Fxg2JrT9NSDNQ3c461pKUVsijDP20ECENvwlKeU52cIeliTCk+Ae8Fm4s/XB4XIrLIBOd
-	 AxNoqVSzf/kFQanr1R+dZuc4W2mBTBX7b0A4yZxuXU+iK/WHum8YGLeo5u55OWTOh2Q==
+	t=1796205271;
+	b=frcRtpfgdZAyIHmgtYA1RhI2m1QOVmGiFOLt5ABHozWzeSHeKLwKFQOJZkYUDr46OND7
+	 k8BnQm6T3719gRcRxEiyM23EzG44M9J/0vgSA08YCjYRHhp6IhmgpoNdvQFuOsuSwjL7o
+	 UKeKuTI/YVQhslnp9K4bd9GMW/8fJvJapq0FwN9TCFiE01yu59O7lj2YSIyB9ijRrsI7f
+	 3E+5zFuRn5RXgCY1w4YuFoda+m/cXCctenSxGyP6+2DRH10EX9/oj/z48lKj4M9L5Qdts
+	 fcuSBs2pzV7DJFM07aq2paa4IDw1eUrlVX3OKTImCBR4hN+p3BVRyiUuL3e/2XEe3xA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202733;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205271;
 	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
 	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=kHpiD6qYJ2QS3K3eAVFbXtuIGh8OVzUGPUxo3ukPQfc=;
-	b=XAvX6NiwXGHeztRDeNX6MYfdQzGYqQ8WsdgLdsX/qjoIdaLv9G9R7npu7k0DqFJwcEYk
-	 +3MP3Ksniik0IJOFo/Re9QpZvLC8U2lLzZsnw2qfuQOyqmfPQPQLchc7hDAQOR0n4f6Vp
-	 BkzRRKP/BVx7ivc6b1yHZboWpWSxIg11S0CdL/3cMCY8NOYkJjUlHFuujyyKocye8DgBY
-	 VqI54OO3/H5Kehwrq9jTpqPwc/Nl0Z5+DnG9kOOQVfTD3aPg1WJ3djz2szxIZ0uLjyJAU
-	 +8Sc/Qk+qU7V4ce6/jc3XmWXkSrVNqr3q4NmBU6n/UYJsF9P1bplj4pXkuO8mmRi74g==
+	bh=545Yn5AdNcq+q/ZRtltMGqVDyTQ3mwRjM7Hnkyg9J2U=;
+	b=TlpW1zEyvF1h8fh/3SkLx4atnKQPh8UMFxMxAhSWmXt+AyRZkyjyIuSFluwQRChGHXH7
+	 WT33pm11SdBqqXTbrDkYFURwGL2phnlmyNdnCDnYB/e+9BYYD2xv2T8Vc4PNt9hHSocRa
+	 TjdCD4hPKag2wzKtePAxHjsZXeqm5RrM13HLtkk75Kv3QlqQMjPcX7FpvZfz1vrAil7oa
+	 nZiLMv5tpMfG1tasF1IQjlY70QwloJUP9cDxhINw7TVpFocrBSwcInJ506UKB8KC/ewQ2
+	 v1ZQmophzHvYA1noLZdR+7suLG29hyw1grncgFhWi5maVO4TLz2HJFyPfrL6COThwnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=kylinos.cn;
 	spf=pass smtp.mailfrom=kylinos.cn;
@@ -27,36 +27,36 @@ Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DD49606A329
-	for <damon@lists.linux.dev>; Wed,  2 Dec 2026 09:12:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DD49606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A1B4606A31A
+	for <damon@lists.linux.dev>; Wed,  2 Dec 2026 09:54:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A1B4606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 6f27a3aeee3011f19a56ed5b684f684d-20261202
+X-UUID: 58cec410ee3611f19a56ed5b684f684d-20261202
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:960ad006-654e-4c8a-bb6c-0211804285b4,IP:10,
-	URL:25,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:35
-X-CID-INFO: VERSION:1.3.19,REQID:960ad006-654e-4c8a-bb6c-0211804285b4,IP:10,UR
-	L:25,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:35
-X-CID-META: VersionHash:7db8b62,CLOUDID:d9899abf7fac105b50c951c20137b95b,BulkI
-	D:261202171206YPWWFIXA,BulkQuantity:0,SF:17|19|38|64|66|78|80|81|82|83|102
-	|127|153|841|865|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:11|95|82|1
-	,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:
-	NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-O-INFO: VERSION:1.3.19,REQID:f14da8b1-64ec-48f4-a6a5-bbcb2c7bc4bc,IP:10,
+	URL:0,TC:0,Content:0,EDM:0,RT:3,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:13
+X-CID-INFO: VERSION:1.3.19,REQID:f14da8b1-64ec-48f4-a6a5-bbcb2c7bc4bc,IP:10,UR
+	L:0,TC:0,Content:0,EDM:0,RT:3,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
+	elease,TS:13
+X-CID-META: VersionHash:7db8b62,CLOUDID:de5edece0448d27ad27b213566222d37,BulkI
+	D:261202171206YPWWFIXA,BulkQuantity:2,SF:17|19|38|66|78|81|82|83|102|127|1
+	53|865|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil,RT:nil,Bu
+	lk:40,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0
+	,BRE:0,ARC:0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_ULN,TF_CID_SPAM_SNR
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 6f27a3aeee3011f19a56ed5b684f684d-20261202
+X-UUID: 58cec410ee3611f19a56ed5b684f684d-20261202
 X-User: lienze@kylinos.cn
 Received: from [172.30.70.81] [(39.156.73.11)] by mailgw.kylinos.cn
 	(envelope-from <lienze@kylinos.cn>)
 	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
-	with ESMTP id 1083385828; Wed, 02 Dec 2026 17:12:01 +0800
-Message-ID: <b3c2c706-03fc-4f10-9a71-4afb213d0901@kylinos.cn>
-Date: Wed, 2 Dec 2026 17:11:48 +0800
+	with ESMTP id 274328150; Wed, 02 Dec 2026 17:54:21 +0800
+Message-ID: <86ff5b78-f165-40e7-b748-536ab49dd4b3@kylinos.cn>
+Date: Wed, 2 Dec 2026 17:54:08 +0800
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -81,52 +81,9 @@ Content-Transfer-Encoding: 7bit
 
 Hi SJ,
 
-On 11/30/26 03:14, SJ Park wrote:
-> Support of DAMOS ops filter and sz_filter_passed support is up to each
-> operation set.  DAMON_VADDR supports both for only damos_stat action.
-> It intentionally does not support those for madvise-based actions
-> because applying filters could make it unnecessarily complicated and
-> expensive.  The vaddr implementation of migrate_{hot,cold} action does
-> support DAMOS ops filters but sz_filter_passed.  There is no real reason
-> to not support sz_filter_passed.  Add the support.
-> 
-> Pass the sz_filter_passed pointer to the filter applying logic and
-> accumulate the number.
-> 
-> Closes: https://sashiko.dev/#/bug/linux-986e8b64-8e65-4e32-970f-4d3ebdf8206e
-> Signed-off-by: SJ Park <sj@kernel.org>
-
-I tested this with a tiny test program that just allocates 512MB and
-loops:
-
-  # ./m512 &
-  # damo start $(pidof m512) --damos_action migrate_cold 0 --damos_filter allow anon
-  # damo report damon
-
-Wihtout this patch:
-
-            statistics
-                tried 533 times (22.106 GiB)
-                applied 0 times (0 B)
-                0 B passed filters
-                quota exceeded 0 times
-                0 B
-                tried 44 snapshots (max 0)
-
-With this patch applied:
-
-            statistics
-                tried 4,304 times (178.858 GiB)
-                applied 0 times (0 B)
-                178.033 GiB passed filters
-                quota exceeded 0 times
-                178.033 GiB
-                tried 356 snapshots (max 0)
-
-Thanks for fixing this.  LGTM!
-
-Tested-by: Enze Li <lienze@kylinos.cn>
-Reviewed-by: Enze Li <lienze@kylinos.cn>
+I came up with an idea: now that vaddr migrate reports sz_filter_passed,
+how about adding a selftest for it?  I don't know if this is worth
+testing, but I'd be happy to write it if you think so.
 
 Thanks,
 Enze
