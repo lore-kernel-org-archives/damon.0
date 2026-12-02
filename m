@@ -1,55 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211814;
-	b=nUfhmIRX7t33fIJbH5wRfJuRxayO6JIy5RwfI1bDSpINg9OGzECTxD3paYhXw4h8PEoP
-	 elqkYNwUc6to0yDABKcplvP8QmYy1yn458m2jcSJXR/EgnAeEF8pqMknT5sgcrQUS0gBz
-	 HsY8Ee48qifXDi4VE+QCc/WXpximyFCW/V0iX2y4+OV1ibOi8EX2E5bWRSPVCOWGtv7JH
-	 eRsM177otDKXc3rB1m2Fu+l0TfV61Kkr4llmSG0it9p+Q3b/85mH9yUWcIIeI2u+pJL4t
-	 xR6SPmJNIZhm4gAAVnbXZywwwDZw5/viyuUKkhe4KhHiTa4ISxww3Rgv1xVk9+yCwPw==
+	t=1796221512;
+	b=sNhvPEnGGbn38e3/LCVQvF4MAKkQVqXa1YHWawK6CAa6P6968apwiTM1hZb/rMmfQjQ8
+	 cidcjRVyQwtciDNCgg4tqOUrc/eZfE7IpTPxE76iBDJm/ISeF/SMnVdp6W4uTC1cJzyiy
+	 4dFhb9Wx0dYPSomn2JMeuZ7w6lpsKe2Got4vLwCnUTRyETMnw9OlbyMVSZT1K1fXwedrI
+	 K34cICwnUP9vndtDuRsD5FF7/rZjCGmfAN4GxjWfaBHzkffosAlAFMOu57JSqXe5aTyaP
+	 V3CGHTBqh+ig9+9FsaJRUYVwa4zW2oLDodLL+4pTiaqh9ZxRDyJqOpukhXniagVvb7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211814;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Nagims29h4nAcRCNzr0LCPSdTWPDggFCPraL+La+GiA=;
-	b=bntmcKSqsD+XY3PSHPeRHvuSDIpQNnKZQtOc31hwLoMou+Sh1ILKfyJWLEgeer3jAVd4
-	 +vcu1VdJNXcX6CP2DCYn02s+0//iNcvoruLBwooFglxPc+qI9m0lb1MDCwCoJOc/qYPHQ
-	 tqEw9REsOrQQu508GV0gdSKK+pgTZoymm7yJN9jI5odNu38doRTtBISzjFbcmcWB2URkL
-	 3d6N0hVEvjqYpZl3BLQmy4OspfKsJ5uzP+yBr4KEVAi2Ws0Me8gtaDog1N7b49jE7puNm
-	 tQhoP1k8D2S5fsmzNqysXuOsCqQO38I7xtqBSSbECAqwygTHgvXiqP6sWSTDFtawhng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221512;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
+	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
+	bh=5UsKVREcvO+mdDh1SXtgrmUX2xA8uBsylK8ROu/nbGM=;
+	b=WQxz0OMb0F8c1fBZ5YL2inCiMy1FRB6IElSbO+dwZ7ZHy9OBDCopYuff5UabmTXjOH/E
+	 F9od4iB5yLekWQjEpqzHZfSXqRzK3K8cS6bi0vNmyqrI7pJ0/g6fHwz4+2b9sn2s8hdAg
+	 JifnWV63eLOsfdU7U7cOoR1/QRYGEL8VThVUXgDBlZ//g2FaOZfS/+gY/uLVNcW8QSvx1
+	 Pdasp6Lx8rLIZqk330WlpcDj6wsx8XScUyiQdSZwvA008VTyt9Xsz8R2+EKcMuNgX+Baa
+	 dXIuQamK5A0BjbDgmyBUhOt9IG+1X3vA4I3nyf39IXxBrOMkGUwmk8Q+9YkoE1xyLkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0dIIPXk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KGYdvZqe;
+	arc=none smtp.remote-ip=74.125.227.139
+Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F41B606A322
-	for <damon@lists.linux.dev>; Wed,  2 Dec 2026 11:43:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05AD2606A31A
+	for <damon@lists.linux.dev>; Wed,  2 Dec 2026 14:25:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05AD2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g0dIIPXk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 255C11F00899
-	for <damon@lists.linux.dev>; Wed,  2 Dec 2026 11:43:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796211814;
-	bh=Nagims29h4nAcRCNzr0LCPSdTWPDggFCPraL+La+GiA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=g0dIIPXkwLhJfK20nhuE7BaRW3zeFm0aP3+mOH6zSjv7DgWCf6vAihGRMezrINolf
-	 M3QxEr5kPk3CFhPtrDZCKrq81YIsqfEZ2LWp8F8kJ50QufzjCYxJFfi/djMJ9Huzc+
-	 H4bGQ8yG+b3T68+gKbZTz0/MzfRhvB9t8NMxKDvyJRNUMzL0CkwJ9ejhEh6KHpY2/m
-	 R+dMuaM/Lusc6wPMB5BffaqujvmKFW9TObWM+y/yoOKkDMFBflRIL2pLP9nES4MuEW
-	 ghGAppLmY+jB73WkLE2lGMuI5jXINIF1LCNG2c1L/2fvyJJBMs8CD8LZltJjbOSM0x
-	 wBTZgNNQCeDRw==
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-93f22a8515eso1089801685a.2
-        for <damon@lists.linux.dev>; Wed, 02 Dec 2026 03:43:34 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGZ0aktzHxC9HwPVLDZOyExR2ZpwGE9F89EqdSQoec/iXWE2ORaKPUFzxySQq2fRdeufm8I9g==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9GYXR/0aeUpk3APCzIgK11lYY8du2BdLINFotX/qXAQgIfRE1d
-	jIG2WaE+WKeCTWXVEnULUFveXKaQGIeRKVvKCc6bXtryJ7aHE2Hj10GUgxzJk3ubXuYJiyIpVjD
-	yHINBK6YHEKdTJqlyxxEo4H6LIUXsVi8=
-X-Received: by 2002:a05:620a:4008:b0:949:72f0:cc12 with SMTP id
- af79cd13be357-949baa151a2mr7850242585a.64.1796211813113; Wed, 02 Dec 2026
- 03:43:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KGYdvZqe
+Received: by mail-pj2-f11.google.com with SMTP id d9443c01a7336-2f14313e64eso17258945ad.0
+        for <damon@lists.linux.dev>; Wed, 02 Dec 2026 06:25:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796221511; x=1796826311; darn=lists.linux.dev;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=5UsKVREcvO+mdDh1SXtgrmUX2xA8uBsylK8ROu/nbGM=;
+        b=KGYdvZqeoCWMmVsw9fBl+ztBkMUTrqP68NI/vKLwEoum6pNQIE6xmTrh/bVSBbFyGL
+         bKtnOOzVU/6cEp7T0kpRmI0lttzaUzYB9Zy8ksBhyC4zTqSHSdJbbP8J7vckQR22LNMy
+         Iv5KBeAGtJDBm2GBJw+mmO9tIykNZhtHyHQoJLVrwufkrbn9xsNFXvn+O+apEGoAGcrY
+         BIGX5mjW2dG84duBKGMMLNg31d2lVaL8bGtct30iMTqr2oMH/ylCaP6OD8oFYbrz0crF
+         Wx7WHFwvQCH+QSviRhdj2Kkx7mODIVNsH5HJcNvJigMrZdREtTWZ+yAs4kHQ034DdYqP
+         7o6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796221511; x=1796826311;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5UsKVREcvO+mdDh1SXtgrmUX2xA8uBsylK8ROu/nbGM=;
+        b=C6mh4sM8LatuxiNpKn+L+n8Z0FjgUxhGMRXQ2Pd5ZJPxLtsqO3lghjQYs6eXkAi3Zh
+         S3ws9k3K7yjLvljlBTqDlM921Xltw7e3CWguJ7KxbVBFHp9ozS+en9RuEIsaZNt+na2v
+         tOd3oqkz8LyKGUx5y6DyHv0U7JRqT1D15WotExTfTxOMIMraZmCyF8Tl+j8Ioew++wNb
+         ASeqdrIP05kC2D2aCnOznmoqAvTvgKO5IuoqMT6YMmVw649OY7Kn/pJPmSbEFlLn7EKA
+         zMeEA1+tRARRQ63y0IdqmE5Um9jRw0LA8YqwqSk/h/z7Zs4NarSfbYZGcJlAH4ujUTSL
+         Zp8w==
+X-Forwarded-Encrypted: i=1; AL+hErHpIj/ZSHSenOoUEfLEKP7C9hvGUP3gcNILYmDxorjOPsQC4klxUu5jQOJAytYXZv1CNAiVPw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/XzrLJXf/COvQt6RuAaAxojlNX7cTJISRvsjdvQ3H2TbHD7enX
+	8TVuuioDT0yV8TM/obJf/NrRDxdo9YlyXQVe5JdCsR9TMH1DHTlaSpA5
+X-Gm-Gg: AZFdTZdoFyIyAqHaxERsLlsL+BLYTzuLhVz1VIgppb1RPkBm11D2ae8bPmelhpkIM1f
+	RB5UgpJmNHQN26n0bT8ngAZfkNVocyDNufCOlCsp4PQ0TP3UbFMxqutX2FsKIYYK4gYLtwetG5s
+	2VDK/4cEAyGUzOXa6tosy7A/ls6QEfH3SwFZ6uTAQ3otdcbrm7qUSP5cUvpIlVpRInCikYKWPLv
+	jddXkWETwZa5qzs1gElQPiwcoFuvnvnc0fiN4Pg39saAlapPk7D1m08QtJgN+JKckmYUfGBOgvM
+	FkbpodbuTcZf93nkdMF77NhxWtl18UEZ2BVaM+Buzy97DbuDYzpgjhIqRKlMXk/2GN3aAnlxdxz
+	oYyR0inPAyYk0R4WdV0ioMrp1hXYLAifJJpJk6STBlkGm+qyMMBblWAX2knJZfpxAK5REgc1KRa
+	sFOhL8NCiuNoptQUXKKoqtCM/A1B3QmQfOd1pHNWGkZ4dMFZCm+QSciH62ccwTI0DMyry8dhSyQ
+	Arwttaz+a2oo8VrEdMA3HsEY1PqhDe2VSOX2yU4Npqm4TpOYywjo5fjP/yyaQYviey58tHgA0HB
+	tLRkxr9GGKS4dYP+vDDqe64ESR21VwZET2EQ0z+uTxhJp6o9oinqoyELVccgxpZEEriQ6auOGTB
+	0DTKKqrQwIUN6SDzBRSVvOHZDDxeXeUZgiu2DX7/d/0Ykn6/y1LBPZd4OJ7GzO90MXXvJ7eCY6K
+	q7KYLlkh8=
+X-Received: by 2002:a17:902:f544:b0:2f1:8c0b:8917 with SMTP id d9443c01a7336-2f18c0b9d1fmr5385595ad.2.1796221511152;
+        Wed, 02 Dec 2026 06:25:11 -0800 (PST)
+Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c42b1sm201926515ad.17.2026.12.02.06.25.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 06:25:10 -0800 (PST)
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -59,74 +90,31 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124-late-2026-vma-flags-v2-0-bf3fade93064@kernel.org> <20261124-late-2026-vma-flags-v2-5-bf3fade93064@kernel.org>
-In-Reply-To: <20261124-late-2026-vma-flags-v2-5-bf3fade93064@kernel.org>
-From: Barry Song <baohua@kernel.org>
-Date: Wed, 2 Dec 2026 19:43:08 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4wK_1_pGm4zvYdjdeEBODWXhh_5qBZaPhrhQ_rfKZCOLg@mail.gmail.com>
-X-Gm-Features: Aa3M54o6vCWVVrYfsG9uTpE5r5haNavKKUJmr64OeEiIUJR_fWbVbSAIu3nYYRg
-Message-ID: <CAGsJ_4wK_1_pGm4zvYdjdeEBODWXhh_5qBZaPhrhQ_rfKZCOLg@mail.gmail.com>
-Subject: Re: [PATCH v2 05/11] fs/coredump: convert vma_dump_size() to use vma_flags_t
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, Rik van Riel <riel@surriel.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
-	Jann Horn <jannh@google.com>, Lance Yang <lance.yang@linux.dev>, Zi Yan <ziy@nvidia.com>, 
-	Matthew Brost <matthew.brost@intel.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
-	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Shrikanth Hegde <sshegde@linux.ibm.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Leon Romanovsky <leon@kernel.org>, 
-	SJ Park <sj@kernel.org>, Rakie Kim <rakie.kim@sk.com>, David Rientjes <rientjes@google.com>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Oleg Nesterov <oleg@redhat.com>, John Johansen <john.johansen@canonical.com>, 
-	Georgia Garcia <georgia.garcia@canonical.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, Mimi Zohar <zohar@linux.ibm.com>, 
-	Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, 
-	Eric Snowberg <eric.snowberg@oracle.com>, Fan Wu <wufan@kernel.org>, 
-	Stephen Smalley <stephen.smalley.work@gmail.com>, =?UTF-8?B?T25kcmVqIE1vc27DocSNZWs=?= <omosnacek@gmail.com>, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
-	kvm@vger.kernel.org, damon@lists.linux.dev, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	apparmor@lists.ubuntu.com, linux-security-module@vger.kernel.org, 
-	linux-integrity@vger.kernel.org, selinux@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [RFC PATCH v3 1/2] mm/damon/core: expose
+ damon_has_probe_weights()
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Thu, 03 Dec 2026 01:22:59 +1100
+Message-Id: <179622137953.20.13123320679575364094.b4-reply@b4>
+To: SJ Park <sj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, damon@lists.linux.dev, 
+ linux-mm@kvack.org
+In-Reply-To: <20261202022833.93546-2-sj@kernel.org>
+References: <20261202022833.93546-1-sj@kernel.org>
+ <20261202022833.93546-2-sj@kernel.org>
+X-Mailer: b4 0.16.0
 
-On Wed, Nov 25, 2026 at 1:10=E2=80=AFAM Lorenzo Stoakes (ARM) <ljs@kernel.o=
-rg> wrote:
->
-> Replace use of the legacy vm_flags_t flags with vma_flags_t values when
-> determining how much of a VMA to dump.
->
-> The flags copied into struct core_vma_metadata remain legacy flags as the=
-y
-> are consumed by the binfmt handlers.
->
-> No functional change intended.
->
-> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-> Reviewed-by: Lance Yang <lance.yang@linux.dev>
-> ---
->  fs/coredump.c | 16 ++++++++--------
->  1 file changed, 8 insertions(+), 8 deletions(-)
+Hi SJ,
 
-Reviewed-by: Barry Song <baohua@kernel.org>
+On Tue, 01 Dec 2026 18:28:30 -0800 SJ Park wrote:
+
+> Expose damon_has_probe_weights(), which is effectively working for the
+> purpose, to DAMON core API callers.
+
+LGTM, thanks.
+
+Reviewed-by: Aveline Noir <jm5905938@gmail.com>
+
+Thanks,
+Aveline Noir
