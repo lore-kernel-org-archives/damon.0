@@ -1,62 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205271;
-	b=frcRtpfgdZAyIHmgtYA1RhI2m1QOVmGiFOLt5ABHozWzeSHeKLwKFQOJZkYUDr46OND7
-	 k8BnQm6T3719gRcRxEiyM23EzG44M9J/0vgSA08YCjYRHhp6IhmgpoNdvQFuOsuSwjL7o
-	 UKeKuTI/YVQhslnp9K4bd9GMW/8fJvJapq0FwN9TCFiE01yu59O7lj2YSIyB9ijRrsI7f
-	 3E+5zFuRn5RXgCY1w4YuFoda+m/cXCctenSxGyP6+2DRH10EX9/oj/z48lKj4M9L5Qdts
-	 fcuSBs2pzV7DJFM07aq2paa4IDw1eUrlVX3OKTImCBR4hN+p3BVRyiUuL3e/2XEe3xA==
+	t=1796209334;
+	b=LfvHxm0MTGSz5ATAzqcmDFQK9g5rgaPgGHHRCBFCMN+Ce1QaQDk3I72kmkEkjFNz52bD
+	 J/L6vYuV0hloeh+OZsGm+u1JNR24LZcQpZi2yhHaTHRTEqi0e8A0gYc+9Vl+LHTYj/5A3
+	 wLR6bW5QCDNqzuKEgFI6zlsltsrXUbYUAFRsG5v7FTMRS7XwCAowSdt5ejV3PYu6FM48H
+	 msrci3Sq1VIwYyAZH3Lmq0V/48p4zq7J55iIgRtYBGnEAE8JNni0q2SKzwkdh45jkmuBF
+	 oDgpaPkew5sJjntId/q1UMu1u+mY9DYaGSL5NUw9ybcMcazjjRDShfR+c8hqqrKyg8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205271;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
-	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=545Yn5AdNcq+q/ZRtltMGqVDyTQ3mwRjM7Hnkyg9J2U=;
-	b=TlpW1zEyvF1h8fh/3SkLx4atnKQPh8UMFxMxAhSWmXt+AyRZkyjyIuSFluwQRChGHXH7
-	 WT33pm11SdBqqXTbrDkYFURwGL2phnlmyNdnCDnYB/e+9BYYD2xv2T8Vc4PNt9hHSocRa
-	 TjdCD4hPKag2wzKtePAxHjsZXeqm5RrM13HLtkk75Kv3QlqQMjPcX7FpvZfz1vrAil7oa
-	 nZiLMv5tpMfG1tasF1IQjlY70QwloJUP9cDxhINw7TVpFocrBSwcInJ506UKB8KC/ewQ2
-	 v1ZQmophzHvYA1noLZdR+7suLG29hyw1grncgFhWi5maVO4TLz2HJFyPfrL6COThwnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209334;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=GNSYAG4HEO7Q2psFLIEXatrPMJUzIwLtgewq1lI3x6Q=;
+	b=KH8VwG2krAQKWNggE5D8edF6sbV2nJ5gLVeGiNZ8NdphNGcbHPnINd2/7pX0L1JiqUMY
+	 7Bsg43TgIPVxpuodCAIoHpiOMKwC0Esa/tRJhNWShO1IVBUv0ZZUH5I2IOo0kGRo9WONa
+	 IOQuCtH12fg6jx837DK5/QHJYtS4kHi3aJuosXjS9hvgQRHXOR7ro0TH81HOKNc5a8Rdp
+	 xdzttZm2xh50BiuHSyom0vWxYEAwkdue0JuYUmF6jMe6iOPAxPffk1/26ig+WljkUnV7q
+	 DzhVmUsZfC1kda2c3Ain3mp7YOjH9kP1bnFbByN0d8NCgZknuTzq5w/F9oCQOkBxG9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oK+Bhps8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A1B4606A31A
-	for <damon@lists.linux.dev>; Wed,  2 Dec 2026 09:54:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A1B4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 58cec410ee3611f19a56ed5b684f684d-20261202
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:f14da8b1-64ec-48f4-a6a5-bbcb2c7bc4bc,IP:10,
-	URL:0,TC:0,Content:0,EDM:0,RT:3,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:13
-X-CID-INFO: VERSION:1.3.19,REQID:f14da8b1-64ec-48f4-a6a5-bbcb2c7bc4bc,IP:10,UR
-	L:0,TC:0,Content:0,EDM:0,RT:3,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
-	elease,TS:13
-X-CID-META: VersionHash:7db8b62,CLOUDID:de5edece0448d27ad27b213566222d37,BulkI
-	D:261202171206YPWWFIXA,BulkQuantity:2,SF:17|19|38|66|78|81|82|83|102|127|1
-	53|865|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil,RT:nil,Bu
-	lk:40,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0
-	,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 58cec410ee3611f19a56ed5b684f684d-20261202
-X-User: lienze@kylinos.cn
-Received: from [172.30.70.81] [(39.156.73.11)] by mailgw.kylinos.cn
-	(envelope-from <lienze@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
-	with ESMTP id 274328150; Wed, 02 Dec 2026 17:54:21 +0800
-Message-ID: <86ff5b78-f165-40e7-b748-536ab49dd4b3@kylinos.cn>
-Date: Wed, 2 Dec 2026 17:54:08 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 451FC606A31A;
+	Wed,  2 Dec 2026 11:02:14 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oK+Bhps8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D26F71F00919;
+	Wed,  2 Dec 2026 11:01:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796209333;
+	bh=GNSYAG4HEO7Q2psFLIEXatrPMJUzIwLtgewq1lI3x6Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oK+Bhps8N28HY3+9/kzZ6tIwXLbtyJIX9fQFobK/9IE4PVslFk5WaLBJqjVMGkrmn
+	 jJP6xoWAq0WTCyVrq98buSDEKiaeeWo6Q5rhHtoIWW0ak0elBZYu11bJt/b+QLOfHA
+	 QnJBx2X0xamRnSWNCyIYacaDAe2i4lZM73Wk1y3+VEx6HhTwoOwt38bUz+Xx2EanPE
+	 OsrYmvb1cMC9D72LaeSKiakMLcch3ICyfkJC3HGRgTUvqYY8qJTKqHKCnyKKuQR6wf
+	 X+DYPnzJJeTbSVqep7syBdHgX8JqYN8VCvVJ4z+BgZs9TzF+avQ9G43NI2+PmV0yy0
+	 aUsxO3wnJ3mMw==
+Date: Wed, 2 Dec 2026 12:01:52 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>, Rik van Riel <riel@surriel.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, Lance Yang <lance.yang@linux.dev>, 
+	Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
+	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
+	Alistair Popple <apopple@nvidia.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Usama Arif <usama.arif@linux.dev>, 
+	Kiryl Shutsemau <kas@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Nicholas Piggin <npiggin@gmail.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Shrikanth Hegde <sshegde@linux.ibm.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Leon Romanovsky <leon@kernel.org>, SJ Park <sj@kernel.org>, 
+	Rakie Kim <rakie.kim@sk.com>, David Rientjes <rientjes@google.com>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	John Johansen <john.johansen@canonical.com>, Georgia Garcia <georgia.garcia@canonical.com>, 
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+	"Serge E. Hallyn" <serge@hallyn.com>, Mimi Zohar <zohar@linux.ibm.com>, 
+	Roberto Sassu <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, 
+	Eric Snowberg <eric.snowberg@oracle.com>, Fan Wu <wufan@kernel.org>, 
+	Stephen Smalley <stephen.smalley.work@gmail.com>, Ondrej =?utf-8?B?TW9zbsOhxI1law==?= <omosnacek@gmail.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, kvm@vger.kernel.org, 
+	damon@lists.linux.dev, linux-trace-kernel@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, apparmor@lists.ubuntu.com, linux-security-module@vger.kernel.org, 
+	linux-integrity@vger.kernel.org, selinux@vger.kernel.org
+Subject: Re: [PATCH v2 05/11] fs/coredump: convert vma_dump_size() to use
+ vma_flags_t
+Message-ID: <20261202-buche-abtropfen-uhrwerk-c21869630581@brauner>
+References: <20261124-late-2026-vma-flags-v2-0-bf3fade93064@kernel.org>
+ <20261124-late-2026-vma-flags-v2-5-bf3fade93064@kernel.org>
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -66,24 +95,21 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/7] mm/damon/vaddr: implement sz_filter_passed for
- migrate_{hot,cold} action
-To: SJ Park <sj@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
-Cc: damon@lists.linux.dev, linux-mm@kvack.org
-References: <20261129191416.92575-1-sj@kernel.org>
- <20261129191416.92575-4-sj@kernel.org>
-Content-Language: en-US
-From: Enze Li <lienze@kylinos.cn>
-In-Reply-To: <20261129191416.92575-4-sj@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261124-late-2026-vma-flags-v2-5-bf3fade93064@kernel.org>
 
-Hi SJ,
+On Tue, Nov 24, 2026 at 05:07:57PM +0000, Lorenzo Stoakes (ARM) wrote:
+> Replace use of the legacy vm_flags_t flags with vma_flags_t values when
+> determining how much of a VMA to dump.
+> 
+> The flags copied into struct core_vma_metadata remain legacy flags as they
+> are consumed by the binfmt handlers.
+> 
+> No functional change intended.
+> 
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Reviewed-by: Lance Yang <lance.yang@linux.dev>
+> ---
 
-I came up with an idea: now that vaddr migrate reports sz_filter_passed,
-how about adding a selftest for it?  I don't know if this is worth
-testing, but I'd be happy to write it if you think so.
-
-Thanks,
-Enze
+Reviewed-by: Christian Brauner <brauner@kernel.org>
