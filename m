@@ -1,86 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796233174;
-	b=NPVvwHqzMKE+rVSjfdwku2YK9a6XU63zo39O3ikTP5k+JgzeZfyPSYUO74d73xNu54fx
-	 i8aor9axHsCt+AKVjLej4Foft1WeEpze5mD+vIjn9CSpJfsFnSG5lG3pBvOfD+8D+eSwB
-	 iohJYHRod76xmvrrWWosjE5qKwA7tYGZSP4uaKuNqBs7WFQOu1je/4kGUv7WgobAUFOyZ
-	 M+lfDRPBh23ElL7d6iZdPWI0D56rJxl7mhluh6rGduBvMUtUFL6Gy9qgo6aaB6h7mW72n
-	 aI4OWSe3T/SEKLyigh7KYSSm70ctUGNMQ2f9Ttm1g2WhQcg4wIcnAbgDNGUF+J63fEA==
+	t=1796235249;
+	b=iZ+UwupMSL/3HStZamWRITsGCEtXNTlFBSJdRuH11qWUCxSpY1mY+speaAyQTxMBdZlV
+	 6F1uYH3UBTLS+ulTsYVWF4H6IOiIhbZee/w9s2gvHnrqNjcP8J8C4mrQBzL274vJEn7Lj
+	 jsz3olM+b6lqNvCyJsToVHErvVHpR+g339GUydVQStdX7/lqtup0+0ioXEoloRMh1A33X
+	 vpNmu7tdepEUOuXtFnRY7idp2KYdE9xPCNt8PuMS4yBHJvEcK7ZZYO2RKPAOz5cUXvjOM
+	 tuJOJLbFNg5qQVvNV4VPAIeu+ux424IR62yonfrJVls29NgupGLNjrTxZyEN2bDoiRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796233174;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796235249;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
-	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
-	bh=Zi0vf9EIbU2KbVdyFDJHXGj0gb5kgW3LjvRDdcT1qFc=;
-	b=e6+qGnpyj/EptgcsSNKwNIX9eVa7L+md7HAiObI9VSwZGUZZDBOgWs0V1jgv5ozkEy1j
-	 rw/A4UlI6LA1HjxGMQWyMBxU6uI7/C/0/Ibo/hlx9vE1HQyxdwc5PFp1TFwZ+5v6dKtTd
-	 yPRJNvH/daUt+hbos7wMG3KHivuPCdlaufnBF4UIm9OPoUDuaG63PH7xoCKDa+gx2wUIr
-	 ZcSdusrHVh8F+ji01z/eW9JtgcnL8C57gPP4j+yd1/b4lNMlBEq8aVINtrbVAviDS3fc9
-	 XIGoF0kt7Q3XzBejzXYDO4YsV7/dxMPYOyZ1d4jwOkrXFRbej/6N170e+rMRbEK+U/w==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=NorFQgkTV5u7CXrdpBQ/58KLJzh+XTgDBs7pawBMabQ=;
+	b=puY7Ze77ScCbIPG+MlVIx27mRS5Uk/n7eIZkRIGnS81TtrsyO0uowQKXL3q4C5cenW7q
+	 MJT1GV7I2UbOpipTa9EB8F7W7eCvAVr2xrsCjSnj1ktI0JHmOx7XS3SgqOssY1eZ4R+sv
+	 n4warFg/Tk4cBYJ6mNQ4lA5xzVaMqv/h9UF92rNXQuSgcloL5U9DZmP7bRBgO782z65Bq
+	 w8QR5U34syGtiKUSxI5ezL7fXN6UB1jAulG/49OhLTXNxBVxmE2uc/WtFVAbc47CGSndX
+	 HLxOxYKLJPPtPIe2xkjw0LiAKPlAsmF2BGgFRcAwSwAa3ItDgs7t+x4W+krk5gke6jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0ENVvSig;
-	arc=none smtp.remote-ip=74.125.229.7
-Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NmVuPBLk;
+	arc=none smtp.remote-ip=209.85.210.179
+Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0098B606A322
-	for <damon@lists.linux.dev>; Wed,  2 Dec 2026 17:39:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0098B606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93BB4606A322
+	for <damon@lists.linux.dev>; Wed,  2 Dec 2026 18:14:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93BB4606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0ENVvSig
-Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-3869c1275bdso3558150eec.1
-        for <damon@lists.linux.dev>; Wed, 02 Dec 2026 09:39:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NmVuPBLk
+Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-89d6bd67045so65436b3a.0
+        for <damon@lists.linux.dev>; Wed, 02 Dec 2026 10:14:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796233173; x=1796837973; darn=lists.linux.dev;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Zi0vf9EIbU2KbVdyFDJHXGj0gb5kgW3LjvRDdcT1qFc=;
-        b=0ENVvSigurMEp8qNIdLcb9FyeUs4m2qZzX1eps67mutejeJ56oUmIHS4cgI/6gBeWw
-         4rB6+wIJtZOa+uWnmJvgJWVvY61rQrI3HFbrFkEQ9jTQpmC3KAqAs/y2TYnF7/O4l5fd
-         /m6DvxYJyT46/yZBG4OfHJh7SLe6SEAixENm2T8lGhGK+f41OBdD2obI1Lzp/vDyuqSj
-         WnToJ0Wso5ujlifZVFZBkwwdnKTdCngGe7J4Ic5OyYFrXU+LNrT3m1/tdO1qUReRGEjO
-         XL76HWDwl0xmo7sFueMLF0o14dImju0TygiNn8v7LG6Oq0g8LVAmQyM/8kzYWzCuRMj6
-         PDQw==
+        d=gmail.com; s=20260707; t=1796235248; x=1796840048; darn=lists.linux.dev;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=NorFQgkTV5u7CXrdpBQ/58KLJzh+XTgDBs7pawBMabQ=;
+        b=NmVuPBLkIA7QJDnA/bvADQT9QMvNqQ4SHpg0LbZlWZmcWFNHOtpTY8aOu4rQYJMoz0
+         SdjNkdB2paWHpjsgQjNWWAL24iRwIsZzDCRraJZ7VlPvTM+O95CR/oeuUCNId2hMQbeV
+         jDsGRksanH/ff8N+cYJFeopfpTESO+BV26BLrmN0hhdFY2LVvojQc+rJtyhOycaXhNaK
+         CyTlg5iddFiyueZRY7eFcigZuX1HA6vtQbL1pxidWpuYkCeYrRYSlQ8JaYjTsHpVNnpN
+         a9OnOqaOEH6cvoY5MiS9kC4QGpm3h1SWdIf7N2PwuBqnYrBrfn9ZmSJlDl6GAAe2Rga7
+         sNNQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796233173; x=1796837973;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796235248; x=1796840048;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Zi0vf9EIbU2KbVdyFDJHXGj0gb5kgW3LjvRDdcT1qFc=;
-        b=wxX5ihO34n7t+lebyQWBclNs1VNXhzb+ydEPXGoC+jdA8iz3+rSZD3f5DhDFeO3JZt
-         +e+rtS3PYKcQeg+xqVnaozeN4a3ODOMaDXi9G2AgsQQBxydku9YI/llq9wy93zaan0BV
-         Y4WQqwVjE/p2qpFdNhE77aFN5uLc01lBvXrqZHxg9PmBYYlJiOR9UJnDwfiq5sS6MF0Y
-         d9PKAlVzyePmW77D9TmDWr2nWA763LGN4IYLyRazaYMfLGc0ObaqI4XONXrmeJMMSNXf
-         han+Cva7AQY90A+CoYeArO4TbR2zj0MeTC9rwia5CU/Q0cG+MOV4YXySE2742QusqYw3
-         MfuA==
-X-Forwarded-Encrypted: i=1; AL+hErGqBTCqA4Bv0ISJ1Gs2MNvaBN1c9gEMgjcgQp+5TNca7BodV0T1wF6LWoop68EF+FRgkWhZnQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9XXVVe7GeIJ+i8vOAEd20fXI6lzv3mbvzyEL8zmoDLqJFvWcDA
-	cV3x2otTTOhyfPvpNORjVcdd7396nxb8rDuuyYEmItWsUSfRylO8D49ErHl3AQsSfG4=
-X-Gm-Gg: AZFdTZczoA3VjW7dyRvRHHmh6i4vlV/McatHPA/vSetCL17Hnkp9YhufJ2O2v4SpTiQ
-	WpDeBdd90yMajsFdz4wYkmD+FU8XL75bcQAU3r9G5RqXAkPBOr/WzCpaC8YEa9b4zBqvg+ZSP1/
-	3TCfJ4+OYaJkh+fAlhvX7mOm9o0qTrovZK4NTwdK26x99MqvbXRpVb4Z29vF2yYE8aKiVsvUx3y
-	YjjSVq+YA0bi7YK+N7gFAtZRVQOveff9hN+0YvZNpfIlJ2zwjxmPlgfx5CZLxCghN/XMF+vosP6
-	BpDF6I9KMR1TOlnD86wV9/g9G0fBCXO3KE3EezyUBGhpZqNrOUFXoQcWVIiOOdSubEzcoDd/6Hy
-	6aZQ15bS1JNQviSInFu/Yj5p3NBFQYeLB9hOQqcdzvVQlPpqAEHYlDCOLPyd4XC+m9H07t5AhzZ
-	acw/c+Nvd5JxQy2M3kCo53HZuh4IxeWEfrgSHeu83YDRiT5t/f51jnAOBIyWoE0CV4Cs/dr0N5m
-	tFBofMDZIR9i4DSvT2S8eAnfLr78hQ9ZN3pxoD/QGj7hpGjHwg3kXLvX2UBQAKa1W9iuNNcUdWZ
-	y4c76dY46LZ24eTpZP7M/fc8WUm/I0pDWs717k62akS/xfI8KPGxU084n4Q3gDcdpV88ne8OIDF
-	kLtANMk8u2HG1ub9NDzt0MXkGOEFvGVHXBQvsJnZCSYIo4ERe8GGeoCp8jKssNFWgCQHOYrDJYo
-	v8mlX8LHcl
-X-Received: by 2002:a05:693c:87d5:20b0:36d:9900:bb92 with SMTP id 5a478bee46e88-386a0ab6830mr32889554eec.10.1796233172810;
-        Wed, 02 Dec 2026 09:39:32 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c371esm120394285eec.23.2026.12.02.09.39.28
+        bh=NorFQgkTV5u7CXrdpBQ/58KLJzh+XTgDBs7pawBMabQ=;
+        b=19nrjUalAe280C2Sp8dVyW/LCq9Q8sv7183msR5jUweP8HoTU2slaHXc5C3ARzJ07i
+         H2xDQHwf2FMQWnpt8k+ZXHnCUl6bA0il1yfLDd6Ip+BCt35MHqOp5TG7THu/IJq/tAC0
+         agG0Ij/zBxiHwrIv0m5tFERjffGpVE2X2FFOuNWoSb+5Zxp4WDqIki/XU5mqFltmdcL+
+         hJrX932mUScTk463vJu81Fqojepy6ddj15vkv3UX565S8OuBEjX5c6dt3ZtSiUunwm/E
+         lZfpRzZ+RWNt9KD8n+jzHv4L2iPGRwSSarkKuhNQ+S2OtHo+NNddusjfUwg94vevoeIo
+         tjyA==
+X-Forwarded-Encrypted: i=1; AL+hErFIsC4cDpqaflcVg6bTQVlXqS24qDyY6mldrL7amBK4lGsOSb6ABrewcM2yFfj+BwJM5i/IUQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/7H/VttMbzjJvFGMSziDnq/YRnC4Jpgpwrcx3EIKUG7MjW1o6V
+	cnMvCBw8L5IF9VoErjAqSU7//oNOSPu3sEmrv03V3Q14c4IOWp2H42/f
+X-Gm-Gg: AZFdTZd4vd+i/cCS6XUrsdg3ENYHvahWfhGsyVOjDz/1ZXn2ze8OZH3p670EhWyFxeN
+	iP22sMOWNzJM0smMffrpsXmwC9WgBFdHty6O39UB0vzHSE7NBuCRoL5aoPhePssJaZmPLi8un0T
+	ENNZcTQE/MZmSPlsbDycyEni6tbqXooq1urBlVyETi/qMM7QnjaYJESXlUtqsZfqa7YFAzoH+8i
+	peLXmye4eAowa0/GrF+dfSj/6ty04p94cg7U8H1D9hk5xJjsmtfUZFQYBGclH6mW/k1+L7B+M70
+	bzwnS9yXh/NXvOs/uONUsFVqNjmmdaCdx53QKITsszxkOPYyVkIp7GwvWwdpFjcScPjTLCVgNTq
+	Dnl11PHEqgEEgxfZlqabsAceNiVo6Limyi+TET9pw9exKX4IeOnUR0BGt0z4IMHwcan3EiGmFZe
+	nTdHNtS6LReryAHuWw25oPgK/1AnDkBdURpBMatxSSSoOXqZwuaPABPy/zLhliJ5NTLodHt2wej
+	/hlxOC/1pr+6x4dBN87VtyC72V0RykOQ1CcLHIj8pg66pnefmoTtP9vOW164peKK7OIBkU3d+Av
+	gURwpOksWud4jTjdGYhPxH8wdyAHuWWyX/ycEwhU7L5Y/1YWi2hemyo6aPWa8f3IKVTi
+X-Received: by 2002:a05:6a00:3d04:b0:8a0:adf:cc11 with SMTP id d2e1a72fcca58-8c7de586f85mr30589899b3a.41.1796235247748;
+        Wed, 02 Dec 2026 10:14:07 -0800 (PST)
+Received: from KASONG-MC4 ([101.32.222.185])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e45756sm22490336b3a.27.2026.12.02.10.13.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 09:39:32 -0800 (PST)
+        Wed, 02 Dec 2026 10:14:07 -0800 (PST)
+Date: Thu, 3 Dec 2026 02:13:51 +0800
+From: Kairui Song <ryncsn@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Kairui Song <kasong@tencent.com>, linux-mm@kvack.org, 
+	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Muchun Song <muchun.song@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
+	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
+	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>, 
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
+	Hugh Dickins <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
+	Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>, 
+	Zicheng Wang <wangzicheng@honor.com>, Tal Zussman <tz2294@columbia.edu>, 
+	Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, 
+	Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>, 
+	Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
+	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, damon@lists.linux.dev, 
+	Ridong Chen <ridong.chen@linux.dev>, tj@kernel.org, mkoutny@suse.com
+Subject: Re: [PATCH v7 17/19] mm/mglru: make PG_workingset helpers work based
+ on folio LRU refs
+Message-ID: <axBUhDdR2T99ILo5@KASONG-MC4>
+References: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com>
+ <20261202-mglru-fg-v7-17-5965a96d86d0@tencent.com>
+ <sashiko-outbox-244214@kernel.org>
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -90,33 +119,140 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [RFC PATCH v3 2/2] mm/damon/ops-common: use probe hits
- weighted sum in damon_hot_score()
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Thu, 03 Dec 2026 04:33:11 +1100
-Message-Id: <179623279152.18.12629425945716322074.b4-reply@b4>
-To: SJ Park <sj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, damon@lists.linux.dev, 
- linux-mm@kvack.org
-In-Reply-To: <20261202022833.93546-3-sj@kernel.org>
-References: <20261202022833.93546-1-sj@kernel.org>
- <20261202022833.93546-3-sj@kernel.org>
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-244214@kernel.org>
 
-Hi SJ,
+On Tue, Dec 01, 2026 at 08:35:26PM +0800, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mm/mglru: race in madvise_cold_prep_folio() calling
+>   folio_set_workingset()
+> --
+> 
+> commit e2fb2c7a825775390cc63d4b84ea016b798c9ab7
+> Author: Kairui Song <kasong@tencent.com>
+> 
+> mm/mglru: make PG_workingset helpers work based on folio LRU refs
+> 
+> This commit replaces the page-flag generated workingset helpers with inline
+> helpers in mm_inline.h so folio_test_workingset() checks the folio LRU refs
+> count and folio_set_workingset() warns if called on a folio on an MGLRU
+> generation list.
+> 
+> > diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
+> > index 65bf16503b8bd..4dac237f5f57a 100644
+> > --- a/include/linux/mm_inline.h
+> > +++ b/include/linux/mm_inline.h
+> [ ... ]
+> > @@ -559,6 +574,21 @@ static inline void folio_clear_lru_refs(struct folio *folio)
+> >  		folio_clear_referenced(folio);
+> >  }
+> >  
+> > +/*
+> > + * For the classical LRU or isolated folios only: with MGLRU the PG_workingset
+> > + * bit is part of the folio refs count maintained by folio_inc_lru_refs(),
+> > + * a raw set would corrupt it.  The warning below catches folios still on a
+> > + * gen list, the classical paths in the switching window only see off-list ones.
+> > + */
+> > +static __always_inline void folio_set_workingset(struct folio *folio)
+> > +{
+> > +	unsigned long flags;
+> > +
+> > +	flags = set_mask_bits(folio_flags(folio, 0), BIT(PG_workingset),
+> > +			      BIT(PG_workingset));
+> > +	VM_WARN_ON_ONCE(lru_get_gen_flags(flags) != -1);
+> > +}
+> > +
+> >  static __always_inline
+> >  void lruvec_add_folio(struct lruvec *lruvec, struct folio *folio)
+> >  {
+> 
+> [Severity: Medium]
+> Can folio_set_workingset() race with lru_gen_change_state(true) when called
+> from madvise_cold_prep_folio(), corrupting the MGLRU refs count and
+> triggering this warning?
+> 
+> Unlike shrink_active_list() and workingset_refault(), which operate on
+> isolated folios, madvise_cold_or_pageout_pte_range() calls
+> madvise_cold_prep_folio() on a mapped on-LRU folio while holding only the
+> page table lock:
+> 
+> mm/madvise.c:madvise_cold_prep_folio() {
+> 	if (!lru_gen_enabled()) {
+> 		folio_clear_lru_refs(folio);
+> 		if (folio_test_active(folio))
+> 			folio_set_workingset(folio);
+> 	} else {
+> ...
+> }
+> 
+> If MGLRU is enabled concurrently via /sys/kernel/mm/lru_gen/enabled,
+> fill_evictable() can move the folio onto a generation list between
+> folio_test_active() and folio_set_workingset():
+> 
+> CPU0                                  CPU1
+> madvise_cold_prep_folio(folio)
+>   !lru_gen_enabled() -> true
+>   folio_clear_lru_refs(folio)
+>   folio_test_active(folio) -> true
+>                                       lru_gen_change_state(true)
+>                                         static_branch_enable(&lru_gen_caps[...])
+>                                         fill_evictable(lruvec)
+>                                           lru_gen_add_folio(lruvec, folio, ...)
+>                                             /* clears PG_active, sets gen */
+>   folio_set_workingset(folio)
+>     set_mask_bits(..., BIT(PG_workingset))
+>     VM_WARN_ON_ONCE(gen != -1)  <-- warns and mutates MGLRU refs on-list
+> 
+> Because set_mask_bits() unconditionally sets BIT(PG_workingset), it
+> modifies bit 1 of the MGLRU refs encoding while the folio is on a
+> generation list.  With the per-folio active/inactive accounting in commit
+> "mm/mglru: folio LRU refs based active/inactive number accounting", if the
+> folio reached refs == 1 before folio_set_workingset() ran, setting
+> BIT(PG_workingset) bumps refs to 3 (LRU_REFS_ACTIVATED) without updating
+> the active/inactive LRU size counters, causing permanent NR_ACTIVE and
+> NR_INACTIVE counter drift.
 
-On Tue, 01 Dec 2026 18:28:31 -0800 SJ Park wrote:
+My bad, sorry about this. I got it right from v1 - v6, but while doing
+rebase in v7 I missed it. We just need to squash this here:
 
-> +	return mult_frac(num, DAMON_MAX_SUBSCORE, denom);
+diff --git a/mm/madvise.c b/mm/madvise.c
+index c6c2e8189f4b..7603d56a94fc 100644
+--- a/mm/madvise.c
++++ b/mm/madvise.c
+@@ -371,7 +371,7 @@ static void madvise_cold_prep_folio(struct folio *folio)
+        if (!lru_gen_enabled()) {
+                folio_clear_lru_refs(folio);
+                if (folio_test_active(folio))
+-                       folio_set_workingset(folio);
++                       folio_set_lru_refs(folio, LRU_REFS_WORKINGSET);
+        } else {
+                folio_test_clear_young(folio);
+        }
 
-The remainder times 100 in mult_frac() is still computed in 32 bits,
-so it can overflow. Otherwise, looks good to me :)
+> 
+> -- 
 
-Feel free to add my tag once that's fixed.
+In the next commit there will be a conflict, isn't hard to solve, the
+diff in next commit for this part will be (just rename folio_set_lru_refs
+to __folio_set_lru_refs):
 
-Reviewed-by: Aveline Noir <jm5905938@gmail.com>
+diff --git a/mm/madvise.c b/mm/madvise.c
+index 7603d56a94fc..a4a4df9f627c 100644
+--- a/mm/madvise.c
++++ b/mm/madvise.c
+@@ -371,7 +371,7 @@ static void madvise_cold_prep_folio(struct folio *folio)
+        if (!lru_gen_enabled()) {
+                folio_clear_lru_refs(folio);
+                if (folio_test_active(folio))
+-                       folio_set_lru_refs(folio, LRU_REFS_WORKINGSET);
++                       __folio_set_lru_refs(folio, LRU_REFS_WORKINGSET);
+        } else {
+                folio_test_clear_young(folio);
+        }
 
-Thanks,
-Aveline Noir
+---
+
+Hi Andrew, do you think you can help update this part? Or I can send a v8
+later to cover this.
