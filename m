@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796311943;
-	b=GLKdFo3mSh1soCq3DeMsO1Z+ZWt5mMBvlIGyLaY7O4sghhH3DqAq/D1NjyphzBDDPctB
-	 9n8Cj8IzXD7rs0uoXLEeEvacyonElKztmgJtHS/nbiSnv+NDmO4qmEoZjw4kKXU7RUsIP
-	 zttKw2umQBWtklaqo3KzDiBCfyLo0bveRkIS7bqXeuAl75Ppizhq2xPvTtPV3qI+KbXkY
-	 qCKWMWiT+gS9fKfh+6pdcIRDwY7h8fL/DgUr+7r0ampid5QpKyY+GFGylsO8WjiVND2Ng
-	 IFtweNbfeWxS9jOQFD2G7R+zvDbeCaNwgEiEFMa+ci/F62yJDNG7BO9snu1hVnjEeVA==
+	b=G2zOAetT6luTTUdk++6VilhNAzNYTLT92HmSaBcnt/blf1I4gdrvC0eSYkarhnaHR3SW
+	 mijRxIaYkfpuunN/oRZE37B9EbCW6eLwjOW7d2Tengd9hZe1lHG4E07E07okPHCZBD7rO
+	 XrCAaa52F1z2MadfOTpaBX72wnNlkXDzyP+S20JEhsOPNBW1PXo1WlzFPzzurmLIiFD9b
+	 gx09ZFKQW1IV5fxgl9Ll02nIFOm+Mw1v+5ZsyqwMmRvrjpZs1bwqEVu+JRcHzWaxfPgRj
+	 tfkEhBqf3aATF82h16YbzyRcBwB4yZfR3XMr0lVVPvdFDu4eocGIXZxhgYNNmqHFR7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796311943;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=2A+b4UIgOuBXrBqAdSi2H33BGSMxCqbSCkNWA0NmqeU=;
-	b=OgJ3Hzlq4OhjL6tvSLsSgQRwT8BT5ueKyelR3k/+V5zU0Bg+J4RqtZOHP4rgdF1hDc2j
-	 ryH7WajcNowCNZgGQnAr+Q1TW22IOGAYDg1ahy3rbisKWFpl8HNKTZmW8XtPoGiAvD6g4
-	 Z0ED/avHILIxBHCjTCSKzNCcAJzdI6uCitu7vkS9qqiRe3z8XCDumJu+FQdgLQGgI1X5W
-	 NeskX6HNMpI2JhdtRAIQkRsh/ml8h903CaJKs8YXruq7sHWOp3g3CsJddRPh+h8ERzTzb
-	 4Ehscw/RJToocyejFVNf/x+xayR8SlGgr9tmr+EhlhTDUPxxZdA0xCqImk6X5WwRvUg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=JLdVPgiBvyWNQmJ6HfisKHoduN6noGi2U6qiDC97R/s=;
+	b=AR8+hCZwHpa26jNkzz2eY0mXCRyjpXhaB6H8gV72Fp3vpLDvaVLHR/jZKpBZBkhfXUbN
+	 CNhQXBQ3zaYew1h8itJytSAzAKCFuFrJpBFzjYRV0WmxrRyw1y3F+3Ab66vXnUH4lAfzt
+	 yQmYtYJ+7MXYW5oATcgqerq0BgqGEXQ75MWrTTBM32GV/vkYloKfL2evEig6w2pOFz5m4
+	 LQrm+UkGpQYG0MI5XLmX8tPb92T5pT5q569w7nKb/2qZ/CGCRotFi7gavvEWfkN/MREy3
+	 EnvKLOaoYQw8yXum0THYagFXtYE0OdO/jMJ8Npar/0FPKcSkyOWpGplGYkiqCaVOAFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LOjkqf7K;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YqVJV9uK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13C01606A322;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D8A7606A322;
 	Thu,  3 Dec 2026 15:32:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LOjkqf7K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B59D71F00893;
-	Thu,  3 Dec 2026 15:32:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YqVJV9uK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15D7F1F00898;
+	Thu,  3 Dec 2026 15:32:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796311942;
-	bh=2A+b4UIgOuBXrBqAdSi2H33BGSMxCqbSCkNWA0NmqeU=;
-	h=From:To:Cc:Subject:Date;
-	b=LOjkqf7KyTgx+QCMoNjsku4Rqv6IvLxoHof8z06W8xCMhoMg8wyCY674Dc9EnK2JP
-	 lszEPzpx7UXl2pKn+IzRC7FrJ0EYZDuWsgFLlP9YASW6qX9/4wPrCHvlIPasWvk9HO
-	 GfSlI/eXLOYiE/z5MRNJdqFY9r7Vx0ObUOcpkXEJ18s9OPYg5KDntaNfoQtYAyMGDs
-	 07kdyqvtux+hiKo+aDealTZN3lQ2ovmp2bYAaRgP0lWWN31vc/sJAAHi5w1v1r+YzL
-	 SZExw7PPzL37gFpq0R9XUJJbtsbUhCWUThwMLRuOTpl0h7DnA5/2PCuIcSPzjuJ3Fz
-	 GDQDEDeAldP3w==
+	s=k20260515; t=1796311943;
+	bh=JLdVPgiBvyWNQmJ6HfisKHoduN6noGi2U6qiDC97R/s=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=YqVJV9uKNihLS8X9FDnA5XfFSNOGXSP0GzKmWH4+d9nfQIIdi9SLTEFHZimxO+MgP
+	 xkMSlxf0dsy+sWv3gTQNZHnlUCnhYkA98SFpEoLOVdzbHLDJ6fPtW49QZ9vhlkvfeO
+	 imOEHoSIHO1jvgjGhJtcX85f3nEA6XJ2r2vKlrO5ENk+Rmpr3jnoQQM9TDubIHzUd0
+	 lqBgyRPF0Al6TYcf1l+6iEMfkXQ/MdSWJrytp6ta4EPiTb9Kfq3/o+LbwNKMbslDI9
+	 4x1p9W+L8x8EP3MHwYERGUafZrJI6F/3uxxx0A2ZwtQNx0XU8Rby5Yi9V6hETziOJP
+	 p+wYVhJ7zFn0Q==
 From: SJ Park <sj@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>
-Cc: SJ Park <sj@kernel.org>,
+Cc: Enze Li <lienze@kylinos.cn>,
+	SJ Park <sj@kernel.org>,
 	Shuah Khan <shuah@kernel.org>,
 	damon@lists.linux.dev,
 	linux-kselftest@vger.kernel.org,
 	linux-mm@kvack.org
-Subject: [PATCH 0/2] mm/damon: cleanup memcg_path_leak selftest and fix DAMON_RECLAIM age_ms
-Date: Thu,  3 Dec 2026 07:32:12 -0800
-Message-ID: <20261203153215.733163-1-sj@kernel.org>
+Subject: [PATCH 1/2] selftests/damon/sysfs_memcg_path_leak: use common check_dependencies()
+Date: Thu,  3 Dec 2026 07:32:13 -0800
+Message-ID: <20261203153215.733163-2-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261203153215.733163-1-sj@kernel.org>
+References: <20261203153215.733163-1-sj@kernel.org>
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -61,25 +64,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Cleanup sysfs_memcg_path_leak to consistently use check_dependencies()
-helper, via patch 1.  Fixup DAMON_RECLAIM age_ms parameter to use age_ms
-DAMOS filter to properly work in the intervals auto-tuning mode.
+From: Enze Li <lienze@kylinos.cn>
 
-This is a batched reposting of separately posted and reviewed patches
-for being merged into the mm.git.  Refer to changelog on each patch for
-changes that were made before this reposting.
+The sysfs_memcg_path_leak test is the only DAMON selftest shell script
+that does not source _common.sh.  Instead it open-codes the root
+permission check that check_dependencies() already provides.
 
-Arijit Desai (1):
-  mm/damon/reclaim: use age_ms filter for min_age
+Source _common.sh and call check_dependencies() to drop the duplicate.
 
-Enze Li (1):
-  selftests/damon/sysfs_memcg_path_leak: use common check_dependencies()
+Signed-off-by: Enze Li <lienze@kylinos.cn>
+Reviewed-by: SJ Park <sj@kernel.org>
+Signed-off-by: SJ Park <sj@kernel.org>
+---
+Changes from v1
+- v1: https://lore.kernel.org/20261129020003.45921-1-enze.li@linux.dev
+- Collect R-b: from SJ.
+- Rebase to the lates mm-new.
 
- mm/damon/reclaim.c                             | 18 ++++++++++++++----
- .../selftests/damon/sysfs_memcg_path_leak.sh   |  8 +++-----
- 2 files changed, 17 insertions(+), 9 deletions(-)
+ tools/testing/selftests/damon/sysfs_memcg_path_leak.sh | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-
-base-commit: 1a7610248a3802e38124ce66b07eef12277be9a0
+diff --git a/tools/testing/selftests/damon/sysfs_memcg_path_leak.sh b/tools/testing/selftests/damon/sysfs_memcg_path_leak.sh
+index d407dddb879e..23e4940d7843 100755
+--- a/tools/testing/selftests/damon/sysfs_memcg_path_leak.sh
++++ b/tools/testing/selftests/damon/sysfs_memcg_path_leak.sh
+@@ -1,14 +1,12 @@
+ #!/bin/bash
+ # SPDX-License-Identifier: GPL-2.0
+ 
++source _common.sh
++
+ # Kselftest framework requirement - SKIP code is 4.
+ ksft_skip=4
+ 
+-if [ $EUID -ne 0 ]
+-then
+-	echo "Run as root"
+-	exit $ksft_skip
+-fi
++check_dependencies
+ 
+ damon_sysfs="/sys/kernel/mm/damon/admin"
+ if [ ! -d "$damon_sysfs" ]
 -- 
 2.47.3
