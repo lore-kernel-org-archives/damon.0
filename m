@@ -1,85 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796319644;
-	b=Arffau0fAXE6bX13AVKSQedyDJb74yD/dYV1uN7VV/r9ucmUsDvtSvoMHqmTOO4VIdZ9
-	 fUtBGZUCmhER56QsNlEaEkLaUzCtKVKlNF5/mJ4t9xeMRgkLFSmw7b9ln+0AtoPvq/DPy
-	 30dzHa6c8VlnFFUsbqsAWefarHK1w5USq5xjvOfF+JOZcVq2RlHk9Tje17BnluK0yqIoN
-	 d8Vx5cpQ3W5vjzwfE/OFTdRFj1d4fjD3SeU/F1Hol8k9r7ZTAWF1+Ea/FE9Ts2xVwFMgR
-	 XP2cac6RNHMnqMfgtqe/7gsWgq7/OHYL27pTnNBbg8zjwFSj7Oge++xNhzBP1viEIgg==
+	t=1796321795;
+	b=kPHZxXKPkoSIQGwCQQSraL9O79Z3a2USphtZPgPhvG51M9lHD5P+Y5qtT65JtsuTBZ4L
+	 xsKKAJv3nmORhOc6Xjw+ADI7xyduMeK4NEb3DTvM6CI2ELe9Zn7WwCGRtsKu7rEkjYWwk
+	 7Hw0GxH0YWy0PSYP0MDbJkBmbwwl3ZqOVVlxBY3I+0uaHsURIpLfkgen5w76O08HbiEhc
+	 QSQqrmYzRrc7d0or1QaWpQzg7KMHRCG0hfhfrDDFH2rfFCZnvtSYcjqN/A65nEwlwu3a7
+	 N+4ONOb0VNOl5UUiKB5xUW1RhSt5maaZUqQYj6YHyvluhSwMBNupxhR1J+gRZUYH6FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796319644;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
-	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
-	bh=PYybLmgGkrVKv+5ZzoN1XAbZrJXNzLxN/GGoqvBc/rg=;
-	b=CJhUfz87wInwLS+9xamrIR2fCiANOQewCZoSIRQ9IKHfRZM251SAZ5IFQy/hfqzP9xTu
-	 +bvxreVDaennILLR6d2bA00c5iRU3KLJWTQIpfbgDGUvXlP2SqYm4vWr7RcJ8rn19xK3T
-	 MnITpMxzMOEOpfti17G9sIRQfNkaOBNujViX3UmVkKJY9H+YgpoNZLzf0Dl/TBtxVakjl
-	 LQuO3XCmHKv5viMd+Vjq23V7RbQL9Q0/dnLyuHcFAXPGvc5cZQHoj9uYoK63cAQWiLlVY
-	 avxrioCp+oIqRs2AtzqVUotk4zP3hfqbA7SMH3AYmBDmhc08ebBYNCSaMi16tZnLIFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796321795;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=HwNkFx61rJWAYUj0Qp4Zp3jbZCGPHsZ9sF3TF1S05rc=;
+	b=la65BpF62AR3vsZgjJxOiNZ6BaGT34dZfSDt9Kfot0hjxMhf/DoOBDfAoD9Ac2y8Idsc
+	 +YE2dEUqrKcXFKG1x3jl+gPGXzI81bZQc90HC/RSeZLEunfbGfgJ+fPvFWwv1tWQRfu6G
+	 EH5wsdgr+AQTp6/F5yOYBMmvQ4NrW1d+uisU9QLl61llJ88EpxyC57yk4GT87B50bJi7C
+	 4k2gQ4xXkcKfi89Wnw8FvzREqL4OdmJZDT4PPanRGgLXj78L++OKEUIt2EvcrjZu75EV3
+	 BrSkFjxvZoBwwEmYQmJn7d2v54IpS69bkABrpRtlb8HFiO32++CEYbPP77ExwpwJUbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oEMPzDoM;
-	arc=none smtp.remote-ip=74.125.227.135
-Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WW98N9Za;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFA61606A32C
-	for <damon@lists.linux.dev>; Thu,  3 Dec 2026 17:40:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFA61606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D0CC606A333
+	for <damon@lists.linux.dev>; Thu,  3 Dec 2026 18:16:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oEMPzDoM
-Received: by mail-pj2-f7.google.com with SMTP id d9443c01a7336-2f0c72f9a1fso797045ad.1
-        for <damon@lists.linux.dev>; Thu, 03 Dec 2026 09:40:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796319643; x=1796924443; darn=lists.linux.dev;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=PYybLmgGkrVKv+5ZzoN1XAbZrJXNzLxN/GGoqvBc/rg=;
-        b=oEMPzDoMQ6wZiHC/usFdQdFi7KtAbJPevQvfkZGD6yppRQSQ5cv4p9PXTrlY1uo/Bn
-         BGdubSBMXj5GAkWIIVOwn5WZ/JgG8AvbQNBk/2pAURuOZ0QLbJycDEdO3lmfO7x8YmEz
-         jXUNcvplCtGt2QS3Ca9f2xKqJs7VUJ0vwVGWPYIYO90w/SnYMiI0A8tcqpMeyo4Ul1MK
-         ynfwbFPTXhyO98rikzrtKsqsPWc/F0n7RrJ94Mk0evLQHvtEGNTDIWcEX+A4nPGbzMZd
-         yH2ZFeH5zL08aueH1El8bCCKqocOL/grfJ3RlNdyS6lN2h8FVTEEZ6dcczRgm8oj1Tdm
-         hj/A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796319643; x=1796924443;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PYybLmgGkrVKv+5ZzoN1XAbZrJXNzLxN/GGoqvBc/rg=;
-        b=W/m7FxleUOiMKRQXAnZ64I0bfeXrZUV28YyfWOjXzEGUcz39QCBQRfXHcUQVoGo8jx
-         eYKKrBWkMOYyMu4UxEGFr8ys3kE3OSlEgppFx3L3Gp2Bq2tCCTeXTHOER/p5DNMoh3Qm
-         nWAfEsxu6Zy+JDuoNfue8TYZxTQQnKZMC/hDUc0AwF4gFq/cLvL0jd1IDmftdEog2tJP
-         GH7EzaulkuWEGTIQcGDhQUDP6EtJcmM4oZunJ6i6Kxcef1optX9r68FYKYTKXeUplLUa
-         3hi0fHeCW/A/KDxwRWYnOAgMxjatcwrDzREVO4EFLFC0OyuU3VgJ6eByfXulfwYviZx4
-         UvdA==
-X-Forwarded-Encrypted: i=1; AL+hErEXJDWPrHxvK+l2QQrbxcI/VUBPQ65NNJwAl+dYm8hLPBSBNcVCrQU3TKDSYVsGp/Z4wA0zpA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/GVDI1xC9hIZCu/68jVkmQ5+3yAVun805KWP7uqBAn+t6bKFbg
-	08luTeVlBYM0Gz/iKxbrdOYncA52ZB3WrMRuWf8d3WBn1p7Zw9+gsMbq
-X-Gm-Gg: AZFdTZcM8DIa78v3dqoh9ZOGGMBn0dM++vTLtW3yhIc9N4b87r6jwnH9Abqi/6joqam
-	+d/Ax6wGLbecxOrOgmVvfH58flNunBqWtdqDdn7XR6rGT03+QTmja4fnmcik84iV0DROgBRNDDX
-	nw26IsxfUQabpCSNwzuibi4hW6w3sqafoDlLvdexT6Gac6vgBDEZAQA2Z8X4vk9CT+VPG7gLAOM
-	QNnoJyfcfHMUrrvX9TO9uYHz6GCjRPpfQpJxy8sCIA2JrBIxgaQUFuKKl3Kd1hMpodaIgd53soF
-	QYyKLCGmtf+CMuvT+X0it3Z1djJ9gR3COh86m9hLo/lMCYtTdIpLYqoRHvebosdti1JcejMv2xw
-	A5BGHPBmQeXjjvPjBJGwUPfC/WFfm+ufCouOwmEa2y3trOkMQOEldZAEVrMn2Fhu7ANnOiP5LRs
-	iMpXDW7Wa0ctNDA3STX9ZvWUvnT45cXjOUMBzjlFU/bETJZn4uBrFFHfUz3+ZmXk7HQwrXj671Z
-	/TEYo7KEcVwSJPgbI3/aCxoJF7/+649Gy0HXYPLCDKpWXiFDdui/DZqqgPQbFWSM1Kx5g2SGY67
-	EfMrt7UOliyNT4JDfJMES2gexN+qeiv/4jJFzGzrWMqACtZIxre2j21BdEJhRIeQGTRHY6zkEg/
-	3NwmZwH7XGjj0PT3sRrMfSRbMQEqOSDYiCbiuC4VCf50Vam4twWK83luWGBMDC+o=
-X-Received: by 2002:a05:6a20:244d:b0:40c:7504:b73 with SMTP id adf61e73a8af0-40c7504a1a7mr25478180637.66.1796319642631;
-        Thu, 03 Dec 2026 09:40:42 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c872e456a7sm24258420b3a.29.2026.12.03.09.40.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 09:40:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WW98N9Za
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D0921F00933;
+	Thu,  3 Dec 2026 18:16:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796321795;
+	bh=HwNkFx61rJWAYUj0Qp4Zp3jbZCGPHsZ9sF3TF1S05rc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=WW98N9Za9srT4P9PjzdMBnncK21WlkYOXAVmnqiZn85EMPln7AyiqAxnJjsjUTMd3
+	 ZC7+1i56YWc/KVoAh0j+LYX6uQWiGbGykvAAY0iuM6cSKj2lWJNW7P1wxCAeGeEpUB
+	 BtWYgoEpBOIRPC6lpw9odir2JoY/tK9ibOAH3XPBoWJiNirKi4SpyGzeUm625wAnqU
+	 ZJKL9GfT01ZAYq3ZQyfrK1DGEkN1DVYieMkaIUXMRz57yNpj0NBen3YZEc4MlloUlO
+	 ksLEUdkH5AXu1fnPcYYcYit4zvtZjqoTDUmtqNjYI8vD3tDSrnfzplGy2ftk0hErl4
+	 aNc8nUrJvQE1w==
+Message-ID: <sashiko-outbox-248361@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 01/19] mm/memcontrol: allow update of LRU statistic
+ without holding LRU lock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Kairui Song" <kasong@tencent.com>, linux-mm@kvack.org
+Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Muchun
+ Song" <muchun.song@linux.dev>, "Qi Zheng" <qi.zheng@linux.dev>, "Ying Huang" <ying.huang@linux.alibaba.com>, "Chris
+ Li" <chrisl@kernel.org>, "Baoquan He" <baoquan.he@linux.dev>, "Nico Pache" <nico.pache@linux.dev>, "Usama
+ Arif" <usama.arif@linux.dev>, "Michal Hocko" <mhocko@kernel.org>, "Roman
+ Gushchin" <roman.gushchin@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, "David
+ Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam
+ R. Howlett" <liam@infradead.org>, "Barry Song" <baohua@kernel.org>, "Axel
+ Rasmussen" <axelrasmussen@google.com>, "Yuanchu Xie" <yuanchu@google.com>, "Wei
+ Xu" <weixugc@google.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Nhat Pham" <nphamcs@gmail.com>, "Youngjun
+ Park" <youngjun.park@lge.com>, "Zi Yan" <ziy@nvidia.com>, "Gregory Price" <gourry@gourry.net>,
+ =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNsZSk=?= <willy@infradead.org>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "Ryan Roberts" <ryan.roberts@arm.com>, "Dev
+ Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Hugh
+ Dickins" <hughd@google.com>, "SJ Park" <sj@kernel.org>, "David Rientjes" <rientjes@google.com>, "Yu
+ Zhao" <yuzhao@google.com>, "Vernon Yang" <vernon2gm@gmail.com>, "Zicheng
+ Wang" <wangzicheng@honor.com>, "Tal Zussman" <tz2294@columbia.edu>, "Kairui
+ Song" <ryncsn@gmail.com>, "Xiang Liu" <liuxiang.277@bytedance.com>, "Ehab
+ Ababneh" <ehab.ababneh@intel.com>, "Zhao Zhengzhuo" <zhaozhengzhuo@uniontech.com>, "Lian
+ Wang" <lianux.mm@gmail.com>, "Joanne Koong" <joannelkoong@gmail.com>, "Kunwu
+ Chan" <kunwu.chan@gmail.com>, "Hui Zhu" <hui.zhu@linux.dev>, "Maxim
+ Muzafarov" <maxmuzaf@gmail.com>, "Tianyi Chen" <hi@tychen.cc>, "Aveline
+ Noir" <jm5905938@gmail.com>, damon@lists.linux.dev, "Ridong Chen" <ridong.chen@linux.dev>, tj@kernel.org, mkoutny@suse.com
+In-Reply-To: <20261204-mglru-fg-v8-1-64f81c876c15@tencent.com>
+References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
+ <20261204-mglru-fg-v8-1-64f81c876c15@tencent.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 18:16:32 +0000
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -88,31 +82,111 @@ List-Subscribe: <mailto:damon+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] mm/damon/paddr: prevent address wrap in action walks
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Fri, 04 Dec 2026 04:38:23 +1100
-Message-Id: <179631950347.120748.13154279814127682244.b4-reply@b4>
-To: Kyuwon Cho <kyuwon.cho@skku.edu>
-Cc: Andrew Morton <akpm@linux-foundation.org>, damon@lists.linux.dev, 
- linux-mm@kvack.org, sashiko-bot@kernel.org, sashiko-reviews@lists.linux.dev, 
- SJ Park <sj@kernel.org>, Quanmin Yan <yanquanmin1@huawei.com>
-In-Reply-To: <179614474316.1073623.13833808548597202010@skku.edu>
-References: <179614474316.1073623.13833808548597202010@skku.edu>
-X-Mailer: b4 0.16.0
 
-Hi Kyuwon,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] mm: lockless LRU counter underflow wraps to ULONG_MAX on
+  !CONFIG_SMP
+- [Low] mm/vmstat: vmstat_refresh() warns on transient negative LRU
+  stats
+- [Low] mm: commit subject prefix mm/memcontrol: mismatches mm_inline.h
+  diff
+--
 
-On Fri, 04 Dec 2026 01:43:55 +0900 Kyuwon Cho wrote:
+commit a24f6a4c56faf2531e82abb1319104f85ad71220
+Author: Kairui Song <kasong@tencent.com>
 
-> A region whose converted end is near the maximum physical address can
-> make that addition wrap to zero.
+mm/memcontrol: allow update of LRU statistic without holding LRU lock
 
-This looks hard to trigger, but the consequences could be pretty serious.
-The code change itself looks good to me, and overall I think this fix is
-worth having. SJ, what do you think?
+This commit adds __update_lru_size_lockless() in include/linux/mm_inline.h
+so callers that do not hold lruvec->lru_lock can update LRU statistics
+without relying on the lock disabling IRQs.
 
-Thanks,
-Aveline Noir
+Link: https://lore.kernel.org/20261029204157.117879-1-joannelkoong@gmail.co=
+m [1]
+Link: https://lore.kernel.org/linux-mm/387237c3-c2f8-4782-9ba6-481f459cf7f2=
+@linux.dev/
+
+> mm/memcontrol: allow update of LRU statistic without holding LRU lock
+
+[Severity: Low]
+Should the subject use an mm: or mm/mglru: prefix instead of
+mm/memcontrol:?  This patch only adds __update_lru_size_lockless() in
+include/linux/mm_inline.h and does not touch memcontrol or make
+mem_cgroup_update_lru_size() lockless.
+
+> diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
+> index 27c7bba542bce..02a09a2aaf6cd 100644
+> --- a/include/linux/mm_inline.h
+> +++ b/include/linux/mm_inline.h
+> @@ -55,6 +55,23 @@ static __always_inline void __update_lru_size(struct l=
+ruvec *lruvec,
+>  				NR_ZONE_LRU_BASE + lru, nr_pages);
+>  }
+> =20
+> +/*
+> + * __update_lru_size() for callers that don't hold lru_lock, so can't re=
+ly
+> + * on it disabling IRQs.
+> + */
+> +static __always_inline void __update_lru_size_lockless(struct lruvec *lr=
+uvec,
+> +				enum lru_list lru, enum zone_type zid,
+> +				long nr_pages)
+> +{
+> +	struct pglist_data *pgdat =3D lruvec_pgdat(lruvec);
+> +
+> +	WARN_ON_ONCE(nr_pages !=3D (int)nr_pages);
+> +
+> +	mod_lruvec_state(lruvec, NR_LRU_BASE + lru, nr_pages);
+> +	mod_zone_page_state(&pgdat->node_zones[zid],
+> +			    NR_ZONE_LRU_BASE + lru, nr_pages);
+> +}
+
+[Severity: Medium]
+Can temporary LRU counter underflow wrap to values near ULONG_MAX on
+!CONFIG_SMP kernels?
+
+CONFIG_LRU_GEN does not depend on CONFIG_SMP.  On a preemptible UP kernel,
+a task preempted between updating folio flags and calling
+__update_lru_size_lockless() can race with lru_gen_del_folio() and leave an
+LRU counter transiently negative.
+
+The vmstat and memcg stat readers only clamp negative values under
+CONFIG_SMP:
+
+include/linux/vmstat.h:global_node_page_state_pages() {
+	long x =3D atomic_long_read(&vm_node_stat[item]);
+#ifdef CONFIG_SMP
+	if (x < 0)
+		x =3D 0;
+#endif
+	return x;
+}
+
+zone_page_state(), node_page_state_pages(), and lruvec_page_state() have
+the same CONFIG_SMP guard.  Besides corrupting reclaim heuristics and
+/proc/meminfo, an unclamped negative file LRU count in
+global_dirtyable_memory() can make x equal ULONG_MAX so x + 1 wraps to 0.
+
+That triggers a divide-by-zero in node_dirty_limit() or
+domain_dirty_limits() when vm.dirty_bytes or vm.dirty_background_bytes is
+non-zero.  Should the negative-to-zero clamps in these readers be made
+unconditional?
+
+[Severity: Low]
+Will transient negative LRU counts trigger spurious pr_warn() messages from
+vmstat_refresh()?
+
+When /proc/sys/vm/stat_refresh is accessed while a lockless LRU update
+leaves a global vm_zone_stat[] or vm_node_stat[] entry negative,
+vmstat_refresh() logs a warning because it only skips
+NR_ZONE_WRITE_PENDING, NR_FREE_CMA_PAGES, and NR_WRITEBACK.
+
+This can also cause false failures in mm test suites that use stat_refresh
+to check for vmstat imbalances.  Should the LRU zone and node stat items be
+added to vmstat_refresh()'s skip lists?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-mglru-fg-v=
+8-0-64f81c876c15@tencent.com?part=3D1
