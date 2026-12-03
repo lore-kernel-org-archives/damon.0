@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796334092;
-	b=IgJWLxWHL0BZceS7HfAzYm0gYO5Klx8Ax599oWcgKalX1y3+7+8dv60/9B4UnYdsYEsp
-	 pVcgJz10vcr4F9zlP6cDQZ6ewg1yTCViHq8auXvzw7DJjLB3+xhnPdG7cqo5/XJYNbxcU
-	 kxqek8C/dLTSzE5XWKCzSkUZMkR18ACaaArmMj3SZQmNKN8pKupdwrHozO9tlmQ85Pzvl
-	 Ma477l7qNySCcLGVQNhadi2tuCGgIIAy2HbT42btnzLxFQnej/o0dmZv4uMsD/oToFdJh
-	 ZueEIdOMTYx+LxKwxP+nHk0gPkxxC6YA3TV6Cd21sOTbbJaEt+XzJfaX60iifSVWXAg==
+	t=1796336311;
+	b=XaS/drGHiqk5moUYiMnnZZouJUYY5bCWd917WKuveXiur8Z3IkKEVGi9kwcbrLPToSnF
+	 PujtVpRmtzWOOUC4BbJDz0eY/Lb6zsNuVunARU5bHc1D1fseQHTfnItRBBC75CuIHc+w6
+	 Fp1pUrUDCxNmPcby095IUlRe6OqaSv6y22B2HqFnpV5FUkRML5qefpfksOd/zcnC54a1r
+	 vS4L+kB3/YIj4v37KHqhv9qkjLWkD/DZsLgh4kNDyYuUh8DFNaRAB76T+nn3i4/mt6DUt
+	 tqPlCX3GpAoN5aK9GJ1upn+VKfGmUkUW242GPyfD0IjGFDB6EA1JmE+E2tcsyjfAfAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796334092;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796336311;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=MFfhDCma8aJfoC2GhUmvXRKbmiq85HkCov26pfEcuDY=;
-	b=IDhdp2/J8EmkmCIcOsYnSJNkcTu4iUQNypSqu+xvW7+DACGPZ+9fAWIZESysMBej5Kv2
-	 MIVNtmZwWPQmZAPthO+wf9d1AUBJEZd/Qre1zZyFe4iCi3yT2Q6NYt5xB3rVBSW+wBysy
-	 e9vSIHDojphpXjFeA/kCn7N5nW3bgxPmo+4xEBs7WBi3NH70KEcgLzvcecuT0ZMz9I21l
-	 2IOICdEzlvIS5kyrXoZbStbHYi1gp9yL+b6nqQjoD+y9qEV9ivuVhss+QcTc8v8TpdZIC
-	 EddLiC6T6RtB2jCSEZKFWljVPROQi3QLDvMS80T/O8NI0+Na4goUOU6UbBPnMB6l24A==
+	bh=jBqLHmpp60XppxD9NeK3D4bWHbdcG01Fk1JpjSxqalc=;
+	b=0MK10NF3Ax/xmj5Z9DoVmc9focLPdGRwUtvOw0Eu85LtTJalhCeUqbxKoqChTkZ0y+9R
+	 TKHOxbTfHMMIYq/QGrbSz60TT91P5cGCLAhlxb8Amr/CHZ3oClQs/LMbp490OZzi/iX1Z
+	 bbXdSaQFH0Rcuj1E5MpNx0NHw7k0as+2OAJzs64Hgo35HPwnqi4VpYM9DlBXIAbEKL5j3
+	 xS/9snFL9kEMGzJEWHQLSyo6PD7W2qrX/T5eUJ2WhcGVzmc//F+WL2sBJMeXdm2GlXhuc
+	 K49QyCJ4+1xpmPIaoxWz2IpfLLfq0ObUczWeKGlL1G3WzWf9bLRBjHyb85MQCRd/Kjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCpb9EwK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URhEy9mt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9AEA606A322
-	for <damon@lists.linux.dev>; Thu,  3 Dec 2026 21:41:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49B6A606A322
+	for <damon@lists.linux.dev>; Thu,  3 Dec 2026 22:18:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jCpb9EwK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A28C71F000CE;
-	Thu,  3 Dec 2026 21:41:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URhEy9mt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE5A71F000C2;
+	Thu,  3 Dec 2026 22:18:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796334092;
-	bh=MFfhDCma8aJfoC2GhUmvXRKbmiq85HkCov26pfEcuDY=;
+	s=k20260515; t=1796336310;
+	bh=jBqLHmpp60XppxD9NeK3D4bWHbdcG01Fk1JpjSxqalc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jCpb9EwKclnGZB8nzwRCAPPVPVLPYheL0EEZ9tWsinfuXrjpeUks+Ab9D2vLa1N5J
-	 f031SZJBXLKqGQJlHL1l1Zyvveq5mxuHlyzVYOm+Gx+f2FXPW+k/lFSVci+dBYoRox
-	 lujM7BkvQmp+SHjPfB/wfIoeUpJzGG1guWS/ibpgPD7dpT5mqMpSs9fVgd5jcSLSaL
-	 6+7ezK16u19AJKlR7jXD2wGEyC3qBHQ5hMDnwMRKVXG0cJ12q7LyefIXZas73mhRgb
-	 e2wNH5jh/BoAF5fuuLrZ/41cyTPd7Hk8Z/5SMiHuiBhPBZpYhzLJ82we4LqCwUbyP2
-	 WWOA1aumxss0w==
-Message-ID: <sashiko-outbox-248708@kernel.org>
+	b=URhEy9mts2NpvkqLIpHgZETD75bxMxo9uU3s+f/3MapAXDdSSSf7KrMbS2GiiZ4t5
+	 XqDzNEAh284GprmT/husm3UUBsZGPRrHlZBT+0/H0FFCAWg/SU+ZiRPZ2qrvn5x5uc
+	 NKNvXFPduznBrDQ+4OqDRkZ8Cj0wng1gMPSCqAOFihURPx7zdWibxhkFaujTVzQ9co
+	 3Sopv8pxd5JbTGhxRLqyOFHrEzX8bY+ErbA636Y82OyhL2t8WnPIdK5m/I434f9S38
+	 jnbCqFzhml49BcEGGV8rC+Ywvzpf4yBcTut3VBbKseX2PF9Guxzc427+6sSfC3PIdQ
+	 +dwQ9ZRhmGB+A==
+Message-ID: <sashiko-outbox-248736@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 16/19] mm/huge_memory: mark folio as accessed more
- accurately on split
+Subject: Re: [PATCH v8 18/19] mm/mglru: folio LRU refs based active/inactive
+ number accounting
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kairui Song" <kasong@tencent.com>, linux-mm@kvack.org
 Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Muchun
@@ -68,12 +68,12 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxc
  Chan" <kunwu.chan@gmail.com>, "Hui Zhu" <hui.zhu@linux.dev>, "Maxim
  Muzafarov" <maxmuzaf@gmail.com>, "Tianyi Chen" <hi@tychen.cc>, "Aveline
  Noir" <jm5905938@gmail.com>, damon@lists.linux.dev, "Ridong Chen" <ridong.chen@linux.dev>, tj@kernel.org, mkoutny@suse.com
-In-Reply-To: <20261204-mglru-fg-v8-16-64f81c876c15@tencent.com>
+In-Reply-To: <20261204-mglru-fg-v8-18-64f81c876c15@tencent.com>
 References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
- <20261204-mglru-fg-v8-16-64f81c876c15@tencent.com>
+ <20261204-mglru-fg-v8-18-64f81c876c15@tencent.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 21:41:30 +0000
+Date: Thu, 03 Dec 2026 22:18:27 +0000
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -83,115 +83,54 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] mm: __split_huge_pmd_locked() re-enables IRQs under
-  flush_dcache_mmap_lock()
-- [Medium] mm/huge_memory: calling folio_mark_accessed_vma() on non-LRU
-  DAX folios
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] mm/mglru: MGLRU and LRU-refs helpers remain in
+  include/linux/mm_inline.h
 --
 
-commit 10c876791c125736457511bf876f07949b94e3a5
+commit 70cce79e82aba13eb665d2df32d86bad5be87398
 Author: Kairui Song <kasong@tencent.com>
 
-mm/huge_memory: mark folio as accessed more accurately on split
+mm/mglru: folio LRU refs based active/inactive number accounting
 
-This commit replaces folio_set_referenced() with
-folio_mark_accessed_vma() when splitting young file-backed huge PUD and
-PMD mappings in __split_huge_pud_locked() and __split_huge_pmd_locked().
+This commit switches MGLRU active/inactive LRU size accounting from the
+generation window to per-folio LRU refs counts, treating folios at or
+above LRU_REFS_ACTIVATED as active.  It adds folio_reset_lru_refs() and
+batches active/inactive updates during page table walks.
 
-> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-> index 415df65c14bdc..e9f9b924e08b1 100644
-> --- a/mm/huge_memory.c
-> +++ b/mm/huge_memory.c
-> @@ -3112,8 +3112,8 @@ static void __split_huge_pud_locked(struct vm_area_=
-struct *vma, pud_t *pud,
-> =20
->  	if (!folio_test_dirty(folio) && pud_dirty(old_pud))
->  		folio_mark_dirty(folio);
-> -	if (!folio_test_referenced(folio) && pud_young(old_pud))
-> -		folio_set_referenced(folio);
-> +	if (pud_young(old_pud))
-> +		folio_mark_accessed_vma(folio, vma);
->  	folio_remove_rmap_pud(folio, page, vma);
->  	add_mm_counter(vma->vm_mm, mm_counter_file(folio),
->  		-HPAGE_PUD_NR);
-
-[Severity: Medium]
-Should __split_huge_pud_locked() call folio_mark_accessed_vma() on
-non-LRU ZONE_DEVICE DAX folios?  __split_huge_pud_locked() only reaches
-this path when vma_is_dax(vma) is true, and __split_huge_pmd_locked()
-below also reaches it for dev_dax and fsdax PMD folios.
-
-Because DAX folios are never on the LRU or in cpu_fbatches.lru_add,
-PG_lru and PG_active stay clear.  Under classic LRU, repeated young
-splits (such as madvise(MADV_DONTNEED) on a sub-PUD range followed by
-re-faulting) alternate between setting PG_referenced and activating.
-
-On every second split, folio_mark_accessed() calls
-__lru_cache_activate_folio(), which takes local_lock(&cpu_fbatches.lock)
-under ptl to scan cpu_fbatches.lru_add, clears PG_referenced again, and
-calls workingset_activation().
-
-When mem_cgroup_disabled() is true, workingset_activation() adds
-HPAGE_PUD_NR (or HPAGE_PMD_NR) to pgdat->__lruvec.nonresident_age,
-skewing refault-distance calculations for real page-cache and swap
-folios.  Skipping it for ZONE_DEVICE folios would avoid this.
+> diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
+> index 51e896d4e07bb..e198456e0607a 100644
+> --- a/include/linux/mm_inline.h
+> +++ b/include/linux/mm_inline.h
 
 [ ... ]
 
-> @@ -3235,8 +3235,8 @@ static void __split_huge_pmd_locked(struct vm_area_=
-struct *vma, pmd_t *pmd,
->  			folio =3D page_folio(page);
->  			if (!folio_test_dirty(folio) && pmd_dirty(old_pmd))
->  				folio_mark_dirty(folio);
-> -			if (!folio_test_referenced(folio) && pmd_young(old_pmd))
-> -				folio_set_referenced(folio);
-> +			if (pmd_young(old_pmd))
-> +				folio_mark_accessed_vma(folio, vma);
->  			folio_remove_rmap_pmd(folio, page, vma);
->  			add_mm_counter(mm, mm_counter_file(folio), -HPAGE_PMD_NR);
->  			folio_put(folio);
+> @@ -322,6 +342,12 @@ static __always_inline bool folio_test_workingset(co=
+nst struct folio *folio)
+>  }
+> =20
+>  #ifdef CONFIG_LRU_GEN
+> +static inline bool lru_refs_is_active(unsigned int refs)
+> +{
+> +	VM_WARN_ON_ONCE(refs > LRU_REFS_MAX);
+> +	return refs >=3D LRU_REFS_ACTIVATED;
+> +}
+> +
 
-[Severity: Medium]
-Can folio_mark_accessed_vma() re-enable local IRQs while
-flush_dcache_mmap_lock() holds mapping->i_pages.xa_lock?
+[Severity: Low]
+As reported by David Hildenbrand (Arm) on v6 [1], should these MGLRU and
+LRU-refs helpers move out of include/linux/mm_inline.h into a dedicated
+header such as mglru.h or vmscan.h?
 
-On 32-bit ARM with CONFIG_ARM_LPAE and CONFIG_TRANSPARENT_HUGEPAGE,
-flush_dcache_mmap_lock() is xa_lock_irq(&mapping->i_pages).  When
-munmap() splits a file-backed THP VMA at a non-PMD-aligned address,
-__split_vma() calls vma_prepare() and then vma_adjust_trans_huge().
+This patch adds lru_refs_is_active() and folio_reset_lru_refs() and
+expands __folio_set_lru_refs(), lru_gen_add_folio(), and
+lru_gen_del_folio() here.  mm_inline.h is included widely outside mm/,
+whereas these MGLRU helpers are only used within mm/ and mm_inline.h.
 
-On !CONFIG_SMP with classic LRU, if the folio is already PG_referenced,
-inactive, and on the LRU, folio_mark_accessed() calls UP
-folio_activate(), which unconditionally re-enables IRQs:
-
-__split_vma()
-  vma_prepare()
-    xa_lock_irq(&mapping->i_pages)
-  vma_adjust_trans_huge()
-    ...
-      __split_huge_pmd_locked()
-        folio_mark_accessed_vma()
-          folio_activate()
-            lruvec_unlock_irq()       <-- IRQs re-enabled
-  <hardirq>
-    folio_end_writeback()
-      __folio_end_writeback()
-        xa_lock_irqsave(&mapping->i_pages, ...)  <-- deadlock
-
-At this commit, MGLRU also hits this on both SMP and UP via
-spin_unlock_irq() in folio_inc_lru_refs(), though commit "mm/mglru:
-make folio_inc_lru_refs lruvec lockless" removes that lock later.
-
-Re-enabling IRQs before vma_complete() breaks the IRQ-exclusion
-invariant of mapping->i_pages.xa_lock, risking a deadlock under
-CONFIG_DEBUG_SPINLOCK or concurrent access to mapping->i_pages and
-mapping->i_mmap from hardirq context.
-
-Using folio_lruvec_lock_irqsave() and lruvec_unlock_irqrestore() in UP
-folio_activate() would keep IRQs disabled across the split.
+[1] https://lore.kernel.org/r/1b88fc30-a3d9-473c-92b7-701cc563be1c@kernel.o=
+rg
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-mglru-fg-v=
-8-0-64f81c876c15@tencent.com?part=3D16
+8-0-64f81c876c15@tencent.com?part=3D18
