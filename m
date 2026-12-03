@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312716;
-	b=SJ/1QwDb8gZj2LVgAXlwqJ7wrF/NX6n56EA8Hgc2h4pnyZIeaVpV/WaUU9mFtwabJNuk
-	 PSOz/Xu4HT7N7qvZ6cwjpmSkBYi/0EB6ebFfsTyep6yI6LonNpU1+1t3PiVpiX2RVPhbf
-	 NLnfbyEk3fBi4nYMdgDiC6vK0RVF6lIdeVc8BVKX7/N3sxAAyIO4/7lr0WO4jexajIrSa
-	 5vEj4rXV+Tp4g3ZulmQVEet4mbuRLYjFkNTh52WwDTx9aaiblwUVKkQaeyCQIaPXC+aIE
-	 nsp1b/eN/HSV8hRlqCzImV5oPFAlxyuzlNVQqJkWMTgVWXcuQxchtASA1hbrW163hKg==
+	t=1796312794;
+	b=RwfIRDtDuoLezkh6YgXdJyy0Mw9y0lnxEJauS2iak0DVziljgG42kVCLvMEpDkOdLrdq
+	 g8F7ZELIaEmuRbP7HCalwWzXCjP41Og7SU5GKlIAg8M9Zdpm8T7UGmuHQtOr+a6MA3MVq
+	 PAKWNjSnShg2CVaIvx5RxxB5HhZGQ6LC7ir2jakRzJIft5dvOTdim9mrLibBu97OeIfl1
+	 bIi+DEY0l73PeeOfRC3etnxRUi3kUP/fLDTZsyG0vYSRSHT2SAx6OHPtGV36MlPfyh3UA
+	 mrptt/vLeFiHxBcadwD73Aa4KxxaQYUHMt6pD1FEQuoAthIbGa5XsWQQSDCyfvXVpXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312716;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312794;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Kbs//+v8qWHweUz+40gi/HNUH+PfXK3PJNze1ejc3Yw=;
-	b=LIgLdle28mfCEBdxzNLkED9TQSNz8cKhGSEY4yAyXAH5nrTdUF2z9UThsk+Ww2rdjieD
-	 DXAJ/yCyqNYBLCm+E5iYAfPtQDo9MChemnmXhSbrnrfccQqXuge2DHYqBBDqB3Ml2mowc
-	 ZfFxVcjdIipQLFlew93SHUbzTV2EGyrbdp2M14VBHYNgj+a4uOJhpwggRMjVZQGWj/VMW
-	 wsSFhWdC9sJmDlmrTKvehvQ3NZmf6mCo4K+SAwByZuOZ/LB75UjpfaVcWHQpZ1CP+T4Ei
-	 tt2H6vupKE1VG6HHoaAlNfGAzN3APQmKDqsAngPUzyxIWe4bxJ81kUFg9pKMVeNWYsw==
+	bh=pFRItqJLe6PYiaG+MWFadRiLVOcqf980jXuqB0y2RJE=;
+	b=TYtiDmybyXcquvfUlqu4YsWIdQHl6KiqWNkz8kY6195LY3JkHh4L1yAeYgk8uNOvxBsf
+	 HoYrmHKCGjO1dwYZ+rRVfHBcMiU4TWtXG7uv0yeFfEpqpTTu+xaSKV4fPQ7nkgITVZo+i
+	 7jnx1R7vF6LCefKmBSoRUdmAdbGIWtMV9MhcpDW4aa7LLA2Hgm+EUXrAHuJtH9wk9buVE
+	 fITShoPykcPV+KYTTlRgDPcPoZiBMo/KtzvsJ54q2SgPrOhxDQ0g9NPgUEf6I6GD+ylMm
+	 RFaY1Q4PQ8Vgk5OLYAnhEuXO6vmZ3S17Dg4Cpw2V/fZc0024ALFbxBNiPymB0vTKhqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RybzO/4h";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmJaBI66;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9F8B606A685
-	for <damon@lists.linux.dev>; Thu,  3 Dec 2026 15:45:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80A33606A33B
+	for <damon@lists.linux.dev>; Thu,  3 Dec 2026 15:46:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RybzO/4h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 338661F000C1;
-	Thu,  3 Dec 2026 15:45:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmJaBI66
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5E661F000C1;
+	Thu,  3 Dec 2026 15:46:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796312716;
-	bh=Kbs//+v8qWHweUz+40gi/HNUH+PfXK3PJNze1ejc3Yw=;
+	s=k20260515; t=1796312794;
+	bh=pFRItqJLe6PYiaG+MWFadRiLVOcqf980jXuqB0y2RJE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RybzO/4h9hQikXKWXTve6r3VITFLPp8DMK5N0FhwvjzyzB/Sz0001cYehcLj7VDRB
-	 r6R28k15ycF3+ua3hoaZ0jtGSnj22qBcoSoSP9n1QbX4oi1Q6GNkUqIJhMkGdPzJsx
-	 4UYA7TGBoX1U3+jza0FWDqF542vG+iQD0jwkMhJ3hevYDiqAC3yaNeZDz037bEXnFd
-	 dkvKTxA0v8Z0zddHv5+sOY4t0ne0ffez+hA0dXkReC6XDpLEuGv3HFfnlqgvWII7FE
-	 f716hq02kLsphQwdBPGzBBENiVa7BMHp8goQfVQ4tkhfy5jKS9npDXxqrlo9cFo+gt
-	 /6qumh3T47mFg==
+	b=TmJaBI660UzL7mm4T+/m6DWBYuZMeG7UkAU/P6UORGJhtmSQ2Qsf34VdGtSn93zBS
+	 yC3PLUwSpIq9OQaugJuMbAAAkLyz0nvY+HXi+4qnsw+FWLmJVdd/wXlTfSaTAF7Ri+
+	 7/49gWgxInVMjZaokUB4e4nRoUKUYkGGCxw8uZClbAEo1CTbVNI5izLuoGZeMTGLmA
+	 rm5iH6PQA3WrJsnYJd+TfpQYLmhjYi9DR3OGhofoxHrFLWU4Dyk9AQHt6BTk11+Oy7
+	 8X9ROlVZsHvcv3M+LYtUeQlyYi18IEEXeMKKvql53IwfKiGCMb5TCuNpc1aD3aqVXc
+	 NyeWqwHGmWZaw==
 From: SJ Park <sj@kernel.org>
-To: sashiko-bot@kernel.org
-Cc: SJ Park <sj@kernel.org>,
-	"Andrew Morton" <akpm@linux-foundation.org>,
+To: SJ Park <sj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
 	damon@lists.linux.dev,
 	linux-mm@kvack.org
-Subject: Re: [PATCH 2/2] mm/damon/ops-common: use probe hits weighted sum in damon_hot_score()
-Date: Thu,  3 Dec 2026 07:45:08 -0800
-Message-ID: <20261203154509.733967-1-sj@kernel.org>
+Subject: Re: [PATCH 0/2] mm/damon: aware attr-only mode in DAMOS quota region selection
+Date: Thu,  3 Dec 2026 07:46:26 -0800
+Message-ID: <20261203154627.734121-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-248130@kernel.org>
+In-Reply-To: <20261203151352.731319-1-sj@kernel.org>
 References: 
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
@@ -62,57 +61,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Thu, 03 Dec 2026 15:37:44 +0000 sashiko-bot@kernel.org wrote:
+On Thu,  3 Dec 2026 07:13:49 -0800 SJ Park <sj@kernel.org> wrote:
 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] mm/damon: 32-bit overflow in mult_frac() inside
->   damon_freq_subscore()
-> --
+> DAMOS quota's region prioritization/selection is not aware of the data
+> attributes only monitoring mode.  It uses wrong information for the
+> decision and therefore becomes useless in this mode.  Make it be aware
+> of and properly work in the mode.
 > 
-> commit 3b171ba030ec37fe884a6ae50ff0018c6075df31
-> Author: SJ Park <sj@kernel.org>
-> 
-> mm/damon/ops-common: use probe hits weighted sum in damon_hot_score()
-> 
-> This commit adds damon_freq_subscore() so damon_hot_score() uses the
-> weighted sum of probe hits instead of nr_accesses when probe weights are
-> configured.
-> 
-> > diff --git a/mm/damon/ops-common.c b/mm/damon/ops-common.c
-> > index 38720794c9fcf..adbdba6dc6da0 100644
-> > --- a/mm/damon/ops-common.c
-> > +++ b/mm/damon/ops-common.c
-> > @@ -165,6 +165,25 @@ void damon_hugetlb_mkold(pte_t *pte, struct mm_struct *mm,
-> >  #define DAMON_MAX_SUBSCORE	(100)
-> >  #define DAMON_MAX_AGE_IN_LOG	(32)
-> >  
-> > +static int damon_freq_subscore(struct damon_ctx *c,
-> > +		struct damon_region *r)
-> > +{
-> > +	unsigned int num, denom, samples_per_aggr;
-> > +	struct damon_probe *p;
-> > +
-> > +	samples_per_aggr = damon_nr_samples_per_aggr(&c->attrs);
-> > +	if (damon_has_probe_weights(c)) {
-> > +		num = damon_probe_hits_wsum(r, false, true, c);
-> > +		denom = 0;
-> > +		damon_for_each_probe(p, c)
-> > +			denom += samples_per_aggr * p->weight;
-> > +	} else {
-> > +		num = damon_nr_accesses_mvsum(r, c);
-> > +		denom = samples_per_aggr;
-> > +	}
-> > +	return mult_frac(num, DAMON_MAX_SUBSCORE, denom);
-> > +}
-> 
-> [Severity: Medium]
-> As reported by Aveline Noir on RFC v3 [1], can mult_frac() overflow 32-bit
-> arithmetic here?
+> Introduce a core API function for determining if it is in the mode, via
+> patch 1.  Update the prioritization score calculation to use the
+> attributes monitoring results in the mode, via patch 2.
 
-As we discussed on the thread, it is difficult to think this as a real issue.
+Sashiko raised [1] a concern to patch 2.  It is no blocker of this patch in my
+opinion.
 
-No blocker in my opinion.
+[1] https://lore.kernel.org/20261203154509.733967-1-sj@kernel.org
 
 
 Thanks,
