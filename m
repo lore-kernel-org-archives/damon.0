@@ -1,79 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796321795;
-	b=kPHZxXKPkoSIQGwCQQSraL9O79Z3a2USphtZPgPhvG51M9lHD5P+Y5qtT65JtsuTBZ4L
-	 xsKKAJv3nmORhOc6Xjw+ADI7xyduMeK4NEb3DTvM6CI2ELe9Zn7WwCGRtsKu7rEkjYWwk
-	 7Hw0GxH0YWy0PSYP0MDbJkBmbwwl3ZqOVVlxBY3I+0uaHsURIpLfkgen5w76O08HbiEhc
-	 QSQqrmYzRrc7d0or1QaWpQzg7KMHRCG0hfhfrDDFH2rfFCZnvtSYcjqN/A65nEwlwu3a7
-	 N+4ONOb0VNOl5UUiKB5xUW1RhSt5maaZUqQYj6YHyvluhSwMBNupxhR1J+gRZUYH6FQ==
+	t=1796321924;
+	b=oSsijpu1MFDmX8PGKFWQ8c6puhOWqChfz5bzO5SVl8nv8LmuSHSlVGj6D9Tj5mx/aa/Q
+	 nbmB1zG+6RDw1bhDA4S/1ec/zd512qf7jDqqYQmm1trwt9szZEXAaZkzsh92uKxuCxtnq
+	 HqTE7m2WRXs1kI+q6IFuEkl9JR3b0sKOkZnkwcXEBSY1wXJSaRUBDaHUQ8DPEZpTfOfeh
+	 vOuxG5tcfHoVcidGpAVx6jJf17ODBFnElGafN35XeosAIA/jN+Mo6ca6qSnEzaoJLJ2Fc
+	 KUNq2Z6LMhCqBIwQK/U8ncSbmQE73OOhVQAZWEi/WA+lfZh5TUqoM8htpLxOZ20vaIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796321795;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=HwNkFx61rJWAYUj0Qp4Zp3jbZCGPHsZ9sF3TF1S05rc=;
-	b=la65BpF62AR3vsZgjJxOiNZ6BaGT34dZfSDt9Kfot0hjxMhf/DoOBDfAoD9Ac2y8Idsc
-	 +YE2dEUqrKcXFKG1x3jl+gPGXzI81bZQc90HC/RSeZLEunfbGfgJ+fPvFWwv1tWQRfu6G
-	 EH5wsdgr+AQTp6/F5yOYBMmvQ4NrW1d+uisU9QLl61llJ88EpxyC57yk4GT87B50bJi7C
-	 4k2gQ4xXkcKfi89Wnw8FvzREqL4OdmJZDT4PPanRGgLXj78L++OKEUIt2EvcrjZu75EV3
-	 BrSkFjxvZoBwwEmYQmJn7d2v54IpS69bkABrpRtlb8HFiO32++CEYbPP77ExwpwJUbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796321924;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=8tvxeo7ih1ienpmgaeWh/WH1I2IIyvEQRFwy8PVKbfk=;
+	b=f0wAU9J3NT/Kdy7s/ruf7EsXSvUrYhFvnPenKudeCDaOjsHdiGLqchuf33FY/dedzqE2
+	 LzakSP+kLMkhlGUc3EO3kOGoFNjAi6oG3VcRpRkdhmiGAha7jdeVYI0IaksERnKing6dg
+	 ADipMWaBGXOVbIeSL312MNTYmS4r32YXB4Ntqeh/hD64j4OIW6XcrKHsEikG/eHJyNZFF
+	 8BQHlFd5jVUh3EcDaSb+s6OPI4oBSxaev5Cl7Z7V6S6zo0Bfc4DMU83BTDdF19F1x4gT2
+	 LOoYopdyGvQwvJCU62tstqlWaze9Yyoxk6Z0SLkIvsVavCSRig7laT3APaCjr95DjGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WW98N9Za;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=X2RB9C51;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D0CC606A333
-	for <damon@lists.linux.dev>; Thu,  3 Dec 2026 18:16:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 843EA606A322;
+	Thu,  3 Dec 2026 18:18:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WW98N9Za
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D0921F00933;
-	Thu,  3 Dec 2026 18:16:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796321795;
-	bh=HwNkFx61rJWAYUj0Qp4Zp3jbZCGPHsZ9sF3TF1S05rc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WW98N9Za9srT4P9PjzdMBnncK21WlkYOXAVmnqiZn85EMPln7AyiqAxnJjsjUTMd3
-	 ZC7+1i56YWc/KVoAh0j+LYX6uQWiGbGykvAAY0iuM6cSKj2lWJNW7P1wxCAeGeEpUB
-	 BtWYgoEpBOIRPC6lpw9odir2JoY/tK9ibOAH3XPBoWJiNirKi4SpyGzeUm625wAnqU
-	 ZJKL9GfT01ZAYq3ZQyfrK1DGEkN1DVYieMkaIUXMRz57yNpj0NBen3YZEc4MlloUlO
-	 ksLEUdkH5AXu1fnPcYYcYit4zvtZjqoTDUmtqNjYI8vD3tDSrnfzplGy2ftk0hErl4
-	 aNc8nUrJvQE1w==
-Message-ID: <sashiko-outbox-248361@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 01/19] mm/memcontrol: allow update of LRU statistic
- without holding LRU lock
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Kairui Song" <kasong@tencent.com>, linux-mm@kvack.org
-Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Muchun
- Song" <muchun.song@linux.dev>, "Qi Zheng" <qi.zheng@linux.dev>, "Ying Huang" <ying.huang@linux.alibaba.com>, "Chris
- Li" <chrisl@kernel.org>, "Baoquan He" <baoquan.he@linux.dev>, "Nico Pache" <nico.pache@linux.dev>, "Usama
- Arif" <usama.arif@linux.dev>, "Michal Hocko" <mhocko@kernel.org>, "Roman
- Gushchin" <roman.gushchin@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, "David
- Hildenbrand" <david@kernel.org>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam
- R. Howlett" <liam@infradead.org>, "Barry Song" <baohua@kernel.org>, "Axel
- Rasmussen" <axelrasmussen@google.com>, "Yuanchu Xie" <yuanchu@google.com>, "Wei
- Xu" <weixugc@google.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Suren
- Baghdasaryan" <surenb@google.com>, "Nhat Pham" <nphamcs@gmail.com>, "Youngjun
- Park" <youngjun.park@lge.com>, "Zi Yan" <ziy@nvidia.com>, "Gregory Price" <gourry@gourry.net>,
- =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNsZSk=?= <willy@infradead.org>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "Ryan Roberts" <ryan.roberts@arm.com>, "Dev
- Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Hugh
- Dickins" <hughd@google.com>, "SJ Park" <sj@kernel.org>, "David Rientjes" <rientjes@google.com>, "Yu
- Zhao" <yuzhao@google.com>, "Vernon Yang" <vernon2gm@gmail.com>, "Zicheng
- Wang" <wangzicheng@honor.com>, "Tal Zussman" <tz2294@columbia.edu>, "Kairui
- Song" <ryncsn@gmail.com>, "Xiang Liu" <liuxiang.277@bytedance.com>, "Ehab
- Ababneh" <ehab.ababneh@intel.com>, "Zhao Zhengzhuo" <zhaozhengzhuo@uniontech.com>, "Lian
- Wang" <lianux.mm@gmail.com>, "Joanne Koong" <joannelkoong@gmail.com>, "Kunwu
- Chan" <kunwu.chan@gmail.com>, "Hui Zhu" <hui.zhu@linux.dev>, "Maxim
- Muzafarov" <maxmuzaf@gmail.com>, "Tianyi Chen" <hi@tychen.cc>, "Aveline
- Noir" <jm5905938@gmail.com>, damon@lists.linux.dev, "Ridong Chen" <ridong.chen@linux.dev>, tj@kernel.org, mkoutny@suse.com
-In-Reply-To: <20261204-mglru-fg-v8-1-64f81c876c15@tencent.com>
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=X2RB9C51
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80CAA1F000C1;
+	Thu,  3 Dec 2026 18:18:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796321924;
+	bh=8tvxeo7ih1ienpmgaeWh/WH1I2IIyvEQRFwy8PVKbfk=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=X2RB9C51nMl3q7+0Jn5WdwmvU+cfM3ue7Ra6HqfDPeXYUnezQS28DVFNiWcNcVeex
+	 PVMHysoVqMnYjADvhAhMXl8oApZw218jrNGV3eLrOP42yyDHoBPDoMD9npL7WCwRe1
+	 sb/DkRhe1stkzn4pYudIJ0XQDTmQeBL0fIMNoGyw=
+Date: Thu, 3 Dec 2026 10:18:42 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: kasong@tencent.com
+Cc: Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org>,
+ linux-mm@kvack.org, Johannes Weiner <hannes@cmpxchg.org>, Muchun Song
+ <muchun.song@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Chris Li <chrisl@kernel.org>, Baoquan He
+ <baoquan.he@linux.dev>, Nico Pache <nico.pache@linux.dev>, Usama Arif
+ <usama.arif@linux.dev>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, David
+ Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Barry Song <baohua@kernel.org>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie
+ <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Vlastimil Babka
+ <vbabka@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Nhat Pham
+ <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, Zi Yan
+ <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>,
+ "Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Ryan Roberts <ryan.roberts@arm.com>, Dev
+ Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, Hugh Dickins
+ <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes
+ <rientjes@google.com>, Yu Zhao <yuzhao@google.com>, Vernon Yang
+ <vernon2gm@gmail.com>, Zicheng Wang <wangzicheng@honor.com>, Tal Zussman
+ <tz2294@columbia.edu>, Kairui Song <ryncsn@gmail.com>, Xiang Liu
+ <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, Zhao
+ Zhengzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>,
+ Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>,
+ Hui Zhu <hui.zhu@linux.dev>, Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi
+ Chen <hi@tychen.cc>, Aveline Noir <jm5905938@gmail.com>,
+ linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+ damon@lists.linux.dev, linux-doc@vger.kernel.org, Ridong Chen
+ <ridong.chen@linux.dev>
+Subject: Re: [PATCH v8 00/19] mm/mglru: frequency guided promotion
+ (MGLRU-FG) and flag cleanup
+Message-Id: <20261203101842.7f85da8e6bc5deaf7bedb59c@linux-foundation.org>
+In-Reply-To: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
 References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
- <20261204-mglru-fg-v8-1-64f81c876c15@tencent.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 18:16:32 +0000
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -82,111 +83,115 @@ List-Subscribe: <mailto:damon+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] mm: lockless LRU counter underflow wraps to ULONG_MAX on
-  !CONFIG_SMP
-- [Low] mm/vmstat: vmstat_refresh() warns on transient negative LRU
-  stats
-- [Low] mm: commit subject prefix mm/memcontrol: mismatches mm_inline.h
-  diff
---
+On Fri, 04 Dec 2026 01:02:31 +0800 Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org> wrote:
 
-commit a24f6a4c56faf2531e82abb1319104f85ad71220
-Author: Kairui Song <kasong@tencent.com>
+> This series implements MGLRU-FG following the idea proposed at LSF/MM/BPF
+> this year [1], based on current mm-new. Depending on the workload, it
+> improves the performance or reduces IO by roughly 10% to over 50%,
+> fixes multiple long-standing issues with MGLRU metrics, and drops one
+> page flag.
 
-mm/memcontrol: allow update of LRU statistic without holding LRU lock
+Thanks, I've updated mm-unstable.
 
-This commit adds __update_lru_size_lockless() in include/linux/mm_inline.h
-so callers that do not hold lruvec->lru_lock can update LRU statistics
-without relying on the lock disabling IRQs.
+> Changes in v8:
+> - I ran a few end to end test, no observable difference from v7 as
+>   the code is basically identical, but micro benchmarks seems very
+>   slightly better.
+> - Fix Zhengzhuo's tags, collect new tags,
+> - Foldin a micro-optimization from Andrew:
+>   https://lore.kernel.org/linux-mm/20261201192218.3cbb143406a2744a33e555ec@linux-foundation.org/
+> - Fix a racy usage of folio_set_workingset in MADV_COLD path, due to a
+>   rebase mistake in v7.
+> - Fix a potential RCU lock warning during intermeidate commits, do not call
+>   folio_lruvec without holding RCU lock first. Final code is identical.
+>   And slighty change the patch order, helpers come first, then MGLRU changes.
+> - Link to v7: https://patch.msgid.link/20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com
 
-Link: https://lore.kernel.org/20261029204157.117879-1-joannelkoong@gmail.co=
-m [1]
-Link: https://lore.kernel.org/linux-mm/387237c3-c2f8-4782-9ba6-481f459cf7f2=
-@linux.dev/
+Here's how v8 altered mm.git:
 
-> mm/memcontrol: allow update of LRU statistic without holding LRU lock
 
-[Severity: Low]
-Should the subject use an mm: or mm/mglru: prefix instead of
-mm/memcontrol:?  This patch only adds __update_lru_size_lockless() in
-include/linux/mm_inline.h and does not touch memcontrol or make
-mem_cgroup_update_lru_size() lockless.
+ include/linux/mm_inline.h |   22 ++++++++--------------
+ mm/madvise.c              |    2 +-
+ mm/vmscan.c               |    2 +-
+ 3 files changed, 10 insertions(+), 16 deletions(-)
 
-> diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-> index 27c7bba542bce..02a09a2aaf6cd 100644
-> --- a/include/linux/mm_inline.h
-> +++ b/include/linux/mm_inline.h
-> @@ -55,6 +55,23 @@ static __always_inline void __update_lru_size(struct l=
-ruvec *lruvec,
->  				NR_ZONE_LRU_BASE + lru, nr_pages);
->  }
-> =20
-> +/*
-> + * __update_lru_size() for callers that don't hold lru_lock, so can't re=
-ly
-> + * on it disabling IRQs.
-> + */
-> +static __always_inline void __update_lru_size_lockless(struct lruvec *lr=
-uvec,
-> +				enum lru_list lru, enum zone_type zid,
-> +				long nr_pages)
-> +{
-> +	struct pglist_data *pgdat =3D lruvec_pgdat(lruvec);
-> +
-> +	WARN_ON_ONCE(nr_pages !=3D (int)nr_pages);
-> +
-> +	mod_lruvec_state(lruvec, NR_LRU_BASE + lru, nr_pages);
-> +	mod_zone_page_state(&pgdat->node_zones[zid],
-> +			    NR_ZONE_LRU_BASE + lru, nr_pages);
-> +}
+--- a/include/linux/mm_inline.h~b
++++ a/include/linux/mm_inline.h
+@@ -464,8 +464,7 @@ static inline bool lru_gen_del_folio(str
+ 	int type = folio_is_file_lru(folio);
+ 	int zone = folio_zonenum(folio);
+ 	int delta = folio_nr_pages(folio);
+-	enum lru_list lru = folio_is_file_lru(folio) * LRU_INACTIVE_FILE;
+-	unsigned long max_seq = READ_ONCE(lruvec->lrugen.max_seq);
++	enum lru_list lru = type * LRU_INACTIVE_FILE;
+ 
+ 	if (lru_get_gen_flags(flags) < 0)
+ 		return false;
+@@ -482,7 +481,7 @@ static inline bool lru_gen_del_folio(str
+ 		gen = lru_get_gen_flags(flags);
+ 		refs = lru_get_refs_flags(flags);
+ 		new_flags = flags & ~LRU_GEN_MASK;
+-		if (!reclaiming && ((max_seq - gen) % MAX_NR_GENS) < MIN_NR_GENS)
++		if (!reclaiming && ((lruvec->lrugen.max_seq - gen) % MAX_NR_GENS) < MIN_NR_GENS)
+ 			new_flags |= BIT(PG_active);
+ 	} while (!try_cmpxchg(folio_flags(folio, 0), &flags, new_flags));
+ 
+@@ -535,24 +534,19 @@ static inline bool lru_gen_del_folio(str
+  * lruvec lookup, accounting or promotion. Use folio_mark_accessed()
+  * everywhere else.
+  */
+-static __always_inline void folio_inc_lru_refs_fast(struct folio *folio)
++static inline void folio_inc_lru_refs_fast(struct folio *folio)
+ {
+ 	unsigned long new_flags, old_flags = READ_ONCE(*folio_flags(folio, 0));
+-	unsigned int refs;
+-	bool has_gen;
+ 
+ 	BUILD_BUG_ON(LRU_REFS_REFERENCED >= LRU_REFS_ACTIVATED);
+ 	do {
+-		has_gen = lru_get_gen_flags(old_flags) >= 0;
+-		refs = lru_get_refs_flags(old_flags);
+-		if (has_gen || lru_gen_enabled()) {
+-			if (refs)
+-				break;
+-		} else if (refs & LRU_REFS_REFERENCED) {
++		if (old_flags & BIT(PG_referenced))
+ 			break;
++		if (lru_get_gen_flags(old_flags) >= 0 || lru_gen_enabled()) {
++			if (old_flags & LRU_REFS_FLAGS)
++				break;
+ 		}
+-		new_flags = old_flags;
+-		lru_set_refs_flags(&new_flags, refs | LRU_REFS_REFERENCED);
++		new_flags = old_flags | BIT(PG_referenced);
+ 	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
+ }
+ 
+--- a/mm/madvise.c~b
++++ a/mm/madvise.c
+@@ -380,7 +380,7 @@ static void madvise_cold_prep_folio(stru
+ 	if (!lru_gen_enabled()) {
+ 		folio_clear_lru_refs(folio);
+ 		if (folio_test_active(folio))
+-			folio_set_workingset(folio);
++			__folio_set_lru_refs(folio, LRU_REFS_WORKINGSET);
+ 	} else {
+ 		folio_test_clear_young(folio);
+ 	}
+--- a/mm/vmscan.c~b
++++ a/mm/vmscan.c
+@@ -1004,7 +1004,7 @@ bool folio_reset_lru_refs(struct folio *
+ 		reset = (gen != lru_gen_from_seq(seq));
+ 		if (lru_refs_is_active(refs)) {
+ 			enum zone_type zone = folio_zonenum(folio);
+-			enum lru_list lru = type * LRU_FILE;
++			enum lru_list lru = type * LRU_INACTIVE_FILE;
+ 
+ 			__update_lru_size_lockless(lruvec, lru + LRU_ACTIVE,
+ 						   zone, -nr_pages);
+_
 
-[Severity: Medium]
-Can temporary LRU counter underflow wrap to values near ULONG_MAX on
-!CONFIG_SMP kernels?
-
-CONFIG_LRU_GEN does not depend on CONFIG_SMP.  On a preemptible UP kernel,
-a task preempted between updating folio flags and calling
-__update_lru_size_lockless() can race with lru_gen_del_folio() and leave an
-LRU counter transiently negative.
-
-The vmstat and memcg stat readers only clamp negative values under
-CONFIG_SMP:
-
-include/linux/vmstat.h:global_node_page_state_pages() {
-	long x =3D atomic_long_read(&vm_node_stat[item]);
-#ifdef CONFIG_SMP
-	if (x < 0)
-		x =3D 0;
-#endif
-	return x;
-}
-
-zone_page_state(), node_page_state_pages(), and lruvec_page_state() have
-the same CONFIG_SMP guard.  Besides corrupting reclaim heuristics and
-/proc/meminfo, an unclamped negative file LRU count in
-global_dirtyable_memory() can make x equal ULONG_MAX so x + 1 wraps to 0.
-
-That triggers a divide-by-zero in node_dirty_limit() or
-domain_dirty_limits() when vm.dirty_bytes or vm.dirty_background_bytes is
-non-zero.  Should the negative-to-zero clamps in these readers be made
-unconditional?
-
-[Severity: Low]
-Will transient negative LRU counts trigger spurious pr_warn() messages from
-vmstat_refresh()?
-
-When /proc/sys/vm/stat_refresh is accessed while a lockless LRU update
-leaves a global vm_zone_stat[] or vm_node_stat[] entry negative,
-vmstat_refresh() logs a warning because it only skips
-NR_ZONE_WRITE_PENDING, NR_FREE_CMA_PAGES, and NR_WRITEBACK.
-
-This can also cause false failures in mm test suites that use stat_refresh
-to check for vmstat imbalances.  Should the LRU zone and node stat items be
-added to vmstat_refresh()'s skip lists?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-mglru-fg-v=
-8-0-64f81c876c15@tencent.com?part=3D1
