@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312794;
-	b=RwfIRDtDuoLezkh6YgXdJyy0Mw9y0lnxEJauS2iak0DVziljgG42kVCLvMEpDkOdLrdq
-	 g8F7ZELIaEmuRbP7HCalwWzXCjP41Og7SU5GKlIAg8M9Zdpm8T7UGmuHQtOr+a6MA3MVq
-	 PAKWNjSnShg2CVaIvx5RxxB5HhZGQ6LC7ir2jakRzJIft5dvOTdim9mrLibBu97OeIfl1
-	 bIi+DEY0l73PeeOfRC3etnxRUi3kUP/fLDTZsyG0vYSRSHT2SAx6OHPtGV36MlPfyh3UA
-	 mrptt/vLeFiHxBcadwD73Aa4KxxaQYUHMt6pD1FEQuoAthIbGa5XsWQQSDCyfvXVpXA==
+	t=1796313150;
+	b=bG2bZljQ2+WkQXikPyosbGrGn292R8MK9vOVCLUwd5ha0zm0NOZHoulTbtFaCONXMRlD
+	 yCWgdXhzt3p0nF2w6AEetYoFid/M2KvIvWxQGdghstjBf5tq7VpjPBrnGmumfPDOXWiFK
+	 QJWeJx0GNEAI28kDWpjb7w5BzqsrsVDXz+6IB4TQmi0Ku1WZfrFUhuJLwWXnBEuIGWwxJ
+	 eS4D41OMMKjNpCuV+wYwSEQv/90IujnQAKy/P09zJZooW7ZXv25Q2SwIAhP/3VYAKfX9v
+	 fF7JSBWqgE32nvmU2lLlmAKZ89IF33cAnjp71OhP/RDjHb502fxcFP6Q1IGQ8GgCypQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312794;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=pFRItqJLe6PYiaG+MWFadRiLVOcqf980jXuqB0y2RJE=;
-	b=TYtiDmybyXcquvfUlqu4YsWIdQHl6KiqWNkz8kY6195LY3JkHh4L1yAeYgk8uNOvxBsf
-	 HoYrmHKCGjO1dwYZ+rRVfHBcMiU4TWtXG7uv0yeFfEpqpTTu+xaSKV4fPQ7nkgITVZo+i
-	 7jnx1R7vF6LCefKmBSoRUdmAdbGIWtMV9MhcpDW4aa7LLA2Hgm+EUXrAHuJtH9wk9buVE
-	 fITShoPykcPV+KYTTlRgDPcPoZiBMo/KtzvsJ54q2SgPrOhxDQ0g9NPgUEf6I6GD+ylMm
-	 RFaY1Q4PQ8Vgk5OLYAnhEuXO6vmZ3S17Dg4Cpw2V/fZc0024ALFbxBNiPymB0vTKhqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796313150;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=hAxA1UZTA89avT+yBVsfolVlQ47D3ywtQrsbv5EwChg=;
+	b=L3cSPSlgazCQnJrPCJWxDhGlZ6dTFfdZQ88+flwy5QUvwq2xkW+JJgCghJwf0MhGEfxu
+	 bBHmQrYp1/zv867pqa1uJQi8o0cqbjm5yI1CgrZz8zHWtOQHTEGg4T+i2+l7H5Seta/dM
+	 JvTg/eyRrC5TfAExevpne9C3VFIjw1ouiGdZtpT/UM61zfCPLw6q9iZLHZSKbK6vZw6IC
+	 4z2zMTV6f6N7LzWfzP7pMDGZ2oL85B9/j93Jt7Nd1eWZWQvpWRxRw+6QpzSiOP/2UbtVs
+	 H2vfEV9boBq3xaEPNfQt+Ag+Is4wpNaTTARIpHbUjVLbfdhm1lbK2XJWXSDsdjry8Iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmJaBI66;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W48ygfr/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80A33606A33B
-	for <damon@lists.linux.dev>; Thu,  3 Dec 2026 15:46:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE4B7606A322
+	for <damon@lists.linux.dev>; Thu,  3 Dec 2026 15:52:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TmJaBI66
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5E661F000C1;
-	Thu,  3 Dec 2026 15:46:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W48ygfr/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B7FCB1F000C1;
+	Thu,  3 Dec 2026 15:52:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796312794;
-	bh=pFRItqJLe6PYiaG+MWFadRiLVOcqf980jXuqB0y2RJE=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TmJaBI660UzL7mm4T+/m6DWBYuZMeG7UkAU/P6UORGJhtmSQ2Qsf34VdGtSn93zBS
-	 yC3PLUwSpIq9OQaugJuMbAAAkLyz0nvY+HXi+4qnsw+FWLmJVdd/wXlTfSaTAF7Ri+
-	 7/49gWgxInVMjZaokUB4e4nRoUKUYkGGCxw8uZClbAEo1CTbVNI5izLuoGZeMTGLmA
-	 rm5iH6PQA3WrJsnYJd+TfpQYLmhjYi9DR3OGhofoxHrFLWU4Dyk9AQHt6BTk11+Oy7
-	 8X9ROlVZsHvcv3M+LYtUeQlyYi18IEEXeMKKvql53IwfKiGCMb5TCuNpc1aD3aqVXc
-	 NyeWqwHGmWZaw==
-From: SJ Park <sj@kernel.org>
-To: SJ Park <sj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org
-Subject: Re: [PATCH 0/2] mm/damon: aware attr-only mode in DAMOS quota region selection
-Date: Thu,  3 Dec 2026 07:46:26 -0800
-Message-ID: <20261203154627.734121-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261203151352.731319-1-sj@kernel.org>
-References: 
+	s=k20260515; t=1796313149;
+	bh=hAxA1UZTA89avT+yBVsfolVlQ47D3ywtQrsbv5EwChg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=W48ygfr/HQ4MYAasxOwYsOxWNR+zLgj2nklS+hcbT062XZhnjkB5V6pzjeNnZHAt5
+	 jBzVZmly9mcSqGhy2TeQqD87kWt9+HDS3gWhdTEOVw2r87cS26CayOma8xrhyvRpjN
+	 0pvudutEJxuN/tR7xizvpEXufBV1SB4YZJ2MQlEnNOOfLNS6nuFM6c/OoHTwXmGvjN
+	 nAHuBo4PQSPISDNJAzdV+34QEE++CYwnezGSwBdYGsbGkwordee1YsOUKV5laTYWyY
+	 YZWu7wRqsHXguKUCH2RYEQ3l+q0NPIpP7RmXMTuOxwJLbFlSoFQMCxHYoiXXETQneM
+	 3hwtahBb02/kg==
+Message-ID: <sashiko-outbox-248154@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 0/2] mm/damon: cleanup memcg_path_leak selftest and fix
+ DAMON_RECLAIM age_ms
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "SJ Park" <sj@kernel.org>
+Cc: damon@lists.linux.dev
+In-Reply-To: <20261203153215.733163-1-sj@kernel.org>
+References: <20261203153215.733163-1-sj@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 03 Dec 2026 15:52:28 +0000
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -58,27 +59,9 @@ List-Subscribe: <mailto:damon+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On Thu,  3 Dec 2026 07:13:49 -0800 SJ Park <sj@kernel.org> wrote:
+Sashiko has reviewed this 2-patch series and found no issues.
 
-> DAMOS quota's region prioritization/selection is not aware of the data
-> attributes only monitoring mode.  It uses wrong information for the
-> decision and therefore becomes useless in this mode.  Make it be aware
-> of and properly work in the mode.
-> 
-> Introduce a core API function for determining if it is in the mode, via
-> patch 1.  Update the prioritization score calculation to use the
-> attributes monitoring results in the mode, via patch 2.
-
-Sashiko raised [1] a concern to patch 2.  It is no blocker of this patch in my
-opinion.
-
-[1] https://lore.kernel.org/20261203154509.733967-1-sj@kernel.org
-
-
-Thanks,
-SJ
-
-[...]
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203153215.7331=
+63-1-sj@kernel.org
