@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312468;
-	b=3Ps1M/lzY0R4n79O+y1d+xtz2jcJlrmmM/8JYosDXF6r2ZFGHlabycLbGlJCUTOXSRK6
-	 OHR8MiHqv62GQG4Jbcvbs9fj3d22GxCQHPzApq28+8j0xRsMLEeLA0z19NPV9x/sArjft
-	 hL1Qmf6pCYSKVvNEfHSQOEhv2tpWxQHkr2di61Qor5hcwfhaBSic/9ZDo1wJ7ar20a0bq
-	 hgqtR9qKhHw0TTYD9SGpmHLXlB7sMdd7BdiJPODoNotAT1Qq7hB1XJ8t0s+DLgxJ4sq/7
-	 vUU+1C7Fc9MI9E7opcW0ISronU/q3qCbOMhH3/DrH2fxpdgfPwQzYhuw2ldpuHI0EKw==
+	t=1796312583;
+	b=SSAYgAtdUEMMYa6f5ZPcLb0aJ1JldhhjskD6I+Z37x6inLMb86KbH0ZcSjublxEsd/9q
+	 EEMupP6Zs9PMS/gf7xfwZ3QcVZsSgqniHlriN88j11evwdFq9NNmzkDdxVYF1K5naaUBN
+	 ukDCE9hWQMZdcYC94n4/m9c2N8Wsv0q8V6aZNl2DCik3vYhPy8XZ1fXrNED6qn8HAAK6j
+	 4MIL1FB/vcRIRbHwnUyNC029CPAsamBUAbF1ZNecRSPriCZD1ApGQ8quTPCgMJ1J2PsNE
+	 mSd1dMsMa4xr6XBO1jHWaNsbeti5Feyr+uaUKRIguH7savbUkAwwu3dKpJCpCFebrNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312468;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312583;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=nsTmuKBiywIL9BEa5PlWcphDgTvx17ZkA6BfmuP1l/M=;
-	b=S8d1gJHPGcXCS3fSni55cPM4VlSlazMqIMB7ZeibN2+xQ2Fu5xW9sIrNn2bgZ5uvj/5J
-	 Q+ym0e2NuiOHe07L+siQrBz/d/GQVPv9Kyjdffr8f40WPsTw+a1fWodXLMqtqXz4DTHTl
-	 xjBhNfu0flzNtChQ1U3MKM8c0EwD9gRvyr1gLINwF+s8i7lvSriw4xilcl7RhUQLIajGX
-	 NTjeZuMiB9fa6RTQzyx4DcF6tae2bUx1e4uID+XcaU3oUGB5GxOlPsGwcQ8zzkbRNYvHE
-	 3/npzeYOJ+qfaG6UcXsGQBX6+UPgOnTsQqi6FskHEKdmBuxhIkOd2KVSamAciCS965Q==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=uG5zQdN+e6k2/2DcULxuqDtKtvkcGidc4SDAgr/DzAA=;
+	b=uKwkcsPpHjfAOZF/yru1ce0SnhPSXyyq9akvhJES7D/2IbUg8+fukXZlfk/UMG+nPChl
+	 rd6afysRgt8nhz6P4clAfRrUJByYH54/pfIU2EAYEDzQZKSSNiszuRxUsDs3rbGF8s+fJ
+	 idwy/f7tAJr15fr7AZgdCtPJFTJw7l3atOxiWLAs7R4mtui+jewqCAWXePmL+SASUnlO1
+	 Ku9u7+IGeNdg2SLKcmZ4M75Qw8OQrpQsZK57OBbz87I2CpaNHBVpmpBRdu/bxeV8rC47o
+	 m4Ylms0mLwCqkQIh4yXChyxUNlsxt976OvRjPmnrKTSbspv8uKTWcIzfKkG+1G7prVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coSbkR2Y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B1zg0h3Q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E2CB606A322
-	for <damon@lists.linux.dev>; Thu,  3 Dec 2026 15:41:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A951606A322;
+	Thu,  3 Dec 2026 15:43:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=coSbkR2Y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA1861F000C1;
-	Thu,  3 Dec 2026 15:41:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B1zg0h3Q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D32011F00896;
+	Thu,  3 Dec 2026 15:43:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796312468;
-	bh=nsTmuKBiywIL9BEa5PlWcphDgTvx17ZkA6BfmuP1l/M=;
+	s=k20260515; t=1796312583;
+	bh=uG5zQdN+e6k2/2DcULxuqDtKtvkcGidc4SDAgr/DzAA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=coSbkR2YcAAM6L2RBAlefqwWrHnCpivQyc0lq2yNlWxD4g2NB6ZKds6X8Yg9gIvc1
-	 9db5H7oYLmqEJFNbVwEhy49qaK0PAYdMejNNMTSkZihkvbJpadLvDnHPtES7Wj7fzX
-	 8zizMUlnQtZIDkPWxPayNdSvYTqEpwp3DeVfVFcGlF9xyJ0XDkmhHUVl2YgOYWzwyz
-	 D3nFKmrFZJVsZl3r/H5fnGZ6LoXPSQ/zZ55ur6LhRT+pNtSLmaNk0Zv7D6uyU23ifW
-	 x0t4Ux9dpNVW9n0PEuEFHnGsdJbLxbXw9WuZO9R7u/AwyN0a093a7O63VP27hH0saf
-	 fVIExiUj37WPg==
+	b=B1zg0h3QbG19rn7ImtZgksP51kUVRf9SQ9KPyqWCPbMbnVVUnTDwDDNgpsJy/7fY7
+	 yFmJ+dkC5/oyQV1RLijXBdAFGw922U9g0ZI2VIlf6v8K/lY4uyX7u8rV1rxLbnkwkB
+	 gDW8IQyB28s4/QvgyM2xeEbSEsbgBBd6jOksqK7Ne1FvGKX0UtDiO96qLnb3wLZ8Hw
+	 N4amowvSTKKC+deX0fIHbk+jwa7btRE/LOaDS7U1ATiqaS4NSUKnhFOgmRv3FJYBCH
+	 sy33ZkRSdL15R7r9D7wTGmViMaMeF1cEUERVy9SRhPgW6L02Ak6B/FEgKMRBDaUOdz
+	 pjQRQVMFFhcFw==
 From: SJ Park <sj@kernel.org>
-To: sashiko-bot@kernel.org
-Cc: SJ Park <sj@kernel.org>,
-	"Andrew Morton" <akpm@linux-foundation.org>,
+To: SJ Park <sj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	Brendan Higgins <brendan.higgins@linux.dev>,
+	David Gow <davidgow@davidgow.net>,
 	damon@lists.linux.dev,
+	kunit-dev@googlegroups.com,
+	linux-kselftest@vger.kernel.org,
 	linux-mm@kvack.org
-Subject: Re: [PATCH v2 2/3] mm/damon/core: apply damos core filter in __damos_valid_target()
-Date: Thu,  3 Dec 2026 07:40:44 -0800
-Message-ID: <20261203154045.733625-1-sj@kernel.org>
+Subject: Re: [PATCH v2 0/3] mm/damon: treat DAMOS core filters as a primary target selection method
+Date: Thu,  3 Dec 2026 07:42:55 -0800
+Message-ID: <20261203154256.733792-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-248105@kernel.org>
+In-Reply-To: <20261203150821.730276-1-sj@kernel.org>
 References: 
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
@@ -61,108 +63,37 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Thu, 03 Dec 2026 15:26:47 +0000 sashiko-bot@kernel.org wrote:
+On Thu,  3 Dec 2026 07:08:16 -0800 SJ Park <sj@kernel.org> wrote:
 
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] mm/damon: core filter runs before access pattern in
->   __damos_valid_target()
-> - [Low] mm/damon: commit message misstates parameter added to
->   __damos_valid_target()
-> - [Low] mm/damon: redundant damon_sz_region() assignment in
->   damos_apply_scheme()
-> --
+> DAMOS access pattern and core filters are treated as a primary and a
+> secondary target region selection method, respectively.  DAMOS target
+> regions are initially selected with the access pattern.  Later core
+> filters are applied additionally when needed, in the middle of lower
+> level operations.  DAMOS quota goal type eligible_mem_bp is ignoring the
+> core filters.
 > 
-> commit 65ff401f1d42c531dc70b0b39a702a59a8905c6f
-> Author: SJ Park <sj@kernel.org>
+> Core filters are effectively applied on all places that
+> damos_access_pattern is applied, except the eligible_mem_bp DAMOS quota
+> goal type handling.
 > 
-> mm/damon/core: apply damos core filter in __damos_valid_target()
+> Promote DAMOS core filters to a primary target selection method.  Use it
+> in the central high level place that the damos_access_pattern is
+> handled. Split out damos_access_pattern to a function and call it
+> directly from the eligible_mem_bp handling, to keep the old behavior.
 > 
-> This commit moves DAMOS core filter evaluation into __damos_valid_target()
-> and splits out damos_access_pattern_eligible() for callers that only check
-> the access pattern.
-> 
-> > Treat DAMOS core filter as the primary method.  Handle core filters and
-> > damos_access_pattern together in the central region selection function,
-> > __damos_valid_target().  Update __damos_valid_target() to receive
-> > damon_ctx, to allow it access to core filters.
-> 
-> [Severity: Low]
-> __damos_valid_target() already received struct damon_ctx *c; this commit
-> adds struct damon_target *t so it can be passed to damos_core_filter_out().
+> Remove unit tests that were too duplicated and will fail after the
+> change, via patch 1.  Make the promotion via patch 2.  Clarify the
+> changed eligible_mem_bp behavior on the kernel-doc comment, via patch 3.
 
-Good check.  I will fix the commit message.
+Sashiko found [1] a few things that are better to be fixed.  I will post a new
+version with the fixes.
 
-> 
-> > diff --git a/mm/damon/core.c b/mm/damon/core.c
-> > index 2766ebec01501..b0e9325e032b6 100644
-> > --- a/mm/damon/core.c
-> > +++ b/mm/damon/core.c
-> 
-> [ ... ]
-> 
-> > @@ -2550,6 +2554,15 @@ static bool __damos_valid_target(struct damon_region *r, struct damos *s,
-> >  		r->age <= s->pattern.max_age_region;
-> >  }
-> >  
-> > +static bool __damos_valid_target(struct damon_region *r, struct damos *s,
-> > +		struct damon_ctx *c, struct damon_target *t)
-> > +{
-> > +	if (damos_core_filter_out(c, t, r, s))
-> > +		return false;
-> > +
-> > +	return damos_access_pattern_eligible(r, s, c);
-> > +}
-> 
-> [Severity: Medium]
-> Can running damos_core_filter_out() before damos_access_pattern_eligible()
-> cause DAMOS_FILTER_TYPE_ADDR splits to break region size checks?
-> 
-> For a partially overlapping DAMOS_FILTER_TYPE_ADDR filter,
-> damos_filter_match() calls damon_split_region_at() and shrinks r in place.
-> damos_access_pattern_eligible() then checks min_sz_region and max_sz_region
-> against the post-split slice instead of the original region.
-> 
-> A region larger than max_sz_region can then be split into a smaller slice
-> and erroneously receive the scheme action, while an eligible region with a
-> narrower filter overlap is falsely rejected under min_sz_region.  Regions
-> failing nr_accesses or age are also split before later schemes evaluate them.
-> 
-> Checking damos_access_pattern_eligible() before damos_core_filter_out()
-> would preserve the previous semantics.
-
-Good point.  I will update this code to check damos_access_pattern before core
-filters.
-
-> 
-> [ ... ]
-> 
-> > @@ -2896,8 +2909,6 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
-> >  	}
-> >  
-> >  	if (c->ops.apply_scheme) {
-> > -		if (damos_core_filter_out(c, t, r, s))
-> > -			return;
-> >  		sz = damon_sz_region(r);
-> >  		if (damos_quota_is_set(quota) &&
-> >  				quota->charged_sz + sz > quota->esz) {
-> 
-> [Severity: Low]
-> Is this sz = damon_sz_region(r) assignment now redundant?  sz is already
-> initialized to damon_sz_region(r) at the start of damos_apply_scheme(), and
-> nothing modifies r in between now that damos_core_filter_out() has been
-> removed here.
-
-Correct.  I will remove the redundant assignment.
-
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261203150821.730276-1-sj@kernel.org?part=2
-> 
+[1] https://lore.kernel.org/20261203154045.733625-1-sj@kernel.org
 
 
 Thanks,
 SJ
+
+[...]
