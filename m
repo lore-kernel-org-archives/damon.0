@@ -1,47 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325098;
-	b=kPEAXivwVLd3rmqN7Nzu5TFjAQoMp6ccE3RipyMNN62eE24w+quJ9XY9+Sj6LLitgRbX
-	 gPwzbGEXcm9lJUh58raFTw6bHIORQXmQrR43NGRZ0egh4FsvpyPNjabDDjYjxwXiW5FRP
-	 DID7A21/Yh2b1dyu5LotpVfxbkZi2R/fV5zIoMsnW17M3fJEPpLOaubSGBXdbzCeSoeMN
-	 RaLcyyU4ccQxQCNw7NOtisKlW1FupnC7tEcZ80LG8iGGG8kHvwAUzZIaXG1ryRMmsNUa9
-	 ICeVO4BxAbuaVGPXnjFPmnGqAYZ9YxRBFiWUQRd3iD97FI/ndscJ4b2DqZIilycfDiA==
+	t=1796325704;
+	b=37DGHd8iGAWgBRu1W4PSI4+YuvZ6KKrFqgwYhebk5caspacunsSXVy+SGuPJHAHwAxeU
+	 z+v8UQRWyNUREwfbJzBuKpBvr13ZNVpE99jVJl26qiHZtnoDXTsv4K/QFf7AeqR8JZgcv
+	 kaLjsKtgfc2kimNOsAUNUoh2UTuFeT0VaK6mzHBR32zilu3CMQ1F8rz4pTprLvhZZfyfi
+	 eLbHuEMROro2CeAnSn2o5rG7Ca/oNvyVkTdq1kVVnn+kEUz8HX4j7f//v91/J0Mh0ppoR
+	 Z+XY+hdGOdguJAtdfdCxHNal/+Z1877NM6gHKjCguyNuKSgO+beKj1sDG/v+OwJO59Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325098;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325704;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=TDTEoeVTpM/1RVeq4h2ePdlCUCBZjUwTZSPBiNYdtSI=;
-	b=2qyfuw4PfShYiNRq/34PUdn4OJgvYWqYPYDIHywMB0+TAedMMcVGu8/V0rFh19oRY1wV
-	 pEn5og/xrUDvRColTQUoyIOBJQyJkqTiYB+GCZPlgH6JMYexWazr/ksxcjyQTjsDm9f/u
-	 1zXO8a3kL96q37MmY8e53ML+WkFJLSEvrAcu+yOoSf3NOwMxEUCpTsRe/UBestJuFajK9
-	 NcKLXRhyDGIQDO24qvOtCzW5NeWsxwHZp/fqWyC905N12bzcmPd43QXRbEU3/ZhalTkJh
-	 ucqDvwGeMmFlCnULBBN7IvkzuNmSGXPzWA8icKW9bmePfyL2uUW0gZPUsT277CwtcSw==
+	bh=4tyWYep9v2qrj/jdfQ2qc1Zwn7yQ85XJihKbD77n0RE=;
+	b=m5pI0AxaJu3dz3W7yZGR6hbQCcAtAfHXZeKf7awlYsqLzHVBQZMd8nOYrYLG9yxgMpEr
+	 kRzEABSHJgyCplMedWYM+14vy20MHaIydTbeBTBwr23efF8pVfsn+IpEuFp0ZBgSzk+p5
+	 keobwV7O2wKWLNeEXOL9iovP490NAfaIu6JCwLxFLA9WHncbs1RCAgYgrGktHMU0lkSJy
+	 pUd2RmTnqaUQCY+wxmUS0AJ6jPwcWUetK5qX0LCEEjRuRDZa8dLxvwK/OcLUec7Q1jHRn
+	 NsjrgdwGbEs3gi7NIaiOZRb9ODWGCW1ZQCwpr25+fmwD1PltvghpsS22LDgXyiupYZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BVZW7bb3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Sx/bNKPn";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DCF960A260C
-	for <damon@lists.linux.dev>; Thu,  3 Dec 2026 19:11:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2780606A6A3
+	for <damon@lists.linux.dev>; Thu,  3 Dec 2026 19:21:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BVZW7bb3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3E011F000C2;
-	Thu,  3 Dec 2026 19:11:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sx/bNKPn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2664F1F0092C;
+	Thu,  3 Dec 2026 19:21:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796325098;
-	bh=TDTEoeVTpM/1RVeq4h2ePdlCUCBZjUwTZSPBiNYdtSI=;
+	s=k20260515; t=1796325703;
+	bh=4tyWYep9v2qrj/jdfQ2qc1Zwn7yQ85XJihKbD77n0RE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BVZW7bb3illpuwdryMnF7DjPg0qDCJ7QGqQoYNSuwZ/q5shRkN2U2FTdEdXsaiiF7
-	 GYM/VHtMchAQxKvJQzA18pkQktowBPkngGGeQxLhWdYcwKyeeVTIM4jkFKUzLP3OJf
-	 rqiZ4+ZSqvxex90Ea6DZM0dMgigcU27KcT7g/JNIu2mkbcr+B0A9cn0g9ZcbeNOndE
-	 ehdQgGLM9o4pdqGj7S7s6PbHUYqniIorORto4F/KGH1SvVWgeST9moEZcXgQ9tWC7Q
-	 kabNkPM/0v8xO3n5gBO5oZ7HXQTkSSM9GA77HCNlXwR6trLjo8IvkQtL9eNKdBv90z
-	 v96f4Es66yywg==
-Message-ID: <sashiko-outbox-248471@kernel.org>
+	b=Sx/bNKPn7Srr9wC7Ky1cHJ0r+4lZhLHkh3cBErfQ2oxB2AG1X7oCuXzk//p5zgZL8
+	 xLaDm17AzbbkMMTxQOymXt2cJ5yXPvCI3EbUPlQrc+y7/MX1BqkqOlYFmL6J/MZNuG
+	 +gAE59gEa0dbYbOiUdKsJgDe3crux0iBdZFCTgTwnEgWAZgYvdPgKWdQyCvPI4PBuZ
+	 0iMeN1gbulb5Gk/u4tIcOIVm8WoljR94fwB0Csz4hdK+wn0Rd43ZiY84lmbFLNw5R3
+	 MYoNAyLdtw4+34VX3QE3DNMIncv/XR0ZNwdd9Q4aPQoID6t/QcaDFX3cJdp1k9mEB1
+	 k9pjC+0MGcf+w==
+Message-ID: <sashiko-outbox-248490@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 05/19] mm/mglru: make generation page counters atomic
+Subject: Re: [PATCH v8 06/19] mm/mglru: skip the flags cmpxchg when nothing
+ changes
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kairui Song" <kasong@tencent.com>, linux-mm@kvack.org
 Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Muchun
@@ -67,12 +68,12 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxc
  Chan" <kunwu.chan@gmail.com>, "Hui Zhu" <hui.zhu@linux.dev>, "Maxim
  Muzafarov" <maxmuzaf@gmail.com>, "Tianyi Chen" <hi@tychen.cc>, "Aveline
  Noir" <jm5905938@gmail.com>, damon@lists.linux.dev, "Ridong Chen" <ridong.chen@linux.dev>, tj@kernel.org, mkoutny@suse.com
-In-Reply-To: <20261204-mglru-fg-v8-5-64f81c876c15@tencent.com>
+In-Reply-To: <20261204-mglru-fg-v8-6-64f81c876c15@tencent.com>
 References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
- <20261204-mglru-fg-v8-5-64f81c876c15@tencent.com>
+ <20261204-mglru-fg-v8-6-64f81c876c15@tencent.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 19:11:35 +0000
+Date: Thu, 03 Dec 2026 19:21:39 +0000
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -84,42 +85,38 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] mm/mglru: commit message omits prep context and upcoming
-  lockless caller
+- [Low] mm/mglru: commit log wrongly claims eviction callers hold LRU
+  lock
 --
 
-commit a2034c75d6befdcd48b6458cbf4699dbb663c968
-Author: Kairui Song <kasong@tencent.com>
+commit a5317d3a157c2dedaaf6eca7c4f4d2e09112b99c
+Author: Ridong Chen <ridong.chen@linux.dev>
 
-> mm/mglru: make generation page counters atomic
->
-> No feature change, convert them to atomic so we can update them without
-> holding the LRU lock. A temporary underflow is fine: readers clamp a
-> negative value to zero, and the counters only need to be eventually
-> consistent.
->
-> Tested-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
-> Reviewed-by: Barry Song <baohua@kernel.org>
-> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-> Tested-by: Andrew Morton <akpm@linux-foundation.org>
-> Reviewed-by: Lian Wang <lianux.mm@gmail.com>
-> Reviewed-by: SJ Park <sj@kernel.org>
-> Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
-> Tested-by: Wang Lian (ByteDance) <lianux.mm@gmail.com>
-> Tested-by: Tianyi Chen <hi@tychen.cc>
-> Signed-off-by: Kairui Song <kasong@tencent.com>
+mm/mglru: skip the flags cmpxchg when nothing changes
+
+This commit skips the try_cmpxchg() on folio->flags in folio_update_gen()
+and folio_set_lru_refs() when the new flags value is identical to the old
+one.
+
+> No caller relies on the full barrier that the locked instruction
+> implied on the skipped path: the eviction and isolation callers run
+> under the LRU lock, and the others (page table walks,
+> folio_mark_accessed(), lru_gen_clear_refs()) only care about the
+> resulting flags value, which is already in place.
 
 [Severity: Low]
-As reported by Baoquan He on RFC [1], should this commit message state that
-this is a preparation patch and name the upcoming lockless caller
-(folio_inc_lru_refs())?
+Is the commit message accurate in claiming that the eviction callers run
+under the LRU lock?
 
-Without that context, reading this commit in isolation does not explain why
-lrugen->nr_pages needs to become atomic_long_t or what "the lockless
-updaters" mentioned in the new __lru_gen_reparent_memcg() comment refer to.
+evict_folios() drops lruvec->lru_lock before shrink_folio_list() and calls
+folio_set_lru_refs() on isolated folios before move_folios_to_lru()
+re-acquires it.  lru_gen_set_refs() and folio_migrate_lru_refs() also call
+folio_set_lru_refs() without holding lruvec->lru_lock.
 
-[1] https://lore.kernel.org/r/aoPGI__XtDJ08I96@MiWiFi-R3L-srv
+The change itself is still safe since these callers work on isolated
+folios and do not rely on a full barrier here, so the commit log could
+describe that instead.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-mglru-fg-v=
-8-0-64f81c876c15@tencent.com?part=3D5
+8-0-64f81c876c15@tencent.com?part=3D6
