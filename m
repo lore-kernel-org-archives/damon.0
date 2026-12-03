@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796336311;
-	b=XaS/drGHiqk5moUYiMnnZZouJUYY5bCWd917WKuveXiur8Z3IkKEVGi9kwcbrLPToSnF
-	 PujtVpRmtzWOOUC4BbJDz0eY/Lb6zsNuVunARU5bHc1D1fseQHTfnItRBBC75CuIHc+w6
-	 Fp1pUrUDCxNmPcby095IUlRe6OqaSv6y22B2HqFnpV5FUkRML5qefpfksOd/zcnC54a1r
-	 vS4L+kB3/YIj4v37KHqhv9qkjLWkD/DZsLgh4kNDyYuUh8DFNaRAB76T+nn3i4/mt6DUt
-	 tqPlCX3GpAoN5aK9GJ1upn+VKfGmUkUW242GPyfD0IjGFDB6EA1JmE+E2tcsyjfAfAg==
+	t=1796337556;
+	b=1J7YPMo1CO7VJlza8LCJ34Wsc9VKypWc48GqJ0d5pF1IPOzBLT7NqS5cqnsDDK4OJjFB
+	 wfCRmqNJSY6wxkwBIJN7cJocdFbZldrEnYvVh1Y6Ai1iylY9DvMarNcZTC0bUL9C6Ds5t
+	 Y6QtQlHb4q2lGMOsrvg7Yf+sb7nJ/Wwx2hUclEbz/DJ0zRXFXWHEszMcYCpgKCdClvG29
+	 /DujHjd17N0M6i5zeF0InHExuFVYDBR61xZIxtEZWG5u2DFgjAPR73wUQCvwLW1GXiKUT
+	 57qafVByOCXOdzkz7yltSAIiUDiXkTlyK9UcsUjPLzC1q/m2mq0WGBEjMSDFd7pxjQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796336311;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796337556;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=jBqLHmpp60XppxD9NeK3D4bWHbdcG01Fk1JpjSxqalc=;
-	b=0MK10NF3Ax/xmj5Z9DoVmc9focLPdGRwUtvOw0Eu85LtTJalhCeUqbxKoqChTkZ0y+9R
-	 TKHOxbTfHMMIYq/QGrbSz60TT91P5cGCLAhlxb8Amr/CHZ3oClQs/LMbp490OZzi/iX1Z
-	 bbXdSaQFH0Rcuj1E5MpNx0NHw7k0as+2OAJzs64Hgo35HPwnqi4VpYM9DlBXIAbEKL5j3
-	 xS/9snFL9kEMGzJEWHQLSyo6PD7W2qrX/T5eUJ2WhcGVzmc//F+WL2sBJMeXdm2GlXhuc
-	 K49QyCJ4+1xpmPIaoxWz2IpfLLfq0ObUczWeKGlL1G3WzWf9bLRBjHyb85MQCRd/Kjw==
+	bh=aQkDhEcCCHBrzfkFPOgwTBX66TQYhJMKweCH7yr+cxs=;
+	b=cXb2SbsIY3QoCuGkS5sM8IF8cFmRhG3Y/zTv92Nl9adyrQotpltZ6hwoqkArQp33t6FC
+	 5A91yZ5QHmpMKJKKGu5Y9Ah1S4AVpa4CFsy1XOPRX7s6anfhOppiP6tffsaJWgLqnWcGg
+	 WExGwnHrwTRgvBn9woR1Atq76VXH8VvUCXJX+GO1zhM56HkDi76L+gtgvxFO/drHb4rCq
+	 syBRSya9gxeBkSZBu/LbWx1qsgC+29thyd5VWVXvtH/IoIEHXS9gFZDvl0ntWFBVVp5AD
+	 yyFmmTse6hyBDIF0R0pk8Qakw4ZWYkZpzOQI1/89VtDJ1j/jkH+LLDqXoRArt7dIbsA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URhEy9mt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cv1Hx1bW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49B6A606A322
-	for <damon@lists.linux.dev>; Thu,  3 Dec 2026 22:18:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC16606A322
+	for <damon@lists.linux.dev>; Thu,  3 Dec 2026 22:39:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URhEy9mt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE5A71F000C2;
-	Thu,  3 Dec 2026 22:18:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cv1Hx1bW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F8991F000CE;
+	Thu,  3 Dec 2026 22:39:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796336310;
-	bh=jBqLHmpp60XppxD9NeK3D4bWHbdcG01Fk1JpjSxqalc=;
+	s=k20260515; t=1796337555;
+	bh=aQkDhEcCCHBrzfkFPOgwTBX66TQYhJMKweCH7yr+cxs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=URhEy9mts2NpvkqLIpHgZETD75bxMxo9uU3s+f/3MapAXDdSSSf7KrMbS2GiiZ4t5
-	 XqDzNEAh284GprmT/husm3UUBsZGPRrHlZBT+0/H0FFCAWg/SU+ZiRPZ2qrvn5x5uc
-	 NKNvXFPduznBrDQ+4OqDRkZ8Cj0wng1gMPSCqAOFihURPx7zdWibxhkFaujTVzQ9co
-	 3Sopv8pxd5JbTGhxRLqyOFHrEzX8bY+ErbA636Y82OyhL2t8WnPIdK5m/I434f9S38
-	 jnbCqFzhml49BcEGGV8rC+Ywvzpf4yBcTut3VBbKseX2PF9Guxzc427+6sSfC3PIdQ
-	 +dwQ9ZRhmGB+A==
-Message-ID: <sashiko-outbox-248736@kernel.org>
+	b=cv1Hx1bWJn88OvCSKPzsFjg77MEd+eaFgA8G/QgeaSfpAxrHNOPEMSwDfOpRCb7n0
+	 XbecIk4E255ty9KKvP5GYngyPNGNWoRPT0b/4ue9YaJP+q1fYr1GgHynJ516s//LAA
+	 nMwpD2d7SzmKF/CI+Zk+XcwW80bLY0SLDYETWsJltu8pKoNgSoe1WiwvWd/daXhNc8
+	 XTMR9q4od8pH5NleGqujHC0kG/xYnmj/wRvpTCAYUXXZypyyJOPW6UF0jTVhQlnv0j
+	 CyngSvAtwYDJeYmJZcv3OjL31+bGTaIBXDKRjAMNJ+Wf0gBLOJSC8IC9tn1dmpNo6+
+	 2059J2EqBhRRw==
+Message-ID: <sashiko-outbox-248752@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 18/19] mm/mglru: folio LRU refs based active/inactive
- number accounting
+Subject: Re: [PATCH v8 19/19] mm/mglru: make folio_inc_lru_refs lruvec
+ lockless
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Kairui Song" <kasong@tencent.com>, linux-mm@kvack.org
 Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxchg.org>, "Muchun
@@ -68,12 +68,12 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Johannes Weiner" <hannes@cmpxc
  Chan" <kunwu.chan@gmail.com>, "Hui Zhu" <hui.zhu@linux.dev>, "Maxim
  Muzafarov" <maxmuzaf@gmail.com>, "Tianyi Chen" <hi@tychen.cc>, "Aveline
  Noir" <jm5905938@gmail.com>, damon@lists.linux.dev, "Ridong Chen" <ridong.chen@linux.dev>, tj@kernel.org, mkoutny@suse.com
-In-Reply-To: <20261204-mglru-fg-v8-18-64f81c876c15@tencent.com>
+In-Reply-To: <20261204-mglru-fg-v8-19-64f81c876c15@tencent.com>
 References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
- <20261204-mglru-fg-v8-18-64f81c876c15@tencent.com>
+ <20261204-mglru-fg-v8-19-64f81c876c15@tencent.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 22:18:27 +0000
+Date: Thu, 03 Dec 2026 22:39:12 +0000
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -85,52 +85,81 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] mm/mglru: MGLRU and LRU-refs helpers remain in
-  include/linux/mm_inline.h
+- [Medium] mm/mglru: unnecessary lruvec/RCU work on first read in
+  folio_inc_lru_refs()
 --
 
-commit 70cce79e82aba13eb665d2df32d86bad5be87398
+commit 7de20732c529ae133ce4e3d556fee78af099121c
 Author: Kairui Song <kasong@tencent.com>
 
-mm/mglru: folio LRU refs based active/inactive number accounting
+mm/mglru: make folio_inc_lru_refs lruvec lockless
 
-This commit switches MGLRU active/inactive LRU size accounting from the
-generation window to per-folio LRU refs counts, treating folios at or
-above LRU_REFS_ACTIVATED as active.  It adds folio_reset_lru_refs() and
-batches active/inactive updates during page table walks.
+This commit drops lruvec->lru_lock from folio_inc_lru_refs(), using RCU
+via folio_lruvec_live_get()/folio_lruvec_live_put() and lockless LRU
+size updates, and retries with LRU_REF_FORCE if concurrent aging moves
+max_seq.
 
-> diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-> index 51e896d4e07bb..e198456e0607a 100644
-> --- a/include/linux/mm_inline.h
-> +++ b/include/linux/mm_inline.h
-
-[ ... ]
-
-> @@ -322,6 +342,12 @@ static __always_inline bool folio_test_workingset(co=
-nst struct folio *folio)
->  }
+> diff --git a/mm/vmscan.c b/mm/vmscan.c
+> index f30c80c738ca3..8d365f80f43ea 100644
+> --- a/mm/vmscan.c
+> +++ b/mm/vmscan.c
+> @@ -876,38 +876,35 @@ void folio_inc_lru_refs(struct folio *folio, unsign=
+ed int flags)
+>  	long nr_pages =3D folio_nr_pages(folio);
+>  	struct lru_gen_folio *lrugen;
+>  	struct lruvec *lruvec =3D NULL;
+> +	bool aged =3D false;
 > =20
->  #ifdef CONFIG_LRU_GEN
-> +static inline bool lru_refs_is_active(unsigned int refs)
-> +{
-> +	VM_WARN_ON_ONCE(refs > LRU_REFS_MAX);
-> +	return refs >=3D LRU_REFS_ACTIVATED;
-> +}
-> +
+> +retry:
+>  	old_flags =3D READ_ONCE(*folio_flags(folio, 0));
+>  	do {
+>  		new_flags =3D old_flags;
+>  		old_gen =3D lru_get_gen_flags(old_flags);
+>  		old_refs =3D lru_get_refs_flags(old_flags);
+> -		file =3D folio_flags_is_file_lru(&old_flags);
+>  		refs =3D old_refs + 1;
+>  		gen =3D old_gen;
+> +		file =3D folio_flags_is_file_lru(&old_flags);
+>  		if (old_gen < 0)
+>  			goto out;
+> -		/*
+> -		 * Lock the lruvec if the folio is on-list. We are already
+> -		 * doing lazy promotion so in theory we don't need this,
+> -		 * but for now, concurrent aging would still corrupt the
+> -		 * size counters.  This is a temporary limitation and
+> -		 * will be lifted very soon, so the lock here is not a
+> -		 * performance concern.
+> -		 */
+>  		if (!lruvec) {
+>  			lruvec =3D folio_lruvec_live_get(folio);
+> -			spin_lock_irq(&lruvec->lru_lock);
+>  			lrugen =3D &lruvec->lrugen;
+>  		}
+> +		/*
+> +		 * Read the flags before max_seq, paired with the store of a
+> +		 * gen, which samples max_seq first.
+> +		 */
+> +		smp_rmb();
+>  		max_seq =3D READ_ONCE(lrugen->max_seq);
 
-[Severity: Low]
-As reported by David Hildenbrand (Arm) on v6 [1], should these MGLRU and
-LRU-refs helpers move out of include/linux/mm_inline.h into a dedicated
-header such as mglru.h or vmscan.h?
+[Severity: Medium]
+Can folio_inc_lru_refs() skip the lruvec lookup, smp_rmb(), and max_seq
+read when !flags && !old_refs?
 
-This patch adds lru_refs_is_active() and folio_reset_lru_refs() and
-expands __folio_set_lru_refs(), lru_gen_add_folio(), and
-lru_gen_del_folio() here.  mm_inline.h is included widely outside mm/,
-whereas these MGLRU helpers are only used within mm/ and mm_inline.h.
+On every first-access streaming read, filemap_read() ->
+folio_mark_accessed() calls folio_inc_lru_refs(folio, 0) with
+old_refs =3D=3D 0.  Since refs becomes 1, neither gen nor active/inactive
+accounting can change, regressing the old lru_gen_inc_refs() fast path.
 
-[1] https://lore.kernel.org/r/1b88fc30-a3d9-473c-92b7-701cc563be1c@kernel.o=
-rg
+In the else-if branch below, lru_gen_is_old(lruvec, file, old_gen) is
+also evaluated before lru_refs_is_workingset(refs), forcing a
+READ_ONCE(lruvec->lrugen.min_seq[file]) load even when refs =3D=3D 1.
+
+Jumping to out when old_gen < 0 || (!flags && !old_refs) and checking
+lru_refs_is_workingset(refs) before lru_gen_is_old() avoids this
+hot-path overhead while remaining safe if try_cmpxchg() retries with a
+newer old_refs.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-mglru-fg-v=
-8-0-64f81c876c15@tencent.com?part=3D18
+8-0-64f81c876c15@tencent.com?part=3D19
