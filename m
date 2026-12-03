@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312583;
-	b=SSAYgAtdUEMMYa6f5ZPcLb0aJ1JldhhjskD6I+Z37x6inLMb86KbH0ZcSjublxEsd/9q
-	 EEMupP6Zs9PMS/gf7xfwZ3QcVZsSgqniHlriN88j11evwdFq9NNmzkDdxVYF1K5naaUBN
-	 ukDCE9hWQMZdcYC94n4/m9c2N8Wsv0q8V6aZNl2DCik3vYhPy8XZ1fXrNED6qn8HAAK6j
-	 4MIL1FB/vcRIRbHwnUyNC029CPAsamBUAbF1ZNecRSPriCZD1ApGQ8quTPCgMJ1J2PsNE
-	 mSd1dMsMa4xr6XBO1jHWaNsbeti5Feyr+uaUKRIguH7savbUkAwwu3dKpJCpCFebrNw==
+	t=1796312716;
+	b=SJ/1QwDb8gZj2LVgAXlwqJ7wrF/NX6n56EA8Hgc2h4pnyZIeaVpV/WaUU9mFtwabJNuk
+	 PSOz/Xu4HT7N7qvZ6cwjpmSkBYi/0EB6ebFfsTyep6yI6LonNpU1+1t3PiVpiX2RVPhbf
+	 NLnfbyEk3fBi4nYMdgDiC6vK0RVF6lIdeVc8BVKX7/N3sxAAyIO4/7lr0WO4jexajIrSa
+	 5vEj4rXV+Tp4g3ZulmQVEet4mbuRLYjFkNTh52WwDTx9aaiblwUVKkQaeyCQIaPXC+aIE
+	 nsp1b/eN/HSV8hRlqCzImV5oPFAlxyuzlNVQqJkWMTgVWXcuQxchtASA1hbrW163hKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312583;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312716;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=uG5zQdN+e6k2/2DcULxuqDtKtvkcGidc4SDAgr/DzAA=;
-	b=uKwkcsPpHjfAOZF/yru1ce0SnhPSXyyq9akvhJES7D/2IbUg8+fukXZlfk/UMG+nPChl
-	 rd6afysRgt8nhz6P4clAfRrUJByYH54/pfIU2EAYEDzQZKSSNiszuRxUsDs3rbGF8s+fJ
-	 idwy/f7tAJr15fr7AZgdCtPJFTJw7l3atOxiWLAs7R4mtui+jewqCAWXePmL+SASUnlO1
-	 Ku9u7+IGeNdg2SLKcmZ4M75Qw8OQrpQsZK57OBbz87I2CpaNHBVpmpBRdu/bxeV8rC47o
-	 m4Ylms0mLwCqkQIh4yXChyxUNlsxt976OvRjPmnrKTSbspv8uKTWcIzfKkG+1G7prVA==
+	bh=Kbs//+v8qWHweUz+40gi/HNUH+PfXK3PJNze1ejc3Yw=;
+	b=LIgLdle28mfCEBdxzNLkED9TQSNz8cKhGSEY4yAyXAH5nrTdUF2z9UThsk+Ww2rdjieD
+	 DXAJ/yCyqNYBLCm+E5iYAfPtQDo9MChemnmXhSbrnrfccQqXuge2DHYqBBDqB3Ml2mowc
+	 ZfFxVcjdIipQLFlew93SHUbzTV2EGyrbdp2M14VBHYNgj+a4uOJhpwggRMjVZQGWj/VMW
+	 wsSFhWdC9sJmDlmrTKvehvQ3NZmf6mCo4K+SAwByZuOZ/LB75UjpfaVcWHQpZ1CP+T4Ei
+	 tt2H6vupKE1VG6HHoaAlNfGAzN3APQmKDqsAngPUzyxIWe4bxJ81kUFg9pKMVeNWYsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B1zg0h3Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RybzO/4h";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A951606A322;
-	Thu,  3 Dec 2026 15:43:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9F8B606A685
+	for <damon@lists.linux.dev>; Thu,  3 Dec 2026 15:45:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B1zg0h3Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D32011F00896;
-	Thu,  3 Dec 2026 15:43:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RybzO/4h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 338661F000C1;
+	Thu,  3 Dec 2026 15:45:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796312583;
-	bh=uG5zQdN+e6k2/2DcULxuqDtKtvkcGidc4SDAgr/DzAA=;
+	s=k20260515; t=1796312716;
+	bh=Kbs//+v8qWHweUz+40gi/HNUH+PfXK3PJNze1ejc3Yw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B1zg0h3QbG19rn7ImtZgksP51kUVRf9SQ9KPyqWCPbMbnVVUnTDwDDNgpsJy/7fY7
-	 yFmJ+dkC5/oyQV1RLijXBdAFGw922U9g0ZI2VIlf6v8K/lY4uyX7u8rV1rxLbnkwkB
-	 gDW8IQyB28s4/QvgyM2xeEbSEsbgBBd6jOksqK7Ne1FvGKX0UtDiO96qLnb3wLZ8Hw
-	 N4amowvSTKKC+deX0fIHbk+jwa7btRE/LOaDS7U1ATiqaS4NSUKnhFOgmRv3FJYBCH
-	 sy33ZkRSdL15R7r9D7wTGmViMaMeF1cEUERVy9SRhPgW6L02Ak6B/FEgKMRBDaUOdz
-	 pjQRQVMFFhcFw==
+	b=RybzO/4h9hQikXKWXTve6r3VITFLPp8DMK5N0FhwvjzyzB/Sz0001cYehcLj7VDRB
+	 r6R28k15ycF3+ua3hoaZ0jtGSnj22qBcoSoSP9n1QbX4oi1Q6GNkUqIJhMkGdPzJsx
+	 4UYA7TGBoX1U3+jza0FWDqF542vG+iQD0jwkMhJ3hevYDiqAC3yaNeZDz037bEXnFd
+	 dkvKTxA0v8Z0zddHv5+sOY4t0ne0ffez+hA0dXkReC6XDpLEuGv3HFfnlqgvWII7FE
+	 f716hq02kLsphQwdBPGzBBENiVa7BMHp8goQfVQ4tkhfy5jKS9npDXxqrlo9cFo+gt
+	 /6qumh3T47mFg==
 From: SJ Park <sj@kernel.org>
-To: SJ Park <sj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Brendan Higgins <brendan.higgins@linux.dev>,
-	David Gow <davidgow@davidgow.net>,
+To: sashiko-bot@kernel.org
+Cc: SJ Park <sj@kernel.org>,
+	"Andrew Morton" <akpm@linux-foundation.org>,
 	damon@lists.linux.dev,
-	kunit-dev@googlegroups.com,
-	linux-kselftest@vger.kernel.org,
 	linux-mm@kvack.org
-Subject: Re: [PATCH v2 0/3] mm/damon: treat DAMOS core filters as a primary target selection method
-Date: Thu,  3 Dec 2026 07:42:55 -0800
-Message-ID: <20261203154256.733792-1-sj@kernel.org>
+Subject: Re: [PATCH 2/2] mm/damon/ops-common: use probe hits weighted sum in damon_hot_score()
+Date: Thu,  3 Dec 2026 07:45:08 -0800
+Message-ID: <20261203154509.733967-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261203150821.730276-1-sj@kernel.org>
+In-Reply-To: <sashiko-outbox-248130@kernel.org>
 References: 
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
@@ -65,32 +62,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Thu,  3 Dec 2026 07:08:16 -0800 SJ Park <sj@kernel.org> wrote:
+On Thu, 03 Dec 2026 15:37:44 +0000 sashiko-bot@kernel.org wrote:
 
-> DAMOS access pattern and core filters are treated as a primary and a
-> secondary target region selection method, respectively.  DAMOS target
-> regions are initially selected with the access pattern.  Later core
-> filters are applied additionally when needed, in the middle of lower
-> level operations.  DAMOS quota goal type eligible_mem_bp is ignoring the
-> core filters.
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] mm/damon: 32-bit overflow in mult_frac() inside
+>   damon_freq_subscore()
+> --
 > 
-> Core filters are effectively applied on all places that
-> damos_access_pattern is applied, except the eligible_mem_bp DAMOS quota
-> goal type handling.
+> commit 3b171ba030ec37fe884a6ae50ff0018c6075df31
+> Author: SJ Park <sj@kernel.org>
 > 
-> Promote DAMOS core filters to a primary target selection method.  Use it
-> in the central high level place that the damos_access_pattern is
-> handled. Split out damos_access_pattern to a function and call it
-> directly from the eligible_mem_bp handling, to keep the old behavior.
+> mm/damon/ops-common: use probe hits weighted sum in damon_hot_score()
 > 
-> Remove unit tests that were too duplicated and will fail after the
-> change, via patch 1.  Make the promotion via patch 2.  Clarify the
-> changed eligible_mem_bp behavior on the kernel-doc comment, via patch 3.
+> This commit adds damon_freq_subscore() so damon_hot_score() uses the
+> weighted sum of probe hits instead of nr_accesses when probe weights are
+> configured.
+> 
+> > diff --git a/mm/damon/ops-common.c b/mm/damon/ops-common.c
+> > index 38720794c9fcf..adbdba6dc6da0 100644
+> > --- a/mm/damon/ops-common.c
+> > +++ b/mm/damon/ops-common.c
+> > @@ -165,6 +165,25 @@ void damon_hugetlb_mkold(pte_t *pte, struct mm_struct *mm,
+> >  #define DAMON_MAX_SUBSCORE	(100)
+> >  #define DAMON_MAX_AGE_IN_LOG	(32)
+> >  
+> > +static int damon_freq_subscore(struct damon_ctx *c,
+> > +		struct damon_region *r)
+> > +{
+> > +	unsigned int num, denom, samples_per_aggr;
+> > +	struct damon_probe *p;
+> > +
+> > +	samples_per_aggr = damon_nr_samples_per_aggr(&c->attrs);
+> > +	if (damon_has_probe_weights(c)) {
+> > +		num = damon_probe_hits_wsum(r, false, true, c);
+> > +		denom = 0;
+> > +		damon_for_each_probe(p, c)
+> > +			denom += samples_per_aggr * p->weight;
+> > +	} else {
+> > +		num = damon_nr_accesses_mvsum(r, c);
+> > +		denom = samples_per_aggr;
+> > +	}
+> > +	return mult_frac(num, DAMON_MAX_SUBSCORE, denom);
+> > +}
+> 
+> [Severity: Medium]
+> As reported by Aveline Noir on RFC v3 [1], can mult_frac() overflow 32-bit
+> arithmetic here?
 
-Sashiko found [1] a few things that are better to be fixed.  I will post a new
-version with the fixes.
+As we discussed on the thread, it is difficult to think this as a real issue.
 
-[1] https://lore.kernel.org/20261203154045.733625-1-sj@kernel.org
+No blocker in my opinion.
 
 
 Thanks,
