@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796428006;
-	b=rS8fEjBWBn/cyGmAzgCK7BuOibJa0x/ppVQjNYaInctOHnS7Du0cSt1OL/PZ0HkpOq+e
-	 aVM4Jqw4CYvrCc2Jqnd4h2bfxKi70hG7SPyiJl0uHI2M1Lidy03UrOHcss8ZnmvIdIbnf
-	 xddz9XNTI2i0GHpFOtxlasrIgM1HnAf+jtwqU+9snm/4E3I8IhyCIsgHNjE3nbPyb17kP
-	 3B1I3LkvqsoWT5vfyC+vDbQmnQQzNedCUn/bJW9PfA0ujiKipS4yNYWzhzE4RHQhfTpJg
-	 aI0w0SRe4++4uY5KR1mIIycQl0CFu/oeAnfDEk2SJ0LINodN7WPOzPf7ghnXBYf08AA==
+	t=1796428635;
+	b=KSGywOoNO0Fui8mUgUoLs6sAf54gFOsmjt9ZC7rUrjakB1oDQ1SFBYi5twSqtjawr4op
+	 DYjhP7ddM268ozKGjkNPvjwdiGgJuFWmc89FvQRxdb9iCpQBtUs3HZvVLDmdxdY3fJts6
+	 4OkBA4TtRrpx19SPkpV/7kHOg+3NOC2GFa9ej05Yg+CUOv/zdXGYytBWwAJX73+PPSZSj
+	 IDaSdRv0iBqZPJwS/GxLUFJZjuUQPAvyTPa6e/icW0oiK4018S5T2aUkL8rCovDGL59J4
+	 WdiWTrZRYnyKszUj3B8cdhhTFtn0NQq2hqbAwvY7XX6hfzpHfCJIQwGUbOd95DbTqRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796428006;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=xiuM/0XLqX3rqkwRQ57VTqlXiLL2cUHO7rCfQXCdwBU=;
-	b=qkNdIZVjBJRf12Uy4GXVdh3Q6PYH1Py5e3+eHNxAx0jVsOMYldwjGsgjhomPicZEluks
-	 buS05QWkwIY5oizk0BAY93GAHtM02bXy2gv4NgnFQ0aIoo8sWtUY0rn7dtNxJAlNlBele
-	 w03aX7Dbm2R+P/4o/AlPy1ZLeVZLr77/lHCRty5XENfMad8v0es5vFb6Dh0m+yZ0IIMlL
-	 s1VkxpR/Spdvj7HhpjF6Hqxczy+AY99RtEYAfVE9uZdbLnGur2t5EfVqIcmZrbB5B5fcz
-	 cWfzMMraZhA+gbSYLbv85eOPOmCgreBX899rFbbJ4KaWFdfK50RJ2nOOPb014ZzwSCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796428635;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=4w3RjLmSGFjt36DgkT688pTNSIfIbolsfUvkGWqF4GQ=;
+	b=aJ8mZFzEqi6sfLz7xL/OdfeWJ/nNze0tFwSkrRKcXnf+lTjNtWb0WgWNZ1f6nU6FqbVA
+	 IZWvvciBGxz/M/YgbsmKcjZjZWFq6bJ6t20vBa/UjVKFsRg4M+OtuuLVfK5b1OxxMce2N
+	 Bv0LW1IiSQ4uJK4wQ01zMdQ/V41oOfsujUk1CnDTt0pqZ/uGddZesV7SKtMAfZu3caPDw
+	 6e8nulp9jE1SxrAZKCF3KC8svmlGYEZRCjzPVj6B+JpZTGgnYQiTm/PXj/KhpAntzaJYM
+	 ybacTxx/j0lbjF1hq6Js2Z4smdVKNuK/RY8kYG1EtIPRf+xUdCXWAage1ybzvwzwwKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BTyHtqqZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S++N+Gzu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41952606A332
-	for <damon@lists.linux.dev>; Fri,  4 Dec 2026 23:46:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17E7D606A682
+	for <damon@lists.linux.dev>; Fri,  4 Dec 2026 23:57:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BTyHtqqZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B36421F00A07;
-	Fri,  4 Dec 2026 23:46:45 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S++N+Gzu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 928881F00A06;
+	Fri,  4 Dec 2026 23:57:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796428005;
-	bh=xiuM/0XLqX3rqkwRQ57VTqlXiLL2cUHO7rCfQXCdwBU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=BTyHtqqZptNxyi/rjH53TzNYEVNVi4ti5TRn7qTMIyzOLZj9HTeSGWWW7BxRm8cIi
-	 jS04dE8Z3rHnbCAMnx3/SzEYRHWvo3Xlu3oe2wPBNkrI4bnD4VnwAQh7R51zSMB967
-	 Y1bpEuXLp+SC32fYByDtjy1Z7Rg60kHn4boRVYKlvql4Rr37BR62W2HCQzigvVTSl9
-	 aXVxcDNswMyBl7gfHJ3sDkXg8kRpn7NHKSLiGYXIXSTZJoPQDotlnYxsLgUoLvS49i
-	 iOd749hB3fIJaVMSrGZOSGjM0L5oT4TE/oGf10YW6u6IWYReW6wmuh6OtnCyAEcAEo
-	 6JzIBgrGgqa2g==
-From: SJ Park <sj@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: SJ Park <sj@kernel.org>,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org
-Subject: [PATCH v3 3/3] mm/damon/api: clarify node_eligible_mem_bp is access pattern-eligible
-Date: Fri,  4 Dec 2026 15:46:35 -0800
-Message-ID: <20261204234637.93274-4-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
+	s=k20260515; t=1796428634;
+	bh=4w3RjLmSGFjt36DgkT688pTNSIfIbolsfUvkGWqF4GQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=S++N+GzuAcueOiuW/TIRkkrxDL3PBV82uAmp6hLD94P3xzdGvj2vmjZjujYv+vlUv
+	 7YSrjIEA2hfb9/rPB1gKpKvBNny5AgBfQAmI2c99u1lqzsmNPNhBtW/8rt9fZMQiJr
+	 n7Ek3x/CymlfG0KZMRCCgrJtF+LlP/vcXS/PQTnvihHVLmPJH8BDgnjpDRIG1GkAuy
+	 6T4qdQWgMNVo3aYvcenMVYy6xTlbw2WBcqvZiGxtV1r6KYVJumZrysgHTQ+ZQA1Wgt
+	 rXxvgj45UNnLh0wnmG+096YSpexCMGJ9Heyby6iSbxrf4IAzCywPA29ss9OvAmtNCI
+	 AE7S82GNCrO0Q==
+Message-ID: <sashiko-outbox-250822@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 0/3] mm/damon: treat DAMOS core filters as a primary
+ target selection method
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "SJ Park" <sj@kernel.org>
+Cc: damon@lists.linux.dev
 In-Reply-To: <20261204234637.93274-1-sj@kernel.org>
 References: <20261204234637.93274-1-sj@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 23:57:14 +0000
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -59,35 +59,9 @@ List-Subscribe: <mailto:damon+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-The node_eligible_mem_bp is for memory that is eligible by the
-damos_access_pattern.  It doesn’t count DAMOS core filters.  Its name
-and the kernel-doc comment are not quite clear about that.  Update the
-kernel-doc to make it clearer.
+Sashiko has reviewed this 3-patch series and found no issues.
 
-Signed-off-by: SJ Park <sj@kernel.org>
----
- include/linux/damon.h | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/include/linux/damon.h b/include/linux/damon.h
-index 99f57add0106..99ae4a05ee05 100644
---- a/include/linux/damon.h
-+++ b/include/linux/damon.h
-@@ -149,8 +149,9 @@ enum damos_action {
-  * @DAMOS_QUOTA_NODE_MEMCG_FREE_BP:	MemFree ratio of a node for a cgroup.
-  * @DAMOS_QUOTA_ACTIVE_MEM_BP:		Active to total LRU memory ratio.
-  * @DAMOS_QUOTA_INACTIVE_MEM_BP:	Inactive to total LRU memory ratio.
-- * @DAMOS_QUOTA_NODE_ELIGIBLE_MEM_BP:	Scheme-eligible memory ratio of a
-- *					node in basis points (0-10000).
-+ * @DAMOS_QUOTA_NODE_ELIGIBLE_MEM_BP:	Scheme access pattern-eligible memory
-+ *					ratio of a node in basis points
-+ *					(0-10000).
-  * @DAMOS_QUOTA_HUGEPAGE_MEM_BP:	Huge page to total used memory ratio.
-  */
- enum damos_quota_goal_metric {
--- 
-2.47.3
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204234637.9327=
+4-1-sj@kernel.org
