@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796397483;
-	b=5o8+PTH6MYK8KORJjLq9obDtHGYIYWxbh2a1nGDiDPtvsZvTWg2Rb9Fpj7Qlq8uXI/7V
-	 y14CMftR0HkXZ/9xbl4BRElvn4md94oKxhWBb0Zx2VMe9XELNHKTClhMNw7aZ3C+9eJxV
-	 U16hxTX/6W4Qy7uugXz1oucIl+xWNEV4OQlmrJtEykPHf4qki+W4uT+eheQY9RLZxY0AC
-	 arB69hLMBNo4tcmv9iOR+n1lbT0cPuPpPLBn85V7Qu9TH3z1BF/6qYk080WfyXkTYVPB5
-	 f1hd+1nWfX7FgrkLc5UWPiLhrg3o3yvNd6nIdMiQNLalp7YD38ltI91LU58M+pAxwqA==
+	t=1796397629;
+	b=05DTQL0zoT1qTLFB9TN1IASAGun83KkPshScK8ZvaNtZNtwZfyTF/3sqzVTpzbocwu3z
+	 mAIsPvjhIkFouNY6GbnsWlqogP88xepUDBi40ZRHTwjfYm9JjtaxUL1bppjQxHcFMvQTd
+	 WiWxGqaEFu3TVR4yZwpMoFYBbKaC7fH8/MclrT6TV+/uvOkm5cTg4Qe57yYubDz3uc7zD
+	 dqpuWa4XkjAP6h7y47pnEzPFvFPCAc5sPkC7iE6KygvtUnK0Ol29i0sP5K2vPLRuf7Z/A
+	 x+cHdLrUack7r1gTfNx5vkBv2UhXOpwP7OZ8FYSEdAIuAXzooqJ1yO3tpNlr9jmtPYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796397483;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796397629;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=HlhXqHVGzNe5LDUhHCWCQKHswjvCWPjcXTbIIkEg9DY=;
-	b=uggPvWthOInsCBtQOrm/EvwAC5fowSJ/H9wRCz7BLgj5SAucBS8fy1yYjDlaTq5U390i
-	 G8Bhj7P048jONNgOEJqccl2tYStMPDASnuQW2k3Rc9mYQjsNlVWUVsKDXcm26QaU3X9gv
-	 Ot2vo3cT7cFJcnhwSwv/Kr18WbiQ77DsRFUV2VCmmRoLxxzJAvD41Z2Cd19W/ah1Av8z6
-	 oeSeSZEPWgTQrsVRnPcaZC1whgiV8psdm3hdsLb6dbtjIDQ0R2d8Dk5eVepwKKwmfdR1T
-	 z194knshjfX7k7IYkcB49z56UsHp/v+GiVaTo6OFxWL9aHirbU22zMG1vA4m9Lyu6nA==
+	bh=jsTrgIVrJ05qEZfyCta6mP/pqKnqIFSBKeqmLOxh7L8=;
+	b=10pYZbbhXZD3b2lLav3EX9pZRv4/PQw8zHwXLefDSiEb3u08OGRIdTBSOE0ak3kKWXfs
+	 nSppmp57elIWOROUGufZEO8oSThAPqqk3SXzzrLO7QLR0j8Os+n1iqWN0bZ6Vxgn9a2wz
+	 8PB9Iews/P1a3mQrFxdhTFpAr5ylyXTL4mhqRjC9/4pWOSaTDeoxk3AHtVNvDiyQVqLkU
+	 Js4GbHjP3g6mb5DoH4pNREzONUGTWFQtdtgx/9PITJ8Ubq/2AfUPLCxz68GlYJrhsCn5b
+	 5XuwP5OInQqK271I1eyyyBmlh8BrRxQmFRkheQEbr7M4XacEFSnKhwPa5M1KIpkPaWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wa6uWG5Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VJVV6liR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E4E0606A322;
-	Fri,  4 Dec 2026 15:18:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA09606A322;
+	Fri,  4 Dec 2026 15:20:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wa6uWG5Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 93DE51F00897;
-	Fri,  4 Dec 2026 15:18:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VJVV6liR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B58341F0092C;
+	Fri,  4 Dec 2026 15:20:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796397482;
-	bh=HlhXqHVGzNe5LDUhHCWCQKHswjvCWPjcXTbIIkEg9DY=;
+	s=k20260515; t=1796397629;
+	bh=jsTrgIVrJ05qEZfyCta6mP/pqKnqIFSBKeqmLOxh7L8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Wa6uWG5QPQTJfQdqRq3g0qe/Edwd3pCoyZ0tFdWvsSc5sHADEYXMspe4YMMjW7zhN
-	 K1NCj/c64RBilE7XoYyPPymj4l+odzItJlOUUq5p9N8zqpst4nKMPvZ9wwUsKuUWno
-	 KhKMmMpArVWMqoxVsZ5SLFO1Gn69sbTd/sHdy3lzHm/+tVmyc7pIdAmb4rxJRVxsEJ
-	 59KH6zw3u61d/HNeU/f4IM7mMgAEoKaJGb2CW7uFae/Nx6PBx+w7437inW2Sf6ahcu
-	 q1GjNqrNTMu8YoPLgpH6Yfx75f+rpCFGeMJN+s2+wfRTHLJIoPQe5UKjvwZViPFfQU
-	 Q+Co8DtejQfSw==
+	b=VJVV6liRuNpG56JozrjFsNryicMkGTN5/jyEm2WyeJa7j4ywCEPPkx1uqOCQz3BrU
+	 D1ZventKZkZp65Rkn1eZnfOK54Wh1qDObQGxOVlUqqneKzVrbyWmHOAAtciCmsXWeI
+	 w5L6LtDKiM+svPJZYAD4t4iMwCHw4rIlxD49d0erveewt2JrzV2piNNPWH/ktClh3X
+	 a28gkeMzKGKA8C2QJi2UpGQGmfQmqu9SGzTTIXeNqXXFEdlnQnO8Md/YllO7hAnEJU
+	 kzeUX6Uaf7Xe3j3Vqz8auRIM/3zv4hg77m3sCaraYaI8fFrLOtswyKAkl6CO1o+D1h
+	 wVL5OLMFk0mnQ==
 From: SJ Park <sj@kernel.org>
 To: Kyuwon Cho <kyuwon.cho@skku.edu>
 Cc: SJ Park <sj@kernel.org>,
@@ -49,11 +49,11 @@ Cc: SJ Park <sj@kernel.org>,
 	sashiko-reviews@lists.linux.dev,
 	damon@lists.linux.dev,
 	linux-mm@kvack.org
-Subject: Re: [PATCH v2 0/4] mm/damon/paddr: prevent address wrap in action walks
-Date: Fri,  4 Dec 2026 07:17:54 -0800
-Message-ID: <20261204151755.582087-1-sj@kernel.org>
+Subject: Re: [PATCH] mm/damon/paddr: calculate action walk endpoints once
+Date: Fri,  4 Dec 2026 07:20:20 -0800
+Message-ID: <20261204152021.582244-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <179636379461.1106205.17118044826561378975@skku.edu>
+In-Reply-To: <179636379461.1106205.7227742056101745798@skku.edu>
 References: 
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
@@ -68,31 +68,19 @@ Content-Transfer-Encoding: 8bit
 
 Hello Kyuwon,
 
+On Fri,  4 Dec 2026 15:47:05 +0900 Kyuwon Cho <kyuwon.cho@skku.edu> wrote:
 
-Thank you for revisioning.  But, from the next time, please don't post a new
-version of a patch without ensuring the discussions on the previous version is
-completed.  Please reply to all comments unless it is clearly there is nothing
-to reply, and share your next version posting plan.  Then wait a sufficient
-time to ensure no person object to the plan.
-
-On Fri,  4 Dec 2026 15:36:55 +0900 Kyuwon Cho <kyuwon.cho@skku.edu> wrote:
-
-> The four physical-address DAMOS action walks can wrap their cursor near
-> PHYS_ADDR_MAX and then scan almost the entire physical address space.
-
-Please mention this is not just one more time iteration, but could be
-indefinite times repeat.
-
-> Split the fixes by introducing commit so each can be backported
-> independently. Each patch open-codes the saturating advance requested by
-> SJ Park and carries its own Fixes and stable tags.
+> The physical-address DAMOS action loops convert the same region end on
+> every iteration. The value cannot change during an action walk.
 > 
-> The conversion-hoisting optimization from v1 is posted separately and is
-> not marked for stable.
+> Move each conversion before its loop and reuse the result for the loop
+> condition and cursor saturation.
 
-I now think the optimization is better to be made together with this series.  I
-left details about that and more comments to patch 1.  Most of the comments
-also be applied to other patches of this series.  Please read and reply.
+I think this is better to be made together with fixes.  Please refer to my
+reply [1] on other thread for more details.  And please don't post new version
+without completing prior discussion, from the next time.
+
+[1] https://lore.kernel.org/20261204151755.582087-1-sj@kernel.org
 
 
 Thanks,
