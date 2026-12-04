@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796402818;
-	b=2acJwE9hbOElKpzUnQrek4938vIvyD2SWsfE5VqNJJglQ2zpwsgE7so0UeOZIIDzzfQF
-	 S6ef027RoSCluZd3q/geGaMvSJxsw2OHwxmAB2ZTtOM77Hpdgzv+qGWz5pE8bMZPRhLK1
-	 inwj414eQIu9lIQCmZ+KAmzv7jPlJVOanGqplsPB+loh6Ls1vGiyYcPKwpJ51RHeMjgjx
-	 VnK3QmsHlubePmpEEWRpGRsHuoOnWZXVgJ/1O3rv4TJiQos6amnRR5TTvojl9CZPQTdSX
-	 RuSKeKWT7mdAubmuQeFGRoq+sog9DbeACDFF3IT7ajoAzXQXRNVfummcfXmengdnISA==
+	t=1796404258;
+	b=MwGrsrVBXSgAEH+mjkEYwcPPdB2W9mwg3/rQCytHlZqmVM3eUOTvd9GelR3qwTiTjaLk
+	 VWCg9dhZJxzNXHAE8v7U/zMN9eSHDQFpujwUh8jjth6cCEa+HjcCu5JXj02SNS6EFZbAk
+	 X/J70n7ei/J4E+W/9qklP/wm6/lSUFYUL2tqLtwBo5V/eHkNcbYtTmdcnxrnyFzuKjYof
+	 flzNnI5am2BBJnbVOutizGuu/vuvq54Ny2LQb6bH+ALIJyKO3ufS+Mtf5y4LEfkjGzsVF
+	 7c3GcpB8750QMk2ixxoeKjRmv2nUyFpGhUWp9zRw1ztE3dM1ct68osX2sVD628DYNFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796402818;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404258;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=y0iOpfDBwV49ciM7uSHt0gvJLAEdMuTW+CoaK+amzBM=;
-	b=TBW9FFOPv6IYm1agxo1VNXJJMbPJgfpW4yzy1fuDY8kJMljmWa5qkiPsUkmu+F2+FNHw
-	 eYDwoYyPmMeZY+87g9HXkGHORmBzTMNoy2iLUpPaPqiDQvKWBkybbTlsMMzOiaEhd51q3
-	 BxD1iS1/m2NOHvTXhtFl5aGiZUIEtFXiXL1Czzq5aps3loxBqKh6e3kzSKen7TwboNLrk
-	 TQZ/OijYRcGnDZRNn9ks+EIxIULLaJ5M0aM1gvXT1jwHWd4nxF9BIGl5yRf5xRM8v8281
-	 qp+EjE3YM6In4JCZS/yHqWc17eh79hITmHD79nUHa9RfWplx+iSSrt+Z5bE7+/dxcRQ==
+	bh=IlCzhrtA/6cAK+QyFKjDBcXpOoqznDWejXQH4pKKVQQ=;
+	b=h5RSNFZ55lfXZuPxL4iqXu0vJVZvgRMSyJRSCW1KAOlPTX2nw15OVlcLxTaeSA7gsimi
+	 X5jO591fQeZxHd8RhKjaBOkmhbbf04WGt+W1utqaR7nN6js6Iu9zn5Ne6mOW8kzaMa5Uk
+	 oGMriax5unqhr5777uVJcUDaR1lRRC6rGru73u/zo2Bs5NJlFgH3FEMThwelLc/47hg4L
+	 uAllMrfbaUkq7yLPxK5aYfSIg6tO15P+n8AVENMtXTornbisW1MVDxGFLdo3tZABdlWMw
+	 hAQaEWAi2cvtfOYT4vFCnOlUoXu8vp4eFf46m7ZyT0ng/4/z/6JSl+9ptMrvfa4X+ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oUOOHJSD;
-	arc=none smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HzebKOEI;
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCC35606A32F
-	for <damon@lists.linux.dev>; Fri,  4 Dec 2026 16:46:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCC35606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17667606A698
+	for <damon@lists.linux.dev>; Fri,  4 Dec 2026 17:10:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17667606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oUOOHJSD
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b589050416so1318054c88.0
-        for <damon@lists.linux.dev>; Fri, 04 Dec 2026 08:46:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HzebKOEI
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8b3577deeb0so618513b3a.3
+        for <damon@lists.linux.dev>; Fri, 04 Dec 2026 09:10:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796402817; x=1797007617; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796404253; x=1797009053; darn=lists.linux.dev;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=y0iOpfDBwV49ciM7uSHt0gvJLAEdMuTW+CoaK+amzBM=;
-        b=oUOOHJSD56hRk4opyxVrXoKrMkBu2ZgfTIY30fuWCmF0DJg4+sn7GIIn4ft9FjM7av
-         1jSr/rSKEApbvxxLrVv5JRsol9q+FekCDx/aTUCNbP7S0NYP0cCKZ9xAdHgX6YyHsZAt
-         iz5N6nBlkJkgzct2U2mT7pv1p2Fuyy2mW9AmXKAfiHtlkHhBtL5VJMeF1oZw/LvGyyIC
-         w1eZyZgJXVtOpWeOh623XYuyb1nLviO4lQIAFVvYEH5ZsxbEp3+hPvd2Aecmn8n3Kszo
-         UzKwJYGBDNY7e0w5FgUXb4f0flwsDidSNWITW9ZbfMILTs3ACP4mNrBSvk3yq2D/SO79
-         2fsg==
+        bh=IlCzhrtA/6cAK+QyFKjDBcXpOoqznDWejXQH4pKKVQQ=;
+        b=HzebKOEIivQyR1hBWbPDGU9aoPrfsRN5CU0ssM6JDxD48O0H6Ya4iIVr21ZZAFMo1+
+         crDfwAgfwBbCxXptprjq6czCLoqKV4djy+4ltMM6/K3aux9LbpHcrT49VevXqWgtDFsG
+         eJOJbDWKG58sUHBk2qbcGfiuRzwXv1GaLItDCfZavXeWDaGeOGvJ1MgtDpcGiN2M9cR3
+         3uvPNUj43ris1LEdpllSUbLaSiRizNsxbp5T2jPzy09rtBjU7R1mtLcTo92rK74tlMPb
+         Shb4+oV6ITG8egtcG4/BuRX2zR5ZzqMBoDWzd47KmaCXENrW5+1j8Nb4dj7wqodSQ6Yr
+         o8YA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796402817; x=1797007617;
+        d=1e100.net; s=20260707; t=1796404253; x=1797009053;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=y0iOpfDBwV49ciM7uSHt0gvJLAEdMuTW+CoaK+amzBM=;
-        b=qJe1lDiiVMqLXf9JUUUKxLKeNdgJvK4H8D202tmzlUpHxzfFJCq3znwzQxFUEvy76M
-         YkIlWlmLy3B+Q6Sye9VpcwwT1pnwJYegT2ovbnyANGFE4DqFNtLLr/aulq7dCePIpTpQ
-         aMfQM5GW5Y6ot8R1LAx8CpO6889gJHYP8PDKDXGNjtyNeiae5EWJ96FtCvTKYo6pI4xQ
-         Am1guWHcblBodOO1UK6cuv94z4POi1xnEBZyTs3nRKg8TpQMSOAi9xljW4KbiUQweCoU
-         /T5+NtghkO2RGEzpc2ovqx2O8URIzo6QFaq3VDCG6TGRjHK9QfgnZzoIJQH9V+7yU4A4
-         SuWA==
-X-Forwarded-Encrypted: i=1; AL+hErH+gYBHqTwV7gyKVhIozqlyAxkO6la+4u+1X45nHLNDunXt0Qkr23YNTSBIh2KURZzo2Oet9A==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+U80OoD2R0a+s0PiEie2O6flV5tKAbE56sPc9ZD89/fkCA9rWu
-	9hWHyZb2jNUhSaDdEhnb9UZodzwtE3QaQTVtbci/ljXN6hZsRzFeZBOx
-X-Gm-Gg: AZFdTZcszVDq8ZBz8qAbsbelemkCTmYZIpDLiMv+j9F6gexZiY7G+FkkS86xFRpGqVW
-	X6B4qeLZAwOy/zG2Z5TQbBcf6QV5qXz+nuIKtahAcfmEicm4ef1VC561usVJgSmMr/8nJB/cg65
-	ueN73CyZOJdutW1MMG1uxrHF+cQ0xuF9A3zcMtnl4F/SvXOEfz2wi2BtwmEvHm/5c8Tmfj5DmVR
-	vfXCQ+rJJShkKtu8hHW8U469eQ1hfQ+flkUSazLry+z2RbNUWvO2220Gkr7KxxQ91QuYRH0jjh7
-	lz0iGbp+YhBTTUwthRo6Hoj7IACuZk1dJKemvo3JbtU3PZRs9AUlSEfhiRguSEs+05N+4uWcrSa
-	/FSBnm81PsAN5NFJKBdiO/pvnnoklZlHZwtObjlV5DT0nCrlHG+zGQjJZAkAWvFFEX4KlpJ4fX5
-	hzxQvsVxdnqkQRxyY5Do6ABqu0lajzpicAD/p5h1OnhmwP8xsTmm20U8wXTOPHzMLGxBCy5lu49
-	xuYw2lxEaVW9VeUKlZ1elpp7Skf0LUdbmJOWmLvdscjBHGxxZiz4b7vud6E/xwK3IolGT/EVDGP
-	4oeVd2M5U1A8vfA2xUxAKM24hZlZGkqIZm78zSIOhqh/aD+q0NP5qH0u5mHltFTj8ozVCA==
-X-Received: by 2002:a05:7022:438d:b0:199:e38c:29a0 with SMTP id a92af1059eb24-1b5d7108db7mr3770860c88.31.1796402816786;
-        Fri, 04 Dec 2026 08:46:56 -0800 (PST)
+        bh=IlCzhrtA/6cAK+QyFKjDBcXpOoqznDWejXQH4pKKVQQ=;
+        b=q6vodlEIfu+RivmMJ3y4WhIGreG80ICJGeVpb4IqG3sxs9i/0F0LekX7Rmazwd6sYp
+         5MBZo7kFU/nDiZ2D8t64JT/KO6bzfkIdl4dQuGuaEjxjov9uOzBOypx956+iL+1+q2IQ
+         vtPWyoe09ckaaNF6druwpFhJ9mBaM2Wxj9J1NH0n0ve8CEmHxROMYlmCcRjZ8YwzRkaH
+         N+f+V5oiBFiq/4Fm8tQHIbXtByDu5yXk0dDzniPbla9zKoyRITZCekTZhRuTlacNyo5F
+         CyYVzELK4/XefCt1HJK5R0keHo1m2XG1VhtNsyZDNteTPJEPgh0BM31NSSMJdDnwmdGS
+         UKcA==
+X-Forwarded-Encrypted: i=1; AL+hErGJISTWlmWvcj4ZDtEuSU9vmC1RfIbyHBqapZpvRrFX08r203Ag4DnmGPlYs8XWR5PQZ+g8UQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9Vn40K/hll9jjwhBDzNQSv53XxuQY5uUzgTkSfWgY2xda+UYj9
+	XsheiDM+5yNW7xeMPOx5KV8ATziAgx8cgn8Ee2kMQvQ32Ml+XKNQ9Xzu
+X-Gm-Gg: AZFdTZfIFuQnL2LA6Wir3oxtXqtEP3cH3qD2yKtXxUFPZNxE/OIOLDO/QUVWMyUSfNQ
+	DUoS+9Vg7n7Br9Mxukuu34jwxuzdAuq9V8SEKa+5sS+XhtlD/grgdS+lHr1sD9JJRtinFO2UBNE
+	w+5LBaS9ZIQNIGMyDGPVKLlJ2S4pNLatjnxpwKq3moXlannO9p6zmaptDWAz5qBRQLbfTaKIB9x
+	eM4AG3ZznkooYpAKP4hVN0jrLstdq4lEhoTZFcEe2Ps5OfNOBT82OelhrOyHUsBK6reWGeujVnm
+	C03jSL5N3UVsnWFAt/qdlAv45lHH5fqNFhJvwtJgCk4Zijo8mwfzCfcxNFviiyJgnKxAYfC7k+T
+	i3dxtu6JzGSAMqm8NA9aeWzrA8dTffube019dSHnlzO4Qf0PoS+cbYmf66SQANB4Q9Y/E/7vH/u
+	2HUe3g0v4wbVd1mx3FkBJwD8BXMh9RY9Pm3o1fBs0X2cOubbzLG0Aro8HCSti0nUUAaD20yQcNj
+	CkUAMzR23MBHLzvn7bRcUe+VgL+WpK2ajTpZRhuYertKNJRoAU9wsKEdOVA6WdRmOv5cBe95mE/
+	kdjLk2u/DzvfKAz10fESerB1lQq27RetfSdBkaistsce9z8o5HQMl5CONSx40uljVwER
+X-Received: by 2002:a05:6a00:2906:b0:89e:9560:fc7a with SMTP id d2e1a72fcca58-8de2db0b726mr2333630b3a.29.1796404253192;
+        Fri, 04 Dec 2026 09:10:53 -0800 (PST)
 Received: from KASONG-MC4 ([101.32.222.185])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6487115sm8211723c88.15.2026.12.04.08.46.42
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8de130a27a6sm1944846b3a.41.2026.12.04.09.10.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 08:46:56 -0800 (PST)
-Date: Sat, 5 Dec 2026 00:46:40 +0800
+        Fri, 04 Dec 2026 09:10:52 -0800 (PST)
+Date: Sat, 5 Dec 2026 01:10:39 +0800
 From: Kairui Song <ryncsn@gmail.com>
 To: sashiko-reviews@lists.linux.dev
 Cc: Kairui Song <kasong@tencent.com>, linux-mm@kvack.org, 
@@ -105,12 +105,12 @@ Cc: Kairui Song <kasong@tencent.com>, linux-mm@kvack.org,
 	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, Aveline Noir <jm5905938@gmail.com>, 
 	damon@lists.linux.dev, Ridong Chen <ridong.chen@linux.dev>, tj@kernel.org, 
 	mkoutny@suse.com
-Subject: Re: [PATCH v8 14/19] mm/madvise: adapt for LRU refs based operations
- for MGLRU
-Message-ID: <axLnpSLkjpuFBPzA@KASONG-MC4>
+Subject: Re: [PATCH v8 19/19] mm/mglru: make folio_inc_lru_refs lruvec
+ lockless
+Message-ID: <axLzTReLpTjotNb5@KASONG-MC4>
 References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
- <20261204-mglru-fg-v8-14-64f81c876c15@tencent.com>
- <sashiko-outbox-248681@kernel.org>
+ <20261204-mglru-fg-v8-19-64f81c876c15@tencent.com>
+ <sashiko-outbox-248752@kernel.org>
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -122,74 +122,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-248681@kernel.org>
+In-Reply-To: <sashiko-outbox-248752@kernel.org>
 
-On Thu, Dec 03, 2026 at 09:20:52PM +0800, sashiko-bot@kernel.org wrote:
+On Thu, Dec 03, 2026 at 10:39:12PM +0800, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] mm/madvise: open-coded LRU and MGLRU ref manipulation in
->   mm/madvise.c
+> - [Medium] mm/mglru: unnecessary lruvec/RCU work on first read in
+>   folio_inc_lru_refs()
 > --
 > 
-> commit fc7c744a30464213e9e1a5e43f610a1bb8e8a4d7
+> commit 7de20732c529ae133ce4e3d556fee78af099121c
 > Author: Kairui Song <kasong@tencent.com>
 > 
-> mm/madvise: adapt for LRU refs based operations for MGLRU
+> mm/mglru: make folio_inc_lru_refs lruvec lockless
 > 
-> This commit adds madvise_cold_prep_folio() and madvise_pageout_prep_folio()
-> to update folio young, workingset, and LRU reference state for both the
-> active/inactive LRU and MGLRU during MADV_COLD and MADV_PAGEOUT.
+> This commit drops lruvec->lru_lock from folio_inc_lru_refs(), using RCU
+> via folio_lruvec_live_get()/folio_lruvec_live_put() and lockless LRU
+> size updates, and retries with LRU_REF_FORCE if concurrent aging moves
+> max_seq.
 > 
-> > diff --git a/mm/madvise.c b/mm/madvise.c
-> > index 227f1c759668c..28ffaf921e9f0 100644
-> > --- a/mm/madvise.c
-> > +++ b/mm/madvise.c
-> > @@ -368,6 +368,38 @@ static inline int madvise_folio_pte_batch(unsigned long addr, unsigned long end,
-> >  				     FPB_MERGE_YOUNG_DIRTY);
-> >  }
+> > diff --git a/mm/vmscan.c b/mm/vmscan.c
+> > index f30c80c738ca3..8d365f80f43ea 100644
+> > --- a/mm/vmscan.c
+> > +++ b/mm/vmscan.c
+> > @@ -876,38 +876,35 @@ void folio_inc_lru_refs(struct folio *folio, unsigned int flags)
+> >  	long nr_pages = folio_nr_pages(folio);
+> >  	struct lru_gen_folio *lrugen;
+> >  	struct lruvec *lruvec = NULL;
+> > +	bool aged = false;
 > >  
-> > +static void madvise_cold_prep_folio(struct folio *folio)
-> > +{
-> > +	/*
-> > +	 * For the active/inactive LRU, a folio demoted out of the active
-> > +	 * list should have PG_workingset so its refault is still accounted
-> > +	 * as a workingset refault, and the referenced bit always needs to
-> > +	 * be cleared even for inactive folios. For MGLRU, MADV_COLD clears
-> > +	 * refs in folio_deactivate(); MADV_PAGEOUT handles refs after isolation.
-> > +	 */
-> > +	if (!lru_gen_enabled()) {
-> > +		folio_clear_lru_refs(folio);
-> > +		if (folio_test_active(folio))
-> > +			folio_set_workingset(folio);
-> > +	} else {
-> > +		folio_test_clear_young(folio);
-> > +	}
-> > +}
-> > +
-> > +static void madvise_pageout_prep_folio(struct folio *folio)
-> > +{
-> > +	unsigned int refs = folio_lru_refs(folio);
-> > +
-> > +	/*
-> > +	 * For MGLRU, clear refs below LRU_REFS_WORKINGSET and cap
-> > +	 * the rest at it: MADV suggests the folio is cold, so the eviction shadow
-> > +	 * should not record its hotness in the high tier counters, but
-> > +	 * the workingset classification is preserved for PSI.
-> > +	 */
-> > +	if (lru_gen_enabled())
-> > +		folio_set_lru_refs(folio, refs >= LRU_REFS_WORKINGSET ? LRU_REFS_WORKINGSET : 0);
-> > +}
+> > +retry:
+> >  	old_flags = READ_ONCE(*folio_flags(folio, 0));
+> >  	do {
+> >  		new_flags = old_flags;
+> >  		old_gen = lru_get_gen_flags(old_flags);
+> >  		old_refs = lru_get_refs_flags(old_flags);
+> > -		file = folio_flags_is_file_lru(&old_flags);
+> >  		refs = old_refs + 1;
+> >  		gen = old_gen;
+> > +		file = folio_flags_is_file_lru(&old_flags);
+> >  		if (old_gen < 0)
+> >  			goto out;
+> > -		/*
+> > -		 * Lock the lruvec if the folio is on-list. We are already
+> > -		 * doing lazy promotion so in theory we don't need this,
+> > -		 * but for now, concurrent aging would still corrupt the
+> > -		 * size counters.  This is a temporary limitation and
+> > -		 * will be lifted very soon, so the lock here is not a
+> > -		 * performance concern.
+> > -		 */
+> >  		if (!lruvec) {
+> >  			lruvec = folio_lruvec_live_get(folio);
+> > -			spin_lock_irq(&lruvec->lru_lock);
+> >  			lrugen = &lruvec->lrugen;
+> >  		}
+> > +		/*
+> > +		 * Read the flags before max_seq, paired with the store of a
+> > +		 * gen, which samples max_seq first.
+> > +		 */
+> > +		smp_rmb();
+> >  		max_seq = READ_ONCE(lrugen->max_seq);
 > 
-> [Severity: Low]
-> As reported by David Hildenbrand (Arm) on v6 [1], can the LRU and MGLRU
-> reference, workingset, and young state updates in
-> madvise_cold_prep_folio() and madvise_pageout_prep_folio() be moved into
-> folio or reclaim helpers?
+> [Severity: Medium]
+> Can folio_inc_lru_refs() skip the lruvec lookup, smp_rmb(), and max_seq
+> read when !flags && !old_refs?
 > 
-> Branching on lru_gen_enabled() and manipulating folio_lru_refs(),
-> folio_set_lru_refs(), and LRU_REFS_WORKINGSET directly couples
-> mm/madvise.c to MGLRU internals that otherwise stay inside LRU and
-> reclaim code.
+> On every first-access streaming read, filemap_read() ->
+> folio_mark_accessed() calls folio_inc_lru_refs(folio, 0) with
+> old_refs == 0.  Since refs becomes 1, neither gen nor active/inactive
+> accounting can change, regressing the old lru_gen_inc_refs() fast path.
+> 
+> In the else-if branch below, lru_gen_is_old(lruvec, file, old_gen) is
+> also evaluated before lru_refs_is_workingset(refs), forcing a
+> READ_ONCE(lruvec->lrugen.min_seq[file]) load even when refs == 1.
+> 
+> Jumping to out when old_gen < 0 || (!flags && !old_refs) and checking
+> lru_refs_is_workingset(refs) before lru_gen_is_old() avoids this
+> hot-path overhead while remaining safe if try_cmpxchg() retries with a
+> newer old_refs.
 
-I already explained this part before twice, things will get cleaner
-with further cleanup which need to touch more things later.
+OK, this seems a pretty nice mirco optimization indeed, can include it.
