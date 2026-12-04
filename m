@@ -1,77 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796390771;
-	b=dm1C6/x1OREFYiX4N+tjl6QFjfSyFhsyk752GSanLaPqFccEi6ZxDgXomayxYsx2OTlC
-	 2dyRcbjy7+CfzFP9y2YXrCeD1CHo1E6c+7jbyf8OzgTxaSHhgkW+hQx2LUj+7CC8M8Yr+
-	 I7P494P4FhQJaPEJvmYS5qLrlQvuLpgmemiNLpwRuwu9kzg+6pPMh1fK+/opall6k1rV/
-	 CgsvUMJ82HxQu9XMuhogkYr9cXHmEj2G8LxGHFZvVMCzPZWfkwSj21FDHCKVzhrWuhav3
-	 m9f2rjJHJRBXZOzCNAyEtv6P64V3GXc+MCcqz+RBQI48JdNeKQr6yROwMpq7kqg+ayA==
+	t=1796395677;
+	b=j57gFmvBU0kDIcM73NzK8uE+DBD7RE4myb3HlaC2sKC6ItQjVKGFeTtH21cVdtbmg+Ik
+	 8m50LOUjL+a08cVOJMXhRFrke607ilxNGIjOUzRX4tIx5ub8J9nGNj6NAyjqS+/1+jBDU
+	 thM6hLUnRRar39Fxve8HYRAX1RAfVaSK4pTieaVtyxL/Zmh9pB8o5jEbP/JpprD+bJmuV
+	 7eCKymy2SB3faNQbKCA0qtsJfeuiUyPXbkvjLVULesM9i2G67xlxJVBDVRq8gKXjvdOL0
+	 xsSlNsVYn1r2uSrtnoz2oOPMFWbULGmJJSuPJdB2iBeepSvOFMJeTsdvr/I5Noek+YA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796390771;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=/Ffr78ZLI17yCOi4ZJf+HFLrua58KyNPeeyJQuWJdHQ=;
-	b=p80gbFWvw0qAiek16LYVB2ml7XUACmAyEHiqeVZ+uotHAMGMBf63alcMgcHlKcYUS6eV
-	 gbNctRSmKljj+XSssxmY4YrKnf/NxBa8Bxv0hWM8f/sz5usnBQYlz1Jx+r7CMiOWAZ9jV
-	 xDLcmkvWwsykOpu3ijiKt1SNU4SBZcMpk6O2KixccVNGh2avbsPzyvOjgR9Mqjy8OMvFn
-	 NafsE8rxd0WTKPIozmxbL4KB5gCIHyrcOwhrPw2zZsugV+yH+tmIPWLilw3/lv0By0fjD
-	 QPDfPw/o93lf4QbVeTdAGU3K5Z52tWWlSEFiMlQ+ov8QlYf5/ZwKMEoglbPygWnWAoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796395677;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=AdsuF3wZMRM8JYh4Cz8lx4t4fCglgyVzAISoDiYWPfU=;
+	b=RdHX4oQXQL+Wa3ZtBGwpPFk1CH1VCDS/JUai83IxjfXy9o3OF8vyCA5Hs11hR53RwW1C
+	 Vfu/ssLl7KSBf9B2pkxp0/96UxPca/4c3kRRG+aZ4Vw6gGhAj/GfyHCHT1zaqaXAY1XUP
+	 swIU2CT8hlxFoQ9sIJTz5j9HSMwt31WTArJsWoqYAIhTuqGUCxT6mwE9gOJacmMDaBi/v
+	 LuFGH5gAfGrjGfw6JEdp5+ESRoZFADKpl5cCmY/3oHc1PPwESiDV5vQWzPz6eCMHwgFPl
+	 GnavedQ00ncQUYqL6jKjP3L0NA+Ov3qBuFGz/CLb3J0Bul5Uc6QBAFECD0qYUa+ixwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eNG2d2iW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5d9wnWB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95E30606A322;
-	Fri,  4 Dec 2026 13:26:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A41C606A32C;
+	Fri,  4 Dec 2026 14:47:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eNG2d2iW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F5E91F0092C;
-	Fri,  4 Dec 2026 13:25:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k5d9wnWB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF1FE1F000CE;
+	Fri,  4 Dec 2026 14:47:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796390770;
-	bh=/Ffr78ZLI17yCOi4ZJf+HFLrua58KyNPeeyJQuWJdHQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eNG2d2iWg0XhCIfiagfASGPyvzxSBbgG6N7FirJr7jVxiD98E4wFBMh0gZMpSCoon
-	 2ZZPYmCWbdUv7Egz3YNed4wJmONuRrfEur3FTbmKV6KXQu9aw/Fq5lT3QsHCKvW2C1
-	 W/YG5scWgz552ztPuCqVUt/lt6tx6mEMguye4kxAWgJ9jy4BDVOnjHWjxf3L3Ehhvb
-	 /X24MSWtB2cZoB3gCw/aGfkjcUWHEiXukMIJ6JPyG6DmwmsnZnfDQy9QFun9Sx5Ztc
-	 6NnbxTt2+U2KpVMUl7/bpLrp9r/BZd17SqYqFeOI1bSCVvVYVtgYbp7Cp3Ci4LTCgk
-	 HNLJ0d+nk2YrQ==
-Date: Fri, 4 Dec 2026 13:25:56 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Kairui Song <ryncsn@gmail.com>
-Cc: Gregory Price <gourry@gourry.net>, linux-mm@kvack.org, 
-	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Muchun Song <muchun.song@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, 
-	Ying Huang <ying.huang@linux.alibaba.com>, Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Barry Song <baohua@kernel.org>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Vlastimil Babka <vbabka@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
-	Hugh Dickins <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
-	Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>, 
-	Zicheng Wang <wangzicheng@honor.com>, Tal Zussman <tz2294@columbia.edu>, 
-	Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, 
-	Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>, 
-	Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
-	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, Aveline Noir <jm5905938@gmail.com>, 
-	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, damon@lists.linux.dev, 
-	linux-doc@vger.kernel.org, Ridong Chen <ridong.chen@linux.dev>
-Subject: Re: [PATCH v8 14/19] mm/madvise: adapt for LRU refs based operations
- for MGLRU
-Message-ID: <axK_Nog6MjDXGHqx@gremlin>
-References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
- <20261204-mglru-fg-v8-14-64f81c876c15@tencent.com>
- <axKudfuJamQd_i0G@gremlin>
- <CAMgjq7AZDLegZRjEXNkBEw9=33Tp_qbHbTPdN9GYDRdRXvDaQg@mail.gmail.com>
+	s=k20260515; t=1796395677;
+	bh=AdsuF3wZMRM8JYh4Cz8lx4t4fCglgyVzAISoDiYWPfU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=k5d9wnWBvDg6agdDq1t9CF0bL7OOTWjewB8rV5x2Lp1w95V3vKB+z1wUBsvZHweta
+	 hDpEtRourffrfAIPB6297eOsYe9oZH6k3pj2t6b3jjzQiITOZJIf3X9E9csc9jNUbt
+	 VIhuExfaeJEwSTce1DmGkLJ9jM5qaH3FtUDSa1SEfoYJE+hkrEI715k5abt3dcClY2
+	 wiocU3H8+gqHej3f113IxMJ6xV1+cGhwaooPw+9ozT3R/32oG4vCmE9HzJ6Hkpaa8z
+	 ZjhRpeUQeTvZDHo/RIJg85zULa4H5BLQ9jj3xlwNmef0yg5dQv4gEwUGPSTWAsRUYk
+	 GL+G+S9mDRqZg==
+From: SJ Park <sj@kernel.org>
+To: Kyuwon Cho <kyuwon.cho@skku.edu>
+Cc: SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Quanmin Yan <yanquanmin1@huawei.com>,
+	Aveline Noir <jm5905938@gmail.com>,
+	sashiko-bot@kernel.org,
+	sashiko-reviews@lists.linux.dev,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org
+Subject: Re: [PATCH v2 1/4] mm/damon/paddr: prevent address wrap in pageout walks
+Date: Fri,  4 Dec 2026 06:47:49 -0800
+Message-ID: <20261204144750.581395-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <179636379461.1106205.2801729183986757789@skku.edu>
+References: 
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -81,68 +64,105 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAMgjq7AZDLegZRjEXNkBEw9=33Tp_qbHbTPdN9GYDRdRXvDaQg@mail.gmail.com>
 
-On Fri, Dec 04, 2026 at 09:11:19PM +0800, Kairui Song wrote:
-> On Fri, Dec 4, 2026 at 8:19 PM Lorenzo Stoakes (ARM) <ljs@kernel.org> wrote:
-> >
-> > On Fri, Dec 04, 2026 at 01:02:45AM +0800, Kairui Song via B4 Relay wrote:
-> > > From: Kairui Song <kasong@tencent.com>
-> > >
-> > > For the active/inactive LRU, madvise clears PG_referenced so that one more
-> > > access is not enough to reactivate a folio, and keeps PG_workingset on a
-> > > folio demoted out of the active list so its refault is still accounted as
-> > > a workingset refault (PSI).
-> > >
-> > > MGLRU keeps that history in the folio's refs count instead, which now
-> > > lives in PG_referenced, PG_workingset and LRU_REFS_MASK, so writing to
-> > > those bits directly corrupts the count. The two hints want different
-> > > things:
-> > >
-> > > - MADV_COLD resets the count in folio_deactivate(), which also requests
-> > >   deactivation.
-> > > - MADV_PAGEOUT clears non-workingset refs and caps the rest at
-> > >   LRU_REFS_WORKINGSET after isolation, before handing the folio to
-> > >   reclaim_pages(). The hint marks the folio as cold, so the
-> > >   eviction shadow records the capped count and does not inflate the
-> > >   eviction/refault counters of the hot tiers that drive aging, while
-> > >   folios at or above the workingset threshold keep their PSI
-> > >   classification.
-> > >
-> > > PG_young is cleared for both LRUs as before, so the referenced walk does
-> > > not count stale history as a recent access.
-> > >
-> > > Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-> > > Tested-by: Andrew Morton <akpm@linux-foundation.org>
-> > > Signed-off-by: Kairui Song <kasong@tencent.com>
-> >
-> > It'd be nice for us to figure out a way eventually to make this modular re:
-> > reclaim backends.
->
-> Don't worry, anything that looks not so nice here won't stay for too long :-D
+On Fri,  4 Dec 2026 15:36:56 +0900 Kyuwon Cho <kyuwon.cho@skku.edu> wrote:
 
-Awesome :)
+> damon_pa_pageout() advances its cursor by PAGE_SIZE or the current folio
+> size. If the physical end of a region is near PHYS_ADDR_MAX, either
+> addition can wrap the cursor to zero and make the action walk almost the
+> entire physical address space.
 
->
-> > The implementation looks sensible and you're breaking things out sensibly also
-> > so not objecting to it though :)
-> >
-> > Also hopefully Gregory's rework of the cold/pageout bits can make this even
-> > nicer (I realise I owe review on that, swamped etc. :)
->
-> Totally understandable :), BTW, any spoiler available for that rework?
-> I have quite a few ambitious plans for maybe related parts, mostly
-> included in the cover letter and previous discussions, hopefully,
-> there won't be too many conflicts.
+The v1 of this was describing the resulting user impact quite well.  But
+somehow it is dropped in v2.  Please add a user impact description.  Also,
+walking the almost the entire physical address space is already bad.  But I
+think the worst scenario is that this could be even an infinite loop.  Am I
+correct?  If so, maybe something like below could be added.
 
-Am thinking of this series, it's on my TODO for review but my TODO is
-infinite... :)
+"""
+Depending on to where the wrap makes the loop start from again, and the folio
+status and sizes in the address range, the walk can be repeated multiple times.
+In the worst case, it could be infinite.
 
-https://lore.kernel.org/linux-mm/20261014183024.2075709-1-gourry@gourry.net/
+As a result, kdamond pages out unexpectedly many memory and consume system
+resource.  Users cannot stop that since kdamond is busy and therefore don't
+respond to DAMON sysfs user inputs.
+
+The near-PHYS_ADDR_MAX end address region would be rare in real.  But the
+consequence is quite bad.
+"""
+
+> 
+> Saturate each advance at the converted region end. Calculate the end in
+> the loop for now so this stable fix does not depend on the separate change
+> that hoists the conversion out of the loop.
+
+Now I think the 'end' calculation should be done out of the loop, if we will
+use 'end' anyway.  Read below for more details.  So the last sentence could be
+dropped.
+
+> 
+> Fixes: 85246435b249 ("mm/damon/paddr: support addr_unit for DAMOS_PAGEOUT")
+> Cc: stable@vger.kernel.org
+> Suggested-by: SJ Park <sj@kernel.org>
+> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+> ---
+>  mm/damon/paddr.c | 11 ++++++++---
+>  1 file changed, 8 insertions(+), 3 deletions(-)
+> 
+> diff --git a/mm/damon/paddr.c b/mm/damon/paddr.c
+> index d7e01f3fdcdb..a0a310e7bd80 100644
+> --- a/mm/damon/paddr.c
+> +++ b/mm/damon/paddr.c
+> @@ -319,7 +319,8 @@ static unsigned long damon_pa_pageout(struct damon_region *r,
+>  		unsigned long addr_unit, struct damos *s,
+>  		unsigned long *sz_filter_passed)
+>  {
+> -	phys_addr_t addr, applied;
+> +	phys_addr_t addr, end, applied;
+> +	unsigned long size;
+>  	LIST_HEAD(folio_list);
+>  	bool install_young_filter = true;
+>  	struct damos_filter *filter;
+> @@ -342,11 +343,13 @@ static unsigned long damon_pa_pageout(struct damon_region *r,
+>  
+>  	addr = damon_pa_phys_addr(r->ar.start, addr_unit);
+>  	while (addr < damon_pa_phys_addr(r->ar.end, addr_unit)) {
+> +		end = damon_pa_phys_addr(r->ar.end, addr_unit);
+>  		folio = damon_get_monitor_folio(PHYS_PFN(addr));
+>  		if (folio && !folio_test_lru(folio))
+>  			goto put_folio;
+>  		if (damon_pa_invalid_damos_folio(folio, s)) {
+> -			addr += PAGE_SIZE;
+> +			size = PAGE_SIZE;
+> +			addr = size < end - addr ? addr + size : end;
+
+In the v1 of this, I objected calculating 'end' before the loop because it
+looked unrelated optimization.
+
+Now I understand 'end' is used here, to make the above line shorter and easy to
+read.  I agree it is a good decision.  In this case, calculatiing 'end' before
+the loop and reusing makes more sense.  Let's do that as a part of this patch.
+
+>  			continue;
+>  		}
+>  
+> @@ -364,7 +367,9 @@ static unsigned long damon_pa_pageout(struct damon_region *r,
+>  		else
+>  			list_add(&folio->lru, &folio_list);
+>  put_folio:
+> -		addr = PFN_PHYS(folio_pfn(folio)) + folio_size(folio);
+> +		addr = PFN_PHYS(folio_pfn(folio));
+> +		size = folio_size(folio);
+> +		addr = size < end - addr ? addr + size : end;
+>  		folio_put(folio);
+>  	}
+>  	if (install_young_filter)
+> -- 
+> 2.43.0
+> 
+> 
 
 
---
-Cheers, Lorenzo
+Thanks,
+SJ
