@@ -1,62 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796371040;
-	b=LgPWdx08t7gbx8HuYC342bXSXvTJ682il8N3luIa5QIIqcFHY+lN5SmT+9lt4ieM3uzC
-	 AWI5ckPtVGJmoA3e5/NV9XELyoAhYEDc1gmEEKrfucKMSs0dJVfQCFogJvPjhvAikRedh
-	 5CjdgMRVkWrSRsKUcbOIZWwzzYrcYH9PX893l522PCcbZowY9PjJbT6nLrSCHBqYGj4Bk
-	 VuCTETjA2TvGlBCSksN/j7ITfUcQkVDBZyONukj9aHVlbW/LBM4twGTtxLAUnBLhPolhz
-	 NH9Q1r443onlWBbAVRp54KvyisvDz4tEwL37jcHyEJ8j5Bsz4j7Q3D++q4jCIyOOdpA==
+	t=1796371408;
+	b=qb1gACxUGfPhpHmwGCxvrJUWDSylamk3eF2VPnAe6FByiAOjbHJh7xLNAaMbdKr0M/ml
+	 f/s9eTQcoZ2F1ROjACzY82Z0jjjaIqpZ3mvtXNWZshVcu4IBxFr4iazy9CCqcZOGK9xGc
+	 8xb3fuL3XBodFaHLyH2pgqxl1AlenG9d7wKM2P44Yd8GY4XOPDOUpaj0VVJrtApBy+VbM
+	 75V9MXtvxGorjr+4sqgG8BeEt8XmlcZSDDQQes3a9IRuTDrqGizDQsPb4Bg2LMVguXUHY
+	 kwVA1kFrXp6rSmM8RkY6gXGjbGEvAGgwNdzsCi+fp3L+kzVKc8D0KLUccK4bsKULRQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796371040;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
-	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7gIOzjYnqU5u5+s01Q8YxCuQ0z42IywHpxwaaGLDI9I=;
-	b=vPX9ZG86bIMPlOG+qNQuj3L8wIxQoZNBUNcxOk0//4XzhwyASXCYL9obP4BgGawJJQB2
-	 BHah1Dv/zuwHlmR4kltSweSvb/dl2yXqJiJC/98SFjsCtZRlluN936/n4n1eXwzKxQOwp
-	 CKHiR7gRRKivZ/xBBfqAxLUrSuFilyJnkM/4A1fojiVwTBEsvnxgWUyb5eZD/P9f42y43
-	 elQdZpniwDi9VGw1BSTH5hEyyf0OrFr3sOpmmGTnnSVXz98iMGi4hUsVB0FbKMsBQIvAG
-	 ShVXgqcOYeobxCmgQ8JZjrTCACIeijDQTmJfZ+3+mJ1a6ELXdLmrvcXYgN80FP/6PjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796371408;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=pw0Sew4v2OG3uEVUwJKSQGRhS4IG8Erj+VmWFkIt1gU=;
+	b=YXryL/gVreH4kwSNanabm36OKvXSPsbKsHjUWk731ZO9wwBQa5vsMX3xtPq5/q4gzDuo
+	 UgM5rDBb4aTM+uPVHc2tYdFlSrP6hq/sDdWILzre5BZsFxvpVRnAw65SLimHRk7TvZF/i
+	 +YhT1WWn4VC1MoaxQX1mNemLnwLab9XanoL6qcgDqzYtYXC7nN7xqdNq+f7PYV1cYg6yb
+	 /ek/sojMSSbufx9e198OPus/+PAgb6qBcGlej0bftIxPFxvkfzN7Q73QwKDoSj983hCnw
+	 yl5ZQqr2pZ66G8lc7sbFYufsqr7zbg6ngBnr5ttUjBxAs7tox881/W2wkuiEx/bzxyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=C3+wirPs;
+	arc=none smtp.remote-ip=54.204.34.130
+Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F47E606A32C
-	for <damon@lists.linux.dev>; Fri,  4 Dec 2026 07:57:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F47E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 4e629820efb811f19a56ed5b684f684d-20261204
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:c3dc110d-ecaf-46e0-911e-2122df558f4f,IP:20,
-	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:20
-X-CID-INFO: VERSION:1.3.19,REQID:c3dc110d-ecaf-46e0-911e-2122df558f4f,IP:20,UR
-	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
-	elease,TS:20
-X-CID-META: VersionHash:7db8b62,CLOUDID:899464cca8d85eb5654f6387084901fa,BulkI
-	D:261204155714J3XTS5HR,BulkQuantity:0,SF:17|19|38|64|66|78|80|81|82|83|102
-	|127|153|841|865|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil
-	,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,
-	DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 4e629820efb811f19a56ed5b684f684d-20261204
-X-User: lienze@kylinos.cn
-Received: from [172.30.70.81] [(39.156.73.11)] by mailgw.kylinos.cn
-	(envelope-from <lienze@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
-	with ESMTP id 1700587904; Fri, 04 Dec 2026 15:57:09 +0800
-Message-ID: <e8367531-9f4d-4197-a3c8-30b05cea88f4@kylinos.cn>
-Date: Fri, 4 Dec 2026 15:57:06 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17647606A32C
+	for <damon@lists.linux.dev>; Fri,  4 Dec 2026 08:03:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17647606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=C3+wirPs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1796371372;
+	bh=pw0Sew4v2OG3uEVUwJKSQGRhS4IG8Erj+VmWFkIt1gU=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=C3+wirPsvLZm3l5e/Qh1D7d/baN8Y0vG3MtVRQA8mVKzqRqqJ9P/59NjHPqNI655X
+	 4b9XcNp1cZOX7KTR/IV5Ve/fjsyxlRdFOFcxdBf9AxJnm04HasEzxSwOS1yUmeLBUk
+	 g18wLc0iJzwG8q6+3OBPGGOpPZ9XOnzjxswZI2e4=
+X-QQ-mid: zesmtpsz4t1796371369t41ff3c79
+X-QQ-Originating-IP: M5Lr7wCU64fR+ejzM4F0UH0kXrvNNTTMLYEP0Dbriko=
+Received: from PECI3347 ( [113.57.152.160])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Fri, 04 Dec 2026 16:02:42 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 471477609753487393
+EX-QQ-RecipientCnt: 5
+From: zhaozhengzhuo <zhaozhengzhuo@uniontech.com>
+To: SJ Park <sj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	zhaozhengzhuo <zhaozhengzhuo@uniontech.com>
+Subject: [PATCH] selftests/damon/sysfs.sh: fix typos in test messages
+Date: Fri,  4 Dec 2026 16:02:39 +0800
+Message-ID: <CADE88ABCCD135D3+20261204080240.374858-1-zhaozhengzhuo@uniontech.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -66,33 +69,76 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/damon/core: preserve deadlines when tuned intervals
- are unchanged
-To: Aveline Noir <jm5905938@gmail.com>, SJ Park <sj@kernel.org>
-Cc: linux-kernel@vger.kernel.org, Andrew Morton <akpm@linux-foundation.org>,
- damon@lists.linux.dev, linux-mm@kvack.org
-References: <20261204-damon-preserve-tuning-deadlines-v1-1-fc3aca86a76f@gmail.com>
-Content-Language: en-US
-From: Enze Li <lienze@kylinos.cn>
-In-Reply-To: <20261204-damon-preserve-tuning-deadlines-v1-1-fc3aca86a76f@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpsz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz5b-2
+X-QQ-XMAILINFO: NokwFPBVxtkFee5bKhvUPhEcKSMzBwWl6ik3JkOuwY7imbFmZvtQh1AZ
+	+BST+9wFxnMftS1tMzpLtJhmdMR/V46SXhN9HCuZr7ohsQ6YZiLUOjBZ7vFWLQzQaxy7NGn
+	eZLtOc8lEWPOrVOXpYkbYL04Ni47l6V2qvF5JrVPmwfBIY4x1LI3KEiupng7D81w06NkpA7
+	49VSOMld7L3Wp82eVggWjsqnLcJqf/ilN2U7tkysJ9ZGIiwYGMj0jhxqU61EcaBrnhkdrll
+	xhdOHlo08hzAxdkgtlafI8y8gxV6dqC5MzgqVR+OuesJtY1u2cf5Gw1q9X5Dmy49Y2AK4rb
+	vAZ0YEfymxRJYDnYkyJsgZoxK3DhB1yUF5UXiH+Z0OJjLkdZCguImx/TsYcL5MSnCbF1UVg
+	xxIKZ0gHMefWC9XLS/s8A6apjKH3O3wdLPxF50NvcjwRmIypVfzz1Xtc8bbDujximheBf5h
+	tYTlW37AXR8jZnK8iopDLpEhioAv6qkGWPoeXO6zjJwKGn2PBOzN930Ib2IslLbgHyADNYq
+	zyYN3jeGfyEBlGj1ej5cnqOZGWKn0h6BPReM3sPf2mj+ujSQmwxoxV0mgv66svLEJP6l1hc
+	xqcj7oT9SJ36xZ9biLAbHtaxH658sAUfvQv2AfnTyB1OigzPn85O8cc9SAencBcIf33xmRJ
+	1PWV8AEDeWZLWt+fKiaXZF0Bj9ez+JIBoQ/rBZYUDfT/FptyiW2R1hmgc7igHdqXXGI8FxF
+	bhKBcMqwZgEizpTuQHgWM4Mo/DQdlWH9BXTE3xN2QBrFwMeY5WMJ3UiU7gzAwgfYFrobdIh
+	AJmJPvb5PpRAsqQMTjjlGO7yN9F+Abht1bLvnaBX/oNn3uIC+K2caEpHQ33JtdDDxzRY3wD
+	oxw5ENmlG6J0IR+QczpIAbdo1EsFZldk0KnNirOmz2LJjNZt6HwRLiQL7AaHlylMQui7o8Q
+	owqu9XHzFXWkF2nEFA5dN24NggIL1pPchirXcHZG3b6nbfK+JadBgyExvbvhDzIWVE+N/Pi
+	bBsU7hX2Ija6f6/ztUBO9xZMeOqkqbQBbYjwpqFW8KtFa44NVr
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+X-QQ-RECHKSPAM: 0
 
-On 12/4/26 01:47, Aveline Noir wrote:
-> kdamond_tune_intervals() calls damon_set_attrs() even when clamping or
-> rounding leaves the sampling and aggregation intervals unchanged. This
-> restarts the ops update and DAMOS apply deadlines. Repeated same-value
-> tuning can keep deferring longer update and apply intervals.
-> 
-> Return early when both intervals are unchanged.
-> 
-> Fixes: f04b0fedbe71 ("mm/damon/core: implement intervals auto-tuning")
-> Signed-off-by: Aveline Noir <jm5905938@gmail.com>
+Fix typos in the DAMON sysfs selftest failure messages:
 
-Thanks for finding and fixing this, Aveline.
+  "invlid"   -> "invalid"
+  "uinvalid" -> "invalid"
 
-Reviewed-by: Enze Li <lienze@kylinos.cn>
+These strings are only printed when a test fails, but they are
+user-visible, and the same function already uses "invalid input"
+for the producer_state test.
 
-Thanks,
-Enze
+No functional change.
+
+Fixes: e6e80ed3a810 ("selftests/damon/sysfs.sh: add basic tests for admin/reports")
+Signed-off-by: zhaozhengzhuo <zhaozhengzhuo@uniontech.com>
+---
+ tools/testing/selftests/damon/sysfs.sh | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/tools/testing/selftests/damon/sysfs.sh b/tools/testing/selftests/damon/sysfs.sh
+index 577953ee4e63..c8e88b6bef54 100755
+--- a/tools/testing/selftests/damon/sysfs.sh
++++ b/tools/testing/selftests/damon/sysfs.sh
+@@ -516,7 +516,7 @@ test_producer()
+ 	ensure_file "$producer_dir/report_type" "exist" "600"
+ 	ensure_write_succ "$producer_dir/report_type" "user_report" \
+ 		"valid input"
+-	ensure_write_fail "$producer_dir/report_type" "foo" "invlid input"
++	ensure_write_fail "$producer_dir/report_type" "foo" "invalid input"
+ 
+ 	ensure_file "$producer_dir/producer_state" "exist" "600"
+ 	ensure_write_succ "$producer_dir/producer_state" "on" "valid input"
+@@ -526,13 +526,13 @@ test_producer()
+ 
+ 	ensure_file "$producer_dir/addr_start" "exist" "600"
+ 	ensure_write_succ "$producer_dir/addr_start" 123 "valid input"
+-	ensure_write_fail "$producer_dir/addr_start" foo "uinvalid input"
+-	ensure_write_fail "$producer_dir/addr_start" "1.23" "uinvalid input"
++	ensure_write_fail "$producer_dir/addr_start" foo "invalid input"
++	ensure_write_fail "$producer_dir/addr_start" "1.23" "invalid input"
+ 
+ 	ensure_file "$producer_dir/addr_end" "exist" "600"
+ 	ensure_write_succ "$producer_dir/addr_end" 123 "valid input"
+-	ensure_write_fail "$producer_dir/addr_end" foo "uinvalid input"
+-	ensure_write_fail "$producer_dir/addr_end" "1.23" "uinvalid input"
++	ensure_write_fail "$producer_dir/addr_end" foo "invalid input"
++	ensure_write_fail "$producer_dir/addr_end" "1.23" "invalid input"
+ }
+ 
+ test_producers()
+-- 
+2.50.1
+
