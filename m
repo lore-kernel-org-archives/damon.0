@@ -1,93 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796414887;
-	b=WtGGOD5ueBxalzQViYZfbrnUu9zekaPwMp66nW2NuNqVbOipzubiUJL3SBELE/O5JTEq
-	 XlVHoTEsCsdp8uSDQT/9UNxIfZUxTQUqAFeq6iwD1SGl8gcBw8V3+3shK7DGkrVatT0zZ
-	 3SjxnrOZwbk0vbTa2j9A9iirfReiuKjSAmyQmr1cPLVCygg77+ysi4zTmQQgB44JTNLzh
-	 glIgRaoEfRllIPewUzkwspi/BtOK4TdhyH9eYs5yNKdNZObtDgozZrtp1CSPs3SABqDqi
-	 XYtQ9AuHh3KBoD4mkrxBFxlViSnvEpe1p0zF9uosyzYhsAiVYUJWb9GGoDlVzxLxpcQ==
+	t=1796424795;
+	b=cuhmSCbtABzlTVcD1W5+AG4z6poN54If06nkHDPINYcNIzEhT6gSMhtEKJEgV/cH4SEs
+	 5FVTEAW3eoofjaoGj79fyS//Lgf/RQV3rOxL4czRS9zSwES5RfXNwMuNs2WHDZfnEZ1y0
+	 FfLnuNFlrDMGFO1DZ7eSAtg77AWLg5t1Kt21Hm1cMLloTmO+NvhYHf+rmJlBjzgCYa2Ot
+	 NQ2ZkGJY6NJmtlYHPqoiq0O4/odTvwhK/wHeu/YkkTFHdMkE8KvaDSkb31/HolejS2MKs
+	 hlZKxYguilH01HkNpmDbJH4ezg81BLLETRuBN1oWA11j8tdj7BB6LU0qqHp3up0dFcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796414887;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=1XH6vGBEC4tQ6t0zOog9SqpwPc4nCoB0LLhIHZUevpk=;
-	b=Wm1sescDgWGKHHjIHbrDGbSqWJALmHdTcXNnMECqC/+TKzPDz6ONWj2TR31ERJZ5f/Pc
-	 PnDYIphSYewA/9ZSxJys+sgwpwc9a4uJXV4LP5SNpI+6Ue5/tpAoXMp5NbaZ3ssTUe+zI
-	 YqobES5h1Uf7BPAUbyjkIT5wJDD12hgvGjTr2D8vO7PbW+U/CihSENNI5BO2dcHQRncXh
-	 BOVG5+whDR3chD43LRMljMuKEDTMF4ekN1Sc/K8AGG3rZJZDjM0zVdFkJhOVGGq77x7yD
-	 9Ygvx0w2QK0NSPQXbbuB4QJhHt+1gEJrGl2U+GOvbP2jZ42j27pFAVXmyNY8Hd2/n4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796424795;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=qPHZXbJmFWL/pV35CfAja0iGUosxroi71ghuE7lR1gM=;
+	b=1J0UOopGy+gjqoKgfDwuYPFVLhri9IY1uB+M/dKzzTW4HIbwkDohD95zfxcNvqpt0yBB
+	 vJhz60EYA5hVIUr5iBGdN46y91+2ZfASHXSpaV/b0lt3sz8ISluT5oyeYe9HjdwgeLpBO
+	 o5Ja0k1koOqjMjnN0lt5dqeqVWamf1RVVxL4glIKEB2uZ6Zf+BiFnv2MElYeAmhzku5rO
+	 ynB3sk96SRYtplfBlj2PiBPqIMVMkjyZ+VxCOxET07a8ONDmE6yULFDN/xcWPGvzopH6i
+	 HktKDc7Ih2LY/goXq4jvb4jn9YNroU2Io48StEmy4+UNq3hc3BKL72ZPmfHB6jlf9Bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C38xLnSC;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIYRtvZ4;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48FF6606A32C
-	for <damon@lists.linux.dev>; Fri,  4 Dec 2026 20:08:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48FF6606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9540606A32C
+	for <damon@lists.linux.dev>; Fri,  4 Dec 2026 22:53:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C38xLnSC
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8b2382bf051so772190b3a.3
-        for <damon@lists.linux.dev>; Fri, 04 Dec 2026 12:08:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796414886; x=1797019686; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1XH6vGBEC4tQ6t0zOog9SqpwPc4nCoB0LLhIHZUevpk=;
-        b=C38xLnSCyaoMru3xWZOlAq4z/dbd4+L8xdZTSUt4FrhG95MErzpLlt9opDoZLz/GcR
-         8Ws6TrWXsRLC4KlPFAFzn4mebRW5rpblvRWlcmn3+iJed0YbpreFQ/sSI8/s4+BhrnvJ
-         jNik0P7dRAVIk7ypfKkBrWEawNPtjbNDqMSCADPoHEtv6sN56lwXlvogZjl3vAvQMl2d
-         QojyBjYnDL/TQiZLrdwk3+ry2JCm2Tb6C5xLOF3rB1w+RQdaTJGlsmqQfDMAQjdko0E/
-         FhxOG3nEAUK2puoBBou3SG3DVKw0Yb12LxvXiQ97eSotGuJhwTy5MwrUReicRW5voJ0h
-         5htA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796414886; x=1797019686;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1XH6vGBEC4tQ6t0zOog9SqpwPc4nCoB0LLhIHZUevpk=;
-        b=iyThwaZSLPSW8ZNQpC50tsHiBSi0ylvGAaI+N2qJVwHsrqawKtD0lrj/5mAvAMcSZI
-         L1mnc098EYZKZaqknMFBfN5qSYhcuCMUNpMYMtn7yTCviTdxoOGo66pc1Mq8rK4rueDV
-         OFPHpnwC7FZix7ol94XjkqdLS4583cix9M/cXlwZm9TAeNcC4vdYV4Olf3GoBfz9yp7u
-         gal0Lbv8rlIS9alOYSI2CHrEHeK0yRkB0bz7Q0eHMSQQzqryb1aiAVWQo71ITFwi2g7G
-         pcvrgkM6ul/F+RjLacte4ubtMwmooBGHpqsjKJVqprroUhzLaf/M2NB0DS0P4A8iTS/O
-         4LRQ==
-X-Forwarded-Encrypted: i=1; AL+hErE7j8SdXSmywxw39Vw2x2cf8G9RIhmYQrE1D6wxrWKgZDnXIm2ikYsdrEYfVZ8h3JKkKQwLYQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFPWJYjL6klLwZeDByd0k+Rk+z/XIaS5sLFu52ze7nr/1HI3YB3
-	D0+m7BbVnEy+seV9jwvjiniHzXYHfiNa2DqKI1P58KiFo2LBZainGQuOCHHkolbnwPI=
-X-Gm-Gg: AZFdTZeyzrKks1ZoLg62RMasafFuqgVIdFJtoG7o4sM5NZTCPNfDo57fQKdiqBXSoxr
-	z/pxxQGXaT+Z4a6qhFBhJaITcOMY5nEPIv9ywaDHAk7ixM+2oKL1CA/sBx4wl1VlQxvseOWfTnY
-	n5NkOrtduyFB3JEq4+WwMsw1YOFGjSM0vgBMTV0hyqhsKuJmPZfkZjAxOjE4gbjUGfjsSevD6zb
-	LdH9CkbQadehPXaTVYABfk4FSpNcwwiiUV8ceJkRqM2FPnveSYHjIMLn46P2Wu7qADzabeUZEDG
-	NpNzTgIBFtj89V+oPteSi5GNOh6xkthBNwOgICmfzoECqrtP2v3VmtYMU+fiL6OZjDCpibx16Qu
-	7qTXDJXpc0uIhZbH5zcM5cRPvwmcRo7MatrjlhG2spgmOKAUw6sKRPwCOZMxhAL+UfsI8Y2to6G
-	P4EafwVsHbDBdJnsp/Rj1/7G0pf+4bJ8n+V+ahpMpTPI9eJezDd4q0ehSgjbGkk8D0CRb/AXxhK
-	4gJ2ir1o2X+Auqs3QpumL/V8+7Ysz6dDCRZBoLzdu9De1brcDZieBqvEvlinID9uKfMvsOT8+Bu
-	yat6cw3zJdsuivj7bwUvGtpBtTUfd84PBQJvU+Vq7RLsPmzCx5TNK7WKh0I8HTWKmyWy
-X-Received: by 2002:a17:90b:580c:b0:3b5:32db:12a with SMTP id 98e67ed59e1d1-3b5e05d62bamr2447456a91.19.1796414886366;
-        Fri, 04 Dec 2026 12:08:06 -0800 (PST)
-Received: from KASONG-MC4 ([101.32.222.185])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d65b94sm10909061a91.12.2026.12.04.12.08.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 12:08:05 -0800 (PST)
-Date: Sat, 5 Dec 2026 04:07:58 +0800
-From: Kairui Song <ryncsn@gmail.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Kairui Song <kasong@tencent.com>, damon@lists.linux.dev
-Subject: Re: [PATCH v8 00/19] mm/mglru: frequency guided promotion (MGLRU-FG)
- and flag cleanup
-Message-ID: <axMcAsAgUDBXHY4T@KASONG-MC4>
-References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
- <sashiko-outbox-248753@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIYRtvZ4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DED81F00A21
+	for <damon@lists.linux.dev>; Fri,  4 Dec 2026 22:53:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796424795;
+	bh=qPHZXbJmFWL/pV35CfAja0iGUosxroi71ghuE7lR1gM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=dIYRtvZ49w69uCvllxA1T/AcYgsgszCzRQqV0R3XOFtE5NsmtPiYPiAh4Odd9Q6lO
+	 j0ePNxJP5aAiC2oIJov9Hv8VwI73q/qKPNuKOAPKkZWzT5CsLivz4xjtWVi8jkGYor
+	 i2zeFqTwIzd/ejIJYxNl5JShVACqmeszOupY7XhNNeJxh2YWGEboXyWMnH7Hvg9t5C
+	 m/BGUC7fO2GTDHH7u2hKb6ECLUN+Fg/IUPL1d6rHhQpfHEM23YoCq+1h7rk6ulMJYS
+	 l52uSpImMBtdeuvlocjU5OKElhFq662UWyQWc/a9Jl5+bON7fn3b4DFWdHTD5/nioE
+	 GCvfUxByHQpTQ==
+Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-9213eb1f3a7so14424866d6.0
+        for <damon@lists.linux.dev>; Fri, 04 Dec 2026 14:53:15 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE9vau35EgKeH3486/HYhYypYVyVDv3m+MJ1o+TF1yw/orurlyHX8I+coQGVOBs03IXu3JIww==@lists.linux.dev
+X-Gm-Message-State: AB4q+uE1vXLQN653HtGYVAA3AOWrsXyinTONPs2K5Y+jX9T9Xw6wgjK/
+	oCOgu2Nm3ytMwULEfDa8YfXu8P1NG4yE2MXTuFOvNPD/P7zOmMOvYIE8MdeqG3djdM4KOsgyhj6
+	+jtFX7NqfeJoBdq3GqEf1nKSQExOoI8M=
+X-Received: by 2002:a05:6214:3d9b:b0:921:3a0b:673f with SMTP id
+ 6a1803df08f44-921e23b0874mr53884406d6.7.1796424794491; Fri, 04 Dec 2026
+ 14:53:14 -0800 (PST)
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -97,46 +59,179 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-248753@kernel.org>
+References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
+ <20261204-mglru-fg-v8-1-64f81c876c15@tencent.com> <sashiko-outbox-248361@kernel.org>
+ <axIMH9p09G3jZPSr@KASONG-MC4>
+In-Reply-To: <axIMH9p09G3jZPSr@KASONG-MC4>
+From: Barry Song <baohua@kernel.org>
+Date: Sat, 5 Dec 2026 06:53:02 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4xn1kB8K72VNsNjVuXpLWLU1oucS=A2-n2zKawgjN=ZrA@mail.gmail.com>
+X-Gm-Features: Aa3M54obX_VUjX18pY9jAxWofk8jFuZwxhqlbQbbnHFaS7UET2-SXl2CqHzysdc
+Message-ID: <CAGsJ_4xn1kB8K72VNsNjVuXpLWLU1oucS=A2-n2zKawgjN=ZrA@mail.gmail.com>
+Subject: Re: [PATCH v8 01/19] mm/memcontrol: allow update of LRU statistic
+ without holding LRU lock
+To: Kairui Song <ryncsn@gmail.com>
+Cc: sashiko-reviews@lists.linux.dev, Kairui Song <kasong@tencent.com>, linux-mm@kvack.org, 
+	Andrew Morton <akpm@linux-foundation.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Muchun Song <muchun.song@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Chris Li <chrisl@kernel.org>, 
+	Baoquan He <baoquan.he@linux.dev>, Nico Pache <nico.pache@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Michal Hocko <mhocko@kernel.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
+	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, 
+	Gregory Price <gourry@gourry.net>, "Matthew Wilcox (Oracle)" <willy@infradead.org>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Ryan Roberts <ryan.roberts@arm.com>, 
+	Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, Hugh Dickins <hughd@google.com>, 
+	SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, Yu Zhao <yuzhao@google.com>, 
+	Vernon Yang <vernon2gm@gmail.com>, Zicheng Wang <wangzicheng@honor.com>, 
+	Tal Zussman <tz2294@columbia.edu>, Xiang Liu <liuxiang.277@bytedance.com>, 
+	Ehab Ababneh <ehab.ababneh@intel.com>, Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, 
+	Lian Wang <lianux.mm@gmail.com>, Joanne Koong <joannelkoong@gmail.com>, 
+	Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
+	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, Aveline Noir <jm5905938@gmail.com>, 
+	damon@lists.linux.dev, Ridong Chen <ridong.chen@linux.dev>, tj@kernel.org, 
+	mkoutny@suse.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 03, 2026 at 10:39:15PM +0800, sashiko-bot@kernel.org wrote:
-> Sashiko has finished reviewing this 19-patch series:
-> 
-> - Patches 2-4, 10-13, 15, and 17: no issues found.
-> - Patch 1 ("mm/memcontrol: allow update of LRU statistic without..."): 3
->   potential issues (1 Medium, 2 Low)
-> - Patch 5 ("mm/mglru: make generation page counters atomic"): 1
->   potential issue (1 Low)
-> - Patch 6 ("mm/mglru: skip the flags cmpxchg when nothing changes"): 1
->   potential issue (1 Low)
-> - Patch 7 ("mm/mglru: frequency guided workingset promotion (MGL..."): 6
->   potential issues (2 Medium, 4 Low)
-> - Patch 8 ("mm/mglru: make folio lru referenced times count a ge..."): 3
->   potential issues (2 Medium, 1 Low)
-> - Patch 9 ("mm/mglru: move add/del LRU size accounting out of lr..."): 1
->   potential issue (1 Low)
-> - Patch 14 ("mm/madvise: adapt for LRU refs based operations for..."): 1
->   potential issue (1 Low)
-> - Patch 16 ("mm/huge_memory: mark folio as accessed more accurate..."):
->   2 potential issues (2 Medium)
-> - Patch 18 ("mm/mglru: folio LRU refs based active/inactive numbe..."):
->   1 potential issue (1 Low)
-> - Patch 19 ("mm/mglru: make folio_inc_lru_refs lruvec lockless"): 1
->   potential issue (1 Medium)
-> 
-> Detailed reviews have been sent as separate replies to patches 1, 5-9,
-> 14, 16, 18, and 19.
+On Fri, Dec 4, 2026 at 2:27=E2=80=AFPM Kairui Song <ryncsn@gmail.com> wrote=
+:
+>
+> On Thu, Dec 03, 2026 at 06:16:32PM +0800, sashiko-bot@kernel.org wrote:
+> > Thank you for your contribution! Sashiko AI review found 3 potential
+> > issues to consider:
+> > - [Medium] mm: lockless LRU counter underflow wraps to ULONG_MAX on
+> >   !CONFIG_SMP
+> > - [Low] mm/vmstat: vmstat_refresh() warns on transient negative LRU
+> >   stats
+> > - [Low] mm: commit subject prefix mm/memcontrol: mismatches mm_inline.h
+> >   diff
+> > --
+> >
+> > commit a24f6a4c56faf2531e82abb1319104f85ad71220
+> > Author: Kairui Song <kasong@tencent.com>
+> >
+> > mm/memcontrol: allow update of LRU statistic without holding LRU lock
+> >
+> > This commit adds __update_lru_size_lockless() in include/linux/mm_inlin=
+e.h
+> > so callers that do not hold lruvec->lru_lock can update LRU statistics
+> > without relying on the lock disabling IRQs.
+> >
+> > Link: https://lore.kernel.org/20261029204157.117879-1-joannelkoong@gmai=
+l.com [1]
+> > Link: https://lore.kernel.org/linux-mm/387237c3-c2f8-4782-9ba6-481f459c=
+f7f2@linux.dev/
+> >
+> > > mm/memcontrol: allow update of LRU statistic without holding LRU lock
+> >
+> > [Severity: Low]
+> > Should the subject use an mm: or mm/mglru: prefix instead of
+> > mm/memcontrol:?  This patch only adds __update_lru_size_lockless() in
+> > include/linux/mm_inline.h and does not touch memcontrol or make
+> > mem_cgroup_update_lru_size() lockless.
+>
+> It's not touching MGLRU code yet, and I think this is really trivial.
 
-Very interestingly, the code didn't change much but Sashiko suddenly
-got very suspicious on this series. Maybe the model or prompt changed?
+I guess we can ignore these kinds of annoying comments that are
+driving people crazy :-)
 
-It took me a while to go through this, only two or three micro
-optimization suggestions are good to have, other are either really
-tiny nits (e.g. commit message should include some prepare info etc..)
-or pre-existing problem that are orthogonal.
+>
+> > > diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
+> > > index 27c7bba542bce..02a09a2aaf6cd 100644
+> > > --- a/include/linux/mm_inline.h
+> > > +++ b/include/linux/mm_inline.h
+> > > @@ -55,6 +55,23 @@ static __always_inline void __update_lru_size(stru=
+ct lruvec *lruvec,
+> > >                             NR_ZONE_LRU_BASE + lru, nr_pages);
+> > >  }
+> > >
+> > > +/*
+> > > + * __update_lru_size() for callers that don't hold lru_lock, so can'=
+t rely
+> > > + * on it disabling IRQs.
+> > > + */
+> > > +static __always_inline void __update_lru_size_lockless(struct lruvec=
+ *lruvec,
+> > > +                           enum lru_list lru, enum zone_type zid,
+> > > +                           long nr_pages)
+> > > +{
+> > > +   struct pglist_data *pgdat =3D lruvec_pgdat(lruvec);
+> > > +
+> > > +   WARN_ON_ONCE(nr_pages !=3D (int)nr_pages);
+> > > +
+> > > +   mod_lruvec_state(lruvec, NR_LRU_BASE + lru, nr_pages);
+> > > +   mod_zone_page_state(&pgdat->node_zones[zid],
+> > > +                       NR_ZONE_LRU_BASE + lru, nr_pages);
+> > > +}
+> >
+> > [Severity: Medium]
+> > Can temporary LRU counter underflow wrap to values near ULONG_MAX on
+> > !CONFIG_SMP kernels?
+> >
+> > CONFIG_LRU_GEN does not depend on CONFIG_SMP.  On a preemptible UP kern=
+el,
+> > a task preempted between updating folio flags and calling
+> > __update_lru_size_lockless() can race with lru_gen_del_folio() and leav=
+e an
+> > LRU counter transiently negative.
+> >
+> > The vmstat and memcg stat readers only clamp negative values under
+> > CONFIG_SMP:
+> >
+> > include/linux/vmstat.h:global_node_page_state_pages() {
+> >       long x =3D atomic_long_read(&vm_node_stat[item]);
+> > #ifdef CONFIG_SMP
+> >       if (x < 0)
+> >               x =3D 0;
+> > #endif
+> >       return x;
+> > }
+> >
+> > zone_page_state(), node_page_state_pages(), and lruvec_page_state() hav=
+e
+> > the same CONFIG_SMP guard.  Besides corrupting reclaim heuristics and
+> > /proc/meminfo, an unclamped negative file LRU count in
+> > global_dirtyable_memory() can make x equal ULONG_MAX so x + 1 wraps to =
+0.
+> >
+> > That triggers a divide-by-zero in node_dirty_limit() or
+> > domain_dirty_limits() when vm.dirty_bytes or vm.dirty_background_bytes =
+is
+> > non-zero.  Should the negative-to-zero clamps in these readers be made
+> > unconditional?
+>
+> Actually, look at it again, this is a pre-existing problem: MGLRU's
+> walk_update_folio() already defers __update_lru_size() until
+> reset_batch_size(), which is a much wider window than folio_inc_lru_refs(=
+).
+> Reparenting may also cause temporary underflow.
 
-I think I'll send out some seperata fixes, they are not depend on or
-being depend on by this series, and a v9 just to slightly adjust a
-few commit message and include a few micro optimizations.
+That's true. These days, UP systems are hard to come by. On arm64,
+for example, you can't even disable CONFIG_SMP.
+
+I suspect that even if there is a race between walk_update_folio()
+and reset_batch_size() involving lru_gen_del_folio(), an actual
+negative counter would still be very difficult to observe in
+practice. It would typically take a large number of
+lru_gen_del_folio() calls within that window to drive the counter
+below zero, which seems highly unlikely.
+
+I tried disabling CONFIG_SMP on my x86_64 machine to reproduce
+the issue, but unfortunately, my desktop fails to boot and gets
+stuck at:
+
+"clocksource: Switched to clocksource tsc"
+
+>
+> I'll post a separate fix for this, as it's orthogonal to this series.
+
+A separate fix seems sensible to me, but I don't think there's
+any urgency at the moment.
+
+Thanks,
+Barry
