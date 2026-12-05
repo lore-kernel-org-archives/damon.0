@@ -1,57 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796489406;
-	b=u0oJ/GWzcxeo9h0h5a9adqhrZBghGNjYLNynKRR83UAZgY6sHHW1LPui0zt/D1iA9YUL
-	 meLM0admDV+I0i6a5Y+dkizUxVMoSr/2s8EGEaRpzWMZ6WP+PFW3P7/krt4BT6C2fdbvT
-	 zM9GKyNo02ghF7NNFdLrNB3odaFHJt2QO9rCCoVK+juIlYpusLwDoi4kM2cdcTWOpG5fv
-	 x+az43Clecj5r5XNKe3Yg+16OUbp/arYHp1TNehjMEx/YJbzyvp7VKB9c3Iufa9I/uUli
-	 oTVIRD2z3GxZOmue02CSUQfGoSj4TOv4W22Vum8l1xj7DCjMxaqSEfw97hLmDDyOL2w==
+	t=1796491046;
+	b=Sl58u6y4UsxvzCkgY8C1zGsIm1+FaCQISGXnLQeUN7YflIdwj5moqtupDRM9eCNDJcOE
+	 SJox63bZjGEv+3XHsnXunxe/6mNR+wjpumvzmXfvmJLIB3J954PICmYkVSK1ugFgE2VHN
+	 LJ6mcFhjeDrO3fri9NRHHf8ST8zWNiT91XUm7NOJXYxe+WnVUU/fwiNl/6VcUeDwRtYwn
+	 SDCTw9dzfgWkqmzyRY0P/OqkxR41gEv5DcPoPjJEAAuwQ1XZNt7d3SctbTHQa6MMAG+mP
+	 bqD5wki0Uyxbz1Tf8FlqR2XHsCe5XzCPJETsxfHUkNG3dRafJUfefQcVgevdaPOSbJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796489406;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0H9LyHUEfpPYKBxIBw8WA/zW8c+ReOtyQFbhxRU3nvs=;
-	b=QyeN4IHiXvBk6SucaDGU9kZkpg1UBzfsoS8hPWIw0DCMLscZK4n8JbuZxbeBC2Vg4sFN
-	 S35Krf9pFfzcOjAE3nJr/jgAblJ19zv4RT8zetVh1ATJaoZNtaFIUktigQn+Wb/Mo40eA
-	 xhd5MkQlQU/PFATN6nB9pMuDEhEIDl7ab1VAmjyZnhjbc7zOO4XSd4MFOkzgZ1sJwl7DU
-	 d/AQvjnASDOPkbdDazZ/VofVnT2byDTQtGz83zkjFhsQtcOo592NL0dejDj+iwt1Nh1Mr
-	 pB4P6VPQ1QAo1vL/AcbgEBUfpT3Zk69DGuSm8NeORPZL+1jZhzVj51J+z8ZNMyJqT5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796491046;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
+	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
+	bh=R4mtX29v9nr9v6v2eho2JaPE1PM4tGFQQnwzKVPnzt4=;
+	b=FM1iZQS+/jJze3JhbVj9MU9nkamgHgRCKEuFAtdcGeVsAQ3gZmH6NSY3dlxfVpWNRj4j
+	 zTMHkJ40iGbbcu7bWlHyVWp9+MbiIwxRH8UaxRhpqemY/JqOKDT+mb57U7Gj+XliHXhJl
+	 BB+Mde1Maz/ewhal5Frhz+vbpUt9zlMe/UH6sKR/iPt5kmUW41/iCMGd8XsV4Z1PHNxFy
+	 +QsODP5vOVEPspYpFcsLGKj4NPse/S/xnv51VI/XMhPRsIpx1XiV1NTSNIuhZgXaELtv+
+	 CNS2HEi9L5NDhj6YAxCSDXvp2oLr9S6P306iwNen83RGhVl0xv9N7rmS3o6sL+9cjGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJUEjr51;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="0jw/L12W";
+	arc=none smtp.remote-ip=74.125.227.199
+Received: from mail-pi2-f7.google.com (mail-pi2-f7.google.com [74.125.227.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 321D8606A31F;
-	Sat,  5 Dec 2026 16:50:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F03F9606A32F
+	for <damon@lists.linux.dev>; Sat,  5 Dec 2026 17:17:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F03F9606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJUEjr51
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8CCC91F00936;
-	Sat,  5 Dec 2026 16:50:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796489405;
-	bh=0H9LyHUEfpPYKBxIBw8WA/zW8c+ReOtyQFbhxRU3nvs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kJUEjr517KDEM/SdmpRjfmGw7lieHyFVHmZqzbubnvG9H9W2F+FuM0LnVeFkmGPbz
-	 G+//rDuz2UI9mC2Xf5RWrGqfWbVhlDHvO+jJ4yXvhikNiC7Ow9wbAZpVQUZbCFoSSu
-	 ZLVVIPV1FRx0ppVB1wd/lMTq8BzRE+PJCKllsHQvEGdgEJzRpYXoTObdca1W21NlJL
-	 VeI9LhqFoRmlYpwsVptNOO+R4uPz0oG7dRgstYc8W4DZsuKCzd8UKvtSpeYb0Ws0ok
-	 ZcomVuiMlJ/2alk5Ek7lOzWw4IvNjfaUZrCgk+qQsaouumrVKYceKo1lvw7JRE1CVP
-	 LGQjjctXKT2pQ==
-From: SJ Park <sj@kernel.org>
-To: Enze Li <lienze@kylinos.cn>
-Cc: SJ Park <sj@kernel.org>,
-	shuah@kernel.org,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH] selftests/damon/access_memory: disable THP for deterministic access pattern
-Date: Sat,  5 Dec 2026 08:49:58 -0800
-Message-ID: <20261205164958.92701-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261205145917.875356-1-lienze@kylinos.cn>
-References: 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0jw/L12W
+Received: by mail-pi2-f7.google.com with SMTP id 41be03b00d2f7-cd66d7e32baso411965a12.0
+        for <damon@lists.linux.dev>; Sat, 05 Dec 2026 09:17:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796491044; x=1797095844; darn=lists.linux.dev;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=R4mtX29v9nr9v6v2eho2JaPE1PM4tGFQQnwzKVPnzt4=;
+        b=0jw/L12WnCipIXxmtDRCxJaZklW8Abw6xtPQPsLUbop/ZXH2SjZO9mO4j9Mlkm+udO
+         aPehjG9fSDzZFfUCPZmKAxpHyTEs+aOOduIjiDFm7pdRDuef5Kkjx0cRevH0hb9phN79
+         b0XLeXqppl4NAw5bkkunFO7joeMXCq9UBiHwcTsWcNisSgWYVJ9zVm93DWU9y4eaFswz
+         xxm0ZU4VlYoiMkFlzHngIJnVxv8qvIFF2KpoGP7ZqQBw2WkWbxrGs73KWCb3urGl+30H
+         4IkLbl4oiOcNljqaePMIF9XDSWnEDS6N/mCYeDo2V1aWqEpgb+iwJZs1C7xRe8VW2VIL
+         vn+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796491044; x=1797095844;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=R4mtX29v9nr9v6v2eho2JaPE1PM4tGFQQnwzKVPnzt4=;
+        b=KarWqm1f2b2HfzpvEUazIojR8z4kEItSZ3YTMh5zP3Tw13vS6dVkrcVdVhnne0SzXy
+         KAt0OJkMlRhcoXGMyTpDhUDuUHEcwVifm+cswtIO7LKNS7wjACY3BdJOaM0TmGkdVdnD
+         cfkvXG65W2QqbjEcPR9kZTBF+xRIllx5pPuwWX09nafaIng5pGWbY6jjk/QktVASiYov
+         sYPL7E+gF3fUgpOJnpP2q4DpGs6TT7mlQn8vHHaq6WO8pMQBkmxt8EJJAg4Q3mv2bWUa
+         D5qYQ4iipfkRFA2/xPnFrkqye1uP6KVpKpI75//jObsVTtNddZDIrtHQpH6ry9ikyyxg
+         ZMcw==
+X-Forwarded-Encrypted: i=1; AL+hErGt6XFL2qHhXAJ3hXqr8W7yObDnOhL46cX1fh3fOZPhUXIgQCtJutPxH6y1E5vfG6+rDJYOIw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGNWIf0bt9VBkKPy99Pz7uKI/wYEixgaNY7rWShQO+odQ+mLLWN
+	qp2UNaFETgwl9EQZdsiVMSSSuK11bHHQuUPnIWju3dxJRjBNMfqiBWUA
+X-Gm-Gg: AZFdTZfdDuZ5XKzacyZqHF6qT0qGjTFWC6slpmf5o/rso6gZ06lKHVQo3rcyOX3HLzo
+	OU4ehZIUEYnCaIJrO1nAEMsuqH3RFyjHMXW6/y7I+U9PV5X/lx6BHl6Od/fYkY2ehXGZ0tdKkOD
+	XnB8E2GbVbTWSXr6Y44qMlW06Ww3hpBKn6BEFIH1y36IZnDAxOMUOY7m6l5jMM2PJuakQnqV70g
+	wzbcC8mWBQ15I4ZItIPub223X2Pt4uI9HFCXmo0h8N8HvWQ6wIut4dq1d9lgmXX+Q4dMdPxAXfd
+	I73d3DM8rwPOvPOTPRqx62A31mI3haZgvQ4mSrjpw9kIaCPd4p61oC87Qr33T9lrCbpYFt3RDDp
+	0beQiOlUn03T9u0ahdRpgbyDBMMAZvO+N1U5c+Ke4CZ87Rv4YzU+q/T2ruGulx0q2PacjSuazHs
+	je9JLxjDephgGGA6e1x0R9xGWNBBJscTt+Tccu0FBbYayJi7fw/zTsb+i2YVswIAXXTy4ywMdqg
+	I4wq3jcag1Wzq6C/cmJ4f0RzKBu9ZeFNXbmnU0JVEXAWm2APHTp2dORhh7gHAiymWStXGEZ9C9t
+	icff6pg/Ji8/00KG4J2EM5HSay2EVwkfBriDk+hFu2r2gbunKzhhIj1JgrkQ4aP3wQHDokeI+il
+	17jTXK3I1AcYTInYBTtvPFp9hfNOG47ZfeeAHkMSpVO1QQ2HlEw+c+iLvkprpFA==
+X-Received: by 2002:a17:90b:3ccf:b0:3b0:a511:fb75 with SMTP id 98e67ed59e1d1-3b5e0697bf8mr4981781a91.40.1796491044132;
+        Sat, 05 Dec 2026 09:17:24 -0800 (PST)
+Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5ddc732b1sm9309464a91.16.2026.12.05.09.17.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 09:17:23 -0800 (PST)
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -61,53 +89,33 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 1/4] mm/damon/api: define DAMON_FILTER_TYPE_ACTIVE
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Sun, 06 Dec 2026 04:14:38 +1100
+Message-Id: <179649087800.104713.8569677960283294637.b4-reply@b4>
+To: SJ Park <sj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+ Jonathan Corbet <corbet@lwn.net>, damon@lists.linux.dev, 
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Shuah Khan <skhan@linuxfoundation.org>
+In-Reply-To: <20261113051711.89274-2-sj@kernel.org>
+References: <20261113051711.89274-1-sj@kernel.org>
+ <20261113051711.89274-2-sj@kernel.org>
+X-Mailer: b4 0.16.0
 
-Hello Enze,
+Hi SJ,
 
-On Sat,  5 Dec 2026 22:59:17 +0800 Enze Li <lienze@kylinos.cn> wrote:
+On Thu, 12 Nov 2026 21:17:07 -0800 SJ Park wrote:
 
-> The WSS estimation selftest always reports zero with a 100% error when
-> the system runs with THP='always'.  The reason is that DAMON clears the
-> page table Accessed bits but does not flush the TLB.  If the TLB still
-> covers the whole workload, the CPU never walks the page table again, so
-> DAMON sees no accesses at all.
-> 
-> Commit 891d206e27dc ("selftests/damon/wss_estimation: test for up to 160
-> MiB working set size") tried to fix this by making the workload bigger.
-> That only works with base pages, though.  With THP='always', khugepage
-> turns the workload into 2MB pages, so even a big working set fits in
-> just a few TLB entries.  TLB sizes also differ a lot between CPUs, so
-> there is no single working set size that works everywhere.
-> 
-> On a 4 vCPU / 8 GB x86_64 VM, the test fails with THP='always':
-> 
->     50-th percentile error 1.000000 (expect 10485760, result 0)
-> 
-> Setting THP to 'never' makes it pass at 20MB:
-> 
->     50-th percentile error 0.001758 (expect 20971520, result 20934656)
->     75-th percentile error 0.002734 (expect 20971520, result 21028864)
-> 
-> So make the workload itself predictable: turn off THP for access_memory
-> with prctl(PR_SET_THP_DISABLE).  Then it only uses base pages and DAMON
-> can see the accesses no matter how the system is configured.  It is a
-> process-wide setting, so one call before the allocations is enough.
+> It has no additional arguments and therefore no additional change in
+> the core layer is needed.
 
-Awesome, thank you for this patch.
+LGTM, thanks.
 
-> 
-> Signed-off-by: Enze Li <lienze@kylinos.cn>
-
-Reviewed-by: SJ Park <sj@kernel.org>
-
-This patch is applied to damon/next [1] tree.  I will repost it soon (~1 week)
-as an mm.git merge request.  So, no action from your side is needed for now.
-
-[1] https://origin.kernel.org/doc/html/latest/mm/damon/maintainer-profile.html#scm-trees
-
+Reviewed-by: Aveline Noir <jm5905938@gmail.com>
 
 Thanks,
-SJ
-
-[...]
+Aveline Noir
