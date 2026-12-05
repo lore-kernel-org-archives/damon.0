@@ -1,85 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796491062;
-	b=KmMIpYT/chKZnTLYNx++aC3i4DObfInjpj4lyFsOkxGZ/b2JTrnjhjNL3WojW+LqJNWM
-	 lF7YEJB3b/B5MNJJpnwYTNtGpiRa4R7H6vNaluZ/N0RaNBUWlPRBMU/I8c59lVmpz9JVX
-	 e0lLWl1/6d7x8f2c62BrNqxDkam0CY4A0ijn3lq7ZBYMgOj2yAjFeyrS0Cuuxk4Rbt67K
-	 DvCOAHBH3goSt7N6o50BkSYn6fzCoFxWnos50xy5vB776RCFHRKm8kyjv3kXEwqMYGA6k
-	 1+leHPc8XABWi8KJhlQU2orpKuEI64dXHnrwwVE3TgnKyLnmuvh6iIjj7tX5gzywOgw==
+	t=1796491080;
+	b=HXnLYsrQ3zQGLmmKGBLj4l5A7Rdybh9cyY44m7/t5j3TPnYI1MxD87zc7tCNcKuIdG5u
+	 wJnhDbb4QCvI6Ook9TgV7cqkxIjt+pFHSH59dRRLyRvkK9TAlsO+2+UOfJF3JKWArIuPz
+	 Y46GuHuJEQYRaVSAAW9eDVs8GYgORirTuHjkMd6KvLh1drsh4xpvwveY3hfd7y/EbYd22
+	 P65n7sQyBsB967c/l3Pw2S4OT6SNMXwaTTbBgR5AzC/LzRQJ5h65++LgEDDdyiefP4I2U
+	 zho7J+7ITBc3vb9zf8M12DW2BCP0ptDIRGmifVMFqffiCCJ+nqpLWQnsNf59MOnG4zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796491062;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796491080;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
 	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
-	bh=auBWSiP+O5RF3yO+VkRCDNMrD0BBSx2z7VzI5HlZ3Ek=;
-	b=c9G3SKFaILT6L23somQFuY0nWmXcj8FaLthxvW/h0Pnyye91yiVrtviJPGb9gh3Q8NB0
-	 9H4tQ1GVGaJZEcCImNiVgYA9cbBJKQGxvw+sG9LL22x2981Rkqypn4KJk/LHyKiE6Wqm/
-	 B3hcv+6P5+AI7BnN8uso1Oc+O8nfnMDWnsVzC1YKMAd5PlUNmqgh7yvKOjNDihLgjvzNj
-	 dZ+dSkHclTF+ODeHq23bExiU5RLCewBgliTkx3t8StmwHCMDL2WYnTNIgCbxt6L3WsF4F
-	 quZcEJduD/ZF6WE8hRyunqWHdi8vTo8qP55ROgbXh68Q3MhLhQdGOy72I0gIvU2mokQ==
+	bh=lsKQsaTOo4ovzfxWXsgAOTg8i2L++t4ZOhM+1sxyVwY=;
+	b=43UMttxMSG8AiHWaLkGppQ1LwzREalBhkomQfY+KAKDfhurU4nmaWX1RRhILCZBA52gx
+	 M+Uzva7TEl4SARqcdzh+hMQk2J1sPGb8FGu+rIziWVupcIBD4/NPt5rP8JGNAiwtJnUh0
+	 6LNsHlfrSy9q02Z2Pzq7XT0gixvSKgurAkxVE8p3lX+CNOYQgz1VELIPPE2VcXrxxA2kq
+	 oNsC2uevpfbII4cXmKyIuJSCDx0h3u8iqbKmmvxGweSYULyPY4s5eqVmY/pB5E1d1zW4n
+	 8nuSKRu/tyEldRIKKgmJehoM0eEskNZ4flyA6uqyNHPsf2kc0utdNVDKjW9xyvHcAdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Yg643L1;
-	arc=none smtp.remote-ip=74.125.227.130
-Received: from mail-pj2-f2.google.com (mail-pj2-f2.google.com [74.125.227.130])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oYGP5Sk0;
+	arc=none smtp.remote-ip=74.125.227.135
+Received: from mail-pj2-f7.google.com (mail-pj2-f7.google.com [74.125.227.135])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A6CA606A330
-	for <damon@lists.linux.dev>; Sat,  5 Dec 2026 17:17:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A6CA606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 067ED606A31F
+	for <damon@lists.linux.dev>; Sat,  5 Dec 2026 17:17:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 067ED606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0Yg643L1
-Received: by mail-pj2-f2.google.com with SMTP id 98e67ed59e1d1-3b14c80b210so431138a91.0
-        for <damon@lists.linux.dev>; Sat, 05 Dec 2026 09:17:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oYGP5Sk0
+Received: by mail-pj2-f7.google.com with SMTP id d9443c01a7336-2f0c72f9a1fso10972765ad.1
+        for <damon@lists.linux.dev>; Sat, 05 Dec 2026 09:17:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796491062; x=1797095862; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796491079; x=1797095879; darn=lists.linux.dev;
         h=references:in-reply-to:cc:to:message-id:date:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=auBWSiP+O5RF3yO+VkRCDNMrD0BBSx2z7VzI5HlZ3Ek=;
-        b=0Yg643L1Xd29MpaFgmmT+QznQS+6waj3YlqAwCfJ6aZhQEpRcM5NGFYQV152wQN+1B
-         ifUud9owYFwHDYaI2RUBRvOdFGqK9qv5jfUhtOHIlm014+sP05n/kAdJWayfPU/yhw2w
-         jYuWkE4xVpDIBnYUlHS6hSz1TBtwZTTeRW+usxp8cjh279X2fefaw28VsPc40khpgC5G
-         K8Ut+2pL/1Mn/YxfX9JJgOwLwUpV8jNWbe0DLpU6K7+5C2YXBeAVPnO9ZTZFpLo1dUve
-         3Mgq/SRmhJq2fFRRR1PF1vziw7QVZWX8RN4Z2/GlbueEU8cDRxoMcQF7RfASmtge/mQn
-         /viQ==
+        bh=lsKQsaTOo4ovzfxWXsgAOTg8i2L++t4ZOhM+1sxyVwY=;
+        b=oYGP5Sk0ZVIFyX7zw2oSXDsB3u8zr9Pir6PDxCDOC8qFVGuhVGH93JEn3pucVFjD3W
+         Vyqexutsmtrv34nmWuqn1GiJ4L0fvN9R/yyk2xyPNnW+7tWxK/2a/gXvS241Dn8Ohb4R
+         L+53fd3/tspbry3W7UT625k5rwAX9NDNWfIQcI51O5Ytb30ZRfGZN+o07IFsJI8mWUfS
+         AFSEa/7lomMYGOAE7SWB3k+BD4o+9BXGjlI+7zfK4gjvTAQJ3qpn075SfbHTBffgAToG
+         G+YS2m6+QsGynDvDnAxKErgZuoal5XNnV5AgNIHYrdJaucjeYIEFjjK7hoW9uLQtfdYP
+         24Gw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796491062; x=1797095862;
+        d=1e100.net; s=20260707; t=1796491079; x=1797095879;
         h=references:in-reply-to:cc:to:message-id:date:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=auBWSiP+O5RF3yO+VkRCDNMrD0BBSx2z7VzI5HlZ3Ek=;
-        b=j/dA2v3txHr/X7XpU3W7jCr/1LOe4iy3Z2Y7S+dRB/snITSg6iXHHm8r+m2gHxu860
-         dyTMxryIvisPvJbug8V8tZwgPYlVzn6WqUni3vZl0utrX0z2M4Hxh8PZutKczi8KezZy
-         FNGTSMUJRnfgpY847fJCDpVQIi1nbER3nrHg2YbGWE/M1mEIjavlX51qO9U7+X1Ul/zG
-         8u5SrYhrWLmV8+Cigh5VjYpf+waCjH6SRMGaPgxLwkBW17KTKTDduKSbm1aj3EcrOtvo
-         dY3g5N2XE1nYPXc4aWKwjrTG218TsDG21IwJNIJDTp376z9WJO3Ze75mPDG7pnzxC0jE
-         ZEBw==
-X-Forwarded-Encrypted: i=1; AL+hErEBbEi5PIRAfUTK/DWXDpPkKHUr1l3if/Uj/9YIORMvWA1AQ/n6eC4eJdUfmMPbttaVkuD6eg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFjIsqujLNnkz2F4PAkYkYQKLAQ4xKKIQvnsFtxfsSgHBQA5l4t
-	BB26a5vaPDXqoD2mVkqYzrl3K8cnSdrQOYv4HenO+OeaGPzMXeBbJDvE
-X-Gm-Gg: AZFdTZd4gskOA7NVF1H5hxEnJgbXidyAkRSSN1AWFox2IkJwnIVWQYqC+dg7f2tRQLv
-	d+y/6D7qi2QyKb9j5EbI0ob1q6E+Jv5bioJ1v3aCYPtFADR6+j1EvnoCvDObJqBNwxjioDEPaZZ
-	9cicG2lNHenG4NX+DXDudGPsHzrrO9Hz8QvPrqZGW6+bmKbJWJdyjKfA5USD949OOPXDo85iDSw
-	+T7v+SV0Ov7fMwOJZDhqDBmiBTymQPn5dpgsRFbqGyQ3GJidcWss9vE81kgFtD5u90zq+oZn0jP
-	oh8nOT1Xdq58CBmHTqidAl8mhXwunJZNgh1Jn/kFlXKcomgbzs578DTSaqcGtgQMGToZsa11l7u
-	ytbFKrioKs7Ywga5Y5Emv9LMy0Vt/ZFSohqTscKh4RLNbhAipSo8eYbVDkxyop08zs/qvqU0SgK
-	vXzz+oQAfIII/cIfPttK+IGPNpK/3MRgUafO5in6VZyDlZyd0Tq1Lg09n3GXWdgZ5s+rwEB7HAU
-	rN8Jwodrp9ms8o/9Q88ePhqObUZXTYJUABwlbMnTZLgAsjyNObUAsc3oubeJp2ghERlUpQfqDZa
-	LxFFSHfyvzxGb2wv0flTxL4gAO5PxDmcab4wKBAuOKcjBDCHMSvN7WXEz3ghPHDZXHrqsZS+RCD
-	ckVEoJlMtHA3yRHG0KhZj8v4FjQ7a0DMUrNEn0u625x5S9MrvzhqRzUvdJN3iFw==
-X-Received: by 2002:a17:90b:4b02:b0:3b5:29e:11b0 with SMTP id 98e67ed59e1d1-3b5e0600d8fmr4435842a91.17.1796491061613;
-        Sat, 05 Dec 2026 09:17:41 -0800 (PST)
+        bh=lsKQsaTOo4ovzfxWXsgAOTg8i2L++t4ZOhM+1sxyVwY=;
+        b=ebuKDpRhZV2zjjXAk+nOSMJHC9j97cH+D3PSs0iuCKilAPdzVNDmQHPGqgRlEAZHZe
+         FbUscBaO2pnvSnJhsqGeYE8KvNgcevC1Jb2IuZt8CGjMm+QBq4fNldoejrAF9GR7XZv0
+         GPGDmZ7U0jp8lm6MLtxnHDyFpHw2WHqExOCaylsmjpdgL2FPS9kxk/oJqbWd3sl5pniV
+         oQrm8sUpFHcO74LRVI8FmxQsljuPxjpSDvuUPtYPFPOeCfxSiJaoxC/LIqNcZKISjxEv
+         MmB5JSkXxPQwz1ILhmOm4Yq1NjoaOXT6JolUjWUuSOL7MDj3c8bYcxDX+wq1vAIq4arg
+         tl9w==
+X-Forwarded-Encrypted: i=1; AL+hErHw/pBzC8maT1CTv71WQeMq/XNZ5SBa8Cr6N9RErVNLeN5mxpWRH8UXvRKnROIk+LRIBdpHpw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHQ5fL6oLPuxKY/o9ARx0KHqTKdkY3zmMtIrkwbeCcaOLdSKrWv
+	2vUPO3nhLmqb/LTlhE0MyFCuluhh3bM02URAW0rJ3Pkd90afLyj16CZUxkj150y8MEY=
+X-Gm-Gg: AZFdTZdHJLEsimCwIw3/j2h+6C3OAEE2LVP8gN8GqzXC7vs0IY1JTcdZUVz8ROkqJX9
+	WOegMFNKANiL0iA+cYpjBnXg7vE4aL58iU1yQHqfaxU/KirnEMpb1Mh/EahiJExlC5tiTvlST8/
+	JItkJunRd1t57w0beGSYCwPU1mmiLTUGHjr78nbxYWHvFVQKesTGkucfDqz5qFVJxx3OPLqdz7y
+	LhQ0BBYuH8tguGwfKhF+LY9cYBG0dAzVvsoOdraYncNRCV6DxiUT9n2+xUTwEzDdZ1ezXEu2zdm
+	6Fpm8Wn1jjzNlP1VSo16D7G/gISWLIYbCyg/YIPIQROf0/ap/fPt1B21hcNxmRrdiqpao5Fb2gD
+	lyH4MANlUYrJdUK0V81ppUFQuI4BsrU0njMVH9HQl/JOfxvzqNGRSfa9AwLVrFknhfB0s8QJkUF
+	QGdhFr/9TRvpIDO7medEm32pjjkWbDVj43DctJxZ6ShtI0pKrHffTA7kA0Kp1xGuVWxV35TPaxj
+	wts+Lrgmw2QQpGzC2s47CG10n3rI2hkZ6ytFXaQKB3kIy3z3DtjQSvIVb5x1hPXYYk+9Drm3Vkx
+	wd+4N5d+8xIoIJypAuzGWCWc4yNyyrJyI0Gjkz8Od8NLfGaB7wx0TOUdWM9iZ/3QpkElzmk6mm2
+	U4y0+jKZPUX6ixeJLGOHu+nt0mc0CtTaxZWSqK7qb1qYfyLVT6NSQSmjBkLYYOMMdGVbgboHzDa
+	rgsoCXdIc=
+X-Received: by 2002:a17:903:2a8b:b0:2df:aed3:2ac0 with SMTP id d9443c01a7336-2f1ba135b59mr59004255ad.10.1796491079296;
+        Sat, 05 Dec 2026 09:17:59 -0800 (PST)
 Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10d06sm15381867a91.3.2026.12.05.09.17.32
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b793e77csm28940535ad.43.2026.12.05.09.17.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 09:17:40 -0800 (PST)
+        Sat, 05 Dec 2026 09:17:58 -0800 (PST)
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -91,42 +92,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 2/4] mm/damon/ops-common: implement
- DAMON_FILTER_TYPE_ACTIVE operation
+Subject: Re: [PATCH 3/4] mm/damon/sysfs: support LRU-activeness based DAMON
+ filter setup
 From: Aveline Noir <jm5905938@gmail.com>
 Date: Sun, 06 Dec 2026 04:14:38 +1100
-Message-Id: <179649087812.104716.470941636811035781.b4-reply@b4>
+Message-Id: <179649087825.104719.3685824866672489095.b4-reply@b4>
 To: SJ Park <sj@kernel.org>
 Cc: Andrew Morton <akpm@linux-foundation.org>, 
  Jonathan Corbet <corbet@lwn.net>, damon@lists.linux.dev, 
  linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
  Randy Dunlap <rdunlap@infradead.org>, 
  Shuah Khan <skhan@linuxfoundation.org>
-In-Reply-To: <20261113051711.89274-3-sj@kernel.org>
+In-Reply-To: <20261113051711.89274-4-sj@kernel.org>
 References: <20261113051711.89274-1-sj@kernel.org>
- <20261113051711.89274-3-sj@kernel.org>
+ <20261113051711.89274-4-sj@kernel.org>
 X-Mailer: b4 0.16.0
 
 Hi SJ,
 
-On Thu, 12 Nov 2026 21:17:08 -0800 SJ Park wrote:
+On Thu, 12 Nov 2026 21:17:09 -0800 SJ Park wrote:
 
-> Implement DAMON_FILTER_TYPE_ACTIVE operation.  Use folio_test_active()
-> to show if the folio of the given memory is on an active LRU list.
+> Users can set up the new type of filter using the existing DAMON filter
+> setup interface with the new keyword.
 
-Looks like this doesn't work with MGLRU, though. lru_gen_add_folio()
-clears PG_active when it puts a folio on a generation list, so
-folio_test_active() ends up false for pretty much every folio on the
-LRU.
+LGTM, thanks.
 
-In a QEMU guest on mm-new with MGLRU on, the active probe never hit
-while meminfo showed about 130 MiB of Active(anon). With lru_gen/enabled
-set to 0, the probe saw roughly that amount. The existing DAMOS active
-filter has the same issue.
-
-Since some distros like Arch enable MGLRU by default, it might be worth
-handling. Would checking lru_gen_is_active() for the folio's generation
-make sense to you? Or maybe just a note in the doc, if that's simpler.
+Reviewed-by: Aveline Noir <jm5905938@gmail.com>
 
 Thanks,
 Aveline Noir
