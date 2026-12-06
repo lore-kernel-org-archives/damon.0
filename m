@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796582458;
-	b=RW1dcCgpk05u1m5BT7JkzBZ874iPXDMVkocyaqyZm45JPp4dwqzMPaaaLENnGr7vTRtC
-	 B8RmRtCeC+iS2UrXYpNTuykv3qEZX1PJlR3wd38975CsIj70Km03YFqODUCkBx28pRKBk
-	 ucvjHC7XGgmAiyBic5SvotteZG86i4GX+RYI5vRJObI/lrUcwJ0y1ZQUCRtFPq/s4NOZG
-	 Q4MjN5T8cDLbb5O79TEJZXYy0L+I3W2Hhg+nV55h0hKM2AXdb9bJz/OwNvtTDswdijxeJ
-	 F83RKZIOr2NqKXwFXoNqv5xqKa4ZlrnE1mdwbhfkQEFp6Uz1FdZFuTZqdaJDVbc4giA==
+	t=1796583176;
+	b=qKoQcj98nyXgSC8ncRAZ9/qu9m58s7xRiPcDtv8C8XRShgNyMlpBVop6D8VDWEXKYUko
+	 ornqEWqq4D+h0USZg2gAFNqePdoQ7c3L2oM+lMJZnNTWyCouaME5zEzqtm1xIkaqtLhRY
+	 +pUH25zXMnkZbs58VfOuQuenBbGNqJBzF4ryJbVMgYSsB84q8VhvjkRxGLNo71X7BX1hI
+	 cBXqL+YQfz+JYisedTfLknyLQ5NC7s22NsmVQrMPO7E4f6n3ZedGAmXkzne5GOvTQzbCz
+	 OH40mOvK14TJccVTLLwSZ/q85vZVtHiY2WaCn4b5AFwnrWn9yOBvSFr4St9+vmBB9PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796582458;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796583176;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=5rkrIB8PqFzPXM1t9jpsJBanpzrQYu3po8RVl6ZmEyI=;
-	b=C9BonjVSqsnXJ2bH9QMISWauJmRmRFYWk04oT9+8o4yQpA+H1m6oob6cfo6+J5lLQrBe
-	 tobdsEd/IGv3+hAaXBV1OC2f1PLT3MLF5EDBDJzHZkCjQlznUwauU9nvt/csyeDOhGEcg
-	 c7nsEBwIEI1dvxlNcgU2LUdL4+mOju0wap61alyFXVSUPfjWMDyq0licvF/pNeSRVFOji
-	 ZB9Py/7kwC2hd1mH/+1xKdElULn0JyGBXUo5OXUb4ADWCkMR76+N9O6rCbwzPuWVCe5B1
-	 ixixmaRwAjcsddM84n8NlfdnGB74Q/9V/3MmEkamtkmZ/nM8SPBDG29IDEyzvW5np2g==
+	bh=WPcP6GOtQEk/P2/wXIMoMXqgTn8jEDwXSnhOiWnJChg=;
+	b=GgaUja/umaDcaUQtR3GUNOte35UnhCVS7qW8TDFhY6t03rPU1LVK1EqVThMkXkOyhTQ2
+	 K5ydh8hNiTD3UxPppxysXgIwydEtIsaw3Xisg+l/dUxuq9g97MU3lpfLaYf5vny4ZfJhI
+	 sm7aCkL8jPpQuemU7MwlwMErkEM3ZgZQMHzRI5BNlxjGX1/jdnjrwlXuM5NVkaJImTDOK
+	 wY4ExuY4Fh2c1iGFTdc7uab9jGUfkBTNM4+0WvZLQbHdKVOeJtmBW9vn8YquGXOV+aEQO
+	 QCYYV2lIldDSiSs+xj/LgtrbfmW6Lfki5OEYborlA205mXvK5zVo0GGHFRSFxu+L27Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vd3pLIF3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrcvLk1u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A782F606A31F
-	for <damon@lists.linux.dev>; Sun,  6 Dec 2026 18:40:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12B4C606A324;
+	Sun,  6 Dec 2026 18:52:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vd3pLIF3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 227EB1F0092B;
-	Sun,  6 Dec 2026 18:40:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GrcvLk1u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A4D21F0092B;
+	Sun,  6 Dec 2026 18:52:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796582458;
-	bh=5rkrIB8PqFzPXM1t9jpsJBanpzrQYu3po8RVl6ZmEyI=;
+	s=k20260515; t=1796583175;
+	bh=WPcP6GOtQEk/P2/wXIMoMXqgTn8jEDwXSnhOiWnJChg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Vd3pLIF3RorjmkqnA3pnxoHjzoF7QAkHPB8QHu3G2ImDRYNL69Zy+rzzTyFXPNiEd
-	 hJU/WAHMIuBjEvjN9V1pnzniL8jd6YXL66qT0p5SF9HN0HrPdpUdyWHFWwEjFr+T5t
-	 kCX0kNRspuQLs6AhgZ150Z8aQacim6hYFYc6DjYT4SjZK3hU5TlIYkGrBavmz/UNT8
-	 JfxMIYwMSVpluycNdu3OB64VzMsbKLvCagAcri3d8Ba+2GBzG0dYO30ThIArBHsz6w
-	 QjkRcyaea5G/dXJRut07Bz10oX8+gIB0Zmlj0/g4XLwKnSEOwsBgLuF20XvGfc0/dQ
-	 B/5RzD1cmFM3Q==
+	b=GrcvLk1uBg1yt5SP6PCQ0c9DM7M9kiChUbQ6a2EoL30iVKzlUn7Ir3WHPsC1YQHCh
+	 TOFI2KPOPPjDHFfHJU17nSsLyU6zu04AV+pLbgu5KWTnYzpdre2Xb4RGTrHS2fdniy
+	 1WUexeuTXS8oSZ144YUg16fLLD8qPPesH+NgYym1rZeYYuCMYw7bawPO+85QNw450E
+	 h0XbrLnKEJX3OxReQDofqNc7jXxDrfCoMF7F3TCM/u7vLQJ1/64ftPFZbrRu03sRXP
+	 Ugg7zjiKvc/1E/65PLm9cQDD+0XgpvNXpGmfNyNv3ZRC5TbqgzHVtpK+sucYqZOSDP
+	 5JJCQiQkZSojg==
 From: SJ Park <sj@kernel.org>
-To: jm5905938@gmail.com
+To: Enze Li <lienze@kylinos.cn>
 Cc: SJ Park <sj@kernel.org>,
-	lienze@kylinos.cn,
-	akpm@linux-foundation.org,
+	shuah@kernel.org,
 	damon@lists.linux.dev,
-	linux-mm@kvack.org
-Subject: Re: [PATCH] mm/damon/core: fix pid reference leak in damon_set_target_pid()
-Date: Sun,  6 Dec 2026 10:40:50 -0800
-Message-ID: <20261206184051.86693-1-sj@kernel.org>
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH 1/2] selftests/damon/wss_estimation: handle early access_memory exit
+Date: Sun,  6 Dec 2026 10:52:48 -0800
+Message-ID: <20261206185248.86941-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <CANOyQmHmPoNOqavHTMvf9PRYLvs0ByGwuCiyY5he+MmDAZ9xAg@mail.gmail.com>
+In-Reply-To: <20261206095226.310682-2-lienze@kylinos.cn>
 References: 
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
@@ -63,17 +63,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sat, 5 Dec 2026 22:34:13 -0800 jm5905938@gmail.com wrote:
+Hello Enze,
 
-> Hi Enze,
+On Sun,  6 Dec 2026 17:52:25 +0800 Enze Li <lienze@kylinos.cn> wrote:
+
+> If access_memory exits immediately, wss_collected is empty and the
+> percentile check at the end crashes with:
 > 
-> IMHO, the code itself looks good, but I'm also wondering whether
-> this issue is worth fixing. SJ, what do you think?
+>     IndexError: list index out of range
 
-I don't feel like this change is needed as-is.  I replied [1] more details to
-the patch.  Let's keep discussion on the thread.
+Crashing is bad.  Thank you for finding and sharing this issue.
 
-[1] https://lore.kernel.org/20261206183846.86531-1-sj@kernel.org
+> 
+> Check proc.poll() after the loop and fail with the child's return code
+> instead.
+
+I think it should skip, instead of fail.  Also, even though the access_memory
+exit early, enough amount of snapshots might already be collected.  Failing or
+skipping without checking how much snapshots are really collected makes no
+sense to me.  Why don't you check length of the collected snapshots instead?
+
+Maybe we can skip if len(wss_collected) < 40.
+
+> 
+> Signed-off-by: Enze Li <lienze@kylinos.cn>
+
+Should we add Fixes: and Cc: stable@ ?
+
+> ---
+>  .../sysfs_update_schemes_tried_regions_wss_estimation.py  | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+> 
+> diff --git a/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_wss_estimation.py b/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_wss_estimation.py
+> index 36e7ae5f826d..4d81d4245b0c 100755
+> --- a/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_wss_estimation.py
+> +++ b/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_wss_estimation.py
+> @@ -39,6 +39,14 @@ def pass_wss_estimation(sz_region):
+>  
+>          wss_collected.append(
+>                  kdamonds.kdamonds[0].contexts[0].schemes[0].tried_bytes)
+> +
+> +    if proc.poll() is not None:
+> +        print('access_memory terminated early: %d' % proc.returncode)
+> +        err = kdamonds.kdamonds[0].stop()
+
+You could use kdamonds.stop() instead.
 
 
 Thanks,
