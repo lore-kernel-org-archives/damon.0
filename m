@@ -1,100 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796527211;
-	b=dmwAVkXOMASOFkQIr7romOYVRUJ5+uc/1gz6tybDIfEIYfLX+84Oi2PXBSha3dBu7ARR
-	 M51Z5c2iGl/4XWMf52GuZs9oGoDn6aV+Xohj1ZrqMy5Hkdmi8xR7/FG+r07Hw41rKIJ/7
-	 IsOfxtpdHWYUjlcsUKl5XPrEFdXATJbxscBhKkPeNDpDbU30JmbGzKrOhDcvqZ3bMipc/
-	 l1qh0TFz0jRiPfSXI9/zvsZP3yHTj4oJjpdj2Kd4HmnMIxr87qv0y/prSmAEt8d4O1JVC
-	 rfDaWz3zxq2FQgkyFHPRPZnqbTXs4kpzmcHkmE/9LQ7EH2dhecKqRe3EPJ02VzWgKIQ==
+	t=1796538008;
+	b=30Bh8l8t5cxJN1iAPevBlPiwkeaT4UVM9HMr3qDGjk5PVQI+0Gu7/fhLGqYNHlB4YHP7
+	 OYBDW98UMIxSF/cZQUUv+/gyIvGFbwP5eriYYNvyB34vGnx5W+C4Ycwluyk0IAlffwzYV
+	 6kNuIhzysZiCCa8BpUGT6ce0IRORv8SuPlSLQ1tx+NAVGdXZLqmV8VkcSJ+ENRFxTmsSw
+	 jQB+VgPUwSx4Hj2yBPxIFi58xPksLEKQMVbbRpyyNUZDGaNekqFixFGMFEGYnT+XG/oCZ
+	 JQ3Lmb1WC4Vjcks/5OCNFmNxmfRO4cGzaylQStMW+9+rZ/KwDA21TDIeORcJwaReEMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796527211;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=NVSZlZ8gidL6PLiJa/Ku9Yby+gp5B0RkIl+tXohyPzs=;
-	b=tmCKsLbh8M91MV/hEEdK4H1+UDsCpqYFEbvez0ZhypEoVVe57C7LMZaM/1MM2JbAqRiV
-	 Kfzy5esVfhyfQfmXkzGfAoCrzmT3buKX02K4uQ71ciWpD1fSdDIIKZYBWuI8nY2/PL55j
-	 tJQGc4blNKN7rXsuD4IPHAPFlHjUUcCvrWEgLUR2n0DhGu3IJOEN5uW83nNhGDMShLjG9
-	 /eZQRSLA/d1h8wLeLjnHs4qay+5Hsetv0j3Wufs1LmfZEI+3BRTM5JhrmiPoPefMoD+/+
-	 o6Ow/c4RQNDVuJC0+M731B/2tJt9dBdaq4SrMnf+tBo7IYDH8eMj4MCgVbx1QnBxujg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796538008;
+	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jd6ONANFYUF266xa0SmU8eEj1AwmQiyJpLlmog8bWzw=;
+	b=Zhuxw+EdaRpdLyjSFvTVzqepcxvqsvTZkTnSVeRAP3TeXWbO9M2uo1slXZ6TPHe73gN3
+	 OSFjqiKhFwO0y3U0fCWGLrcI5b9QZ6f381h8PWhweVe0oeaqJCoHzh7Ge7Ulch2JSicIn
+	 nBbDqA94nSIxT6d+nwV+2YQk7eFi92+exCML1j2WhT6JWxpxRnEAEzOzcZqtQL8OxK9Ws
+	 UM1wUDvRDMFNQIRVzyvVUrfRJEsQAiuE+PewDHY/K7nQ1IwYqXbDltVShxZsyqeOzl0fT
+	 dRp3gy6kIjfkXRrsyEE1b8fH5/Jk4bzEKhA6Ohy01i+UsWG1OiusP4rEeD6gwwHCSXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b="M8SBoj/f";
-	arc=none smtp.remote-ip=209.85.128.177
-Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8747D606A33B
-	for <damon@lists.linux.dev>; Sun,  6 Dec 2026 03:20:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8747D606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=M8SBoj/f
-Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b6fc6923f7so6968507b3.3
-        for <damon@lists.linux.dev>; Sat, 05 Dec 2026 19:20:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796527210; x=1797132010; darn=lists.linux.dev;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NVSZlZ8gidL6PLiJa/Ku9Yby+gp5B0RkIl+tXohyPzs=;
-        b=M8SBoj/fkUqMFbu5z6GRccFylMP1kLRP5PusQfXBNnJAR2Eo8z3o8GNLFxlszR3CLM
-         q5CjCJ0j0TUgXV6Bx/2xFxpFtyhuTeZCcdh5D7nKiw/stL4/t7ZOzFpnu946jvkKm5rg
-         sd7t41HW6Gkth4iS4JstV5K8EDXM54UttpOxM=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796527210; x=1797132010;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NVSZlZ8gidL6PLiJa/Ku9Yby+gp5B0RkIl+tXohyPzs=;
-        b=1sOISRH2UHJHx8oi2JY+hocyW2iGuHX5o56IhEC5ClUddmlNBhbUZZBs+eDeyqawM5
-         fELcX00nt20HFBDGL9unRLrMS1MlhOfHvqPoutAFfo7n3f1/lvu2dS9ew+IclOIy1CMj
-         ffaz4RIPKYLNj4WzMBNiMse3LwRm1T9H7aDNO/q76vm+bjYEoaYfNTMYgdkgwnCIv036
-         ZOVrzAbam9s1WDNcvME6PtLfnfK8nOS9hDPLnEQcfArGgEnWtFSvgvAX3tQosjXaW5B+
-         3vvlRxCPnizTxx1XfepDvsfVB46qt8wmBubsciD/34J1LAC9G5NcIYaCRBWtMg3HifCh
-         asJw==
-X-Forwarded-Encrypted: i=1; AL+hErGWGO8TDo0ZrJm+aMmhqPU7LsaPzsWx3lIobLdmcBdYOQBFEC13maKmMox1cEWW+PAmQd909Q==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEr6FfAdfbZrRROAKZ4XyoC/GC1/lA220IJwpdoFbprnTQT7YM6
-	V4GCujhckC2EWzcZZwqmuUYgeZnE0XHjvgf6a+P7hQY6rj4DFmHdLQqGab+IVpheND8=
-X-Gm-Gg: AZFdTZesoXCF4yYc13T7pThr2Z8NVmIq1VjtlSNmEmrRxQjGzOySWcuB4mgXy/HcL7t
-	AujwmmZ40d2mBR9y5ONVgOJ1wlPB/1EYxGJL+isL6kIwXUXYBvYDCSeNlYP2EIc7Xm73AJJhr4N
-	Ov4plI5FJkl0miFyF7DpLJl3kASfpLqdYt1U/Yjr5TY26dkhMp7KArWJfpVs0HQkORcQ0c3kfs6
-	K1l4nTl58jiNK8ekJZUhuO/gKEUrUf6ZMQCNyOBgRcQYhE3k2VBqM8JTQArfOIywZYf161v87dm
-	2datrN1393EByR73rpA+P6DUZqJHUsCbCrcYoQKMixfRhk/drzVpkX4Ejp1cT8jJpoZInjtt7SC
-	/SCX3VPXiKEv81T7V1EXdQdPNFs0T4Rly3e/N/2umM2n+U5FghGlycyIepAZgDrQKkxBigPh6bq
-	zxeiYb7w66ei/NPFjkV8YEv/MQzG5KsEnau60DnqG4YfZH6euwR9KB0q+EJm3oqxxZe+r/JKIsM
-	/1gEekRvRPEkddFXdXWHDJbfd7/Z1TCgIkY2RKHz3F/SefhvOEtfCJkNlP6XQJHeyORBuQpNXLN
-	q0aGjGYZc3rutgmzuMkUelFkNFXSHjS+k84UC6PyKEVpp6iLAXQLZBQAMKYKGRhpfimXic0/Lzi
-	GkurgJzu9Cuw2ChqU9VUbgCFe7F3d+LlvsId2RObz9meFi9vnNHgLzyGaKOAYXiEfTrkOkSe+kz
-	9xii52Ow6DcbVXBjZhobzKdgwmulkKcSc5ikllFFFE9y6FJojYgZwmOomAgJRMN/S0qFE9oXh4+
-	KoLVea/8gUvnVEfCf1O2cU=
-X-Received: by 2002:a05:690c:2612:b0:8b5:6e9:217a with SMTP id 00721157ae682-8b660d4fb59mr34435887b3.31.1796527210575;
-        Sat, 05 Dec 2026 19:20:10 -0800 (PST)
-Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b6f9873297sm10395807b3.41.2026.12.05.19.20.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 19:20:09 -0800 (PST)
-Date: Sat, 05 Dec 2026 19:20:06 -0800
-From: Chris Down <chris@chrisdown.name>
-To: Joanne Koong <joannelkoong@gmail.com>
-Cc: akpm@linux-foundation.org, david@kernel.org, yosry@kernel.org,
-	mkoutny@suse.com, shakeel.butt@linux.dev, hannes@cmpxchg.org,
-	mhocko@kernel.org, roman.gushchin@linux.dev, muchun.song@linux.dev,
-	nphamcs@gmail.com, chengming.zhou@linux.dev, sj@kernel.org, ljs@kernel.org,
-	linux-mm@kvack.org, cgroups@vger.kernel.org, damon@lists.linux.dev
-Subject: Re: [PATCH v3 3/4] mm: workingset: skip the root memcg flush in
-	workingset_test_recent()
-In-Reply-To: <CAJnrk1Y+QpbFhA7NZQYu_enEa9d_dp5ySL=oegeEn4SkkGE_HQ@mail.gmail.com>
-References: <20261114002822.1043378-1-joannelkoong@gmail.com>
-	<20261114002822.1043378-4-joannelkoong@gmail.com>
-	<avvhF41RlOQSYFq6@chrisdown.name>
-	<CAJnrk1Y+QpbFhA7NZQYu_enEa9d_dp5ySL=oegeEn4SkkGE_HQ@mail.gmail.com>
-Message-ID: <axTUZhf4OQp9Q5uY@chrisdown.name>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AB24606A31F
+	for <damon@lists.linux.dev>; Sun,  6 Dec 2026 06:20:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AB24606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 0bc1a89af13d11f19a56ed5b684f684d-20261206
+X-CTIC-Tags:
+	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
+	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
+	HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM, HR_SJ_PHRASE
+	HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT, HR_TO_NO_NAME
+	SA_TRUSTED, SA_EXISTED, SN_TRUSTED, SN_EXISTED, SPF_NOPASS
+	DKIM_NOPASS, DMARC_NOPASS, CIE_BAD, CIE_GOOD_SPF, GTI_FG_BS
+	GTI_RG_INFO, GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:28e5a830-d806-4bf0-936d-3b98199ad8c1,IP:10,
+	URL:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:35
+X-CID-INFO: VERSION:1.3.19,REQID:28e5a830-d806-4bf0-936d-3b98199ad8c1,IP:10,UR
+	L:0,TC:0,Content:0,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:35
+X-CID-META: VersionHash:7db8b62,CLOUDID:9fcce8b9aaa9c6728709569ee8f75679,BulkI
+	D:2612061419569KL6JSBK,BulkQuantity:0,SF:17|19|38|66|78|102|127|153|865|89
+	8,TC:nil,Content:0|15|50|99,EDM:5,IP:-2,URL:0,File:nil,RT:nil,Bulk:nil,QS:
+	nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,AR
+	C:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 0bc1a89af13d11f19a56ed5b684f684d-20261206
+X-User: lienze@kylinos.cn
+Received: from ubuntu [(111.193.136.161)] by mailgw.kylinos.cn
+	(envelope-from <lienze@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1967303307; Sun, 06 Dec 2026 14:19:51 +0800
+From: Enze Li <lienze@kylinos.cn>
+To: sj@kernel.org,
+	akpm@linux-foundation.org
+Cc: damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	Enze Li <lienze@kylinos.cn>
+Subject: [PATCH] mm/damon/core: fix pid reference leak in damon_set_target_pid()
+Date: Sun,  6 Dec 2026 14:19:15 +0800
+Message-ID: <20261206061915.294783-1-lienze@kylinos.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -104,36 +81,48 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Transfer-Encoding: 8bit
 
-Hi Joanne,
+damon_set_target_pid() overwrites t->pid with a fresh find_get_pid()
+reference without putting the old one, so calling it twice on the
+same target leaks a struct pid.  On failure it also clears t->pid
+while the old reference leaks.
 
-Joanne Koong writes:
->Thanks for reviewing and testing this series. When I was updating v2
->-> v3, I tested out what adding the helper looks like, but found it a
->bit overkill. It adds two new api wrappers (one for ratelimited
->flushes for workingset, and one for non-ratelimited flushes for
->damon), each of which has only one callsite.
->
->Maybe it would be clearest to add a comment directly at the callsites
->and above lruvec_use_node_stat() to document the dependency? I'm happy
->to add this in, or if you and Michal prefer the helper still, I'm
->happy to add the helper APIs.
+No in-tree caller hits this today, since everyone calls it once on a
+freshly created target.  But as a general API it shouldn't rely on
+that.  Fix it by putting the old pid back before installing the new
+one, and leaving t->pid untouched when find_get_pid() fails.
 
-Fair enough, two wrappers with one caller each is more than this needs,
-so comments are fine with me.
+Fixes: ee5a5b0a2813 ("mm/damon/core: introduce damon_set_target_pid()")
+Signed-off-by: Enze Li <lienze@kylinos.cn>
+---
+ mm/damon/core.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-The comment above lruvec_use_node_stat() is the one that matters most,
-since that's where someone removing a stat from the list will be
-looking. If it names workingset_test_recent() and
-damos_get_node_memcg_used_bp() as callers that skip the root flush
-because of the list, that should be enough. At the call sites, it would
-help to point at lruvec_use_node_stat() rather than lruvec_page_state(),
-and to say that anything read after the skip has to be on that list.
+diff --git a/mm/damon/core.c b/mm/damon/core.c
+index 6dfa31cd2207..c04c9656193e 100644
+--- a/mm/damon/core.c
++++ b/mm/damon/core.c
+@@ -872,9 +872,15 @@ void damon_add_target(struct damon_ctx *ctx, struct damon_target *t)
+  */
+ int damon_set_target_pid(struct damon_target *t, int pid)
+ {
+-	t->pid = find_get_pid(pid);
+-	if (!t->pid)
++	struct pid *npid = find_get_pid(pid);
++
++	if (!npid)
+ 		return -EINVAL;
++
++	if (t->pid)
++		put_pid(t->pid);
++	t->pid = npid;
++
+ 	return 0;
+ }
+ 
 
-My Reviewed-by and Tested-by still apply with the comments added. Enjoy
-your time off!
+base-commit: 43e4338eed2ded03cb7ef3f0652eb703ca32af44
+-- 
+2.53.0
 
-Chris
