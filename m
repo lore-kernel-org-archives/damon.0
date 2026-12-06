@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796551505;
-	b=PfH2vMdJTpwRibSeWUCo9JXXnXyl+3DDu0ax1bHH90d9bl/SVknbOe8n4VXFDjSv/NSu
-	 JkLKmoxuBB8rr1NfGAWQ5/0R7L6q4MkVQU+t5VlgzlTMe5SWOIBazuFgelJVB52wTRIEj
-	 P9VmP+DUiq+e0f9AkGwwkr633Bbxp1vfL3XPwzdUZ17JO0z1kKqT9p6806pVa2Iz41iOL
-	 IL20AElNKHhcriBWog2UrdhwldqCE81A2DXWK4mizfHD1lNuLIEC9Zj9vp4U3Nx9VWRfs
-	 /pjlwTrQHivyU9JTCES0veEwvfBRsEzoRTOKrjOhQ7WSJvhy9wCTItY4R4J2i9sMx5g==
+	t=1796580743;
+	b=iqhyiJqeav78HJflCES28tipL6m5+zXrVOL9JB+Q3DrY47jZFEyuZ85QNAEEx3FtA+L3
+	 qfjIyy8Cb6sFpXWHp0iaucZaVTgRrsnmAwWpUV1seyhNjZNUx9YxiS6BHp1RrM4S8Fmwi
+	 enhJs6v+MVEaF0yc/Aj4SV1ym+hHVfdrLvC8QCiiPAX3EC/WbJiH2Qr4+umLSZsEASH62
+	 uGB13yPo5LukcSMark03lfh2iZn9O/P95aBuBPPuHBTAHDJ0zICRUrhDoJ7wjSszpfNUm
+	 5I79l/8Dskqj4uHGQiw3BvAGbO6mtrQkBBLTb8/CBi1eA9qUuKppp5h61OBF2mwDMOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796551505;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=dZ1ZjRmgv0IKT2AdK/ue3OnJNeg9myZy48x6cOEGcOs=;
-	b=x+OHyhUh2fjSjqUmReDDLvwG2V8X78vFo7LENdXv7jWmjljAXd/V0dGrGvfIduPhVi6J
-	 3wDseI9cJ7Eeaf0Ot35ZzJllT8a7qM2Ix8donP/xhqFg1slTGImzWEOrMhBOtRsoaKpn1
-	 xcm2WXQWrRfNkRO87WMhgS3cG70MF3o1IYltT/VduWOY+0GSxd/0uYD3SFle+QImxGu6D
-	 D2BsmM5zvEjh+fLntMl1bpX/Jorw+ZKR0BVghAw6cg8dKVHSsALdwRcefntWSlgwKm9GB
-	 VIvLVx7brPGPI0CvQN9hg60oLX5NuhvqMuBfPAtTxgsB2RhxoBIc2q0EMJjz0CA/1WA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796580743;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=B3QOHfy999znOhUbWQrezG5j2J9oMze+YkHYQp5dhbk=;
+	b=ZB/HxCkdgM6qt7UTVtaLSnTNG4jIaW/h1lQDed4ZfME7muuN2ZN0r17iCeuAEhXaySzu
+	 HTyMSsYhpxhi1vcpYrGqJG/LY7PMlJ5kqPjhoSwOvdIrEKsKz/Z7E5YDF7n8IvT25OH7/
+	 IQCGQcQ7Ps08xpJntHD9cr2PJGqTvH0lyLQwY9MCsGGwVtEFe4o4b3FVPR+eTRlGdbbfh
+	 yrjcbCXZiyBrdox6uiGnPs+EHiW9SBGTZHgjn9Mhf6rFdmHrpbvT5agZvdzC9kx07VrCo
+	 c1SR/xk2K8iGkUpjXb22jmP0M5tlNxgH7YgRqhN3+MgWZfuMMjnOQTDdcIezISSqorw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xx7oapQF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aau4i003;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F8F6606A31F
-	for <damon@lists.linux.dev>; Sun,  6 Dec 2026 10:05:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB4B9606A31F;
+	Sun,  6 Dec 2026 18:12:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xx7oapQF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D56721F0092B;
-	Sun,  6 Dec 2026 10:05:04 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Aau4i003
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 604201F0092B;
+	Sun,  6 Dec 2026 18:12:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796551505;
-	bh=dZ1ZjRmgv0IKT2AdK/ue3OnJNeg9myZy48x6cOEGcOs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Xx7oapQF+ANleY7LoCIQbuDwv0a9S+iEQFEdE6FfUi65jCTDkmdCP+dFUzefHQvpr
-	 HSpkpk14Lj9inMzrFwYxci5HLON3/mco1+RW3p8JSQVk9TDIZREsW76+qkWZj3Skpu
-	 TUTp9jwx5GcNKi1FS0Xot9m33axD6CfIMnrukzjqAgAzt9ynyG7L0I+HNnuO7kGFWJ
-	 TOcdlHSsP4eZqhJdcTcpgXuSjvvrqkz9UPe5Rv1KUU6GHQ3pgh85yyP8x1RRIyY2D2
-	 LKtZ5YCzKpywO6qnodGKHh3lh5weJUAV9FsnNCct04/E+ddrjUIG953QkxVYEJhq98
-	 g1CjmV+u3F4xQ==
-Message-ID: <sashiko-outbox-252330@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 1/2] selftests/damon/wss_estimation: handle early
- access_memory exit
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Enze Li" <lienze@kylinos.cn>, sj@kernel.org, shuah@kernel.org
-Cc: damon@lists.linux.dev, linux-mm@kvack.org
-In-Reply-To: <20261206095226.310682-2-lienze@kylinos.cn>
-References: <20261206095226.310682-1-lienze@kylinos.cn>
- <20261206095226.310682-2-lienze@kylinos.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 10:05:04 +0000
+	s=k20260515; t=1796580743;
+	bh=B3QOHfy999znOhUbWQrezG5j2J9oMze+YkHYQp5dhbk=;
+	h=From:To:Cc:Subject:Date;
+	b=Aau4i003ptEEGHuIgq/0OWdNH8ovyWlneUyijMLTpnOVFX3kOzsxFklwttQDDf6qw
+	 HLu3ZFPK5zjgVNKSDze1NyjWUe36bnfsBu8gycZkahk9l3ohVaJZ4rCc8P/JSjfs0r
+	 usiYr20O9Hlm8+eJK2CHvVuV/U3nEZPL+6QOCed914I9yY1CHOj3BHEPJZFNuMpVA7
+	 u2A9FKe721RkmRPSr1BYER/PecR906qptgSFyoyn5cURIxKJQmd+7INE7NXisffh34
+	 T11dKUkXAEOhJUCmBzgu1rkFvj/IvEQEBC7RXQQzaVIcgDanh7SsdsedCqe19feMVO
+	 6iuUbk/i2ZolA==
+From: SJ Park <sj@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: SJ Park <sj@kernel.org>,
+	Aveline Noir <jm5905938@gmail.com>,
+	Enze Li <lienze@kylinos.cn>,
+	Lian Wang <lianux.mm@gmail.com>,
+	Shuah Khan <shuah@kernel.org>,
+	damon@lists.linux.dev,
+	linux-kselftest@vger.kernel.org,
+	linux-mm@kvack.org
+Subject: [PATCH 0/3] mm/damon: fixup intervals auto-tune and selftests
+Date: Sun,  6 Dec 2026 10:12:11 -0800
+Message-ID: <20261206181216.85373-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -60,36 +61,34 @@ List-Subscribe: <mailto:damon+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] selftests/damon: missing Fixes trailer for wss_estimation
-  IndexError fix
---
+Avoid unnecessary operation delays from intervals auto-tuning, via
+patch 1 from Aveline Noir.  Fixup selftest typos and make the tests more
+reliable by disabling THP on access pattern generator, via patches 2
+and 3 from Enze Li.
 
-commit d0d0ca2f5a38e98b65191a5b74fe1f5bad4f5ff2
-Author: Enze Li <lienze@kylinos.cn>
+This is a batched reposting of separately posted and reviewed patches
+for being merged into the mm.git.  Refer to changelog on each patch for
+changes that were made before this reposting.
 
-> selftests/damon/wss_estimation: handle early access_memory exit
->
-> If access_memory exits immediately, wss_collected is empty and the
-> percentile check at the end crashes with:
->
->     IndexError: list index out of range
->
-> Check proc.poll() after the loop and fail with the child's return code
-> instead.
->
-> Signed-off-by: Enze Li <lienze@kylinos.cn>
+Aveline Noir (1):
+  mm/damon/core: preserve deadlines when tuned intervals are unchanged
 
-[Severity: Low]
-This fixes an IndexError when access_memory exits before any samples are
-collected.  Should this include a Fixes tag for the commit that added
-the test?
+Enze Li (1):
+  selftests/damon/access_memory: disable THP for deterministic access
+    pattern
 
-  Fixes: b5906f5f7359 ("selftests/damon: add a test for update_schemes_trie=
-d_regions sysfs command")
+zhaozhengzhuo (1):
+  selftests/damon/sysfs.sh: fix typos in test messages
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206095226.3106=
-82-1-lienze@kylinos.cn?part=3D1
+ mm/damon/core.c                               |  3 +++
+ tools/testing/selftests/damon/access_memory.c |  6 ++++++
+ tools/testing/selftests/damon/sysfs.sh        | 10 +++++-----
+ 3 files changed, 14 insertions(+), 5 deletions(-)
+
+
+base-commit: 6855c02e7d65a8539dc3f8a24946c1ff9bd81361
+-- 
+2.47.3
