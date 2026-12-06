@@ -1,23 +1,23 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796550788;
-	b=pxtBNJJootmkNhAfwUlPcuIpURgtnsc+dN8ftJNxQj44YmBd/UYX5GRyDQaXZiRpJJei
-	 t5G3gHCou6QanDnIsf2yM/qfcW3KZLVFrn+IWFCFhQiTW/ntKEuq4tWPMy/ffumlDz1hd
-	 o1xULHY6kNNVL7APZxBqsnktrgnMXNE5+fNy218EsHOLlfEeYMVfzeDm4e7hJt3XJVeif
-	 60kLQHw72VFAC2tTy70F7gJy70jY/Gs6IUaJWLbpzKMBu3tOCLs485ArAq77zR6b8nZtt
-	 PizZp1wwNMAITFzE9XtVOigNyxroXAoaD+KBZ5xqiAMkXKR3vNd8JYm7JSosWDmlB7A==
+	t=1796550796;
+	b=xH8KI/q92xF9FLFs5RtLL3zwa1c4qd1ufaQfnNRKjt72Sw+a4MQSnCSnOKmr8ZM2XKXH
+	 LK0iaatH40mQ4dozzsqX3feJAlH/R6srm71g+Tjf6TRJ0Wl36TJXO2SWxLdDV7wd6sUqc
+	 M0EW7qmDYw47aNAqKt2mdfBQjF5SM6E4jNruc9AQHINEcR8HwYkCXAegDTGTspvC/PNHX
+	 SI/PeSJod0EIQcd0ibf8tZfIyUv967NCjXKmybXpwo9zJ4r5etQI/MZaD3OcgAYemgH0C
+	 70oL3Qzb9Hxe7scQWsEf7+d1PEl/2596fTKe8R7lg8id+fMSgl8wLjp2zLA9hdRUZJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796550788;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796550796;
 	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
 	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=TtTNO84nl3J/IErs5Fyx/PmoWeGQEqjia1RhdHKv8e4=;
-	b=pL+0Nnh9Dt9KdrE96V03KhXZB2JSGsCfexsFa2Kq/1gDXnh7Xgr+/c1PCQr7hIOtdWCm
-	 NVxDMBjdqFApRWogwisL7Nl1E3iqoWtRIk3kkc+9RdL+WyJft9NAeEhj4rw9kz1GH+XCU
-	 S7ooqsLCEqcvz/dxjfxOZpLxHjXUN7d+UlJ5qVegf3yT+gokqeRXrDeo7t4hgXRNgNsMX
-	 J/3g2aGVqbrLUaNRYZVkJZn37DETnWsxzLXs5luGJ9kIFS0590bURNJdCxS8+QV3YA7C2
-	 TWeMoPXuw26ESTW0a6Qag0lH2YptZukModHByb2G0b8jnMkpCGwSM1GnWtdrdong6sA==
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ArnpeZzlLCPpRyVoH38V9ORHw2ZSAsmKjomyKnmz3mQ=;
+	b=ch4LOXHOKgXvwJhA3SUmjs0hDRHo4Bgasu3J/GHBBumBpLfp+msVRetPpxYRhLYKVtrJ
+	 yEF2cp0J3J/4usKGaTLgLc5TAnQYcvYlGDAWOxHpcgb4/PBt58cgvHQnWKg6dzp/Cw4pH
+	 tA090i/9TmjMOdBckiFFmdwn1NUkv534CgwCj7wlzrFabgE0RpdaMYhK0gzRsgcODkRHG
+	 fn4NczuKhJr0n4oiXTOuDkd0ZFCvsA3B9HHVff0ymYAimZgE/+oFvsJ1SvnmCsbNPoNI8
+	 BmDyvjV4oTKrrbd+br1CoqRHwwY/AN5ZjO0THRxhcIAvrMMlsCqnayTUxOW2hG434fQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=kylinos.cn;
 	spf=pass smtp.mailfrom=kylinos.cn;
@@ -26,12 +26,12 @@ Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCFD5606A684
-	for <damon@lists.linux.dev>; Sun,  6 Dec 2026 09:53:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCFD5606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2A82606A332
+	for <damon@lists.linux.dev>; Sun,  6 Dec 2026 09:53:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2A82606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: cc6694c6f15a11f19a56ed5b684f684d-20261206
+X-UUID: cc2ef020f15a11f19a56ed5b684f684d-20261206
 X-CTIC-Tags:
 	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
 	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
@@ -41,27 +41,27 @@ X-CTIC-Tags:
 	SPF_NOPASS, DKIM_NOPASS, DMARC_NOPASS, CIE_BAD, CIE_GOOD_SPF
 	GTI_FG_BS, GTI_RG_INFO, GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:5a8e843c-a859-4544-b9fe-c4c066e2ea8e,IP:20,
+X-CID-O-INFO: VERSION:1.3.19,REQID:1fb47978-8325-49bc-a4c7-677d5cf8c12c,IP:20,
 	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
 	:release,TS:20
-X-CID-INFO: VERSION:1.3.19,REQID:5a8e843c-a859-4544-b9fe-c4c066e2ea8e,IP:20,UR
+X-CID-INFO: VERSION:1.3.19,REQID:1fb47978-8325-49bc-a4c7-677d5cf8c12c,IP:20,UR
 	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
 	elease,TS:20
-X-CID-META: VersionHash:7db8b62,CLOUDID:dd923258775de50d08954d418a916dca,BulkI
-	D:261206175253KYEIW6YW,BulkQuantity:0,SF:17|19|66|78|81|82|102|127|153|865
-	|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil,RT:nil,Bulk:nil
-	,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:
-	0,ARC:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:f369f2885a904b196c262bf623b275c1,BulkI
+	D:261206175253ZMHD7S0T,BulkQuantity:0,SF:17|19|66|78|102|127|153|865|898,T
+	C:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil,RT:nil,Bulk:nil,QS:ni
+	l,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:
+	0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
+X-CID-FACTOR: TF_CID_SPAM_FSD,TF_CID_SPAM_SNR,TF_CID_SPAM_FAS
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: cc6694c6f15a11f19a56ed5b684f684d-20261206
+X-UUID: cc2ef020f15a11f19a56ed5b684f684d-20261206
 X-User: lienze@kylinos.cn
 Received: from ubuntu [(111.193.136.161)] by mailgw.kylinos.cn
 	(envelope-from <lienze@kylinos.cn>)
 	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 989334255; Sun, 06 Dec 2026 17:52:50 +0800
+	with ESMTP id 2079958114; Sun, 06 Dec 2026 17:52:50 +0800
 From: Enze Li <lienze@kylinos.cn>
 To: sj@kernel.org,
 	shuah@kernel.org
@@ -69,12 +69,10 @@ Cc: damon@lists.linux.dev,
 	linux-mm@kvack.org,
 	linux-kselftest@vger.kernel.org,
 	Enze Li <lienze@kylinos.cn>
-Subject: [PATCH 1/2] selftests/damon/wss_estimation: handle early access_memory exit
-Date: Sun,  6 Dec 2026 17:52:25 +0800
-Message-ID: <20261206095226.310682-2-lienze@kylinos.cn>
+Subject: [PATCH 0/2] selftests/damon: handle early access_memory exit
+Date: Sun,  6 Dec 2026 17:52:24 +0800
+Message-ID: <20261206095226.310682-1-lienze@kylinos.cn>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261206095226.310682-1-lienze@kylinos.cn>
-References: <20261206095226.310682-1-lienze@kylinos.cn>
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -86,38 +84,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If access_memory exits immediately, wss_collected is empty and the
-percentile check at the end crashes with:
+Hi,
 
-    IndexError: list index out of range
+Both tests start access_memory and read DAMON data while it runs.  If
+the child exits early, they end up reading data that was never filled
+in and die with a Python exception.
 
-Check proc.poll() after the loop and fail with the child's return code
-instead.
+Make them fail with the child's return code instead.  Two patches, one
+per test, since the checks differ: wss_estimation runs access_memory
+with 'repeat', so proc.poll() is enough there; damos_apply_interval
+expects the child to finish, so it checks whether the scheme stats
+were filled instead.
 
-Signed-off-by: Enze Li <lienze@kylinos.cn>
----
+Thanks,
+Enze
+
+Enze Li (2):
+  selftests/damon/wss_estimation: handle early access_memory exit
+  selftests/damon/damos_apply_interval: handle early access_memory exit
+
+ tools/testing/selftests/damon/damos_apply_interval.py     | 7 +++++++
  .../sysfs_update_schemes_tried_regions_wss_estimation.py  | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ 2 files changed, 15 insertions(+)
 
-diff --git a/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_wss_estimation.py b/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_wss_estimation.py
-index 36e7ae5f826d..4d81d4245b0c 100755
---- a/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_wss_estimation.py
-+++ b/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_wss_estimation.py
-@@ -39,6 +39,14 @@ def pass_wss_estimation(sz_region):
- 
-         wss_collected.append(
-                 kdamonds.kdamonds[0].contexts[0].schemes[0].tried_bytes)
-+
-+    if proc.poll() is not None:
-+        print('access_memory terminated early: %d' % proc.returncode)
-+        err = kdamonds.kdamonds[0].stop()
-+        if err is not None:
-+            print('kdamond stop failed: %s' % err)
-+        exit(1)
-+
-     proc.terminate()
-     err = kdamonds.stop()
-     if err is not None:
+
+base-commit: 6855c02e7d65a8539dc3f8a24946c1ff9bd81361
 -- 
 2.53.0
 
