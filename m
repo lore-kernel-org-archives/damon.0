@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796582334;
-	b=OBCfJgicmlZ7PAwhQ1f46FeVt05S+WopGfUNh93bu+C6zGPeee+RwryskR4lJWYZjzf+
-	 iJxjrVR0nL00TQuSbKHwTHBei9HrI4j/pAUUb5A/tk0X77eH/lmYIpIb1c1Elw0ZezHjF
-	 517rm7kX/jPL9gvJOtNAto9M1QPHGIA5RloL+aITUpdH6FE3HT37jPjMC7Jl1yooW6A6a
-	 9IHVaCwJqd4/T+gySH4IgFedLX7XSnr2WeLRexvXrLvChaFMKLteFq4ECs/9oOZQph78G
-	 RAp1YFJq49CjM5YnUjaS4d+siAz6I5GFq0gqFx4Gvo6v7+OwZCn5IS8OZrNEKj4B9xA==
+	t=1796582458;
+	b=RW1dcCgpk05u1m5BT7JkzBZ874iPXDMVkocyaqyZm45JPp4dwqzMPaaaLENnGr7vTRtC
+	 B8RmRtCeC+iS2UrXYpNTuykv3qEZX1PJlR3wd38975CsIj70Km03YFqODUCkBx28pRKBk
+	 ucvjHC7XGgmAiyBic5SvotteZG86i4GX+RYI5vRJObI/lrUcwJ0y1ZQUCRtFPq/s4NOZG
+	 Q4MjN5T8cDLbb5O79TEJZXYy0L+I3W2Hhg+nV55h0hKM2AXdb9bJz/OwNvtTDswdijxeJ
+	 F83RKZIOr2NqKXwFXoNqv5xqKa4ZlrnE1mdwbhfkQEFp6Uz1FdZFuTZqdaJDVbc4giA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796582334;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796582458;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=8hbzG3p8nCjb1KmoR5NOBROPBHqZ+wcm9l+DPy/EBew=;
-	b=XJn7edzWjkcJWKt/gaoOAkw8m5QDoFS6LS6jF2QJleoogiWrwoBn/gj8lbPdONlZQu3y
-	 DZReoxQ7ZmJkIs9LD3frGvA+sZw9xXzSNVyPmd7HaODaxHNunIniUPMMnJGVtT4/BYqDr
-	 Iz3IA2fXYi5daqKnmUWca4MuKvyTG9HHY1+ebWh2GmZUH5W/JlNes+PLCzS7Ya+kuhSam
-	 U/G/fnt/vu88TttEdRk+er3c+wuqLMt38YQ82wT/llj6Z9g6RorlGT7i8q+5kXAPkviWM
-	 yP2oE/5J9i5s9p8t5fR0G2e+1S5QvlEpiYEBetESjVG6w8KRBNc2eK6lzXv2k/C9h7A==
+	bh=5rkrIB8PqFzPXM1t9jpsJBanpzrQYu3po8RVl6ZmEyI=;
+	b=C9BonjVSqsnXJ2bH9QMISWauJmRmRFYWk04oT9+8o4yQpA+H1m6oob6cfo6+J5lLQrBe
+	 tobdsEd/IGv3+hAaXBV1OC2f1PLT3MLF5EDBDJzHZkCjQlznUwauU9nvt/csyeDOhGEcg
+	 c7nsEBwIEI1dvxlNcgU2LUdL4+mOju0wap61alyFXVSUPfjWMDyq0licvF/pNeSRVFOji
+	 ZB9Py/7kwC2hd1mH/+1xKdElULn0JyGBXUo5OXUb4ADWCkMR76+N9O6rCbwzPuWVCe5B1
+	 ixixmaRwAjcsddM84n8NlfdnGB74Q/9V/3MmEkamtkmZ/nM8SPBDG29IDEyzvW5np2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZdyhpEfX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vd3pLIF3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 043F6606A322
-	for <damon@lists.linux.dev>; Sun,  6 Dec 2026 18:38:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A782F606A31F
+	for <damon@lists.linux.dev>; Sun,  6 Dec 2026 18:40:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZdyhpEfX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ACB01F0093B;
-	Sun,  6 Dec 2026 18:38:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vd3pLIF3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 227EB1F0092B;
+	Sun,  6 Dec 2026 18:40:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796582333;
-	bh=8hbzG3p8nCjb1KmoR5NOBROPBHqZ+wcm9l+DPy/EBew=;
+	s=k20260515; t=1796582458;
+	bh=5rkrIB8PqFzPXM1t9jpsJBanpzrQYu3po8RVl6ZmEyI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZdyhpEfXNEiEUvXvjB9YUCS0CXa0DEqZY91Jjrk2ke1e8XCT8XtBmjMjSyK1GHCpg
-	 WbKCd1lzSRWDYVLZimt10jkHh7JjF2NIxCbCPVcDGsFablEYLZ9GjdqwD+OVrCeMJw
-	 TCFxSI8a/kDkyT03qy5ZaA0B2vB+QcKeZVYQq3PSW7X4DLsLz1ylNOK44mNko1Ueij
-	 6n9luAerANUCq33vX1tisLB56164FkZIskLbWm0rwCJ4srzpirvqVPM8Y/3WBWZLtl
-	 vWIM28g6bBPDynPZ2LqiVXalyUKszVbV7nK2Ua+SrAp0SSB6UjQdzq5iCeXusPDBEX
-	 eBobaryroC7yA==
+	b=Vd3pLIF3RorjmkqnA3pnxoHjzoF7QAkHPB8QHu3G2ImDRYNL69Zy+rzzTyFXPNiEd
+	 hJU/WAHMIuBjEvjN9V1pnzniL8jd6YXL66qT0p5SF9HN0HrPdpUdyWHFWwEjFr+T5t
+	 kCX0kNRspuQLs6AhgZ150Z8aQacim6hYFYc6DjYT4SjZK3hU5TlIYkGrBavmz/UNT8
+	 JfxMIYwMSVpluycNdu3OB64VzMsbKLvCagAcri3d8Ba+2GBzG0dYO30ThIArBHsz6w
+	 QjkRcyaea5G/dXJRut07Bz10oX8+gIB0Zmlj0/g4XLwKnSEOwsBgLuF20XvGfc0/dQ
+	 B/5RzD1cmFM3Q==
 From: SJ Park <sj@kernel.org>
-To: Enze Li <lienze@kylinos.cn>
+To: jm5905938@gmail.com
 Cc: SJ Park <sj@kernel.org>,
+	lienze@kylinos.cn,
 	akpm@linux-foundation.org,
 	damon@lists.linux.dev,
 	linux-mm@kvack.org
 Subject: Re: [PATCH] mm/damon/core: fix pid reference leak in damon_set_target_pid()
-Date: Sun,  6 Dec 2026 10:38:45 -0800
-Message-ID: <20261206183846.86531-1-sj@kernel.org>
+Date: Sun,  6 Dec 2026 10:40:50 -0800
+Message-ID: <20261206184051.86693-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261206061915.294783-1-lienze@kylinos.cn>
+In-Reply-To: <CANOyQmHmPoNOqavHTMvf9PRYLvs0ByGwuCiyY5he+MmDAZ9xAg@mail.gmail.com>
 References: 
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
@@ -62,30 +63,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hello Enze,
+On Sat, 5 Dec 2026 22:34:13 -0800 jm5905938@gmail.com wrote:
 
-On Sun,  6 Dec 2026 14:19:15 +0800 Enze Li <lienze@kylinos.cn> wrote:
-
-> damon_set_target_pid() overwrites t->pid with a fresh find_get_pid()
-> reference without putting the old one, so calling it twice on the
-> same target leaks a struct pid.  On failure it also clears t->pid
-> while the old reference leaks.
+> Hi Enze,
 > 
-> No in-tree caller hits this today, since everyone calls it once on a
-> freshly created target.  But as a general API it shouldn't rely on
-> that.  Fix it by putting the old pid back before installing the new
-> one, and leaving t->pid untouched when find_get_pid() fails.
+> IMHO, the code itself looks good, but I'm also wondering whether
+> this issue is worth fixing. SJ, what do you think?
 
-Thank you for this patch.
+I don't feel like this change is needed as-is.  I replied [1] more details to
+the patch.  Let's keep discussion on the thread.
 
-In my humble opinion, however, asking kernel-space callers to use some
-functions with a caution is fine.  I don't feel like the rule is somewhat
-really difficult for callers.  I'm rather concerned if having a guard for
-unexisting issue makes me confused.  If the rule is unclear, we could improve
-the documentations.
-
-So unless I'm missing something, I'd like to keep the code as-is and improve
-documentations if needed.
+[1] https://lore.kernel.org/20261206183846.86531-1-sj@kernel.org
 
 
 Thanks,
