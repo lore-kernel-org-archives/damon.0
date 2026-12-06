@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796551418;
-	b=BM7vhqmAfS/LS46NLUXHsVIJQLwdmFFGR4TUnGplFXzQvWO7bHj2DoEEhLKpKlN+u30J
-	 49pmLzh+ErHwKD0v+8FRQX+eR6n7e3269R8bFItnPR7M4G2N7WuPGTfdOII7OYqe2adhB
-	 dH3nNthPvNYxPHbj3RbxDYGY+Lfj9OQOjWU8e4dTqhAxIcQrWqL++yj6kCz3Ykx+49jCV
-	 hy/f1mVi8fstt52SRUWdX4YlIOn5UigvlXnoi79d1X+toIzzyxP5qUOqnOfK3MraN0CZu
-	 hxBviFPzKzBQiaKSnrKXbr6FEZYEPUK0Cag85s4HuNNBWVFJveA4+e0EsQ6177tIpCA==
+	t=1796551505;
+	b=PfH2vMdJTpwRibSeWUCo9JXXnXyl+3DDu0ax1bHH90d9bl/SVknbOe8n4VXFDjSv/NSu
+	 JkLKmoxuBB8rr1NfGAWQ5/0R7L6q4MkVQU+t5VlgzlTMe5SWOIBazuFgelJVB52wTRIEj
+	 P9VmP+DUiq+e0f9AkGwwkr633Bbxp1vfL3XPwzdUZ17JO0z1kKqT9p6806pVa2Iz41iOL
+	 IL20AElNKHhcriBWog2UrdhwldqCE81A2DXWK4mizfHD1lNuLIEC9Zj9vp4U3Nx9VWRfs
+	 /pjlwTrQHivyU9JTCES0veEwvfBRsEzoRTOKrjOhQ7WSJvhy9wCTItY4R4J2i9sMx5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796551418;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796551505;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=cIISyS5nsNgBNs4eHsjJva8UH5pnh3AJuvECLRUeJHA=;
-	b=ICqa5mR2O/athJjBBPua3Tcx4nwWW75YFWXs6PBoPJIaiC/8utJ069KObPq5TL9Qx70G
-	 s7AWxGlVyA8O2H5X+P0JwpRo/rBTXdfy+DIcWe+H2K4y8XtzrZYdlRDiEcRDoqVzUHTtd
-	 v00ym0Tmuzp3MOJRgVke91/c40jcZ793pGPj11cyOSCr4vfXjMlP0bfWUJFUnbyw2bCaD
-	 dkD3c1gqmRy7OH9AeTGLrs6ibjpnh72ATL0/RQcY2X77aEAQU7bPM84SYqBjP9Kv/d8w7
-	 DIa0BsFWhBr2Jy8V10GzHzKjGjorskCERwNbylePudgk6lJBMyy1uL96IiXfIA8cryA==
+	bh=dZ1ZjRmgv0IKT2AdK/ue3OnJNeg9myZy48x6cOEGcOs=;
+	b=x+OHyhUh2fjSjqUmReDDLvwG2V8X78vFo7LENdXv7jWmjljAXd/V0dGrGvfIduPhVi6J
+	 3wDseI9cJ7Eeaf0Ot35ZzJllT8a7qM2Ix8donP/xhqFg1slTGImzWEOrMhBOtRsoaKpn1
+	 xcm2WXQWrRfNkRO87WMhgS3cG70MF3o1IYltT/VduWOY+0GSxd/0uYD3SFle+QImxGu6D
+	 D2BsmM5zvEjh+fLntMl1bpX/Jorw+ZKR0BVghAw6cg8dKVHSsALdwRcefntWSlgwKm9GB
+	 VIvLVx7brPGPI0CvQN9hg60oLX5NuhvqMuBfPAtTxgsB2RhxoBIc2q0EMJjz0CA/1WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ii1w9Z7W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xx7oapQF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1776606A322
-	for <damon@lists.linux.dev>; Sun,  6 Dec 2026 10:03:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F8F6606A31F
+	for <damon@lists.linux.dev>; Sun,  6 Dec 2026 10:05:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ii1w9Z7W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BD341F0092B;
-	Sun,  6 Dec 2026 10:03:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xx7oapQF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D56721F0092B;
+	Sun,  6 Dec 2026 10:05:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796551417;
-	bh=cIISyS5nsNgBNs4eHsjJva8UH5pnh3AJuvECLRUeJHA=;
+	s=k20260515; t=1796551505;
+	bh=dZ1ZjRmgv0IKT2AdK/ue3OnJNeg9myZy48x6cOEGcOs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ii1w9Z7WYcRG6SYSmXSPbz1zhExTuORZPzjTGrWn43RapZ+jH65Ew/Wj6wp+53J1H
-	 zQBufE39XoYr6UsnTJD2CoChP7CVlLxzk45ACk/KeR6rfeOBxLpTNFQoHv5ytULoht
-	 0T+CsIMDuOylcaQAxfweLt1uMnASmOM7Fw4riMD9UPD+2w2k1d4yw7ker1z3c+AqHd
-	 RtYe+53PpnPQOhXRxEq7sY+6lysE55GRQGoVpxt3tHnIWj8qCIhypPt3Z5+UUB9vMQ
-	 XLWmLH6i/9ywVyAujaaQttOLGOxb+w1dR4UeNU95XCK0wpZi8RuOLkGjzMzquh75Xd
-	 xLtgfbvSQ27IA==
-Message-ID: <sashiko-outbox-252328@kernel.org>
+	b=Xx7oapQF+ANleY7LoCIQbuDwv0a9S+iEQFEdE6FfUi65jCTDkmdCP+dFUzefHQvpr
+	 HSpkpk14Lj9inMzrFwYxci5HLON3/mco1+RW3p8JSQVk9TDIZREsW76+qkWZj3Skpu
+	 TUTp9jwx5GcNKi1FS0Xot9m33axD6CfIMnrukzjqAgAzt9ynyG7L0I+HNnuO7kGFWJ
+	 TOcdlHSsP4eZqhJdcTcpgXuSjvvrqkz9UPe5Rv1KUU6GHQ3pgh85yyP8x1RRIyY2D2
+	 LKtZ5YCzKpywO6qnodGKHh3lh5weJUAV9FsnNCct04/E+ddrjUIG953QkxVYEJhq98
+	 g1CjmV+u3F4xQ==
+Message-ID: <sashiko-outbox-252330@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] selftests/damon/damos_apply_interval: handle early
+Subject: Re: [PATCH 1/2] selftests/damon/wss_estimation: handle early
  access_memory exit
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Enze Li" <lienze@kylinos.cn>, sj@kernel.org, shuah@kernel.org
 Cc: damon@lists.linux.dev, linux-mm@kvack.org
-In-Reply-To: <20261206095226.310682-3-lienze@kylinos.cn>
+In-Reply-To: <20261206095226.310682-2-lienze@kylinos.cn>
 References: <20261206095226.310682-1-lienze@kylinos.cn>
- <20261206095226.310682-3-lienze@kylinos.cn>
+ <20261206095226.310682-2-lienze@kylinos.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 10:03:37 +0000
+Date: Sun, 06 Dec 2026 10:05:04 +0000
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -63,31 +63,33 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] selftests/damon: missing Fixes trailer for
-  damos_apply_interval.py bug fix
+- [Low] selftests/damon: missing Fixes trailer for wss_estimation
+  IndexError fix
 --
 
-commit ba843c5ead980821fa4662a5fea5fce0c04f903e
+commit d0d0ca2f5a38e98b65191a5b74fe1f5bad4f5ff2
 Author: Enze Li <lienze@kylinos.cn>
 
-> selftests/damon/damos_apply_interval: handle early access_memory exit
+> selftests/damon/wss_estimation: handle early access_memory exit
 >
-> If access_memory exits before the first update_schemes_stats(), the
-> schemes' stats stay None and reading nr_tried at the end crashes with:
+> If access_memory exits immediately, wss_collected is empty and the
+> percentile check at the end crashes with:
 >
->     AttributeError: 'NoneType' object has no attribute 'nr_tried'
+>     IndexError: list index out of range
 >
-> Check for that and fail with the child's return code instead.
+> Check proc.poll() after the loop and fail with the child's return code
+> instead.
 >
 > Signed-off-by: Enze Li <lienze@kylinos.cn>
 
 [Severity: Low]
-This fixes a crash in damos_apply_interval.py when access_memory exits
-before the first stats update.  Should this include:
+This fixes an IndexError when access_memory exits before any samples are
+collected.  Should this include a Fixes tag for the commit that added
+the test?
 
-  Fixes: ce7a2834659f ("selftests/damon: add a test for DAMOS apply interva=
-ls")
+  Fixes: b5906f5f7359 ("selftests/damon: add a test for update_schemes_trie=
+d_regions sysfs command")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206095226.3106=
-82-1-lienze@kylinos.cn?part=3D2
+82-1-lienze@kylinos.cn?part=3D1
