@@ -1,85 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.134
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796491097;
-	b=o1i+UEVY49qhw3D8WognK+nl5uUBbMn8tuFOREdNQXxaqFrBeqzzPwKzOSVLYCl7q/xo
-	 bfejcVosERuc+YP+N09SMoTgXAaHRhDX9dHj/vxdbehE0xDVM3VqBzaQ8YW/QQ5/tgihF
-	 XhYEAKngE20+tbR5w9xzZVgj0ginRzG+T5ebPQDxsXTnbQTMbeBih2WL7kJiTXTGMNxsL
-	 OYz0tegWhs6gQ5CAmpOHWNArGuJ8y9oTGzd6uzm+lF+7OT9hK2nS2OZw4clwpm/aHtSXC
-	 TSE6oRfAaWYw2wlxWuHjwwGoGr8RWwifTH9anoHiXQglE2r3WUxV7oLbE1jTKeA75rQ==
+	t=1796527211;
+	b=dmwAVkXOMASOFkQIr7romOYVRUJ5+uc/1gz6tybDIfEIYfLX+84Oi2PXBSha3dBu7ARR
+	 M51Z5c2iGl/4XWMf52GuZs9oGoDn6aV+Xohj1ZrqMy5Hkdmi8xR7/FG+r07Hw41rKIJ/7
+	 IsOfxtpdHWYUjlcsUKl5XPrEFdXATJbxscBhKkPeNDpDbU30JmbGzKrOhDcvqZ3bMipc/
+	 l1qh0TFz0jRiPfSXI9/zvsZP3yHTj4oJjpdj2Kd4HmnMIxr87qv0y/prSmAEt8d4O1JVC
+	 rfDaWz3zxq2FQgkyFHPRPZnqbTXs4kpzmcHkmE/9LQ7EH2dhecKqRe3EPJ02VzWgKIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796491097;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796527211;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
-	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
-	bh=l/Hj8+W6kzu5UxDPYxdApQjzOwK9Qafb14739A7NPbY=;
-	b=Ke3YYNvVFOMBno/1IZLolSP+S0q3AMT67kh5/OmBGz6Buyqk35BQDyvh4fn6MKT2zfjJ
-	 eVU5kkU1NFGex6Z+nL3UHB8ttpIzZ3XtHrU5aUQ3TazY2m/cbEUgURQIV/HSLJDzTZkDD
-	 Chcnp0K0kNWBlf/QiTh6qMewGhDRS3Iq580jovNB6QWEAUJLmIcuU5L4K3M9fYL+GGKXY
-	 Vb9UaxjPtO5JNaYkGFwBg9TlE9MrWssoKazIpkntOLJLh2r6oRNN0MC/EqCiw9hnVzgKB
-	 eC1Owaq6Uz+8SW8k/xig4HF6mTq1gufHfJ4Aw28pxe3MS/osTXWvlZS6aB5E5ntZ+zA==
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=NVSZlZ8gidL6PLiJa/Ku9Yby+gp5B0RkIl+tXohyPzs=;
+	b=tmCKsLbh8M91MV/hEEdK4H1+UDsCpqYFEbvez0ZhypEoVVe57C7LMZaM/1MM2JbAqRiV
+	 Kfzy5esVfhyfQfmXkzGfAoCrzmT3buKX02K4uQ71ciWpD1fSdDIIKZYBWuI8nY2/PL55j
+	 tJQGc4blNKN7rXsuD4IPHAPFlHjUUcCvrWEgLUR2n0DhGu3IJOEN5uW83nNhGDMShLjG9
+	 /eZQRSLA/d1h8wLeLjnHs4qay+5Hsetv0j3Wufs1LmfZEI+3BRTM5JhrmiPoPefMoD+/+
+	 o6Ow/c4RQNDVuJC0+M731B/2tJt9dBdaq4SrMnf+tBo7IYDH8eMj4MCgVbx1QnBxujg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RmRO1GBC;
-	arc=none smtp.remote-ip=74.125.227.134
-Received: from mail-pj2-f6.google.com (mail-pj2-f6.google.com [74.125.227.134])
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b="M8SBoj/f";
+	arc=none smtp.remote-ip=209.85.128.177
+Received: from mail-yw1-f177.google.com (mail-yw1-f177.google.com [209.85.128.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F211606A330
-	for <damon@lists.linux.dev>; Sat,  5 Dec 2026 17:18:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F211606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8747D606A33B
+	for <damon@lists.linux.dev>; Sun,  6 Dec 2026 03:20:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8747D606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RmRO1GBC
-Received: by mail-pj2-f6.google.com with SMTP id d9443c01a7336-2f0a42f6d3aso5738805ad.0
-        for <damon@lists.linux.dev>; Sat, 05 Dec 2026 09:18:17 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=M8SBoj/f
+Received: by mail-yw1-f177.google.com with SMTP id 00721157ae682-8b6fc6923f7so6968507b3.3
+        for <damon@lists.linux.dev>; Sat, 05 Dec 2026 19:20:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796491097; x=1797095897; darn=lists.linux.dev;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=l/Hj8+W6kzu5UxDPYxdApQjzOwK9Qafb14739A7NPbY=;
-        b=RmRO1GBCQWo7+7df3tS5J5+qFK8bSdnBeN6cJlpajFbQJlXl6VLHziGK/qrHGN/coX
-         ZC/UmziV/5Lk+LlIcLRsJ5NsgmTBIMd9qsKvtukfSwuLOtMrQVeSg98b9JqdoGDTsvVS
-         MIb0xLAmOz7QPCo8DnWzf3pIfHtIEITR8Eex1XLxoWoClM1MrhgUnBVkr0rAnPpq0MUO
-         NiPLIOf3KeP03I//dyJ2NMgHElIA6QLD6bI4yNbfOZg40XRHtRCcpt/6XqcUyH67QAmr
-         2iS0mJyTd6ZQQciABJY7oO+tkABuoLroAtT6G0GHmhkbMMJjJqDniwMVuX39sBef3OVw
-         yxfg==
+        d=chrisdown.name; s=google; t=1796527210; x=1797132010; darn=lists.linux.dev;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=NVSZlZ8gidL6PLiJa/Ku9Yby+gp5B0RkIl+tXohyPzs=;
+        b=M8SBoj/fkUqMFbu5z6GRccFylMP1kLRP5PusQfXBNnJAR2Eo8z3o8GNLFxlszR3CLM
+         q5CjCJ0j0TUgXV6Bx/2xFxpFtyhuTeZCcdh5D7nKiw/stL4/t7ZOzFpnu946jvkKm5rg
+         sd7t41HW6Gkth4iS4JstV5K8EDXM54UttpOxM=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796491097; x=1797095897;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796527210; x=1797132010;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=l/Hj8+W6kzu5UxDPYxdApQjzOwK9Qafb14739A7NPbY=;
-        b=aRl0i41wjVsWNnP/WPbxDBoTvFjucwaFJ4iTPAlLfQA/Yew1OwRL6csUAHSWueK1Ew
-         BhEp7Qzrzvm3Jv2qqMiAFes3VnPqOjVTBzCkjM0tDUUcaIaIlVBX+Lu6TXVvBB+tUNSo
-         hNthpDLIqrNaR5S+nCaoLVPiEvE6UzmZY01NxeLeNR8p0doJXysVgU5wY01970dx8UP/
-         bt1UB7IVXW2j6LlAgMNPRJRxNvVkLb/BK1YOHqU30TJAOO2yu55zleDVRi7r4AgQDoDP
-         UcfufyAFXE8ST/ZV3yJ60XQn50YfyFWv/7feZy2J/aVujpWgVPqDfrh0mLn8WlukSUfc
-         gAEg==
-X-Forwarded-Encrypted: i=1; AL+hErHOX2dyRgpKqgMhD+lbY40/6kG7RXnDmV0WCAdvbBmiRQQcOEccfKy4s7MUiu//mPLhrINHhQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFF/d6Jj8kTMiuATdczov7Pc/cpaSax4DShgOBU+UsttfyiAZBF
-	vkF2X+jlobCxhDut/sllK94viNN6LkNAmBEBPdqKU8FcwLvNDlgBn5Cf
-X-Gm-Gg: AZFdTZcfrgTSMxrllvdK4szNA5Nq928VUgCJVGhPk8diUzieYQ5Dz0TtRYDODytinKl
-	RFnc5Dtv6UuSsDcdCvMjjzWEMKD293XF6lGeFAsaRjE9x+Mor8IOV/M14D+dEyT0Z9G/PUFgUVx
-	rJ1iH5td6GyKGxxwzKRwp5R86Dr02FbB3CYO3od4O9f+7rclwwiR+IgZvf0bXU6KMWW+ME+nrbf
-	MlPPCFqWJkU/o65usUKtNLam/UZwAbWV6sL3u2ENbC+EIZeisp0vGLpfm9ya8szDQ0n/k4ubyRH
-	v+gKiPx28rzfSi7hIMc01IfwwOb+x2WIwPevu5AtIsLEVxuPW6k01zRKTCeXglkC+fpLl7n3Ddo
-	JPwzhfaWi6UuHFfdQnQYHk8nMabCdfO3y63FIxatUjIov4GpFIAB+74Siju3cQG1OE/cl9KC4Ip
-	bHaOAbhOWRC6nycySGxLiRnH70tVLokIVF0/WO64tKZ+/0d4WqEKyo9SReKNL8I44LtAcUGcdzd
-	nWafFdldC6hwUN8XT3TD8/TvCvHvsaCvErAxoyoiSvtcsKDGaZ47bBW8/n+SZ8kaelU59KckyXA
-	CppfyD0exzWMMIbUfhiVEsv2/UwV4XPkdQefWHFpAKg5QM2UQjGHwrfzWQgWo5BeCbHyeUXsoON
-	R54qJFfmABadADAjV166zs1ZYXs9kWTjkXMpj/VUknJLgyN0BKSoQMwzdUex6BQ==
-X-Received: by 2002:a17:903:22c2:b0:2ef:e864:e102 with SMTP id d9443c01a7336-2f1b9ec75dfmr55512575ad.6.1796491096594;
-        Sat, 05 Dec 2026 09:18:16 -0800 (PST)
-Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b78fab9fsm28247945ad.15.2026.12.05.09.18.06
+        bh=NVSZlZ8gidL6PLiJa/Ku9Yby+gp5B0RkIl+tXohyPzs=;
+        b=1sOISRH2UHJHx8oi2JY+hocyW2iGuHX5o56IhEC5ClUddmlNBhbUZZBs+eDeyqawM5
+         fELcX00nt20HFBDGL9unRLrMS1MlhOfHvqPoutAFfo7n3f1/lvu2dS9ew+IclOIy1CMj
+         ffaz4RIPKYLNj4WzMBNiMse3LwRm1T9H7aDNO/q76vm+bjYEoaYfNTMYgdkgwnCIv036
+         ZOVrzAbam9s1WDNcvME6PtLfnfK8nOS9hDPLnEQcfArGgEnWtFSvgvAX3tQosjXaW5B+
+         3vvlRxCPnizTxx1XfepDvsfVB46qt8wmBubsciD/34J1LAC9G5NcIYaCRBWtMg3HifCh
+         asJw==
+X-Forwarded-Encrypted: i=1; AL+hErGWGO8TDo0ZrJm+aMmhqPU7LsaPzsWx3lIobLdmcBdYOQBFEC13maKmMox1cEWW+PAmQd909Q==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEr6FfAdfbZrRROAKZ4XyoC/GC1/lA220IJwpdoFbprnTQT7YM6
+	V4GCujhckC2EWzcZZwqmuUYgeZnE0XHjvgf6a+P7hQY6rj4DFmHdLQqGab+IVpheND8=
+X-Gm-Gg: AZFdTZesoXCF4yYc13T7pThr2Z8NVmIq1VjtlSNmEmrRxQjGzOySWcuB4mgXy/HcL7t
+	AujwmmZ40d2mBR9y5ONVgOJ1wlPB/1EYxGJL+isL6kIwXUXYBvYDCSeNlYP2EIc7Xm73AJJhr4N
+	Ov4plI5FJkl0miFyF7DpLJl3kASfpLqdYt1U/Yjr5TY26dkhMp7KArWJfpVs0HQkORcQ0c3kfs6
+	K1l4nTl58jiNK8ekJZUhuO/gKEUrUf6ZMQCNyOBgRcQYhE3k2VBqM8JTQArfOIywZYf161v87dm
+	2datrN1393EByR73rpA+P6DUZqJHUsCbCrcYoQKMixfRhk/drzVpkX4Ejp1cT8jJpoZInjtt7SC
+	/SCX3VPXiKEv81T7V1EXdQdPNFs0T4Rly3e/N/2umM2n+U5FghGlycyIepAZgDrQKkxBigPh6bq
+	zxeiYb7w66ei/NPFjkV8YEv/MQzG5KsEnau60DnqG4YfZH6euwR9KB0q+EJm3oqxxZe+r/JKIsM
+	/1gEekRvRPEkddFXdXWHDJbfd7/Z1TCgIkY2RKHz3F/SefhvOEtfCJkNlP6XQJHeyORBuQpNXLN
+	q0aGjGYZc3rutgmzuMkUelFkNFXSHjS+k84UC6PyKEVpp6iLAXQLZBQAMKYKGRhpfimXic0/Lzi
+	GkurgJzu9Cuw2ChqU9VUbgCFe7F3d+LlvsId2RObz9meFi9vnNHgLzyGaKOAYXiEfTrkOkSe+kz
+	9xii52Ow6DcbVXBjZhobzKdgwmulkKcSc5ikllFFFE9y6FJojYgZwmOomAgJRMN/S0qFE9oXh4+
+	KoLVea/8gUvnVEfCf1O2cU=
+X-Received: by 2002:a05:690c:2612:b0:8b5:6e9:217a with SMTP id 00721157ae682-8b660d4fb59mr34435887b3.31.1796527210575;
+        Sat, 05 Dec 2026 19:20:10 -0800 (PST)
+Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b6f9873297sm10395807b3.41.2026.12.05.19.20.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 09:18:16 -0800 (PST)
+        Sat, 05 Dec 2026 19:20:09 -0800 (PST)
+Date: Sat, 05 Dec 2026 19:20:06 -0800
+From: Chris Down <chris@chrisdown.name>
+To: Joanne Koong <joannelkoong@gmail.com>
+Cc: akpm@linux-foundation.org, david@kernel.org, yosry@kernel.org,
+	mkoutny@suse.com, shakeel.butt@linux.dev, hannes@cmpxchg.org,
+	mhocko@kernel.org, roman.gushchin@linux.dev, muchun.song@linux.dev,
+	nphamcs@gmail.com, chengming.zhou@linux.dev, sj@kernel.org, ljs@kernel.org,
+	linux-mm@kvack.org, cgroups@vger.kernel.org, damon@lists.linux.dev
+Subject: Re: [PATCH v3 3/4] mm: workingset: skip the root memcg flush in
+	workingset_test_recent()
+In-Reply-To: <CAJnrk1Y+QpbFhA7NZQYu_enEa9d_dp5ySL=oegeEn4SkkGE_HQ@mail.gmail.com>
+References: <20261114002822.1043378-1-joannelkoong@gmail.com>
+	<20261114002822.1043378-4-joannelkoong@gmail.com>
+	<avvhF41RlOQSYFq6@chrisdown.name>
+	<CAJnrk1Y+QpbFhA7NZQYu_enEa9d_dp5ySL=oegeEn4SkkGE_HQ@mail.gmail.com>
+Message-ID: <axTUZhf4OQp9Q5uY@chrisdown.name>
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -89,35 +104,36 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 4/4] Docs/mm/damon/design: update for
- DAMON_FILTER_TYPE_ACTIVE
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Sun, 06 Dec 2026 04:14:38 +1100
-Message-Id: <179649087838.104722.13116699003234234587.b4-reply@b4>
-To: SJ Park <sj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
- Jonathan Corbet <corbet@lwn.net>, damon@lists.linux.dev, 
- Enze Li <lienze@kylinos.cn>, linux-doc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
- Randy Dunlap <rdunlap@infradead.org>, 
- Shuah Khan <skhan@linuxfoundation.org>
-In-Reply-To: <20261113051711.89274-5-sj@kernel.org>
-References: <20261113051711.89274-1-sj@kernel.org>
- <20261113051711.89274-5-sj@kernel.org>
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-Hi SJ,
+Hi Joanne,
 
-On Thu, 12 Nov 2026 21:17:10 -0800 SJ Park wrote:
+Joanne Koong writes:
+>Thanks for reviewing and testing this series. When I was updating v2
+>-> v3, I tested out what adding the helper looks like, but found it a
+>bit overkill. It adds two new api wrappers (one for ratelimited
+>flushes for workingset, and one for non-ratelimited flushes for
+>damon), each of which has only one callsite.
+>
+>Maybe it would be clearest to add a comment directly at the callsites
+>and above lruvec_use_node_stat() to document the dependency? I'm happy
+>to add this in, or if you and Michal prefer the helper still, I'm
+>happy to add the helper APIs.
 
-> Update DAMON design document for the newly added LRU-activeness DAMON
-> filter type.
+Fair enough, two wrappers with one caller each is more than this needs,
+so comments are fine with me.
 
-LGTM, thanks.
+The comment above lruvec_use_node_stat() is the one that matters most,
+since that's where someone removing a stat from the list will be
+looking. If it names workingset_test_recent() and
+damos_get_node_memcg_used_bp() as callers that skip the root flush
+because of the list, that should be enough. At the call sites, it would
+help to point at lruvec_use_node_stat() rather than lruvec_page_state(),
+and to say that anything read after the skip has to be on that list.
 
-Reviewed-by: Aveline Noir <jm5905938@gmail.com>
+My Reviewed-by and Tested-by still apply with the comments added. Enjoy
+your time off!
 
-Thanks,
-Aveline Noir
+Chris
