@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796581454;
-	b=RUfLFj+u19iMEJk0wwE/lFubM7F0RrpxWwvCXkzJfoY7ul8wj9JzNGAbnDFlSnQOgam9
-	 MFdawXfxmdpvgUh+Jd1g03EYuqFOzjtQLSiGHVbroUYfPt0rWg7pr0Ogmq1/LPWEV+92I
-	 lraB+DOUNyNQs/vqaiCPmcVgMbeE+dW6iSXXab2Yf+mSm18D9sozsVZ27ByQGk/noTF6l
-	 v/cDShTwWg/6XIxiKF4CyCn1mKNY3rR4+LoYIIlJcjD2pwDtyVLaZl1JZV/F4p71Pjs3q
-	 mxADO0WfuFnVs48qAereoPppWRtMvZ3d6M1SeDoecDLdptPAb1KxNCcolWQVk2Tx1QQ==
+	t=1796582334;
+	b=OBCfJgicmlZ7PAwhQ1f46FeVt05S+WopGfUNh93bu+C6zGPeee+RwryskR4lJWYZjzf+
+	 iJxjrVR0nL00TQuSbKHwTHBei9HrI4j/pAUUb5A/tk0X77eH/lmYIpIb1c1Elw0ZezHjF
+	 517rm7kX/jPL9gvJOtNAto9M1QPHGIA5RloL+aITUpdH6FE3HT37jPjMC7Jl1yooW6A6a
+	 9IHVaCwJqd4/T+gySH4IgFedLX7XSnr2WeLRexvXrLvChaFMKLteFq4ECs/9oOZQph78G
+	 RAp1YFJq49CjM5YnUjaS4d+siAz6I5GFq0gqFx4Gvo6v7+OwZCn5IS8OZrNEKj4B9xA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796581454;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ZuMujPpcGnfUNyB2bQDRQuZz89hJSKRRA77N15LQK9M=;
-	b=ZekdHxjELJY0FqsPJJ1pu5dVw96ewLGvZOvCr5ynFf9LsiiobzFnfoUK/qOWejYEIHY9
-	 G9m8XuA0g8Emkg+2KMzpHoA+cjpRtKILEl8q/aR9iLGU7z8KK4l6Mw68B+fwr+XPj4ls8
-	 7V380B8vteGS7SkSd5RBtD2sSlypiyDI1zvacXXotrBQMBfWoQ5l1szxojGQnpY8rfI/E
-	 1lo9MjBXxL6DIodCpQfcW40lgW5I0Ryd7gyFOd1C3ufK6fDdB89Mt6bBHVwYfem8VDNps
-	 m5n47QXSzGHfa3Fevz0nhS4vhuuYmIXGs2ON0xY8bEbINF+U7zx8hW5FULlnaw6U0tA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796582334;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=8hbzG3p8nCjb1KmoR5NOBROPBHqZ+wcm9l+DPy/EBew=;
+	b=XJn7edzWjkcJWKt/gaoOAkw8m5QDoFS6LS6jF2QJleoogiWrwoBn/gj8lbPdONlZQu3y
+	 DZReoxQ7ZmJkIs9LD3frGvA+sZw9xXzSNVyPmd7HaODaxHNunIniUPMMnJGVtT4/BYqDr
+	 Iz3IA2fXYi5daqKnmUWca4MuKvyTG9HHY1+ebWh2GmZUH5W/JlNes+PLCzS7Ya+kuhSam
+	 U/G/fnt/vu88TttEdRk+er3c+wuqLMt38YQ82wT/llj6Z9g6RorlGT7i8q+5kXAPkviWM
+	 yP2oE/5J9i5s9p8t5fR0G2e+1S5QvlEpiYEBetESjVG6w8KRBNc2eK6lzXv2k/C9h7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgjJ8pPb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZdyhpEfX;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0217606A321
-	for <damon@lists.linux.dev>; Sun,  6 Dec 2026 18:24:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 043F6606A322
+	for <damon@lists.linux.dev>; Sun,  6 Dec 2026 18:38:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hgjJ8pPb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E30F1F00A15;
-	Sun,  6 Dec 2026 18:24:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZdyhpEfX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ACB01F0093B;
+	Sun,  6 Dec 2026 18:38:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796581454;
-	bh=ZuMujPpcGnfUNyB2bQDRQuZz89hJSKRRA77N15LQK9M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hgjJ8pPbWGlDe+dKoM7p100YZDDKQWLjBOYHJG2w8dIA68gIVjkORUkIfdDfUPfOA
-	 PGRwt5BVkoI/BlGcNImiebUO2dHx4M1bAVyYAwdlNIRG61lYxtpkEHxi7styObNtxC
-	 9Xxc5+ENRu5DTW9lwmWd19R2T7MTObLLcHTJRvQL0IgS0/kCvnAF4o1tnBKmFBBy3Z
-	 gReM0JnyYlhPBxQv1b3cf/BLSHSnBbrxdacf3hvS+zJeUOpjKjwYpUD5Jf2vFQq3DH
-	 VyRLprhM+FB3ujhN7RSAFugyoK7Q39lCfUuCcTdSkNsd21iowZjU7y+UR3LD2VLIAp
-	 LZ+435pemWtDg==
-Message-ID: <sashiko-outbox-252700@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 0/3] mm/damon: fixup intervals auto-tune and selftests
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "SJ Park" <sj@kernel.org>
-Cc: damon@lists.linux.dev
-In-Reply-To: <20261206181216.85373-1-sj@kernel.org>
-References: <20261206181216.85373-1-sj@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 18:24:14 +0000
+	s=k20260515; t=1796582333;
+	bh=8hbzG3p8nCjb1KmoR5NOBROPBHqZ+wcm9l+DPy/EBew=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ZdyhpEfXNEiEUvXvjB9YUCS0CXa0DEqZY91Jjrk2ke1e8XCT8XtBmjMjSyK1GHCpg
+	 WbKCd1lzSRWDYVLZimt10jkHh7JjF2NIxCbCPVcDGsFablEYLZ9GjdqwD+OVrCeMJw
+	 TCFxSI8a/kDkyT03qy5ZaA0B2vB+QcKeZVYQq3PSW7X4DLsLz1ylNOK44mNko1Ueij
+	 6n9luAerANUCq33vX1tisLB56164FkZIskLbWm0rwCJ4srzpirvqVPM8Y/3WBWZLtl
+	 vWIM28g6bBPDynPZ2LqiVXalyUKszVbV7nK2Ua+SrAp0SSB6UjQdzq5iCeXusPDBEX
+	 eBobaryroC7yA==
+From: SJ Park <sj@kernel.org>
+To: Enze Li <lienze@kylinos.cn>
+Cc: SJ Park <sj@kernel.org>,
+	akpm@linux-foundation.org,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org
+Subject: Re: [PATCH] mm/damon/core: fix pid reference leak in damon_set_target_pid()
+Date: Sun,  6 Dec 2026 10:38:45 -0800
+Message-ID: <20261206183846.86531-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261206061915.294783-1-lienze@kylinos.cn>
+References: 
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -58,17 +59,36 @@ List-Subscribe: <mailto:damon+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Sashiko has finished reviewing this 3-patch series:
+Hello Enze,
 
-- Patch 1: no issues found.
-- Patch 2 ("selftests/damon/sysfs.sh: fix typos in test messages"): 1
-  potential issue (1 Low)
-- Patch 3 ("selftests/damon/access_memory: disable THP for deter..."): 1
-  potential issue (1 Low)
+On Sun,  6 Dec 2026 14:19:15 +0800 Enze Li <lienze@kylinos.cn> wrote:
 
-Detailed reviews have been sent as separate replies to patches 2 and 3.
+> damon_set_target_pid() overwrites t->pid with a fresh find_get_pid()
+> reference without putting the old one, so calling it twice on the
+> same target leaks a struct pid.  On failure it also clears t->pid
+> while the old reference leaks.
+> 
+> No in-tree caller hits this today, since everyone calls it once on a
+> freshly created target.  But as a general API it shouldn't rely on
+> that.  Fix it by putting the old pid back before installing the new
+> one, and leaving t->pid untouched when find_get_pid() fails.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206181216.8537=
-3-1-sj@kernel.org
+Thank you for this patch.
+
+In my humble opinion, however, asking kernel-space callers to use some
+functions with a caution is fine.  I don't feel like the rule is somewhat
+really difficult for callers.  I'm rather concerned if having a guard for
+unexisting issue makes me confused.  If the rule is unclear, we could improve
+the documentations.
+
+So unless I'm missing something, I'd like to keep the code as-is and improve
+documentations if needed.
+
+
+Thanks,
+SJ
+
+[...]
