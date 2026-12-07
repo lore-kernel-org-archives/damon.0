@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796657924;
-	b=ln0AKzRdPl7H81vHNuhZeFs/trk7Dpt/3kRQ+BYDT1gvJ9OqHTkvADOan6VA+cNdWCwh
-	 tFYpoi0jfQrBgswJrcHMnlHdaOIuPJcpO4pnSfkS4gu062kwzBnuHZUVgcZ8zkTooUVrR
-	 fcpfQCY2Limn6FnUKQw486WTvFpNl1zABQYlXhbU4z96Tk6dHhZr8LPFaV1ltT4UuIzJ5
-	 5P4Gi6z28tH6h9tDwc+HEkQsT7ua2Mmgc6etr0LR8vMXEpxIY0uSUi0rBezO1tJN6tERc
-	 CWBt3elYlX2V0K2Z8MtBW00xBRh0fMsyUM3ig9tW/PAtgJdTHoIuX0tAeEZ44ePCysA==
+	b=ON9a1MlmuZ/SMlp6wSMRkrHcg98u++RuXbCusigdhU5ucqrr6VxGM++yKAZy+s5b7F0t
+	 lTuE7Ms9mPgzwKetHlIOi0tYgT8k+TPtZXWi0vF7mfh2uN4+D78f8SC80xc/2C9lN2WUP
+	 vzH2VQN0mZVg+9XXvJPHtsHVWdhmS596JACxsGFfYURTUwA+VuZwd2/ExhvkwJ6Tx2hYC
+	 sBcop2nFhOxfoh+fFSeQhXFW47u19hYvCz8/KDFptwv9yWsc0OpXC6PnWFwsLxPlURVVg
+	 cBo1OhRhf9PRp5TwlBTRCmtqSHVuHegBXIf+z6Tk5shflpJyA5UgdL3TIWY9A/vfVkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796657924;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=kOasqakrTOWE2NObVAClg6+PjYcY3KA4uGIZcNQaiGo=;
-	b=5EJurwGPJqetjtAOYeC3uFHafjIIOA+Utkg90A06rtYusB+04a8Pq4j6RdqzgPxqUhr7
-	 IzDaYS7PqU8G1thp89QFbUbg2ltZgileo9Sx+Y6CgrZSXj2UnWGm7PeULm7Z/PdKEVA1G
-	 Z6EekAceUWsd3PgdW2uHF+QrY+Rl0eVUyPsMbu2ShAhtoyIfVmzRmURi6dX2EPytAajs9
-	 z5FVQEprw1OAD/eXVlw49N4G62v5A9qcizyNnzxwBeov7uSYBZTWgG+k57Gz49PdEbZXa
-	 dJh1y92ztYNr7nBAW4AdnpER0I6q4f6ok77EbfEwJCqQFqzqVKnGiYUWO2d7iwSIPrg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=y8bdGcj2g9AXDprmZD8ist/bbjiHQCwJHGUZ2DZLJHQ=;
+	b=k2x55dtjHwgUtZzmY7QX3owNaTwTXeshEPSN1Zp0lB6i6pVo3/y95DYfsNYVM6mvoqbs
+	 QuHo1zdsLBfinHQNPSEoGngE6K7n57EZsDI142/XNdcjn68dyp/q8AvHBV/IzW9rmuHvJ
+	 FdraegFzgb8jE2Pn7KsiTNngJ5gV4PQwyTIEqlbSImgzmKQBNFlC5crQltWcHkc6rWNPQ
+	 McmlrHUycdTXmgquodoYPcc7SbL6vQhDiRrdrwcpCxcK9EDl1673o57IUaSoO8xV6J29V
+	 LL+UsiCNDXAVhT64VQkDXXgy6Hkqz1/rl8zlJ1GwBym1VGU/pIFXCqXKSFWQfs4uQCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nvvA5eWy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ljdtEKga;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0844B606A326;
-	Mon,  7 Dec 2026 15:38:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D865606A333;
+	Mon,  7 Dec 2026 15:38:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nvvA5eWy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A024F1F00A1A;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ljdtEKga
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F280A1F00A07;
 	Mon,  7 Dec 2026 15:38:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796657923;
-	bh=kOasqakrTOWE2NObVAClg6+PjYcY3KA4uGIZcNQaiGo=;
-	h=From:To:Cc:Subject:Date;
-	b=nvvA5eWyebHSF5Clb0BpNnaYgKQvsYhLyZr970Iw0hmkwshcAQ/Z3JEkwAoJydgHx
-	 ooIqwZFWDzd5FeYh9hEilrDWqa/fHFwASgRfjyr9l6ogRbniABHcO+HPuj8SkHA/b1
-	 nZ87TRwcTaaXCgwV+EIBGkg0q4FGoW+o663yzT6Ics/J/ig0+TG+rZ5yVAmR9rJwF9
-	 1EDdK24x3twJp7nQBU7evY6sJ3nZxT1928KMDvViCqCiq8V5VwPMgs5rTxlt4/55Zf
-	 FkTPFIXjGDgTTUH9WrV/5H2NpjjOylr70lwZLWsXLAZdg7bT4PTLK2jBnLMhRCo6Qu
-	 9o92TK3XkzAsg==
+	s=k20260515; t=1796657924;
+	bh=y8bdGcj2g9AXDprmZD8ist/bbjiHQCwJHGUZ2DZLJHQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=ljdtEKgatU4Pp8ApKYPzm2TrWHQUwcUdubDRYH+Piow2uElU9OePk33eVEuiG7EI+
+	 ktSkxa3UzW6az/CgKEaPKdRZrdj6cUQQ0KGiqjAPJzT06sQgaKLpkC+93J7ublTHMu
+	 GVqNf3HyZbrsemRlgHAo7OTPiSzXybbJ4E/POfFmFP0TIfFbA2d10pY3bMn/JrFIF9
+	 w5GjWNomCoWInWagAw//ZRA4n+4wawPtqguqwntnCU7ueihPbJWJYEKaqXBQMba7DH
+	 TlUGzzYyLhTSkcHjxKqUK3KzUYa8C27YhBmyVMAm3Rh9cPete8aR8dpDtttoyAfoZT
+	 Woa+Pa7hyRoyg==
 From: SJ Park <sj@kernel.org>
 To: 
 Cc: SJ Park <sj@kernel.org>,
@@ -47,10 +47,12 @@ Cc: SJ Park <sj@kernel.org>,
 	Ravi Jonnalagadda <ravis.opensrc@gmail.com>,
 	damon@lists.linux.dev,
 	linux-mm@kvack.org
-Subject: [RFC PATCH mm-new v2 0/2] mm/damon: fix infinite folio walk loops from PHYS_PFN() info loss
-Date: Mon,  7 Dec 2026 07:38:26 -0800
-Message-ID: <20261207153830.92070-1-sj@kernel.org>
+Subject: [RFC PATCH mm-new v2 1/2] mm/damon/core: use pfns covered physical addresses for eligible_mem_bp
+Date: Mon,  7 Dec 2026 07:38:27 -0800
+Message-ID: <20261207153830.92070-2-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261207153830.92070-1-sj@kernel.org>
+References: <20261207153830.92070-1-sj@kernel.org>
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -62,44 +64,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The DAMON physical address space operation set and the core layer could
-have infinite loops under certain theoretical setups.  It requires the
-system to have different types for physical addresses and pfns.  For
-example, Physical Address Extension enabled 32-bit systems. Users should
-also use DAMON with regions that have very high addresses that cannot be
-covered by pfns.
+For DAMOS_ELIGIBLE_MEM_BP DAMOS quota goal type,
+damos_calc_eligible_bytes() walks folios of each region.  The walk start
+and end addresses are calculated entirely in the phys_addr_t.  To
+retrieve the folio in the loop, it converts the current walking address
+to pfn.  To advance to the next folio, the pfn is again converted to the
+physical address.
 
-The issue should be only rare as sane users ain't set such DAMON
-regions.  But the consequences, infinite loops, are bad.  Fix the
-problem by limiting DAMON code to use only pfns-covered addresses.
+In some systems, phys_addr_t and pfn may have different types.  For
+example, in 32bit systems having Physical Address Extension, phys_addr_t
+is 64 bits while pfns use 32bits (unsigned long).  In such systems,
+converting a high physical address to pfn may lose some information. The
+physical address that is converted back from the information-loss pfn
+could be lower than the original address.
 
-Fix the issue in the core layer and the physical address space operation
-set, via patches 1 and 2, respectively.
+As a result, the walk loop can continue infinitely.  The user impact is
+bad.  From the user's perspective, DAMON stops doing the expected work.
+The kdamond fully consumes the assigned CPU.  The kdamond does not
+respond to any user request.  Users cannot stop the infinite loop, until
+the system is rebooted.  The issue is not likely to happen on real
+usages. The real users would not set such extremely high address
+regions, and test their setup before deploying to the production.
 
+Fix the issue by setting an upper limit of the physical addresses.  The
+limit is set to the highest address that pfn-based conversion can be
+done without the information loss.
+
+Closes: https://sashiko.dev/#/bug/linux-05c97aa2-c84c-453e-936d-ddab87da4f5b
+Fixes: 9138e27a3bc3 ("mm/damon: add node_eligible_mem_bp goal metric")
+Cc: <stable@vger.kernel.org> # 7.2.x
+Signed-off-by: SJ Park <sj@kernel.org>
 ---
+ mm/damon/core.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-Reviewer note.  This series is for hotfixes.  But given the timeline, it
-may be better to be a part of mm-stable PR.  Hence this series is based
-on mm-new.
-
-Changes from RFC
-- RFC: https://lore.kernel.org/20261206214519.85869-1-sj@kernel.org
-- Increase the limit to any pfns-covered address, instead of max_pfn.
-- Fix the issue in the core layer eligible_mem handling.
-- Fix wrong Fixes:.
-- Wordsmith commit messages.
-- Rebase to the latest mm-new.
-
-SJ Park (2):
-  mm/damon/core: use pfns covered physical addresses for eligible_mem_bp
-  mm/damon/paddr: return pfns covered address from damon_pa_phys_addr()
-
- mm/damon/core.c              | 15 +++++++++++++--
- mm/damon/paddr.c             |  8 +++++++-
- mm/damon/tests/paddr-kunit.h |  3 ++-
- 3 files changed, 22 insertions(+), 4 deletions(-)
-
-
-base-commit: 7591a647c7f31081a71c7092c2529b0dd36cd016
+diff --git a/mm/damon/core.c b/mm/damon/core.c
+index 6dfa31cd2207..9995df4d9a61 100644
+--- a/mm/damon/core.c
++++ b/mm/damon/core.c
+@@ -3200,6 +3200,17 @@ static unsigned long damos_get_node_memcg_used_bp(
+ }
+ 
+ #ifdef CONFIG_DAMON_PADDR
++
++static phys_addr_t damon_phys_addr(unsigned long addr, unsigned long addr_unit)
++{
++	phys_addr_t pa;
++
++	pa = (phys_addr_t)addr * addr_unit;
++	if (sizeof(phys_addr_t) != sizeof(unsigned long))
++		pa = min(pa, PFN_PHYS(ULONG_MAX) - 1 + PAGE_SIZE);
++	return pa;
++}
++
+ /*
+  * damos_calc_eligible_bytes() - Calculate raw eligible bytes per node.
+  * @c:		The DAMON context.
+@@ -3231,8 +3242,8 @@ static phys_addr_t damos_calc_eligible_bytes(struct damon_ctx *c,
+ 				continue;
+ 
+ 			/* Convert from core address units to physical bytes */
+-			addr = (phys_addr_t)r->ar.start * c->addr_unit;
+-			end_addr = (phys_addr_t)r->ar.end * c->addr_unit;
++			addr = damon_phys_addr(r->ar.start, c->addr_unit);
++			end_addr = damon_phys_addr(r->ar.end, c->addr_unit);
+ 			while (addr < end_addr) {
+ 				struct folio *folio;
+ 				phys_addr_t folio_start, folio_end;
 -- 
 2.47.3
