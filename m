@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796656264;
-	b=W3ucVNbbWX7qoR7J0eVKqNT6MEAXtuZJiOOtRmBke4C1gPT1bNYR111vYuUyWF1jfkO5
-	 sDeDRJ8RA1lnYAIQS6+XB80fYGCI2HboiYINF3MQSdbi+MDB2/XFij3YWC3rctmmVRYJ/
-	 Z78HhDebLMJVEVPa5oYtmE8cMg4K6XxT1YmzIbnIZMdbh1kIqGmEUYBVK2g99o/2/MBBM
-	 g+gY+J0DbcEhGVjnN048k4mfSGSh65ah7NlX0QFzLINxQt5cSMMybgT3VRTdzGRH7O8GJ
-	 cFvob1I/Msl4OuwJkU7ppTmkWpsWPRgqM01NBtgdGJwXIMYvPi0DgEBbni4d6eMw3FQ==
+	b=LD0oumNB9ilyUVVvV5jfg94qAmwJzMx+OcyGoAKt938GCXZCjwDdW3zrEq+Rs2ZTZY6L
+	 OPEJZg2LoZz3TIPHH22jRElUXkq4zbjkXBWK2SrzhRb5QLUbeuAy0Sih8JtRI3Zh3amRL
+	 PSTbcarg7GsA4KpAVJZKRi7YMueKV0bLB11GHRfgZcvepSsni2d5i7nhkGJ9R4ys0JDVq
+	 GT7vILWqEAFcGyObSiu120HWD1rNmYmsJNqYJ9596VNCCrSfXnAuip1qgmfc583VPax6I
+	 7uhciwWHeKHKybBtw9MlFJgLNXNp9svq0iZK0U1cqux8FoTQlqwl/TbUqLJE77WHCRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796656264;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=iOau1VPyOak0SHT+CwLLRigX2pcyXCCL4TmTh1tIN4w=;
-	b=XYqqVMXkE7jghSfFkt9tAPdk0bRZyEW+pcp5utEITEdIPecEPZ1TV+WPjpdOSgaMVr7A
-	 KzcHtTifVyjjs9xh5mGJ2MutmEfBa7St3ZEx/gntQEwqUBuaSJeL0hF5MJ1FVuKWHloyr
-	 hC8NAPMpGCMFuFJ1ghq1yEiCI7oG2asLlYoRPgldPV2HJ4/cvbLeFJwHueMyzOVRs6E/o
-	 U/nPCSkjRf32g1l8Qy8zFYxamj5bd5lp+ujaarq1mnKpyC/rwcQ/GM/D1QU+dE5ckVGb6
-	 z7iT2AvWhpn5B1naiyhLqc7QlZ8gGbOAbht2NRx0+u9hoQm+XgYzk4N4KhKVoQ0YjZw==
+	bh=kdjf3Trgi2qW4PBWS6N4ZV/mrfeWOHtybIiDuN7YzqQ=;
+	b=1HB/lqmWm/frbkTdadJBHmpv4bzBn3a4QhZqSopXLg2fzQ9o0hMUGVxQ9mI2cU6235y2
+	 VD61DLExYNugAnSHu9EOmfb/RCedd82tPMDYu5PYoPuklV4J+NCKbWQJ4EWXJttPG4uYT
+	 ncghc8dH6lRrPofVaDzimIa6HmmNUeVzY/1ZFeUPZ7W8ws9P+fZZi72zzWcfQqWKvAMek
+	 ov3dkMxYJgTit94TLKya8JM9v2uqZvOwFequXir4ajGgYc+DM+W0XD4PEKOpJT32BUl/f
+	 z39ym534QCQzQ7J4Jzw3JxhALoIzEkp6XM9yOGEgjIw/l+cJpf3t9NS4yZkDRkZ2xmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJr6hRIz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CNBkoBLu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0377D606A685;
-	Mon,  7 Dec 2026 15:11:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5118160A2600;
+	Mon,  7 Dec 2026 15:11:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJr6hRIz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51A2F1F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CNBkoBLu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B69741F00A15;
 	Mon,  7 Dec 2026 15:11:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796656263;
-	bh=iOau1VPyOak0SHT+CwLLRigX2pcyXCCL4TmTh1tIN4w=;
+	s=k20260515; t=1796656264;
+	bh=kdjf3Trgi2qW4PBWS6N4ZV/mrfeWOHtybIiDuN7YzqQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NJr6hRIzP5SNpq6U+w31LpA49ps/Yka5BlVx6xt+Yx2z/6yNMCVwB+NoOnCo8rSel
-	 eIs6YzjH3n50NSn+Z9tduzlMQ3K9KH5CdOO9hkN5enZ+YHg7aqS+/FcoExZwhu9KHb
-	 CjgF49hVgsdS7Sa/2p3I6B5eKomGPnDoltcy4KbzhFsCE28MrXSqyZwaqe52Rajezm
-	 8Nt3Vx4vL/qv/M/EO7pNhDjAJn2Ob5LQTnDz6Qz5hO8U4I0NqyLYQg6YGmPI9bgEk2
-	 l/cKNp0gDTKg35tlWx+GZGHb4A4avNz1fbCpmCrd0TzGHkeH8ZHcKJa3Acflq509hm
-	 G3xgtHFsZzaIw==
+	b=CNBkoBLuOJfFUvl49K+OBx+oagPw80iXiIP5VcQijkFNPL/G6uo3WjY95W0ooEj+M
+	 ykni6ZLKkxYpGiNGdh0+4XZKzo8yMyu3WhcTO5YmSjaXsCAj+dCOY5MrGN8P0l52KJ
+	 wrVzO5smSVysJ2s6i/fAVNQ8Yorx1SUhYsqEMZKUhxu5v2Ch1Iq/m13EgUfaFhEYZG
+	 61OH4YYNncRfyoakZNxKpC4hawXq0Sp4tWuoUgLeg40kAq3HJBbC32C2XMqiX39xbY
+	 OAxgqZKFWWFvzmMnA8Zh4Fa9LZeRvWDjWemxsDZD0jl2wo0L8I8YBxjLwJJTarj8H7
+	 l8IsCr1x9VGKA==
 From: SJ Park <sj@kernel.org>
 To: Andrew Morton <akpm@linux-foundation.org>
 Cc: Kyuwon Cho <kyuwon.cho@skku.edu>,
@@ -48,9 +48,9 @@ Cc: Kyuwon Cho <kyuwon.cho@skku.edu>,
 	damon@lists.linux.dev,
 	linux-mm@kvack.org,
 	stable@vger.kernel.org
-Subject: [PATCH v4 1/4] mm/damon/paddr: prevent address wrap in pageout walks
-Date: Mon,  7 Dec 2026 07:10:45 -0800
-Message-ID: <20261207151050.88453-2-sj@kernel.org>
+Subject: [PATCH v4 2/4] mm/damon/paddr: prevent address wrap in LRU action walks
+Date: Mon,  7 Dec 2026 07:10:46 -0800
+Message-ID: <20261207151050.88453-3-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261207151050.88453-1-sj@kernel.org>
 References: <20261207151050.88453-1-sj@kernel.org>
@@ -67,23 +67,23 @@ Content-Transfer-Encoding: 8bit
 
 From: Kyuwon Cho <kyuwon.cho@skku.edu>
 
-damon_pa_pageout() advances its cursor by PAGE_SIZE or the current folio
-size.  If the physical end of a region is near PHYS_ADDR_MAX, either
+damon_pa_de_activate() advances its cursor by PAGE_SIZE or the current
+folio size.  If the physical end of a region is near PHYS_ADDR_MAX, either
 addition can wrap the cursor to zero.
 
 Depending on where the wrap makes the loop restart, and on the folio
 states and sizes in the address range, the walk can repeat multiple times.
 In the worst case, it can be infinite.
 
-As a result, kdamond can page out unexpectedly much memory and consume
-system resources.  Users cannot stop it because the busy kdamond does not
-respond to DAMON sysfs input.  Regions ending near PHYS_ADDR_MAX are rare
-in practice, but the consequence is severe.
+As a result, kdamond can activate or deactivate unexpectedly many folios
+and consume system resources.  Users cannot stop it because the busy
+kdamond does not respond to DAMON sysfs input.  Regions ending near
+PHYS_ADDR_MAX are rare in practice, but the consequence is severe.
 
 Calculate the converted end once before the loop and saturate each advance
 at that end.
 
-Fixes: 57223ac29584 ("mm/damon/paddr: support the pageout scheme")
+Fixes: 8cdcc532268d ("mm/damon/schemes: add 'LRU_PRIO' DAMOS action")
 Cc: stable@vger.kernel.org
 Cc: Quanmin Yan <yanquanmin1@huawei.com>
 Cc: Aveline Noir <jm5905938@gmail.com>
@@ -96,21 +96,17 @@ Signed-off-by: SJ Park <sj@kernel.org>
  1 file changed, 9 insertions(+), 4 deletions(-)
 
 diff --git a/mm/damon/paddr.c b/mm/damon/paddr.c
-index 2cfdc356b415..ecf065dfddb9 100644
+index ecf065dfddb9..026dda569dcf 100644
 --- a/mm/damon/paddr.c
 +++ b/mm/damon/paddr.c
-@@ -245,7 +245,8 @@ static unsigned long damon_pa_pageout(struct damon_region *r,
- 		unsigned long addr_unit, struct damos *s,
+@@ -309,14 +309,17 @@ static inline unsigned long damon_pa_de_activate(
+ 		struct damos *s, bool activate,
  		unsigned long *sz_filter_passed)
  {
--	phys_addr_t addr, applied;
-+	phys_addr_t addr, end, applied;
+-	phys_addr_t addr, applied = 0;
++	phys_addr_t addr, end, applied = 0;
 +	unsigned long size;
- 	LIST_HEAD(folio_list);
- 	bool install_young_filter = true;
- 	struct damos_filter *filter;
-@@ -267,10 +268,12 @@ static unsigned long damon_pa_pageout(struct damon_region *r,
- 	}
+ 	struct folio *folio = NULL;
  
  	addr = damon_pa_phys_addr(r->ar.start, addr_unit);
 -	while (addr < damon_pa_phys_addr(r->ar.end, addr_unit)) {
@@ -124,9 +120,9 @@ index 2cfdc356b415..ecf065dfddb9 100644
  			continue;
  		}
  
-@@ -288,7 +291,9 @@ static unsigned long damon_pa_pageout(struct damon_region *r,
- 		else
- 			list_add(&folio->lru, &folio_list);
+@@ -331,7 +334,9 @@ static inline unsigned long damon_pa_de_activate(
+ 			folio_deactivate(folio);
+ 		applied += folio_nr_pages(folio);
  put_folio:
 -		addr = PFN_PHYS(folio_pfn(folio)) + folio_size(folio);
 +		addr = PFN_PHYS(folio_pfn(folio));
@@ -134,6 +130,6 @@ index 2cfdc356b415..ecf065dfddb9 100644
 +		addr = size < end - addr ? addr + size : end;
  		folio_put(folio);
  	}
- 	if (install_young_filter)
+ 	s->last_applied = folio;
 -- 
 2.47.3
