@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796662257;
-	b=WhQvs9myZBGpFlizU29qbu2xZE26O7IkJtLzaNvK0kF6pIc97S9C0I0MwEh5JvcS8eGh
-	 /GjHuGzCNkgbV7EerO6/8faQ1ZGdffcj7IZU7cWRmS3H1Q5SGsMUcWWcntOHGaLevOOLs
-	 Bvjz+rCeR3ygyZ47nqrn32u04UKknL59w7syBnu6l7s1Xg3eUzxbn0JxXe0t519KPFBhz
-	 g6pFHoFAiGfGyRKhANWQW2zXrJ6QzEzIv3Ws+e7GatyflZTkFrWq+hGf+fkZ9FtJ+OH2e
-	 wUdBn5rQL0L/TnP4W9ebF4QNsGv9CHWUbZLzzfJ7gjeqk6MbMh0We5oHASZx+vUhWsg==
+	t=1796663127;
+	b=fWoLETpgUUu6atDklLwBNVXEH3IpTIWoKsqRHsZyfHYgxGUaJjL7FubvVrKzwsTUotHI
+	 PRJxM93lbcoQXld6TPTPHgY6iM8J/LwkI1gx9WOwOiDGHhWtb8Xkjn3YxgiV1ZRZ7dsST
+	 iNvIZZJWZ+psyKYZaIFTryidFNsSGEU8JWjEoPJbvcst8T6eROKmC54tiAU+Mhfeq5KUi
+	 kY5ItF5yjeVxPnv0AzPgcqMMoknRpPZph8EppDCT5bzMkzeCGAmy7c6DXm2ZIYFdES9ps
+	 +dRujeTb4ichgyZ84lt17q2IzpzmUVngqL/9GTxRwYvmVJEueGt1GOegpFEPfZQ3btw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796662257;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796663127;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=bFEYcK53f6TYWBdyjTDtG0zF1WyOPK2yOWES4DjNAuc=;
-	b=P8XR4WIBG/hM0vRh/gl0Okcjq3aYj1CvyB1BnobRs95JFkHcdRkd9HBAFZnWKCs8iZmZ
-	 CbNC5MUqfWKBNt5N+Syzf64ZrwMB1nflpet5dIEUyY9bhZ80O6+BkvTRBUlkMOKXPG8Zj
-	 ZDuvjT4/ln4U4AwWI6nVkzyLyIkFB8tzGGhnu5rBPm7fdjUUBaoujWy5C3vzhe6uavy3g
-	 3UTD5D2vnGJ40kVI68sv27K0joNKHyrMHHEteKWBjIs5BElS/GVfEXGBhVEfvuWWaHss7
-	 4f3ZBr0UBQ+VUpM9eou+k41ngQFgINIKwfqEcNGobbawg6D9upIuSCg/TDIdY5T6ZwQ==
+	bh=c/PMs0pwSHMmHTXfrQc/XZUzwiFixlDlmg3GGBJU9PU=;
+	b=LezBh3L9+b+MmquZUH6tgkIzs4BBIdbmGtOnZOxu+FMC1AKuYw1PttkehRVoCpC2XRSb
+	 hYtk7l8K6R2jIb7p9jUvuaUVJx2WOiUiczX4SRx/iOZKYkrjO3s6zZ5J7YfixtrntwGUQ
+	 X7qQJiuTsD5SD8ijQr9pra+54VuNjBB8TtjRpgSy8eJrJt7YV9bzuc7+tWNww9KOsAhzJ
+	 lNUyU1XBxeCE7E1FVR9R0Dskxr+/t/V3xIGW3Nwgnf1EOfX5aJAUtlZvJSF8hNSWvn93w
+	 VA2s6zbaJpzbF3zdh+MwepNN+Sq85k1BqNRU4biS0zEHWmnabvAWW0SREbOLgv3BKYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nid/OJFk";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AvO/M12e";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5153F606A31D
-	for <damon@lists.linux.dev>; Mon,  7 Dec 2026 16:50:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43A80606A31D
+	for <damon@lists.linux.dev>; Mon,  7 Dec 2026 17:05:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nid/OJFk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A23A51F0093B;
-	Mon,  7 Dec 2026 16:50:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AvO/M12e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC6A41F00936;
+	Mon,  7 Dec 2026 17:05:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796662256;
-	bh=bFEYcK53f6TYWBdyjTDtG0zF1WyOPK2yOWES4DjNAuc=;
+	s=k20260515; t=1796663127;
+	bh=c/PMs0pwSHMmHTXfrQc/XZUzwiFixlDlmg3GGBJU9PU=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nid/OJFklNz5dVuHHPomepaCCiL24kaDbQteZW56yUpZ4be6lmTPrOSm0igAVd6P9
-	 vaNZdUjEBIVOq1sixuZ63QjmRiLPrq5XDdADeax92qM8mrKiDI3V3dTDypAwaEwIqd
-	 8o6FGad/SsvFy2/F2HVtr5fo7WqYrv0Bro7mnQtlWCoQO+n23Z4VKFu24KOW33Mz/l
-	 jv92/WnIscFkoWcvQrAHHEoDUWJoW6ETJC5m7m3+JF8Fa4H7n+/aDM+9cR9zN1/1sG
-	 1jRMyxkG3ZC874FSlApNpJt2owP+1L77QWCmbvptEIfsMbS6KtyBOnljcIwYKOvH4u
-	 LQkZWo/LZQYpA==
-Message-ID: <sashiko-outbox-254517@kernel.org>
+	b=AvO/M12eCVkClxghMDX5iMKr662pNtBb2bTLZsOHNOBw7mrXKp3wcUmvVRwUod1KK
+	 y2zLq/nqkBJdHQKJLz1AtNIHunKzsTQQk+YtITFrRSaQwkzGnL87gpj/DPVLIGp5jt
+	 ykm6oOZ1cx2GYf9vUhDHo1iDUET3/etFAifXxSrhc7o2rEuLmDGtU0xGsJodHGsq3C
+	 4YD1AXcBRUkPLNhncX3xxkQfMzZyWbznt5SfLl9qCpahCAYPyhTPNWRE9vDrGdOu6Z
+	 LHb3+tJYJGbPRXOn6fQoFJoQ0RIiD5s0tggtTekAEYZvST9p0IOGKzGQd/kQObhT6A
+	 3pZU0fNBaSz0w==
+Message-ID: <sashiko-outbox-254541@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH mm-new v2 1/2] mm/damon/core: use pfns covered
- physical addresses for eligible_mem_bp
+Subject: Re: [PATCH v4 0/4] mm/damon/paddr: prevent address wrap in action
+ walks
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "SJ Park" <sj@kernel.org>
-Cc: "Andrew Morton" <akpm@linux-foundation.org>, "Ravi Jonnalagadda" <ravis.opensrc@gmail.com>, damon@lists.linux.dev, linux-mm@kvack.org
-In-Reply-To: <20261207153830.92070-2-sj@kernel.org>
-References: <20261207153830.92070-1-sj@kernel.org>
- <20261207153830.92070-2-sj@kernel.org>
+Cc: damon@lists.linux.dev
+In-Reply-To: <20261207151050.88453-1-sj@kernel.org>
+References: <20261207151050.88453-1-sj@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Mon, 07 Dec 2026 16:50:56 +0000
+Date: Mon, 07 Dec 2026 17:05:26 +0000
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -61,30 +60,8 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm/damon: commit message misnames
-  DAMOS_QUOTA_NODE_ELIGIBLE_MEM_BP
---
-
-commit 45340bbd7001d5e0eb11da5242161ae5fa7fb988
-Author: SJ Park <sj@kernel.org>
-
-mm/damon/core: use pfns covered physical addresses for eligible_mem_bp
-
-This commit caps the physical addresses converted in
-damos_calc_eligible_bytes() to the maximum range representable by an
-unsigned long PFN, avoiding an infinite loop when phys_addr_t is wider
-than unsigned long.
-
-> For DAMOS_ELIGIBLE_MEM_BP DAMOS quota goal type,
-> damos_calc_eligible_bytes() walks folios of each region.
-
-[Severity: Low]
-Should this be DAMOS_QUOTA_NODE_ELIGIBLE_MEM_BP instead of
-DAMOS_ELIGIBLE_MEM_BP?  The enum value in include/linux/damon.h is
-DAMOS_QUOTA_NODE_ELIGIBLE_MEM_BP.
+Sashiko has reviewed this 4-patch series and found no issues.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207153830.9207=
-0-1-sj@kernel.org?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207151050.8845=
+3-1-sj@kernel.org
