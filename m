@@ -1,115 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796611550;
-	b=W3igQoomjRyJ+zCQ6GaZ6MUL6phRbwj6CX5OMsl0fvNZ9zo/bKBFu2qkJyhEk7It/dcX
-	 +ldW9cxPEMD76fWHnKlqMBj68SAgUFd4FAoiJnn8sm2+WQ3z4LQJD7bruAS4g+nWIty7V
-	 y0jPqhADfx07GrY12V6I3X9a2RhQ3qFaFAKelm1S9E4O4/xIusxy+ryh1v7nhypC/1qtE
-	 nq610yRYSzxFUy1YvaTz4SmLdjiiSs5HFiL1r6rnJlUP5Ltil8Tn/MAzmw/pz/BlhuZ3W
-	 V9H7nHN378eqOn8I4F96Zb82E7JUDv7w3LDHC4TnnmY32hWPM/bpTqytIgbdfSVa6Tg==
+	t=1796656263;
+	b=GF/UxLRpmRG3OErp11Iz2+uOlyYt9YQLN09ajkeASOYd1v66fxgmH1fRU496guRRMsyt
+	 UkKhOPaspOHkRhZ6DvyZ6OcZFVD1HLj2NlKuA6whqiTkSPcFCBTSO1/XxkngOYDBvSdbr
+	 poxPoxFVurh3lp8g8/MSXpmTzEyCRbCkMqxu69lfsPMTfC+3SYXehu6iIQKSPb0V3QOVl
+	 QCQosdOQ3HU4z/i82gUdwypGI0dHTojBPPlZlIF4SYAeF7DBTV0A7rX4ILGmt5S1799S2
+	 wp7lmmqzVqNCIovE+NqnAfKEkbMIwV108roCggP4ACX2bMGe0MMJHkEYc2NKQtLIU4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796611550;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=yeo/ivXwKObtjL9NVj8zbkfoF7Y0XFErryLflKmvUl8=;
-	b=B2MTjJYM+4lygVO7p03TYGTBELbWMPYzPXy8dpmwkH0qdNdAkRr2Kft/C3Hnc0tqiHXD
-	 FoncU12p08infl+BIm81j25AN3geuJNeQsJfxFenUeqqFcUHEljq8qgTzITnpsfpftS8G
-	 nmaWPww6DCYjP9gdqNnjbgL8QzgXg6bzZ5HuLOskQL9xVlUFaG+Avucs5/tidOH1B3TDc
-	 cU6P/dd0/4t5C5/4N1zoLtIfE4bHEJxSzzw28WBMav8R3V7TfAajWUDmj82HfRKvSbZS1
-	 EVShff7lUfLv4vBa4SeAMHUEJU2Go5RuM1VBDucjl5WQoys5rjk73nyCp51p9cbifZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796656263;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ICSn1p7TrX+QTtejrlMktJmgg0Ew1QKvNNhjp3DFh8M=;
+	b=PZenTERupxbn2uTRXnvPiGMbvQTgq0I6wa4S55E2+akm6V5/Kw2/Ir9zd5DfsbRQPPhE
+	 pKDLGkYkcJJ3uOkkH7HZlK6nkadmiGHJddWxpd8lX6XWp5SFnjHq7eePXs6BOvD9VKbZ2
+	 oeAMca1YKlDP6YhkOYkAIkBKUyUptMlvSbvNRCJv7sbYMRKi0QqnpXGwLiEa/42kxmkaO
+	 GNfxxyZl5jnBy3e3W1YHb2P00fNV8yGOXBSGnyXGNcu8gzhFCRfpHw/3BLrJPT4kCguAU
+	 jhKqpwpb0RKnD402mKRPj+uGOjHjiRU38uRXIb06migGJKQlXdNZoEHDofLF5WMq9zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="bD/FlKbv";
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fW7iqDP6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CF51606A31F
-	for <damon@lists.linux.dev>; Mon,  7 Dec 2026 02:45:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CF51606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B577606A691;
+	Mon,  7 Dec 2026 15:11:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bD/FlKbv
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-89d6bd67045so1486168b3a.0
-        for <damon@lists.linux.dev>; Sun, 06 Dec 2026 18:45:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796611549; x=1797216349; darn=lists.linux.dev;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=yeo/ivXwKObtjL9NVj8zbkfoF7Y0XFErryLflKmvUl8=;
-        b=bD/FlKbvp2JGEZEVkbq0wvzk5Ths0SWlXIxIrgTfVhaJ42nPZbLilWaTgrou54Q1Fh
-         RYZB6EI4SLhVcAMQlAKZy9z893JDpianVgYiQx9+6sn7O41IJmpxgyAgybGoA7wLFXHs
-         kB61dZL7Fb73oabc42Gn8HRC+MnSt0Beg56yUiQMgf6cAtdlg8Dfl1an3J+T4FS2QGEp
-         1FJNJ19x+gkYkCSd9p87P2zHcv9cie+02L7F0RglWLaMoU9Wmhb8ddIPcFv0JSkBWEq2
-         lpRDWPuS7zhVbZ7q440ClUAjLNt1WBKENcZyOKTfhrM7l6b9VRel2HM7U32GjwAFYgU7
-         3CjA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796611549; x=1797216349;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yeo/ivXwKObtjL9NVj8zbkfoF7Y0XFErryLflKmvUl8=;
-        b=ZdUTFFpmzWY7VQnyPrdXAa4/M73hwz9CxDbjsEmSS9maOpiy7MH8obnnnRFlswJj8t
-         V681eon/DQBzmNKevgfWXOMny4cB6nGhw9HnR/CyTZFkZXUivSK4/HDkmfAjugI7C/uJ
-         vnX+Cklw6drhvQ8HzHxc5uuuu3Pth9GjYihLtIOuL1T3+DI+YsFsSok2pTbiH27hjMTk
-         jQ2nPEJZdLAGe4+3fPQInPGC3+jQj5WbCPAiQPms4BarA6mNAhcxwtGLAXzOx7vN2qlV
-         90v0GpvIwkPx3g/vAGKgH/cXTi5LQOmGRoaIK+8wCu32DLTl+oua3BFNvhYUkIgBxUV4
-         A5wg==
-X-Forwarded-Encrypted: i=1; AL+hErEri0TIdVNEAAPGYpKcxDAdmDS4OYhvd+yg5DyXOyEkbFKyMYgtL8xzg7MxKg4Zhsnyr8D38Q==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8zSEVJLKV1/gyqtuTLYZOZw8aqXzSbxYxnjkMfc041IE217Dij
-	TxuKd09mK3Q95zo0XUIHr1WkStf59oGa34g3CAKPGDf1+kosXDPuzLFG
-X-Gm-Gg: AZFdTZcN2pXCDNJDyZwgTejgH6fE0VUtrHQZEtj1cR7S3pEkM9mlXn5+K4FXSR355ZC
-	hV42bnGdPs0Tqk4lV5toFvQepjscD1eZjWNZQ4BymQVNyQwLzUo73WV/5yg36MlgwpoTLyEOaR2
-	qQqNaR3mM9CgpEYTUE41IgOVdrKsJ/GrcquJjBkM4AOQl2mO1sdKmmcURN6MfF2TKZJNbOlc43z
-	Cd538CquQX3eAsC4cXoTCXSn3pKZlbs6SPIGzZf1+hJnKoXO8SPyjYsv0Rw9LrGuGC2AW0Vghu2
-	dL2W+nRcgJYNt6E9QhGgU7t3mOlauu9isLi7jsCiY25ZBwL3hz74w4kdqczT1DdeYyLw8N9BmUt
-	DbX2Av8RVDMF0zTLMGO2oVP+HTzCBV/iyU0S7ttaXWXBaxoLNy7f68y9VtB+vQfJthgDmn9wGom
-	cX30NhqiqkrhZBQA++9ZEJRxaQb+wTj5/YwHYnK/tf0Kn9yZA4Gtp/ufrQ+JmZrXcSd/sxejLQ1
-	5Xrbt0Sq7BJFu7ZEoH2fYfO5XxebYFeh3JyQ+QHMbnYxe9rfnEyJp7wo3kSMeig8irnn1QJAgXu
-	wArOhBDtCM9/3XVlLhVP8yhM785qxQLT7Fl2RVaG3ys=
-X-Received: by 2002:a05:6a00:4149:b0:8e1:e58e:75ba with SMTP id d2e1a72fcca58-8e1e58e76afmr1085390b3a.23.1796611548300;
-        Sun, 06 Dec 2026 18:45:48 -0800 (PST)
-Received: from localhost.localdomain ([240e:b8f:1df9:a600:c693:b19f:ada0:748])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e298b5517csm173753b3a.3.2026.12.06.18.45.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 18:45:47 -0800 (PST)
-Date: Mon, 7 Dec 2026 10:45:35 +0800
-From: Vernon Yang <vernon2gm@gmail.com>
-To: kasong@tencent.com
-Cc: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Muchun Song <muchun.song@linux.dev>, 
-	Qi Zheng <qi.zheng@linux.dev>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Chris Li <chrisl@kernel.org>, Baoquan He <baoquan.he@linux.dev>, 
-	Nico Pache <nico.pache@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Barry Song <baohua@kernel.org>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Nhat Pham <nphamcs@gmail.com>, 
-	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>, 
-	"Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, 
-	Hugh Dickins <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>, 
-	Yu Zhao <yuzhao@google.com>, Zicheng Wang <wangzicheng@honor.com>, 
-	Tal Zussman <tz2294@columbia.edu>, Kairui Song <ryncsn@gmail.com>, 
-	Xiang Liu <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, 
-	Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>, 
-	Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>, 
-	Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, Aveline Noir <jm5905938@gmail.com>, 
-	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org, damon@lists.linux.dev, 
-	linux-doc@vger.kernel.org, Ridong Chen <ridong.chen@linux.dev>
-Subject: Re: [PATCH v8 07/19] mm/mglru: frequency guided workingset promotion
- (MGLRU-FG)
-Message-ID: <34630c50-3448-4afd-b69f-fc3ea7d5e20d@gmail.com>
-References: <20261204-mglru-fg-v8-0-64f81c876c15@tencent.com>
- <20261204-mglru-fg-v8-7-64f81c876c15@tencent.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fW7iqDP6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA2A31F0093B;
+	Mon,  7 Dec 2026 15:11:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796656263;
+	bh=ICSn1p7TrX+QTtejrlMktJmgg0Ew1QKvNNhjp3DFh8M=;
+	h=From:To:Cc:Subject:Date;
+	b=fW7iqDP6HuB5CXG5lOccOsg/hMt3hrEoOIqMLQgZO0s5PoLVJfyecz76aOOW8IWR2
+	 2m55IlJ2GVTCvhfLv69qIBVbWsGJLF4Lwn4FfeKzc/SpLiEcMpjJisGE/AER7qdJLy
+	 Cjrbk79VCSZjotx7p3atnKCrB63wHB5Bu1V3NcuDIjuxpgH2t9OjN5Lr3rfyYeTfp1
+	 rFAYq8vvBiWnurK/SggRaJKPyj++3I8aWHZIEUoTDaCZHmLsfZh2Db2vuDMXJK7WPx
+	 giVwB/+YzRyAaT1EhhmGCyjlwgPWNdzPcdUXJhkmmAPcqD4PoRXnra2179d5IiH+jx
+	 NU5JShY80EViQ==
+From: SJ Park <sj@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>
+Cc: SJ Park <sj@kernel.org>,
+	Aveline Noir <jm5905938@gmail.com>,
+	Honggyu Kim <honggyu.kim@sk.com>,
+	Hyeongtak Ji <hyeongtak.ji@sk.com>,
+	Quanmin Yan <yanquanmin1@huawei.com>,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	stable@vger.kernel.org
+Subject: [PATCH v4 0/4] mm/damon/paddr: prevent address wrap in action walks
+Date: Mon,  7 Dec 2026 07:10:44 -0800
+Message-ID: <20261207151050.88453-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -119,126 +62,60 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-mglru-fg-v8-7-64f81c876c15@tencent.com>
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 04, 2026 at 01:02:38AM +0800, Kairui Song via B4 Relay wrote:
-> From: Kairui Song <kasong@tencent.com>
->
-> Complement MGLRU's eviction-time tier-PID protection with access-time
-> frequency-guided promotion.  Introduce a unified set of helpers based on
-> the referenced (access) count of a folio.
->
-> Like LFU, this uses access frequency to distinguish hotter folios, but it
-> still reclaims by generation: the generation and the bounded refs together
-> form a "logical refs" count.
->
-> Accesses increase refs; refs crossing a threshold trigger promotion, which
-> moves the folio one generation newer and caps its refs at a lower
-> threshold, so a folio in a newer generation with lower refs is hotter than
-> a folio in an older generation with higher refs.  Gen aging then lowers
-> the logical refs without updating every folio.  Accesses from the page
-> table and from file descriptors are balanced with defined rules.
->
-> This limits protection from old hotness at close to no overhead, and
-> enhances MGLRU's ability to distinguish hotness levels over a much larger
-> range.
->
-> A folio's refs still map to a logarithmic tier just like before, but with
-> more formal bit definitions and more finely defined thresholds:
-> LRU_REFS_REFERENCED (1), LRU_REFS_WORKINGSET (2), LRU_REFS_PROTECTED (3),
-> and LRU_REFS_MAX (7).  The PID controller can still operate coherently
-> with the new FG promotion, but the protection ratio is softer (2:3 -> 1:2)
-> since proactive promotion is mostly good enough.  The setpoint now also
-> spans the cumulative mass of the tiers below the candidate instead of tier
-> 0 alone, as the new thresholds are fallback tiers that a folio never falls
-> below.
->
-> By making use of the newly defined thresholds, simplify MGLRU's usage of
-> PG_workingset and PG_referenced: they become the low two bits of the refs
-> count, with the higher bits provided by LRU_REFS_MASK.  This reduces
-> MGLRU's original refs count bit usage by one, since only one extra bit is
-> now needed to record a max referenced count of 7.
->
-> This doesn't affect classical LRU, and it addresses several shortcomings
-> of MGLRU's file-descriptor cache protection:
->
-> - Long feedback loop: protection is only activated after enough re-faults,
->   by which time the hot folios are already evicted, or no longer hot.
->
-> - Limited tier resolution: once the refs count saturated, MGLRU could no
->   longer distinguish hotter folios within a tier.  PG_workingset also
->   forces a folio to stay on tier 3.
->
-> - Eviction hotness reversion: because PID protection activates upon
->   eviction and always targets the LRU tail, it tends to protect cold tail
->   folios at the expense of hotter head folios.  Once the tail folios
->   consume the PID protection budget, head folios lose their protection.
->
-> - Additionally, the PID cannot distinguish the access time of folios that
->   share the same reference count, and there are only 4 tiers.
->
-> To achieve a frequency-guided framework, this commit introduces and
-> reworks the LRU_REFS related helpers and definitions. Most of the work
-> are done by the helpers below, check their inline comments for details.
-> They collect references from different access channels, following the
-> same rule but different context:
->
-> - folio_inc_lru_refs(): Called on any cache access (folio_mark_accessed)
->   or page table access.  This is the main helper: it promotes folios
->   according to their access frequency. This performs lazy promotion.
->
-> - folio_inc_lru_refs_walk(): Used by the PTE walk path during aging and by
->   the batched look-around, both without the LRU lock.  This also performs
->   lazy promotion.
->
-> - folio_inc_lru_refs_isolated(): Used by the rmap check before eviction.
->   The folio is isolated and hence this doesn't perform promotion by
->   itself; the folio will be added back to the right gen upon return
->   according to the refs and PG_active placement hint.
->
-> Refaults restore the saved refs, capped at LRU_REFS_PROTECTED.
-> Fault-driven refaults with prior references also set PG_active, keeping
-> the stronger protection for page table access.
->
-> Consequently the placement hint for newly added file folios also uses
-> LRU_REFS_WORKINGSET instead of PG_referenced, so a folio accessed only
-> once now starts in the oldest generation rather than the second oldest.
-> The previous one-generation grace was an artifact of the fault bias which
-> is well described in the cover letter of this series, and it depended on
-> LRU drain timing.
->
-> PG_workingset and PG_referenced are no longer independent flags under
-> MGLRU, so existing raw folio_test_*() callers need to be adjusted, which
-> is covered by the following commits.
->
-> Tested-by: Andrew Morton <akpm@linux-foundation.org>
-> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-> Tested-by: Wang Lian (ByteDance) <lianux.mm@gmail.com>
-> Tested-by: Tianyi Chen <hi@tychen.cc>
-> Signed-off-by: Kairui Song <kasong@tencent.com>
-> ---
->  include/linux/mm_inline.h | 107 +++++++++------
->  include/linux/mmzone.h    | 126 +++++++++++------
->  kernel/bounds.c           |   2 +-
->  mm/folio.c                |  49 +------
->  mm/vmscan.c               | 342 +++++++++++++++++++++++++++++++---------------
->  mm/workingset.c           |  47 ++++---
->  6 files changed, 418 insertions(+), 255 deletions(-)
->
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
 
-I carefully reviewed each patch, and the overall design is excellent.
-Thank you very much for Kairui's hard work.
+The four physical-address DAMOS action walks advance a page-aligned cursor
+by PAGE_SIZE or folio_size().  If the physical end of a region is near
+PHYS_ADDR_MAX, either addition can wrap the cursor to zero.
 
-I also tested it on my Fedora workstation, and the performance gains
-mentioned in the cover letter (SQLite+grep, FIO, build kernel) can all
-be reproduced normally.
+Depending on where the wrap makes the loop restart, and on the folio
+states and sizes in the address range, the walk can repeat multiple times.
+In the worst case, it can be infinite.
 
-LGTM, Thanks!
+As a result, kdamond can affect unexpectedly much memory and consume
+system resources.  Users cannot stop it because the busy kdamond does not
+respond to DAMON sysfs input.  Regions ending near PHYS_ADDR_MAX are rare
+in practice, but the consequence is severe.
 
-Reviewed-by: Vernon Yang <vernon2gm@gmail.com>
+Calculate each converted end once before its loop and saturate every
+PAGE_SIZE or folio-size advance at that end.  Keep the fixes split by the
+commits that introduced the walks so they can be backported independently.
 
---
-Cheers,
-Vernon
+Changes from v3
+- v3: https://lore.kernel.org/cover.1796405525.git.kyuwon.cho@skku.edu
+- Collect R-b: from SJ.
+- Wordsmith cover letter changelog.
+- Rebase to the latest mm-hotfixes-unstable.
+Changes from v2
+- v2: https://lore.kernel.org/179636379461.1106205.17118044826561378975@skku.edu/
+- Restore the impact description, including the indefinite repeat, using
+  wording suggested by SJ Park.
+- Hoist each end calculation before its loop and fold the separately
+  posted endpoint optimization into the fixes, as suggested by SJ Park.
+- Correct the Fixes tags after SJ Park noted that the pageout tag was too
+  new.  Aveline Noir identified the commit that introduced the pageout
+  walk.
+Changes from v1
+- v1: https://lore.kernel.org/all/179614474316.1073623.13833808548597202010@skku.edu/
+- Split the four wrap sites into one fix per introducing commit, as
+  requested by SJ Park.
+- Use "size < end - addr ? addr + size : end" at each advance, without a
+  helper.
+- Move the unrelated endpoint-conversion optimization to a separate
+  patch.
+
+Kyuwon Cho (4):
+  mm/damon/paddr: prevent address wrap in pageout walks
+  mm/damon/paddr: prevent address wrap in LRU action walks
+  mm/damon/paddr: prevent address wrap in migration walks
+  mm/damon/paddr: prevent address wrap in stat walks
+
+ mm/damon/paddr.c | 52 +++++++++++++++++++++++++++++++++---------------
+ 1 file changed, 36 insertions(+), 16 deletions(-)
+
+
+base-commit: 9095e74135e9934b8961f50beb4f49f6841ed338
+-- 
+2.47.3
