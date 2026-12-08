@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796742968;
-	b=acVHmHzukamJHBQKN2zkP4Omlq30nppsCmIFU/E9Xf84vVQANyAO9v2EROigs6EUNsM/
-	 kriTgbh1P88h5vWNc+Zr2hG8RObVC+sX6s6D0hHFb/ZVHqaLWF7NfP+O2hhlw7tu0s8oS
-	 /8yCvaLrXwyB/q+KQBjCER4E9nTM1BMvnHscSKaMMVi5llzJVAcDurISzHz58TLwdaZOF
-	 0vLQyAIvOTF//XxANpZfirFVLBCAQwKLosGNl1R1W8t/1c0RKGwKEJMwHxMvsWFCcTrJA
-	 YhVkfYQKLf7LbGCSH8788lMdhw7MciyLa6R6LHRTcAojWyuAKa2i/Ylx+mSZDUSGH/Q==
+	t=1796744056;
+	b=qOISX/N/KzOgHHTD4pug4Q3dV6Y0jiVUL3BebMEvovvG2Z0VgPePucv7zHiQxYDs+B3L
+	 GbOm45ZcwJfOZDc+N/fDqOGVvwTyD51TRD2JRGZaLrVpw9VWMRAeOrytRsHqlXxTzn0N4
+	 eogGR4qHEr7El7a0iqssplYp1cTxR8NdyrYUcQC3G+pG0GGaa5QJ+ae4VUUmWPc1okysY
+	 gfAVs/sw5FDP7o1xan5ze53pj603GmXUxNfNK6rHDSJ4idrwtPnbLGx8X6xWwY168Gb93
+	 lhFzVE6p2Z141uWzNFgxoAL2BQttofjgEwPwz6FGpowr1ifRAIPr/El8Zs8IhRAeYJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796742968;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Mt70Aeh1+sePyODNA/lDG6etoMcCpm2bAuN2HCP+9qk=;
-	b=vUvNVY/xTw6VROVgKhxSyNssIZjHJcVUZnX9HHvvWIIFH/FO4nRIN1Bst+ZwZBcKHLHm
-	 ja76x5LIkaKZj3/nDOz13gcflXtCSApGa7yK34felGCz7YWLE/V2J2TMBNiRrGNZYsRwI
-	 6mDmRSi2BzCRVZ/MDeM1dDuAfhDEZrNO7mfItpr7Fbf6hphAnZJeTB0H16i6HDcMbj/Oy
-	 5re/QZj19j+z7eBU6q4JG5EfjcnFX6DKh1xRFH1GghLZGZbyxN4gSFsSLQ8YuPpIvh2pP
-	 HSZRvIP6VWoq9ItF9mKeEliA+9MtSV2GILf+pJx6cEvpZx70y6BxzJNJslMJtJhgNuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744056;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=y7pwDSdNq8p9J1SeaV8gsrsXAOBmiWoNzyzu1Cl9KrY=;
+	b=Lv1OMDQFMsxeiWeB8OvW0Qzl5o4dlujjbWQncSqQCC24Zt6fU5gh7wUTF9o2/budEjQJ
+	 9RyGdZ4nMRTLUZvu9YJhyPRpWVgtGIOxH8FAPanRtYBuHWDgEt5Aygov3Q0YXj+nikxBH
+	 1TFMAJs8OluTy3FnINJdUYZFQMoVchNjxWql/7QaTib/6eB8WmSE5gikJLwJUHJrTjl7K
+	 y5Y1/q9FUvRyO9S7yvBEfCjHmg43axkhTiJBOADKuRisEDNdFsgf0pUAS3lu+yrbky0Mq
+	 lKyQVAthrvWfOySFL018yNQeNB9U8g5P1AXEbHM5LWptHaFapIZygXLQDU0Ry/LSIuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aVcd054r;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DI1CicYQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA25606A336;
-	Tue,  8 Dec 2026 15:16:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE976606A69F
+	for <damon@lists.linux.dev>; Tue,  8 Dec 2026 15:34:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aVcd054r
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5621A1F00A13;
-	Tue,  8 Dec 2026 15:16:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DI1CicYQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38C631F0092B;
+	Tue,  8 Dec 2026 15:34:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796742968;
-	bh=Mt70Aeh1+sePyODNA/lDG6etoMcCpm2bAuN2HCP+9qk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aVcd054rtJq+ZNjM07BWmGcv2PGo/DceWm2o8yPiE00v9m7Rb1KKVBbUWaE87rYUK
-	 LVPr2x1gKHr9Ds7437jnw5DQYLuFbMCkZVPMLGFdZBSGrFXPRZmuLFaXMNf7r1KA14
-	 zu6QqRvzQWGqyGZSrjWa0GosR8M8IiHUeSSrsT8r5I4zzTQCDt39IMYrHWmQIyIZo4
-	 HMgiY4xRIYEllnYM89HgT0cHVRQDe9vvexWLsx8yLnfL00JWDkMHNFq0VmvORs+sg3
-	 hpUDoq45pILgwc2kZO+JCJHG2/z1MS/mgQsg9ROMUphgwt9AYJ2JI9bgDobxoaF49M
-	 qpDC2TOSkTIww==
-From: SJ Park <sj@kernel.org>
-To: 
-Cc: SJ Park <sj@kernel.org>,
-	stable@vger.kernel.org,
-	Andrew Morton <akpm@linux-foundation.org>,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org
-Subject: [RFC PATCH mm-hotfixes-unstable v3 2/2] mm/damon/paddr: return pfns covered address from damon_pa_phys_addr()
-Date: Tue,  8 Dec 2026 07:15:52 -0800
-Message-ID: <20261208151554.96430-3-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
+	s=k20260515; t=1796744056;
+	bh=y7pwDSdNq8p9J1SeaV8gsrsXAOBmiWoNzyzu1Cl9KrY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=DI1CicYQRZvAII5vCXh7L6INN8O9wrM7RWZEtcXSeC8ynNzx1DKFTIWWr0G5EHMwD
+	 TBWjp9At2YojZk6+Hpx6aaP1yAIQFuh6BMQEGskGR9jpz0+zvPqkxOxHXHvYYIeYpG
+	 2LcoJnoO+uCXkl0V/a/pTyKrln5sPPiFjFvAyjUp93IlkV0Iq9+gNdY6U/tUjnUkfM
+	 24Yfqhrs1IhQHLqoOYDy3hrtgMXvGMRjbvxJc+MbfO4CIJeK/Mm1zNN8o2m6iUeV1i
+	 awsJN89FwME0clcfS/cKtHHwiudfsjxehBZ8/K+cHP537hE3k2k5akQ7Ojy9k/bKPz
+	 gxHPHC0bPkFvw==
+Message-ID: <sashiko-outbox-256909@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH mm-hotfixes-unstable v3 0/2] mm/damon: fix infinite
+ folio walk loops from PHYS_PFN() info loss
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "SJ Park" <sj@kernel.org>
+Cc: damon@lists.linux.dev
 In-Reply-To: <20261208151554.96430-1-sj@kernel.org>
 References: <20261208151554.96430-1-sj@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -61,60 +60,10 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 08 Dec 2026 15:34:15 +0000
 
-DAMOS action handling functions for the physical address space, such as
-damon_pa_pageout(), walks folios of the given region.  The walk start
-and end addresses are calculated entirely in the phys_addr_t.  To
-retrieve the folio in the loop, it converts the current walking address
-to pfn.  To advance to the next folio, the pfn is again converted to the
-physical address.
+Sashiko has reviewed this 2-patch series and found no issues.
 
-In some systems, phys_addr_t and pfn may have different types.  For
-example, in 32bit systems having Physical Address Extension, phys_addr_t
-is 64 bits while pfns use 32bits (unsigned long).  In such systems,
-converting a high physical address to pfn may lose some information. The
-physical address that is converted back from the information-loss pfn
-could be lower than the original address.
-
-As a result, the walk loop can continue infinitely.  The user impact is
-bad.  From the user's perspective, DAMON stops doing the expected work.
-The kdamond fully consumes the assigned CPU.  The kdamond does not
-respond to any user request.  Users cannot stop the infinite loop, until
-the system is rebooted.  The issue is not likely to happen on real
-usages. The real users would not set such extremely high address
-regions, and test their setup before deploying to the production.
-
-Fix the issue by setting an upper limit of the physical addresses.  The
-limit is set to the highest address that pfn-based conversion can be
-done without the information loss.
-
-Closes: https://sashiko.dev/#/bug/linux-05c97aa2-c84c-453e-936d-ddab87da4f5b
-Fixes: ac733f921d4f ("mm/damon/paddr: respect folio end for DAMOS_STAT")
-Fixes: 1613ac9edf38 ("mm/damon/paddr: respect folio end for DAMOS actions except STAT")
-Cc: <stable@vger.kernel.org> # 7.4.x
-Signed-off-by: SJ Park <sj@kernel.org>
----
- mm/damon/paddr.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/mm/damon/paddr.c b/mm/damon/paddr.c
-index 1ef4ed1d86af..b18a2bf897ec 100644
---- a/mm/damon/paddr.c
-+++ b/mm/damon/paddr.c
-@@ -19,7 +19,12 @@
- static phys_addr_t damon_pa_phys_addr(
- 		unsigned long addr, unsigned long addr_unit)
- {
--	return (phys_addr_t)addr * addr_unit;
-+	phys_addr_t pa;
-+
-+	pa = (phys_addr_t)addr * addr_unit;
-+	if (sizeof(phys_addr_t) != sizeof(unsigned long))
-+		pa = min(pa, PFN_PHYS(ULONG_MAX) - 1 + PAGE_SIZE);
-+	return pa;
- }
- 
- static unsigned long damon_pa_core_addr(
--- 
-2.47.3
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208151554.9643=
+0-1-sj@kernel.org
