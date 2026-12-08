@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796761484;
-	b=bJgPl7UHWImqbp3Rp+Ynfp28XfEyW4sY08hc6CclBXU6uclpK0CIehtfTBTZ8A2OpVvK
-	 ryGWWoRGhqC83sHdLNx+JqcsbUt+LmXRjDWxc6WgqX2FzbN4FvMWddEi96vOS66Lk+60h
-	 QTSFQxd/Gy5DiniGAwzdrRHD5cizLEv5/R3ncQTrPDmyABmRjozT1FgyZA2rUf2NruypR
-	 NkxhmEqvhBrk/3Olf6INAqP0dnXDBUbDLKR1ES7xDA90/R6kBNGRM8JSa4i8sI5D+mKS3
-	 7xF1EYMyllE8jaijH8pW6ka0MFu05soQFx7s6ZroGxW3uGtJ8PA+cpg/5V9EArtAk8Q==
+	t=1796761485;
+	b=zOlToYtlBpiy6XyNAqdh51Ru+Ymz0Cw/PiIuN3UrJqajWQLY1X3M1ViDFWr8JlGPEQuR
+	 nOqOZQtN3xQYB33NLED8bczAqV+6Ox8ZtU2+Oo8L/DF4HbkBu/i+rEK/V6l/00wjP+0Rn
+	 t5/YlE56Sl/0nDkAxoEpyy4/PjwNhWKqImNvZ/Ka0kFU3xjaV25Pw1Di8Cijvo5rrJ+q6
+	 QGkBAubMmgj4WbjdFho8JKh8fxEjYqfFi6MJBuBWcCdmoUFktMM10WPVgjAGX1lofeKgs
+	 DB+QpoWjhixbVW52TjhgyGqRo4moF5ZU11FZ2jcd3NRh/l/CmIHkQ1qKo0AxEqpQlwA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796761484;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796761485;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HgQPeNPr5Uk+pfT6KNLwVbS+0FZdw/84nqAGoVhlIKE=;
-	b=3XdVkwMsu4Tr5ZkXh7aymEcpb/7tBkDDrvvcNX+7wzeY4NTROS0AfP0i02LvaDdlQlZ9
-	 9zZfi2s6XPdPHzqO1DhWGJYCQfJBsV7atoVa+scof9FEjAfK+qgdLvpRYaQZfZPq0LvcU
-	 cReEnfpFmYwe4pE33viSyHtLpXNjvSISrskVCZMKYQOCKrW82Fwm80d6mOEZ9X2tRwTdo
-	 7FZrJ0hbVmSko8SJNSnes4fU6TV7Ene4tQea2cO7xhpLzvHyLb50R8SV+uFIR+JC+oMdB
-	 WLHBH5HnhIBIWy7yOLnpcMCVGrk0RyHi/1Sm+J/yYJ1LeQZHuGSaJN5LuROf30DmnaA==
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=BZDJzWrEiRAsCy7lyrbYT3s7JTvQDAWdo5klAW3cy8U=;
+	b=MVNd3joAaQU2rlsx4jZQGqTv8Bii33czelkHFkRSUzMSP6RYfrFldjl9J1Zv0ZMqWaD/
+	 yc0PVp1IoG3nwZz4CW93n5d4mS/eC42LvA57dQQbtWREOobo8kIoxoMdcrmzpgGfxMxLZ
+	 rGvh4b59LBdhwfB+WiUz7Z/wh17bwS4AcMUrqraozCcfTCH22xR7oWjl68lLZXqhRpawb
+	 gSghtpxorrjsZANaI+ri1c7BILbOxkoM/XWejShWpYkzSnn9Py95jKlHK1UGg9r8qu2aN
+	 KpFEp7TLH6YpFs/uNfaTyEdHzVzt9gLeY0o7UjdQSrb6YN3eyMePLnERtlEm96mwYzA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNcPuhrO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c10cTS97;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 548D3606A697
-	for <damon@lists.linux.dev>; Tue,  8 Dec 2026 20:24:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA774606A695
+	for <damon@lists.linux.dev>; Tue,  8 Dec 2026 20:24:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNcPuhrO
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c10cTS97
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796761483;
-	b=yH913nqEHGNG97tLBtgzKqPH2rcJWX/GguIT8ZGcEp9chmIH6vD9t9dBiFtC65KTCbA+
-	 5EnOz4vcZ0dfElDM4/Xqog7jVlEGHEPeWM1OlwpHeoRGEwrFwraTPcpkjhsTgScQ/qcxv
-	 RAHBjJ8Xa4PRIM7Phwbx6pZGxO99botlFgwOkYhmO+uxTv16I443pz65jEdleyek6hLJS
-	 UYkT18zfRyrZgCdYFGgZwDrB7Pg393bvin8YfT8OmB1iiE0jQ8CkDhVUVrVOMsgO9CfKG
-	 jWXiuDU0kcbG5ClmYtQ5n42L1o2lGuCdutJ4dsQHUEVzWwYktQGC+/2kcQC4l6XshYA==
+	t=1796761485;
+	b=2LqK6h4GLdII+NmNW/LdUmA9ntBUJq4Xk+tyafHI6FEbICmr9au2mFw5pJiai+I+Otms
+	 5bR2184OQLTBQLXDesMbTQqnRkEa+K0O3eIF9t2i2kO6tLDkfryTYgfWArRrzeoxLGvvj
+	 eY9w1+yYaZxTQmxUfNFxpd/HLOx9WlqPF0SsLkoMS+YbJYWT+N66MAhuaFcA5tnSesnr9
+	 hJMxk37+nLpfMWfe9xtTUtcc3YjbweQqUfEFsv7ukxokQtHTaZlgP4fn2m2hrk7FQZMBy
+	 Su98EB3/cHEusc2mDJLQ8R+4fNnte+45SzaJjoBF2JdgdnfdrAhWkLq/TKOlIgi086w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796761483;
+	c=relaxed/relaxed; t=1796761485;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HgQPeNPr5Uk+pfT6KNLwVbS+0FZdw/84nqAGoVhlIKE=;
-	b=XXyw5ruw9kzvOGyRHDw3xqUK5/HrdRje0vXTbR6AI5id8BXu/4PaDUytoaeiQtppmSYG
-	 gztAUPceTriLE0H9hfV8nEnY7slPne48EwGxpsgkIXMhcFCRpdB6DFW58qPkuwlv93YjK
-	 SpjI7b29AIOF2oUgg6nN2RkyX3uxAXKJiJAFQFIjPdX0SQmnXx/GDr+OT4gGrCcem7B2t
-	 LWNlOuu5Tkr3ceHFFgc42n+f2sXKbmK9/4VYgGUlCjjAfLIl92JqQwzqc/9Tf5Y27d+OK
-	 KSZGY9msRPTXHnUqSbQ5Bh/eu1o48FYuO4GXETNgUOcM/fIA9aSecTWkYFKJr4KlwrQ==
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=BZDJzWrEiRAsCy7lyrbYT3s7JTvQDAWdo5klAW3cy8U=;
+	b=XdbtNhkX/azQbOcryZTKnbSgqa821PHZm4y/w9s+FO8kXgdtJzM0uZ7EvFK/nJ/gpvkr
+	 ZI8Bw7LqIzxLtHDrqrCqRUB325hoUUIwsrfaJUbd+KaXY/urp5h8ymRmC9mgsHk6mFYl2
+	 SRufG9vpVhSh1NCKGoBIKbkA55sJV/p7Vatc3T1zfiQUxCUMUxYiFJF3js59+nLR6WJg8
+	 GJWS4lCDezd9HJawjRQ+sfpCJXd/sVl7aWzeaRXID2SmqM3RooOOoL4YU6pTzMWvb6l8v
+	 SFZyj2Jf2yV/JNo0bvyBSGf7iEqh9JlsLSrQdKpnt85T1ee/mgmGh86GO+oIbxNn9mQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 13C3B1F00A13;
-	Tue,  8 Dec 2026 20:24:41 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 07C4B1F00A24;
+	Tue,  8 Dec 2026 20:24:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796761483;
-	bh=HgQPeNPr5Uk+pfT6KNLwVbS+0FZdw/84nqAGoVhlIKE=;
+	s=k20260515; t=1796761485;
+	bh=BZDJzWrEiRAsCy7lyrbYT3s7JTvQDAWdo5klAW3cy8U=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=mNcPuhrO0xndgMc3BgxY/uUkxunjhZE01aMpRPB6i65/kSiSdWpREa5m3fnAtHRHz
-	 IEzJfeIGgG6uxEzDU/YzSIRDqYs2CltoxlObMqeXmnhkWwNPtPNy7oaHTqXlKjPPCt
-	 2W9v03sIWd6fFn5bvk1KnpX7rgMbCv6bbRJa5GZiqi0Sv3iwr7XRf8690MdCQDz+/X
-	 fvVhQlK32qPG1pJ0xS+uzXhIl8a7f1YDQziV93ij5JARqvS+pum7+XtR59NBtk9c5h
-	 R1rQ23/nx62aXbQS5ENu6ZqrlbreDKf9MwMqh7GPyMgTqteTuzHiy9r6NbdXh43eLP
-	 8seqfTl99t29Q==
+	b=c10cTS977MkQz4C/jqh3IIoTYXaBPodH5ZQPzrWqptaTakDaOPgUQSvHGXgq8YIF8
+	 A4Usnk4n8kzevc5nuAuG60l4HelMXSFEGr4rwL//vI/ooZ32LU1emxrG7DgKHXCn0G
+	 G7dL++GQCdVexsGKuYBO0+jhCmF9zEixEd+PtZTjF7bSWFUff5vdZU4YE+0hWTIt8L
+	 chhaGYY+X8M+T1Z75tls0fz8RbzpVgG0+MnSkMcWqvNatojOuqzCh69jePUgWGL/x2
+	 FAA3CrLmVCmnPLTTUnQ3vK2Q+dA1UUa/Oy+WuabZMVUTBGYqAHT6Wt8LYt1HffQsow
+	 XI0wn5t0UxP6g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1F6705155C;
+	by lkml.kernel.org (Postfix) with ESMTP id 4CDAB51560;
 	Tue,  8 Dec 2026 20:24:39 +0000 (UTC)
 From: Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org>
-Date: Wed, 09 Dec 2026 04:24:35 +0800
-Subject: [PATCH v9 05/19] mm/mglru: make generation page counters atomic
+Date: Wed, 09 Dec 2026 04:24:36 +0800
+Subject: [PATCH v9 06/19] mm/mglru: skip the flags cmpxchg when nothing
+ changes
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -83,7 +84,8 @@ List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-mglru-fg-v9-5-9a20fce0c70d@tencent.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-mglru-fg-v9-6-9a20fce0c70d@tencent.com>
 References: <20261209-mglru-fg-v9-0-9a20fce0c70d@tencent.com>
 In-Reply-To: <20261209-mglru-fg-v9-0-9a20fce0c70d@tencent.com>
 To: linux-mm@kvack.org
@@ -115,156 +117,114 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
  Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi Chen <hi@tychen.cc>, 
  Aveline Noir <jm5905938@gmail.com>, linux-kernel@vger.kernel.org, 
  cgroups@vger.kernel.org, damon@lists.linux.dev, linux-doc@vger.kernel.org, 
- Kairui Song <kasong@tencent.com>, Ridong Chen <ridong.chen@linux.dev>, 
- Ridong Chen <ridong.chen@linux.dev>
+ Kairui Song <kasong@tencent.com>, Ridong Chen <ridong.chen@linux.dev>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796761475; l=6030;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796761475; l=4230;
  i=kasong@tencent.com; s=kasong-sign-tencent; h=from:subject:message-id;
- bh=bI66qM3HmjilzJoGlsez4wvKJTwPxA+IDNS2I7yRI3g=;
- b=J6oxK/xiS4T/7RVRDricp6mpR0RgV0b9jwbapg6kE5342g2s5mPX2b2z0QvpViH+mN9H58kW1
- bEb6rPKRHgJDYaM5wbpyIsJs87/uL5zfoXDk/fEJoVBMFB0bc3cuKkE
+ bh=+aku5uL3wt+7vVZR5hXqu32xCy0jBH+yeyMID1dWwKM=;
+ b=j6xbKFoYdd1pNIWAbb3Fm7dK6yoW2AZgRO6RH5pMBy5rvZ5CxMwrTToiQIQTeDYaSx7c0CqRY
+ l1YA5MDHcINCowR2hY+V61FeCCy/2yVOZoNkFb16DnCsxtB59L7WC6T
 X-Developer-Key: i=kasong@tencent.com; a=ed25519;
  pk=kCdoBuwrYph+KrkJnrr7Sm1pwwhGDdZKcKrqiK8Y1mI=
 X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
  with auth_id=562
 X-Original-From: Kairui Song <kasong@tencent.com>
 Reply-To: kasong@tencent.com
-Content-Transfer-Encoding: 7bit
 
-From: Kairui Song <kasong@tencent.com>
+From: Ridong Chen <chenridong@xiaomi.com>
 
-No feature change, convert them to atomic so we can update them without
-holding the LRU lock. This is a prep for folio_inc_lru_refs(), which
-updates them via lru_gen_update_size() locklessly. A temporary underflow
-is fine: lruvec_gen_size() clamps a negative value to zero, and the
-counters only need to be eventually consistent.
+folio_update_gen() and folio_set_lru_refs() always end with a
+try_cmpxchg() on folio->flags, even when the new value equals the old
+one. The locked instruction still takes the struct page cacheline in
+exclusive state.
 
-Tested-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
-Reviewed-by: Barry Song <baohua@kernel.org>
+That is common in practice: a folio mapped by many processes is visited
+once per mm during a page table walk, and after the first visit it is
+already in the youngest generation with refs cleared and PG_workingset
+set. isolate_folio() and the eviction paths also call
+folio_set_lru_refs(folio, 0) on folios whose refs are already zero.
+
+Break out of the loop when the flags would not change. The update is
+complete at the point of that read: the flags already hold the target
+value, and a concurrent change to them is ordered after it. When the
+cmpxchg would have succeeded, the value written is the same, so no new
+state becomes reachable.
+
+What the patch drops is the retry. A retry re-reads the flags and
+recomputes new_flags from the newer value, so it overwrites a concurrent
+update with what this CPU wanted. For folio_update_gen(), a walker that
+read an older max_seq can lose the cmpxchg against a promotion done by
+another CPU, and then write its older generation back on the retry.
+folio_set_lru_refs() can likewise clear a refs increment that raced with
+it. Breaking out keeps the newer state.
+
+No caller relies on the full barrier that the locked instruction
+implied on the skipped path: the isolation path runs under the LRU
+lock, and the eviction putback, the page table walk and migration each
+own the folio or pin it via the page table lock or its migration lock.
+folio_mark_accessed() and lru_gen_clear_refs() only care about the
+resulting flags value, which is already in place. Note that
+lru_gen_inc_refs() already returns without any atomic when refs is at
+LRU_REFS_MAX and the folio is in the workingset.
+
+Tested on an i7-13700HX with turbo disabled and the performance
+governor. N processes map the same 2GiB tmpfs file (huge=never) and
+read every page, then one aging pass is triggered on their memcg
+through /sys/kernel/debug/lru_gen ("+ <memcg_id> 0 <max_seq> 200 1").
+Time per aging pass in ms, median of 5 runs of 10 passes each, averaged
+over 2 boots of each kernel:
+
+  processes    base   patched
+          1    32.9      31.7   -3.5%
+          8   195.1     160.2  -17.9%
+         32   755.8     592.2  -21.7%
+         64  1597.2    1260.6  -21.1%
+
+With one process, every visit changes the generation, so there is
+nothing to skip. Before the patch, perf annotate attributes 53-58% of
+the walk_update_folio() samples to the lock cmpxchg in the inlined
+folio_update_gen() in this test.
+
+Reviewed-by: Kairui Song <kasong@tencent.com>
+Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
+[kasong: adapted and rebased for the series]
 Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
 Tested-by: Andrew Morton <akpm@linux-foundation.org>
-Reviewed-by: Lian Wang <lianux.mm@gmail.com>
-Reviewed-by: SJ Park <sj@kernel.org>
-Reviewed-by: Ridong Chen <ridong.chen@linux.dev>
+Reviewed-by: Vernon Yang <vernon2gm@gmail.com>
 Tested-by: Wang Lian (ByteDance) <lianux.mm@gmail.com>
 Tested-by: Tianyi Chen <hi@tychen.cc>
 Signed-off-by: Kairui Song <kasong@tencent.com>
 ---
- include/linux/mm_inline.h |  6 ++----
- include/linux/mmzone.h    |  2 +-
- mm/vmscan.c               | 25 +++++++++++++------------
- mm/vmscan.h               |  2 +-
- 4 files changed, 17 insertions(+), 18 deletions(-)
+ include/linux/mm_inline.h | 2 ++
+ mm/vmscan.c               | 2 ++
+ 2 files changed, 4 insertions(+)
 
 diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-index b68b971d5a25..48d617bb04e2 100644
+index 48d617bb04e2..a86f680f1257 100644
 --- a/include/linux/mm_inline.h
 +++ b/include/linux/mm_inline.h
-@@ -287,11 +287,9 @@ static inline void lru_gen_update_size(struct lruvec *lruvec, struct folio *foli
- 	VM_WARN_ON_ONCE(old_gen == -1 && new_gen == -1);
+@@ -255,6 +255,8 @@ static inline void folio_set_lru_refs(struct folio *folio, unsigned int refs)
+ 	do {
+ 		new_flags = old_flags;
+ 		lru_set_refs_flags(&new_flags, refs);
++		if (new_flags == old_flags)
++			break;
+ 	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
+ }
  
- 	if (old_gen >= 0)
--		WRITE_ONCE(lrugen->nr_pages[old_gen][type][zone],
--			   lrugen->nr_pages[old_gen][type][zone] - delta);
-+		atomic_long_sub(delta, &lrugen->nr_pages[old_gen][type][zone]);
- 	if (new_gen >= 0)
--		WRITE_ONCE(lrugen->nr_pages[new_gen][type][zone],
--			   lrugen->nr_pages[new_gen][type][zone] + delta);
-+		atomic_long_add(delta, &lrugen->nr_pages[new_gen][type][zone]);
- 
- 	/* addition */
- 	if (old_gen < 0) {
-diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
-index 6a2ad0cff795..4e85bb520f76 100644
---- a/include/linux/mmzone.h
-+++ b/include/linux/mmzone.h
-@@ -554,7 +554,7 @@ struct lru_gen_folio {
- 	/* the multi-gen LRU lists, lazily sorted on eviction */
- 	struct list_head folios[MAX_NR_GENS][ANON_AND_FILE][MAX_NR_ZONES];
- 	/* the multi-gen LRU sizes, eventually consistent */
--	long nr_pages[MAX_NR_GENS][ANON_AND_FILE][MAX_NR_ZONES];
-+	atomic_long_t nr_pages[MAX_NR_GENS][ANON_AND_FILE][MAX_NR_ZONES];
- 	/* the exponential moving average of refaulted */
- 	unsigned long avg_refaulted[ANON_AND_FILE][MAX_NR_TIERS];
- 	/* the exponential moving average of evicted+protected */
 diff --git a/mm/vmscan.c b/mm/vmscan.c
-index acde45f8e02f..7bb32df20b44 100644
+index 7bb32df20b44..c4b55e6f6ce7 100644
 --- a/mm/vmscan.c
 +++ b/mm/vmscan.c
-@@ -3413,8 +3413,7 @@ static void reset_batch_size(struct lru_gen_mm_walk *walk)
- 			continue;
+@@ -3337,6 +3337,8 @@ static int folio_update_gen(struct folio *folio, int new_gen, int *type,
+ 		lru_set_gen_flags(&new_flags, new_gen);
+ 		lru_set_refs_flags(&new_flags, 0);
+ 		new_flags |= BIT(PG_workingset);
++		if (new_flags == old_flags)
++			break;
+ 	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
  
- 		walk->nr_pages[gen][type][zone] = 0;
--		WRITE_ONCE(lrugen->nr_pages[gen][type][zone],
--			   lrugen->nr_pages[gen][type][zone] + delta);
-+		atomic_long_add(delta, &lrugen->nr_pages[gen][type][zone]);
- 
- 		if (lru_gen_is_active(lruvec, gen))
- 			lru += LRU_ACTIVE;
-@@ -4035,10 +4034,8 @@ static bool inc_min_seq(struct lruvec *lruvec, int type, int swappiness)
- 		}
- 		flush_lru_batch(head, &batch_end, target_list);
- 
--		WRITE_ONCE(lrugen->nr_pages[old_gen][type][zone],
--			   lrugen->nr_pages[old_gen][type][zone] - delta);
--		WRITE_ONCE(lrugen->nr_pages[target_gen][type][zone],
--			   lrugen->nr_pages[target_gen][type][zone] + delta);
-+		atomic_long_sub(delta, &lrugen->nr_pages[old_gen][type][zone]);
-+		atomic_long_add(delta, &lrugen->nr_pages[target_gen][type][zone]);
- 		if (!remaining)
- 			return false;
- 	}
-@@ -4156,8 +4153,8 @@ static bool inc_max_seq(struct lruvec *lruvec, unsigned long seq, int swappiness
- 	for (type = 0; type < ANON_AND_FILE; type++) {
- 		for (zone = 0; zone < MAX_NR_ZONES; zone++) {
- 			enum lru_list lru = type * LRU_INACTIVE_FILE;
--			long delta = lrugen->nr_pages[prev][type][zone] -
--				     lrugen->nr_pages[next][type][zone];
-+			long delta = atomic_long_read(&lrugen->nr_pages[prev][type][zone]) -
-+				     atomic_long_read(&lrugen->nr_pages[next][type][zone]);
- 
- 			if (!delta)
- 				continue;
-@@ -4693,8 +4690,13 @@ static void __lru_gen_reparent_memcg(struct lruvec *child_lruvec, struct lruvec
- 	child_lrugen = &child_lruvec->lrugen;
- 	parent_lrugen = &parent_lruvec->lrugen;
- 
-+	/*
-+	 * The child is offline and the lockless updaters, which hold
-+	 * rcu_read_lock() over the update, avoid racing with reparenting,
-+	 * so the read/set/add operations below are safe.
-+	 */
- 	for (gen = 0; gen < MAX_NR_GENS; gen++) {
--		long nr_pages = child_lrugen->nr_pages[gen][type][zone];
-+		long nr_pages = atomic_long_read(&child_lrugen->nr_pages[gen][type][zone]);
- 		int child_lru_active, parent_lru_active;
- 
- 		/* Assuming that child pages are colder than parent pages */
-@@ -4708,9 +4710,8 @@ static void __lru_gen_reparent_memcg(struct lruvec *child_lruvec, struct lruvec
- 		child_lru_active = lru_gen_is_active(child_lruvec, gen) ? LRU_ACTIVE : 0;
- 		parent_lru_active = lru_gen_is_active(parent_lruvec, gen) ? LRU_ACTIVE : 0;
- 
--		WRITE_ONCE(child_lrugen->nr_pages[gen][type][zone], 0);
--		WRITE_ONCE(parent_lrugen->nr_pages[gen][type][zone],
--			   parent_lrugen->nr_pages[gen][type][zone] + nr_pages);
-+		atomic_long_set(&child_lrugen->nr_pages[gen][type][zone], 0);
-+		atomic_long_add(nr_pages, &parent_lrugen->nr_pages[gen][type][zone]);
- 
- 		if (lru_gen_is_active(child_lruvec, gen) != lru_gen_is_active(parent_lruvec, gen)) {
- 			__update_lru_size(child_lruvec, lru + child_lru_active, zone, -nr_pages);
-diff --git a/mm/vmscan.h b/mm/vmscan.h
-index c2cea36289f3..6551f0a6691a 100644
---- a/mm/vmscan.h
-+++ b/mm/vmscan.h
-@@ -126,7 +126,7 @@ static inline unsigned long lruvec_gen_size(struct lru_gen_folio *lrugen,
- 	unsigned long size = 0;
- 
- 	for (int zone = 0; zone < max_zone; zone++)
--		size += max(READ_ONCE(lrugen->nr_pages[gen][type][zone]), 0L);
-+		size += max(atomic_long_read(&lrugen->nr_pages[gen][type][zone]), 0L);
- 
- 	return size;
- }
+ 	*type = folio_flags_is_file_lru(&old_flags);
 
 -- 
 2.56.1
