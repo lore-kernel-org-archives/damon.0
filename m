@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796761493;
-	b=FhcEb7F0a6f8V9CpmCNGeqVIKcjfLfS6g6Wk4XDOAZAtP565+cXHNmjtaGGgmbtgF++c
-	 4d2w61UpM5T6us6ozW/iDl8lTCIn4eTwclI9rm5NM4ao6u3/WDJUdyxQ/CATl3GHm7bEH
-	 AnA3aHaCH4as+Xbu8hJuM7hAYRBXi32BFrYUcvWnKU1X+XU06x1FhIdsCcyF8FVUEuAwP
-	 sWCNpKS3fNzleUSzY94E0Cc96/7h207vpsieXbC1AXQ0TQbScyMPjRO8lQyuy0hPxYPCP
-	 mnKs8YOVaGL07x3tJY8hBWTAMBBpFpvYupV513McPd9Rpre3iWFh26/HRSQ79jsHwMQ==
+	t=1796761494;
+	b=sCjmk8A6aLgPZgY7a8O2ZK6/cREPaLSEh0ilCeBO/gC27FWy+T7FTQ2rcPrG3BlslxkH
+	 F3Il8lJMo5q1kfrl4RllQD5Egt9tIdUnVTDMmX3dV7MNyH4RRQjkeWyGASSyak1/icCXO
+	 sPnQM7rg/pbka91OmbwUR26uEMK1y9dA4Z2S0umx89a+mlBxif21G9XPCOGa5nUbncb8o
+	 F+XaVji+QsrTvUJxXWK46WHN3Xh3ybE8hZkZbV8rHQg9v/KJ5XVUKajJmpex3nPM0osci
+	 eZgh5Iww17DB6kScxVhm2Mxc6MZGmNobUo8iWr0Yt2I4/xdAS3PY12GYuqqgHQy2nCg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796761493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796761494;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RAW8FgFRGeSXWS7Xdk79dMVVnsJYInLxtskUmaonn0Q=;
-	b=1J14HA1Wv9NnklzlwTaLD/4qeRzsuU4DWiuj0k8r26qFSzpMVJqmqicPREJ/r5Tm1OsI
-	 PETKrqkoiEZ+CCWjrPfTNOE2B91ZY7uHykMm+mWEkM5rccaeGqgPrOGQXkCcsD8wleV28
-	 F1oa1mB/dqjFOvSaV9pxGSMZpjg0y+ncOIBueBJE3/t2ufZhl3ggNf+Nx1AsEJnBlH0KC
-	 eM8jbfuAlodGK9hEgHW7bjczVZFHzlWg6ikx2Momi+SEk4+QGf5Y0wvLiJGaSgIJKCysb
-	 WVrKQZaGz1UXFp0ZoS3qF6QXRx+N2Ge51hDEKRhjL5O8BwwkFNa8SoMoTpQ5b1jK6aw==
+	bh=/yzsiNyrI83Bg1bPxC8dYj3t2W+xQDm+c3yrErb6Q/w=;
+	b=gQmETg//sg5AL3qiKxW9laWaBXvvWR1kXNM4qiNLNCBQ3rwxG3IWPaCyxLgQmybsL23N
+	 dQO0jz7m+To1V3qsPmoy0xG3/cH1qwllEXCKKQMtxnhIXQhB/NFRm2tm+HHjm5IQH3Z2W
+	 IDT0cwrn9rXEMF2LpQdPIi6am7T6fv2n4twAv7CxOgzOQ9kTdF5qbA8KswXHTI+dfwov3
+	 4b/o3ihgBBxCvn5pKNKTzapo9pZMvKfd7V0sNbkcDK+PiiXTeSIuRBazL6yVaNxJWAeuC
+	 0+Ns4IMUd4dsx3ZHRa6eZO/PXCLTOelR59jGexuXBX0d0p255aqAla1pOvmbFEgyXCQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAIgtLuS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7KLgneG;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62D35606A692
-	for <damon@lists.linux.dev>; Tue,  8 Dec 2026 20:24:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7609B60A381D
+	for <damon@lists.linux.dev>; Tue,  8 Dec 2026 20:24:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAIgtLuS
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B7KLgneG
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796761493;
-	b=HWxbdZC43TNpqPdyV8yDfrhPJ+7XJUjTsxRQbxsdypjucf2ND+6ovCkEA6uGRiShXk54
-	 VSDpbV1fLoI7WMtdYdXB8p2vaGKAp31XIfzS4lpE32cTE8EbNSpnk2nfkJVfDfMNRTWjg
-	 iJ1WZX/XILJpWaVuT2KYL1cDr5qeT1dSaBOqTKn+6ll6rAYCsLd5+CdR6gk4pNsk+kjHH
-	 TAfEySC+Cc9xu792EJ/4/QJJ995xth1isEu7wjEMAJLwpFe5p9AnFrJCdfJS4pm5D8lwU
-	 W02hYOO7RcHzAcGoq4vexJW+bKRPuzMZ5Gu0rajhXrG2a76GxPOLKITLxKX/oH3Wt7g==
+	t=1796761494;
+	b=eEwsUFPULd9Cj9IArr2RujLmvjbTxiJLUusLg2iV8kBMbKFaBAlWUexToghvqz+w9bgO
+	 MauWQDLkI6CJOyD6amPI7J6dshGmSUYqtC+rK+CGu6XIIzXA3qj2CT0zqFFvhU82F9sfV
+	 oZMk/bzuK30H2gybnmr/3zZlnOslYKN9w01UCJFnXnNxrhvMhbrGXCvpgGwbgUuzd8MgH
+	 x+noZWj//R+E/8Y/YexRSSCuT6rsiQs1XMG7W9auG32e/UAXcGPn5YQqkb5IwKGWC5z8a
+	 t0ixNTL+2F+vtJE8JFxkhMiShnhyvvTCMBNz9XN/O/c8ZRNmldjgEuEu464JTm9CIgw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796761493;
+	c=relaxed/relaxed; t=1796761494;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RAW8FgFRGeSXWS7Xdk79dMVVnsJYInLxtskUmaonn0Q=;
-	b=TJUkZhCbJRdtf8RdBDF7PF61IaD+EHzDU//1rXg9raD0nU3h+dUgYbin0qYeJ6hrhcIU
-	 J08cHOYvTpFYq4t50H6UvK4xF/LRlAoTwpvv8iuAryjsjN2L6gVwg7DOdscMOqG7+cGG8
-	 a/UzOlip8forGlGJQqmeW2wI2sSb72gr+GrSRZWZ2NebXBrur4RmVyOuh+zHq0Mm1dYB3
-	 L446fwPFmgkyTZ0zlFpbJLFBMJjBp3dNF4ep53ZWxKo7tK+lX3MkmjiZoj2UA1MzeOEYw
-	 4MTpOJ1Q4wYqPJVdGRNJxI6Mw64/FBQ1b0Qlwxl7CXfNEHvdqAS3iZEIQAoRZ1loNKA==
+	bh=/yzsiNyrI83Bg1bPxC8dYj3t2W+xQDm+c3yrErb6Q/w=;
+	b=KexiLi5fppDLi6W1tpncAfMBUB3WP535cNamL4GwuDlXnUW/5PByvFiBt5eLMpTXN77K
+	 /E5ZUrXJP3zP9XD2E6N4AQPnF2VoaynC2SwU5Lb7PuX4YXK0iAnbwFdPOYJuFYUCzjbjh
+	 yHorEdKLyyYVfsHeklzuzbwK/njBm8PlrQ+Var6Pq4uwZu9iH4n3H/+oEq5FwC3L1SfFW
+	 zceD/oi10l7gX7gABr/Fek9bZ9aINwEmkOsM65I7Rtz653+ZF2O7AhQeNY99MoY1sKAbI
+	 h5EHwucrm/k5DzUjJPy0TLYe11K3PgBUy5V6TkC4vnCqCREHEgwGUKT1NGunGbGjKFg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1B7BF1F00A25;
-	Tue,  8 Dec 2026 20:24:49 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1780B1F00A18;
+	Tue,  8 Dec 2026 20:24:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796761493;
-	bh=RAW8FgFRGeSXWS7Xdk79dMVVnsJYInLxtskUmaonn0Q=;
+	s=k20260515; t=1796761494;
+	bh=/yzsiNyrI83Bg1bPxC8dYj3t2W+xQDm+c3yrErb6Q/w=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=GAIgtLuSFuQbPbHUw36IDsyqKnbygB9XsgziyN8nA8FDlryMpBIfUCqS30YjdYidL
-	 RXS9X6PVyISYHWnO9tHbroKHKYEidKfwwTx2ZOjF/cmVuDd9T+Jb6WgQnJkhzvY2A7
-	 ISBPHupCAWfRgG5LquuNWKuIi2n4cYVt066znc3BWPWBX7O1DEWhiqkajaB2wJhUJs
-	 xcD9bZbXQ4psHgFnu06Cu6J7g/7kUXfktw65oUWkTxOmRUzGJ+9fWa5PjRUKZBtoTh
-	 vWnv0cbggNpz3beYEQLbBP4lZ+8eDKWomwF/CjdKWKubztV9/ii9tNDU3t94ARW66u
-	 Knat0BmU0hLNw==
+	b=B7KLgneGUli8DAif9SwnQzFVXZthgOvsFsqW2bTc/CuASuziaB9883uJ65BXk0jnN
+	 kKrtOpt255I7hGaulVxfDY6qdPzNMoopLbkA8EXuspyHQlKtM9/rgAEeGXwsVb/aBU
+	 P/ceQtvdKoJb/Yl5pxO4FVTGkgdQFBm4FZ05U6B6vsR/t3KEeDGTIUCnlfecc811J1
+	 r1fL1c+HbRl9oQKim5PuGTsqqN+LD4z3OAOt+eOlGWbrSkaAuIKvCZHt08I1NTTY0u
+	 s1mmx6Eo3Z0Z43MJS5xItAy/gySjTylE5tKdM6BRLcvGdES7A1y7bg/vGNUph+f76O
+	 /1F6SUx97Ayrg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 612945158A;
+	by lkml.kernel.org (Postfix) with ESMTP id C0F8F51591;
 	Tue,  8 Dec 2026 20:24:41 +0000 (UTC)
 From: Kairui Song via B4 Relay <devnull+kasong.tencent.com@kernel.org>
-Date: Wed, 09 Dec 2026 04:24:47 +0800
-Subject: [PATCH v9 17/19] mm/mglru: make PG_workingset helpers work based
- on folio LRU refs
+Date: Wed, 09 Dec 2026 04:24:49 +0800
+Subject: [PATCH v9 19/19] mm/mglru: make folio_inc_lru_refs lruvec lockless
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -84,7 +83,7 @@ List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-mglru-fg-v9-17-9a20fce0c70d@tencent.com>
+Message-Id: <20261209-mglru-fg-v9-19-9a20fce0c70d@tencent.com>
 References: <20261209-mglru-fg-v9-0-9a20fce0c70d@tencent.com>
 In-Reply-To: <20261209-mglru-fg-v9-0-9a20fce0c70d@tencent.com>
 To: linux-mm@kvack.org
@@ -118,11 +117,11 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
  cgroups@vger.kernel.org, damon@lists.linux.dev, linux-doc@vger.kernel.org, 
  Kairui Song <kasong@tencent.com>, Ridong Chen <ridong.chen@linux.dev>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796761475; l=6339;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796761475; l=8967;
  i=kasong@tencent.com; s=kasong-sign-tencent; h=from:subject:message-id;
- bh=svWiRKb1niYSMI+jjfeXQxW+WdXUuoi6oI6E9O43MWs=;
- b=oAmmJRXyC3MvU3qWq/cw7XvYq2wenEWC6cNE3f3UPa5LI7xItNkNteMNcSRHVSeT/LWIyhlUZ
- AnpwltwA700DNhHCEPpV8jWwDHS9qcNsW7GN+Z+L+FRbYBLvzh+H1QR
+ bh=15lxfywPWqk8wBqcFpBH08lt3XYiGn4Xmh6N1kEybYE=;
+ b=ynHoXY/5kRuP9XhPZUS+Yq2i/cdUwKLoQSSzYX9BiosttlVNn0mpI+sLDQgREJWbajoxzdGMo
+ zY4lYpnnzrsC4nS49YhicaIXAyXJMA0VlvN+5igCUnncB/R/NKrX4yg
 X-Developer-Key: i=kasong@tencent.com; a=ed25519;
  pk=kCdoBuwrYph+KrkJnrr7Sm1pwwhGDdZKcKrqiK8Y1mI=
 X-Endpoint-Received: by B4 Relay for kasong@tencent.com/kasong-sign-tencent
@@ -133,178 +132,229 @@ Content-Transfer-Encoding: 7bit
 
 From: Kairui Song <kasong@tencent.com>
 
-folio_test_workingset() currently tests the PG_workingset bit, which
-is only the second lowest access bit of the folio LRU refs count now.
-Folios with refs 4 or 5 carry it in the LRU_REFS_MASK field
-and no longer have PG_workingset set, so the bit test misses them.
+The lruvec spinlock in folio_inc_lru_refs was only taken to keep
+concurrent aging from corrupting the size counters.  This is no
+longer needed: the per-generation counters are atomic, and the
+active/inactive ABI counters are updated per folio and linearized by
+the CAS on the folio flags, so concurrent aging can no longer corrupt
+them.  The same argument is what lets folio_reset_lru_refs() update
+the counters without the lruvec lock.
 
-folio_set_workingset() currently sets the PG_workingset bit with a
-plain set_bit(), which also over-promotes folios at a higher refs
-count: e.g. a folio at refs 4 is bumped to refs 6, advancing it
-toward LRU_REFS_MAX and an earlier generation promotion.
+Use folio_lruvec_live_get()/folio_lruvec_live_put() to hold the RCU
+read lock around the lruvec lookup, drop the spinlock entirely, and
+update the active/inactive counters with __update_lru_size_lockless(),
+like folio_reset_lru_refs().
 
-Move both helpers into mm_inline.h, the test as an inline helper based
-on folio_lru_refs(), checking refs >= LRU_REFS_WORKINGSET.
+Without the lock, aging can advance max_seq while a promotion is in
+flight.  Generations are indexed by seq % MAX_NR_GENS, so the folio
+flags can return to the value read earlier and the cmpxchg succeeds
+with a target gen computed from a stale max_seq.  Recheck max_seq after
+a gen-changing cmpxchg: if it moved, account the committed update and
+retry with LRU_REF_FORCE, which promotes the folio to the newest gen.
+The retry may count the access twice, which is acceptable and avoids
+folio_activate(), whose LRU lock causes latency jitter.  smp_rmb()
+orders the flags read, including the one returned by a failed
+cmpxchg(), before the max_seq read.
 
-The set stays reserved for the classical LRU, as under MGLRU the refs
-count is maintained by folio_inc_lru_refs(): it now warns when the folio
-is on a gen list, where the raw bit would corrupt its refs count.
+Also simplify the post-CAS accounting guards: gen is only assigned
+non-negative values after the old_gen < 0 early exit, so gen != old_gen
+implies gen >= 0, and lru_gen_update_size() needs no explicit guard.
+The active/inactive ABI update keeps its gen >= 0 check because an
+off-LRU folio has no lruvec to update.
 
-MADV_COLD, the one caller that runs on an on-list folio, sets the
-count with folio_set_lru_refs() instead. The one PageWorkingset() user
-in erofs is converted to the folio helper.
-
-There is no behavior change for the classical LRU: it does not maintain
-the refs count, so for a folio that was never on a gen list the test is
-equivalent to the PG_workingset bit test.
-
-This prepares the convention for follow up MGLRU change.
-
-Tested-by: Zhao Zhengzhuo <zhaozhengzhuo@uniontech.com>
-Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
 Tested-by: Andrew Morton <akpm@linux-foundation.org>
+Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
+Tested-by: Wang Lian (ByteDance) <lianux.mm@gmail.com>
+Tested-by: Tianyi Chen <hi@tychen.cc>
 Signed-off-by: Kairui Song <kasong@tencent.com>
 ---
- fs/btrfs/compression.c     |  1 +
- fs/erofs/zdata.c           |  3 ++-
- include/linux/mm_inline.h  | 30 ++++++++++++++++++++++++++++++
- include/linux/page-flags.h |  2 --
- mm/filemap.c               |  1 +
- mm/madvise.c               |  2 +-
- mm/page_io.c               |  1 +
- 7 files changed, 36 insertions(+), 4 deletions(-)
+ include/linux/mm_inline.h | 12 ++++-----
+ include/linux/mmzone.h    |  3 ++-
+ mm/vmscan.c               | 63 ++++++++++++++++++++++++++++-------------------
+ 3 files changed, 46 insertions(+), 32 deletions(-)
 
-diff --git a/fs/btrfs/compression.c b/fs/btrfs/compression.c
-index ad90e14032db..127c5ee38979 100644
---- a/fs/btrfs/compression.c
-+++ b/fs/btrfs/compression.c
-@@ -8,6 +8,7 @@
- #include <linux/file.h>
- #include <linux/fs.h>
- #include <linux/pagemap.h>
-+#include <linux/mm_inline.h>
- #include <linux/folio_batch.h>
- #include <linux/highmem.h>
- #include <linux/kthread.h>
-diff --git a/fs/erofs/zdata.c b/fs/erofs/zdata.c
-index e981e371d6c2..34ee41e1ccdc 100644
---- a/fs/erofs/zdata.c
-+++ b/fs/erofs/zdata.c
-@@ -6,6 +6,7 @@
-  */
- #include "compress.h"
- #include <linux/psi.h>
-+#include <linux/mm_inline.h>
- #include <linux/cpuhotplug.h>
- #include <trace/events/erofs.h>
- 
-@@ -1713,7 +1714,7 @@ static void z_erofs_submit_queue(struct z_erofs_frontend *f,
- 				DBG_BUGON(bvec.bv_len < sb->s_blocksize);
- 			}
- 
--			if (unlikely(PageWorkingset(bvec.bv_page)) &&
-+			if (unlikely(folio_test_workingset(page_folio(bvec.bv_page))) &&
- 			    !memstall) {
- 				psi_memstall_enter(&pflags);
- 				memstall = 1;
 diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
-index 2d1c5b7df21c..56b9e5589e13 100644
+index a5c68584421c..01cc4da50da9 100644
 --- a/include/linux/mm_inline.h
 +++ b/include/linux/mm_inline.h
-@@ -306,6 +306,21 @@ static inline void folio_migrate_lru_refs(struct folio *new, const struct folio
- 	folio_set_lru_refs(new, folio_lru_refs(old));
+@@ -358,10 +358,9 @@ static inline bool lru_gen_is_old(struct lruvec *lruvec, int type, int gen)
+ 	       gen == lru_gen_from_seq(min_seq + 1);
  }
  
-+/**
-+ * folio_test_workingset - Test if a folio is in the workingset.
-+ * @folio: the folio
-+ *
-+ * A folio is workingset when its LRU refs count reaches
-+ * LRU_REFS_WORKINGSET. Under the classical LRU flag encoding,
-+ * this is just testing the PG_workingset bit.
-+ *
-+ * Return: true if the folio is workingset.
-+ */
-+static __always_inline bool folio_test_workingset(const struct folio *folio)
-+{
-+	return lru_refs_is_workingset(folio_lru_refs(folio));
-+}
-+
- #ifdef CONFIG_LRU_GEN
- static inline bool lru_gen_is_old(struct lruvec *lruvec, int type, int gen)
+-static inline void lru_gen_update_size(struct lruvec *lruvec, struct folio *folio,
+-				       int old_gen, int new_gen)
++static inline void lru_gen_update_size(struct lruvec *lruvec, int type,
++				       struct folio *folio, int old_gen, int new_gen)
  {
-@@ -554,6 +569,21 @@ static inline void folio_clear_lru_refs(struct folio *folio)
- 		folio_clear_referenced(folio);
- }
+-	int type = folio_is_file_lru(folio);
+ 	int zone = folio_zonenum(folio);
+ 	int delta = folio_nr_pages(folio);
+ 	struct lru_gen_folio *lrugen = &lruvec->lrugen;
+@@ -443,7 +442,7 @@ static inline bool lru_gen_add_folio(struct lruvec *lruvec, struct folio *folio,
+ 	/* use the refs from the atomic snapshot to avoid raced update */
+ 	refs = lru_get_refs_flags(flags);
  
-+/*
-+ * For the classical LRU or isolated folios only: with MGLRU the PG_workingset
-+ * bit is part of the folio refs count maintained by folio_inc_lru_refs(),
-+ * a raw set would corrupt it.  The warning below catches folios still on a
-+ * gen list, the classical paths in the switching window only see off-list ones.
-+ */
-+static __always_inline void folio_set_workingset(struct folio *folio)
-+{
-+	unsigned long flags;
-+
-+	flags = set_mask_bits(folio_flags(folio, 0), BIT(PG_workingset),
-+			      BIT(PG_workingset));
-+	VM_WARN_ON_ONCE(lru_get_gen_flags(flags) != -1);
-+}
-+
- static __always_inline
- void lruvec_add_folio(struct lruvec *lruvec, struct folio *folio)
- {
-diff --git a/include/linux/page-flags.h b/include/linux/page-flags.h
-index 6133966ba292..2b8582838a4e 100644
---- a/include/linux/page-flags.h
-+++ b/include/linux/page-flags.h
-@@ -551,8 +551,6 @@ PAGEFLAG(LRU, lru, PF_HEAD) __CLEARPAGEFLAG(LRU, lru, PF_HEAD)
- FOLIO_FLAG(active, FOLIO_HEAD_PAGE)
- 	__FOLIO_CLEAR_FLAG(active, FOLIO_HEAD_PAGE)
- 	FOLIO_TEST_CLEAR_FLAG(active, FOLIO_HEAD_PAGE)
--PAGEFLAG(Workingset, workingset, PF_HEAD)
--	TESTCLEARFLAG(Workingset, workingset, PF_HEAD)
- PAGEFLAG(Checked, checked, PF_NO_COMPOUND)	   /* Used by some filesystems */
+-	lru_gen_update_size(lruvec, folio, -1, gen);
++	lru_gen_update_size(lruvec, type, folio, -1, gen);
+ 	if (lru_refs_is_active(refs))
+ 		lru += LRU_ACTIVE;
+ 	__update_lru_size(lruvec, lru, zone, delta);
+@@ -462,9 +461,10 @@ static inline bool lru_gen_del_folio(struct lruvec *lruvec, struct folio *folio,
+ 	unsigned long flags = READ_ONCE(*folio_flags(folio, 0)), new_flags;
+ 	unsigned int refs;
+ 	int gen;
++	int type = folio_is_file_lru(folio);
+ 	int zone = folio_zonenum(folio);
+ 	int delta = folio_nr_pages(folio);
+-	enum lru_list lru = folio_is_file_lru(folio) * LRU_INACTIVE_FILE;
++	enum lru_list lru = type * LRU_INACTIVE_FILE;
  
- /* Xen */
-diff --git a/mm/filemap.c b/mm/filemap.c
-index 64eefcdb24b3..b529d7511cbd 100644
---- a/mm/filemap.c
-+++ b/mm/filemap.c
-@@ -21,6 +21,7 @@
- #include <linux/gfp.h>
- #include <linux/mm.h>
- #include <linux/swap.h>
-+#include <linux/mm_inline.h>
- #include <linux/leafops.h>
- #include <linux/syscalls.h>
- #include <linux/mman.h>
-diff --git a/mm/madvise.c b/mm/madvise.c
-index 28ffaf921e9f..27a038652e99 100644
---- a/mm/madvise.c
-+++ b/mm/madvise.c
-@@ -380,7 +380,7 @@ static void madvise_cold_prep_folio(struct folio *folio)
- 	if (!lru_gen_enabled()) {
- 		folio_clear_lru_refs(folio);
- 		if (folio_test_active(folio))
--			folio_set_workingset(folio);
-+			folio_set_lru_refs(folio, LRU_REFS_WORKINGSET);
- 	} else {
- 		folio_test_clear_young(folio);
+ 	if (lru_get_gen_flags(flags) < 0)
+ 		return false;
+@@ -485,7 +485,7 @@ static inline bool lru_gen_del_folio(struct lruvec *lruvec, struct folio *folio,
+ 			new_flags |= BIT(PG_active);
+ 	} while (!try_cmpxchg(folio_flags(folio, 0), &flags, new_flags));
+ 
+-	lru_gen_update_size(lruvec, folio, gen, -1);
++	lru_gen_update_size(lruvec, type, folio, gen, -1);
+ 	if (lru_refs_is_active(refs))
+ 		lru += LRU_ACTIVE;
+ 	__update_lru_size(lruvec, lru, zone, -delta);
+diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
+index 42afb5375c27..14c58bbd1606 100644
+--- a/include/linux/mmzone.h
++++ b/include/linux/mmzone.h
+@@ -540,9 +540,10 @@ enum lruvec_flags {
+ #define LRU_TIER_MIN		0U
+ #define LRU_TIER_MAX		(MAX_NR_TIERS - 1)
+ 
+-/* Access source flags for folio_inc_lru_refs() */
++/* Flags for folio_inc_lru_refs() */
+ #define LRU_REF_MAPPED		0x1U
+ #define LRU_REF_EXEC		0x2U
++#define LRU_REF_FORCE		0x4U
+ 
+ #define LRU_REFS_REFERENCED	0x1
+ #define LRU_REFS_WORKINGSET	0x2
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 68a9bce9f1d6..d8df7c24422d 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -876,42 +876,39 @@ void folio_inc_lru_refs(struct folio *folio, unsigned int flags)
+ 	long nr_pages = folio_nr_pages(folio);
+ 	struct lru_gen_folio *lrugen;
+ 	struct lruvec *lruvec = NULL;
++	bool aged = false;
+ 
+ 	/* The active threshold should be above workingset */
+ 	BUILD_BUG_ON(LRU_REFS_ACTIVATED < LRU_REFS_WORKINGSET);
+ 	BUILD_BUG_ON(LRU_REFS_WORKINGSET <= LRU_REFS_REFERENCED);
+ 
++retry:
+ 	old_flags = READ_ONCE(*folio_flags(folio, 0));
+ 	do {
+ 		new_flags = old_flags;
+ 		old_gen = lru_get_gen_flags(old_flags);
+ 		old_refs = lru_get_refs_flags(old_flags);
+-		file = folio_flags_is_file_lru(&old_flags);
+ 		refs = old_refs + 1;
+ 		gen = old_gen;
++		file = folio_flags_is_file_lru(&old_flags);
+ 		if (old_gen < 0 || (!flags && !old_refs))
+ 			goto out;
+-		/*
+-		 * Lock the lruvec if the folio is on-list. We are already
+-		 * doing lazy promotion so in theory we don't need this,
+-		 * but for now, concurrent aging would still corrupt the
+-		 * size counters.  This is a temporary limitation and
+-		 * will be lifted very soon, so the lock here is not a
+-		 * performance concern.
+-		 */
+ 		if (!lruvec) {
+ 			lruvec = folio_lruvec_live_get(folio);
+-			spin_lock_irq(&lruvec->lru_lock);
+ 			lrugen = &lruvec->lrugen;
+ 		}
++		/*
++		 * Read the flags before max_seq, paired with the store of a
++		 * gen, which samples max_seq first.
++		 */
++		smp_rmb();
+ 		max_seq = READ_ONCE(lrugen->max_seq);
+ 		max_gen = lru_gen_from_seq(max_seq);
+ 		if (old_gen == max_gen)
+ 			goto out;
+-
+-		if (flags & (LRU_REF_MAPPED | LRU_REF_EXEC)) {
+-			/* Promote second page table access or executable */
+-			if (refs > LRU_REFS_REFERENCED || flags & LRU_REF_EXEC)
++		if (flags & (LRU_REF_MAPPED | LRU_REF_EXEC | LRU_REF_FORCE)) {
++			if (lru_refs_is_workingset(refs) ||
++			    flags & (LRU_REF_EXEC | LRU_REF_FORCE))
+ 				gen = max_gen;
+ 			/* First access only defers eviction of an old generation */
+ 			else if (lru_gen_is_old(lruvec, file, old_gen))
+@@ -936,20 +933,35 @@ void folio_inc_lru_refs(struct folio *folio, unsigned int flags)
+ 			break;
+ 	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
+ 
+-	if (gen != old_gen)
+-		lru_gen_update_size(lruvec, folio, old_gen, gen);
+-	if (lru_refs_is_active(old_refs) != lru_refs_is_active(refs) && old_gen >= 0) {
++	if (gen != old_gen) {
++		/*
++		 * Gen-index reuse can fool cmpxchg(). Retry locklessly, accepting
++		 * an extra reference to avoid folio_activate() latency.
++		 */
++		if (unlikely(READ_ONCE(lrugen->max_seq) != max_seq)) {
++			flags = LRU_REF_FORCE;
++			aged = true;
++		}
++		lru_gen_update_size(lruvec, file, folio, old_gen, gen);
++	}
++
++	if (lru_refs_is_active(old_refs) != lru_refs_is_active(refs) && gen >= 0) {
+ 		enum lru_list lru = file * LRU_INACTIVE_FILE;
++		enum zone_type zone = folio_zonenum(folio);
+ 
+-		__update_lru_size(lruvec, lru + lru_refs_is_active(old_refs),
+-				  folio_zonenum(folio), -nr_pages);
+-		__update_lru_size(lruvec, lru + lru_refs_is_active(refs),
+-				  folio_zonenum(folio), nr_pages);
++		__update_lru_size_lockless(lruvec,
++					   lru + lru_refs_is_active(old_refs),
++					   zone, -nr_pages);
++		__update_lru_size_lockless(lruvec,
++					   lru + lru_refs_is_active(refs),
++					   zone, nr_pages);
  	}
-diff --git a/mm/page_io.c b/mm/page_io.c
-index a57cdcf2892d..12deab296718 100644
---- a/mm/page_io.c
-+++ b/mm/page_io.c
-@@ -16,6 +16,7 @@
- #include <linux/gfp.h>
- #include <linux/pagemap.h>
- #include <linux/swap.h>
-+#include <linux/mm_inline.h>
- #include <linux/bio.h>
- #include <linux/swapops.h>
- #include <linux/writeback.h>
+-	if (lruvec) {
+-		spin_unlock_irq(&lruvec->lru_lock);
+-		folio_lruvec_live_put(lruvec);
++	if (aged) {
++		aged = false;
++		goto retry;
+ 	}
++	if (lruvec)
++		folio_lruvec_live_put(lruvec);
+ }
+ 
+ /**
+@@ -3599,12 +3611,13 @@ static int __folio_inc_gen(struct lruvec *lruvec, struct folio *folio,
+ /* protect pages selected by the tier PID controller */
+ static int folio_inc_gen(struct lruvec *lruvec, struct folio *folio, int old_gen)
+ {
++	int type = folio_is_file_lru(folio);
+ 	int new_gen;
+ 	bool gen_increased;
+ 
+ 	new_gen = __folio_inc_gen(lruvec, folio, old_gen, &gen_increased);
+ 	if (gen_increased)
+-		lru_gen_update_size(lruvec, folio, old_gen, new_gen);
++		lru_gen_update_size(lruvec, type, folio, old_gen, new_gen);
+ 
+ 	return new_gen;
+ }
 
 -- 
 2.56.1
