@@ -1,57 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796798215;
-	b=U1h/w3n6m6VCsH56cph7Pj2KInjavqyd3SPSQW671Or9fMBKzP10/cqFcLnUJFuEnmdK
-	 +AN70ng9cfA4cdh5Ws4JCDsPNaAMXMITmPWsL2wD8QFIvf6jguaWo0mNrTQhiGgmhWAnI
-	 IOTYqvZonW2sOHlTz8ig8pxqTMIIRSwbRGewJTzacEVq4z6ytfNG1xK0NhdDM12oQo1qs
-	 x7hG6l6FFvkpbpvzB7Tnak07iRKOUh3WAvF/PrI4BrPOXNYEpbMbjxQgoVYPZp4nfixbo
-	 C7jfY9riuoWJx1oJOQbCEhdqC40TbZ08OaYdD3SaixKIfV0pE4G2Esf2dmM2+3blzQw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796798215;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=50jSFAoiClvTJoMENXzYmd20Z+lPHfmJpZdWKLgNM6M=;
-	b=U6BgaX3m+PKDW1CrpSXK9t9qnEawz7d4RnLtu+zAjMUUk8ZXY7Kk5W2q3AACpSty08VS
-	 NKnGLM1lYkNK0DSj+5j7v1CK3zBCxmKj2u5KbXIw8HEoz12aQSof/MeQqZlQkCXtd6JbR
-	 zx+ZIitjeNOGlEPqenthBpzKsrhyVkDcfXe1lOBDdonhIbMmSC3FsBID0xsLlig3XT2P5
-	 u13vmLqqC6HU0hAw4Op/iN75LqK2mQvkI96kvd3WYIaE6Zrj0qANpWWZEiLjFz4mB1WIt
-	 GXkRfLfnqNDgBMD52oyrwa3kKb0pXtuWelutr20TBAkHg16y1acowU0KMvQlzI/7rdg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="igMrem/y";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.133
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796798463;
+	b=O65/Y8+xuDYxP2pQwoQ1Uu1cWtPSeE4E2MN4PvWR5Vlz4rcMvVq3dCc4Yk5Gw42AX5qI
+	 xis3nnHvg5IR+pf2MOXjK0vObFcNj5MSpaXdLjvShjf06tyOyY7udQbktaYetulghBQdS
+	 DWVU9dSDxEbXZxLRCGiEOHCGPyW/YcvleTmKGwlS0o6iJKqv4fdcXJuk/bBW2MdvVAB3B
+	 /ImG6NI5M+ow6ER5Anoao1FrJCnB/ur0jmgPVXQNwTDxpyMc6X6bnn+Z34ELzO71rG0k/
+	 CqBzRJ5c+D7t6N69lkKmq53MiEp+ZULDZ8erxeswd79PEqfL6tygEeNmeqiZNmM+fIA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796798463;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 In-Reply-To:References:MIME-Version:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=CvwLru2ONil82Fp93LxytTe4KSe/+Tr890au0BeN19w=;
+	b=4mjKFSvwac7dA2z36cZpEnlEmTc7uJiOItaKMWaf5NSjP01mPiqmNFkpUk7G/ahOTDKX
+	 1xApkicf7ymB91ke2drVbwolW64a0VlbuRCMn7ICE6ACMNYNnLewCNQaQ3m39GyzgMsRV
+	 pJVTTRpIAIeL5kHYdjf33h5ryabRmViZnctJhSami9phmSib8nKpNmvJaGjE2c2w2g3rW
+	 opkGKF0aTOSDQv3VLWnHZk/up8Y0aFPDx5p5D3YWgri7WT5nl5Dh6OoBkaC6dIQ50eLxS
+	 uPBhQ67XHpX1b+IR57GcpnsrZEllH/52S25W/FPcuropE6J8kjC3jleYGpCKlg3HnZw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vf6uTEUG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.133
+Received: from mail-oo2-f5.google.com (mail-oo2-f5.google.com [74.125.231.133])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E780A606A338
-	for <damon@lists.linux.dev>; Wed,  9 Dec 2026 06:36:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9124B606A32D
+	for <damon@lists.linux.dev>; Wed,  9 Dec 2026 06:41:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9124B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=igMrem/y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 946461F00936;
-	Wed,  9 Dec 2026 06:36:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796798214;
-	bh=50jSFAoiClvTJoMENXzYmd20Z+lPHfmJpZdWKLgNM6M=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=igMrem/yhGYP8QeO7U+cyPeFDNudi9ZFK5DVgWg5uSo03kx3DwYpi8Ouip6UGByI+
-	 46WlHf5MfujGe1Eq+RkPR9GPqjJVVWha/6xJJ1IflG4+XzKDlV5tTIRyPe4V7ubone
-	 +qTNKMcF+KhcOJg1cXWbXdNptkLhVLpf4KgxwtA1ws3Vkl44mT9p8NbCligyaB/7jW
-	 dw5hquEj7q89UGCaCFESoiKwA4lefQbz140/L6x6idQCK2q+rEXXzLYcDM6v50bOeU
-	 mNo20/u3o0RdBSNKxpvT628F/BWVyMu/xvwDhRv4fmODnw2FX+mP/t/T3/6IqmJjJI
-	 zUAxu8xmyVhwA==
-From: SJ Park <sj@kernel.org>
-To: liujinlong176@163.com
-Cc: SJ Park <sj@kernel.org>,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	liujinlong <liujinlong@kylinos.cn>,
-	Andrew Morton <akpm@linux-foundation.org>
-Subject: Re: [PATCH] damon: fix typo and whitespace
-Date: Tue,  8 Dec 2026 22:36:46 -0800
-Message-ID: <20261209063647.92528-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Vf6uTEUG
+Received: by mail-oo2-f5.google.com with SMTP id 46e09a7af769-8643cc4b31cso216148a34.0
+        for <damon@lists.linux.dev>; Tue, 08 Dec 2026 22:41:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796798462; cv=none;
+        d=google.com; s=arc-20260327;
+        b=RgUQnkOEFkDbO5V1Z15CGbpMaLhOBKBZcYUL41NE+GjTARkw/eb+nB1SQxsHaMP/Vi
+         q6TKm+J2GeAkXbjeurdL2aP55qCcG6d6LMyrbdZ2NSVJWCDo4WGW90vOJq9+pujjDjwi
+         9grgc7KLNAe/DUFsTuigz/DYVMLP9BCcx4Qm9f8WKyGfFfsC5hVLElBtx9zoLBXTJJUq
+         enEK6IwZV/ZuCQaCQqejHbNvuP+RYF2Fb1YZldkKch31ACpFGFF4Do8nogcEb/zIaW0B
+         Ki4raoh/1UhedpColnIGFneix222fn1BBmUg5ZeCvjSmfuDh2XWZ3dczCwOERgknlfY9
+         Wrzw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:references
+         :in-reply-to:dkim-signature;
+        bh=CvwLru2ONil82Fp93LxytTe4KSe/+Tr890au0BeN19w=;
+        fh=+w69pijY9fkoM9zYmYUOhN2pVGcsOYbgF69Ij2CYA0I=;
+        b=ZIOIS9rmEqnVzzex9btXfSGVhKpN4wm87xT/C1H0pu1GXk5d3F/Ylvc/SRTeVVOu2s
+         UqwrKY0dVtD5n3ygZQpXNGpFI7tJekFyKGvIq2ZV22j34GIU3lDJtxzGFM0tmHg2Rucq
+         1Xnc//eMSb65+ZXvOy9LUJZ3tAGH5yZSpS9ypIvecEzNjWwWFU9YUT6wR+oCQ6WX4TpY
+         xBaRtCNE/F3h/88EkSIgfG05kqIYzeQHxh5cFpqhM2cHf/rbgsev5Q2GFx6fLSOXE4mO
+         uo5bZ3KbR4FZDTjhmkl9fHqqVNRCogHwmZoocfjUiNB4BLNsSD/ORAwj5WF/794TK2Q4
+         TCzw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796798462; x=1797403262; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CvwLru2ONil82Fp93LxytTe4KSe/+Tr890au0BeN19w=;
+        b=Vf6uTEUGgC0MY4K+6VkS6fJJnND7GjMPHlttUdmDXoGSiZH+/1/9baMHNqheOnaL67
+         xxS1l437A/DRuPp4n+t0sQaL4PRwPrQBF+dXcxl/Aspm6OY7Unbiy57K2p4FTj8uNrpU
+         Bc6wBdt/0RJGuXwjEbqLEh3cGns7JaJOeegfetK1ujzYRXWDBlDL6o3Jqt+kCZqwFtQ0
+         C4nALEC5wEBPnbeQLmLbSV1TCu082byAfkrZWJTem6LHErzC3BeNQDZByvzbGNiTpECn
+         KBhEo6Yx1nRKoNvGXWYl9YBnPk0Lg7h2RaQVrOcEy/Xgvj0URPTsKCLDJRlXrFDPlgmx
+         ASng==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796798462; x=1797403262;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=CvwLru2ONil82Fp93LxytTe4KSe/+Tr890au0BeN19w=;
+        b=noxGmJrx5QCmdLMAFxYA+UQ0RUelj7CVUS1rqWe0zZK1K9TfT2bYmtjmNDKIhZ2AuI
+         6vg/LYE2FRoEr4UbUtn3OwYjXrBhqU7kkfysWfIZZXMklz7BptIsgHGf3GW/1Ek8ZUHJ
+         QyGrtcf5MKA0p6TIhPcpfDsGzM7XhOsl+v6Q/0dQlZZysCGo1Qv7qrk6SDAtAS0BLWDl
+         8ExoBOoUyHJ74bQPf8dsq/jSvEYIv04KVVW9YudlcsPENhx4k4cAoFEjG9bpuLn5Sv85
+         QRzDG2DHEA92sIZpPssMAhx3v6yvivta9mG4S/H5Iqkh2HAxxZjrt1OsW8H0I9a04WHA
+         UiAQ==
+X-Forwarded-Encrypted: i=1; AL+hErGNSsiF1oBG0JVEcsHHblINg9PmR8Up9jaxcNt5dcCR1LiJMGy4ryLAdjOv+keds7dQeqHeXA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8xxUDAYdio2ihvAMBVQpp87ZB34lW3+OLmOpZGmWHpCplHGavw
+	7CQjVDgj1qBpaSwr8dsLlLX5Uxp5kMGMAf7lhYn3zKFHjOquDCPsve6ReYjQmfxcZjqzr06Ho3I
+	nz6SA0QCVXbwuyXYft6gDO4gHlTzTpHo=
+X-Gm-Gg: AZFdTZc+TPDCPBjajcAnGZ5WDfmC8AoUFiiomTXklYZahFyyfKRPwtfuZQdYR+dg7na
+	VIi2bKhQmZDAeE5rm+BfGYBvx+sFFXDnSfsVW3hmDJVpQKKYLysa3rm5H9h8b/uemhVe6WKeqzw
+	gwkhscf5xkbSs2dt6UHuzZt+4q/MOv4bFpKDUHuIelL6hL/LRbsiD4DYNZBMjFL4LPykslFUMDN
+	VZJKk4nvg19VHqdDINf4WVfOUFRyewPyMQnDI+yn4I7K251BCrTP+itYkqIRut0DuPXllcIdx0O
+	xCyL0UKu7Q0JWgRxQvpOkI76qwQqnIMc9L6CCqE2MAGD13n5c1wUgtREBq7/6S/+BtEH7u8GPOs
+	f48s+W/XX4V7wf00XXsm+40OMDSkqoSqjnmzIgJOXvZSML5+871J5p0dHcAa2E5ESqDWWiimTE5
+	SX1vOYVizpOYcoZ9V/exDjMKCR/bw=
+X-Received: by 2002:a05:6808:bd4:b0:57e:dbc0:270b with SMTP id
+ 5614622812f47-57f93ea6d65mr1356709b6e.59.1796798462326; Tue, 08 Dec 2026
+ 22:41:02 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Tue, 8 Dec 2026 22:41:01 -0800
 In-Reply-To: <20261209060155.291104-1-liujinlong176@163.com>
-References: 
+References: <20261209060155.291104-1-liujinlong176@163.com>
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -61,39 +108,57 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Tue, 8 Dec 2026 22:41:01 -0800
+X-Gm-Features: Aa3M54pgXOkBC234m4OVf4OnLkmLb45WblYmvOHg_lSdJ99vSZTvr1na3vYLyQI
+Message-ID: <CANOyQmGMiK251+LDD0CWf7mOt86QkMa0WW9vj4h0gjOhrrdXMg@mail.gmail.com>
+Subject: [PATCH] damon: fix typo and whitespace
+To: liujinlong176@163.com
+Cc: sj@kernel.org, damon@lists.linux.dev, linux-mm@kvack.org, 
+	liujinlong@kylinos.cn, akpm@linux-foundation.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hello liujinlong,
+LGTM, thanks.
 
+Reviewed-by: Aveline Noir <jm5905938@gmail.com>
 
-You forgot Cc-ing below person, who is recommended by 'get_maintainer.pl
---nogit --nogit-fallback'.  I Cc-ed him.  Please Cc all recipients who
-'get_maitnainer.pl --nogit --nogit-fallback' is recommending, from the next
-time.
-
-- Andrew Morton <akpm@linux-foundation.org>
-
-On Wed,  9 Dec 2026 14:01:55 +0800 liujinlong176@163.com wrote:
-
+On Wed,  9 Dec 2026 14:01:55 +0800, liujinlong176@163.com wrote:
 > From: liujinlong <liujinlong@kylinos.cn>
-> 
+>
 > Fix "Enable of disable" typo in DAMON_STAT module parameter description
 > and remove a double space in damon_probe_hits_mvsum().
-
-Looks good to me, thank you for this patch.
-
-> 
+>
 > Signed-off-by: liujinlong <liujinlong@kylinos.cn>
-
-Reviewed-by: SJ Park <sj@kernel.org>
-
-I will add this patch to damon.git for-next tree [1] after 7.5-rc1 release.
-So, no action from your side is needed for now.
-
-[1] https://origin.kernel.org/doc/html/next/mm/damon/maintainer-profile.html#key-cycle-dates
-
-
-Thanks,
-SJ
-
-[...]
+> ---
+> mm/damon/core.c | 2 +-
+> mm/damon/stat.c | 2 +-
+> 2 files changed, 2 insertions(+), 2 deletions(-)
+>
+> diff --git a/mm/damon/core.c b/mm/damon/core.c
+> index a1ac9cd65c33..a6a356716914 100644
+> --- a/mm/damon/core.c
+> +++ b/mm/damon/core.c
+> @@ -354,7 +354,7 @@ unsigned char damon_probe_hits_mvsum(int probe_idx, struct damon_region *r,
+> unsigned long window_len, left_window, left_window_bp;
+>
+> sample_interval = ctx->attrs.sample_interval ? : 1;
+> - aggr_interval = ctx->attrs.aggr_interval ? : 1;
+> + aggr_interval = ctx->attrs.aggr_interval ? : 1;
+> window_len = aggr_interval / sample_interval;
+> if (time_after_eq(ctx->passed_sample_intervals,
+> ctx->next_aggregation_sis))
+> diff --git a/mm/damon/stat.c b/mm/damon/stat.c
+> index d90a43becadd..f6e6c4857ff8 100644
+> --- a/mm/damon/stat.c
+> +++ b/mm/damon/stat.c
+> @@ -30,7 +30,7 @@ static const struct kernel_param_ops enabled_param_ops = {
+> static bool enabled __read_mostly = IS_ENABLED(
+> CONFIG_DAMON_STAT_ENABLED_DEFAULT);
+> module_param_cb(enabled, &enabled_param_ops, NULL, 0600);
+> -MODULE_PARM_DESC(enabled, "Enable of disable DAMON_STAT");
+> +MODULE_PARM_DESC(enabled, "Enable or disable DAMON_STAT");
+>
+> static u64 estimated_memory_bandwidth __read_mostly;
+> module_param(estimated_memory_bandwidth, ullong, 0400);
+> --
+> 2.25.1
