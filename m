@@ -1,56 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796796165;
-	b=SOHZPb4A2VCR7JBoDpIKFwIR1678JbEs0KW76/Cu8D+39Q1KFhVkPGEcRdT5Kfj2FfBV
-	 ipzOGr3ZX5xKF7O8e/FG5wOP1t5A9TigmvxurYvaOdzWFl3oBmmhCPrPIHfCOKklSOgFt
-	 MvLpi7yU45r0uNDBQbVr6UDnAyPrmJ5/AfE0v+2jUDPNAqnCKg/Z1zkBsyVs/CcdBmy2B
-	 J6m5xnRj2pBvrpGVd4qW1MPKoXXNu+UaecW8D04Ht2alcxF96CIpLGdufVDmvqMFhwYZn
-	 T2IRZ0NNpNqLMW22OzBtvrK/69aKhtXoGi6uZ97LhwWYtrQ00IKEmHtfS8i/LxfoqLA==
+	t=1796796368;
+	b=VFHQLFn3WcdJoI4Sh4OWeNCWF0vRaOS8xvt8YVoB2PwYQdhSxm7CJRD9xGTVGR3Rq1ry
+	 qBpk2Z+pMG7Pxedx0EDOCKRMTsJRAkOmygXeiVweI9wtd/5+nFqE0wmTF9jS1+3W+01vk
+	 nNn0B38/brd443iaepzhssr7eK/5XnBrhjh0uxOwHlMAQFIeT8zgv75wioAKlwP5vpjJQ
+	 Uzk5XB1Fmi9e6nnVv5RgmLEE6zZAoZURDfk+YewWh2dMNs9sGw1oWdyZJK75XUdDI0osg
+	 3p/rQ9CZ8Rf74E2NBNPHMoVTIIj55OCXw2NPVXtOB8Pe/HsPpZVvwMbCwIE3WWBqa1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796796165;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=ATvLItTRHijvISlsk5eHS70vbo27Uewc4Gok8DhhdAc=;
-	b=lt96lG0qoRbOr1eLrM6WCFPV76uLPdC7BuYoNE7y/ifqyzU+2zRFsJCW3ILRl/BFrZLl
-	 uEBzCieOoQe+zkFM1IKgSU3jtUO0Exy7eQ1HSt847TyzqNEorR7kGthG5QLHJmJtBvOJF
-	 qo9PjAlYeXhrt5puN8uFNZVLLWN51uEABGBAHAj+ODpw6WAsj1FG1J/5mR30Xos0/cDR0
-	 iAHzFi1TDVNvncLM53hjcU1MRvTqxy7JpST5PnyhksyHUfj1vGmdMSN6P4+MET+yBiWyu
-	 7DmY+CPgobdZh50aNZanUoRY/v3dGjtn2dp/pIsdVZma1w0RLhRBT2L6dEBN3zFsCCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796796368;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=zwRPhstd48NLWU6dFcjvO+mKXD6MUij7U+AWyk9LQRg=;
+	b=S1Bx2J/N9jq4r8csFrG9kp3Lp43DGoGec9s0QVGqL5StFTr7ZW2sSf6+bHsEAE7MlFvB
+	 DriEU0QujfoXiBBznOjHGeTGTiqPgZNBdT62GcLy4l0whlq0aHeHURh3OBqIJjHc1K2vf
+	 I+Ml4eL8jB3j/v/dfL92VcTqX3B1colCgtPvS214iM2mPpJ/gDZguWEPe3av31cXXJygT
+	 Jb7zpoWHnPt62DfoKsc9rem01TJphIotSFRXiGfj9cF76WhbRuZLBvAqINQlV2RHhRK8P
+	 ttcmyqnJJXtX/7hNlG2QzYBMah3tgW9XItcijYw3/hA0ihwBf4WssrAne/4joYuv5Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WeqkdYeF;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWVcYYqG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E370606A31D
-	for <damon@lists.linux.dev>; Wed,  9 Dec 2026 06:02:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E370606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E094E606A31D
+	for <damon@lists.linux.dev>; Wed,  9 Dec 2026 06:06:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=WeqkdYeF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=AT
-	vLItTRHijvISlsk5eHS70vbo27Uewc4Gok8DhhdAc=; b=WeqkdYeFvryeBqk4rQ
-	Qg/DOdm+2xkwUJAcRyoDOkmwbxQPsUxP/KGZEeUV/MLmi+9fE+/iVGARLi728NHI
-	eKJNCXlKKo137JN4ObydhvW9jJVQIWrvYDF+97GXn58t3ayd8ksPPps1+RMlrc0U
-	ffpSjEmIavVsDrRLuAFBoGDzc=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wDn77zT7hhrK8y+NQ--.18723S2;
-	Wed, 09 Dec 2026 14:01:55 +0800 (CST)
-From: liujinlong176@163.com
-To: sj@kernel.org
-Cc: damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	liujinlong <liujinlong@kylinos.cn>
-Subject: [PATCH] damon: fix typo and whitespace
-Date: Wed,  9 Dec 2026 14:01:55 +0800
-Message-Id: <20261209060155.291104-1-liujinlong176@163.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWVcYYqG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5418D1F0092B;
+	Wed,  9 Dec 2026 06:06:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796796367;
+	bh=zwRPhstd48NLWU6dFcjvO+mKXD6MUij7U+AWyk9LQRg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=hWVcYYqGVYhU8GPMxr4cJkbrwsQMtPi00W+2GLleOgM1ycrLU9PLEEmKggPzYRkw0
+	 GcxJbKRkTXcj+3o3KPf28rV+gIVWn+Ianbq9bQ8BSwr9221Xan+2ocD7X2qkxmPLO6
+	 Gy0P/LIZSZKLkK6NCNgPpNZSoQbQTqeh9r5PFcQXcYb0GhhqXzA1vf1KzTQgPvxIDr
+	 Beq2h9KLsL27NpAHSDGBw4+ZdaM16TfHeoaXIV864VDjwKhpXhEx2mt5puKfHCOLFf
+	 wqEmzw0EhQ0D3toeKb6Tbd4J8pmQ8SDS/Q4vWwccoL+dEQD4t4UjPQbnu5VMND+Sms
+	 tgNg/W8Y6mJCA==
+Message-ID: <sashiko-outbox-258093@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] damon: fix typo and whitespace
+Reply-To: sashiko-reviews@lists.linux.dev
+To: liujinlong176@163.com
+Cc: damon@lists.linux.dev
+In-Reply-To: <20261209060155.291104-1-liujinlong176@163.com>
+References: <20261209060155.291104-1-liujinlong176@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -60,51 +59,17 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDn77zT7hhrK8y+NQ--.18723S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tr4fXr1UJr1rWryfKw1kuFg_yoW8Wr43pF
-	4kt343tFyYqr929a1kAF9rAw1UK342gFW5WF93K3sxAFn0qw1SqFy8Jr4YyF1Dury2qr43
-	tr92yFy5Zay3AF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jbWrAUUUUU=
-X-CM-SenderInfo: xolxyxxqor0wqrxwqiywtou0bp/xtbC6BPQ42sY7tOniwAA3q
+Date: Wed, 09 Dec 2026 06:06:06 +0000
 
-From: liujinlong <liujinlong@kylinos.cn>
+> From: liujinlong <liujinlong@kylinos.cn>
+>=20
+> Fix "Enable of disable" typo in DAMON_STAT module parameter description
+> and remove a double space in damon_probe_hits_mvsum().
+>=20
+> Signed-off-by: liujinlong <liujinlong@kylinos.cn>
 
-Fix "Enable of disable" typo in DAMON_STAT module parameter description
-and remove a double space in damon_probe_hits_mvsum().
+Sashiko has reviewed this patch and found no issues.
 
-Signed-off-by: liujinlong <liujinlong@kylinos.cn>
----
- mm/damon/core.c | 2 +-
- mm/damon/stat.c | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index a1ac9cd65c33..a6a356716914 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -354,7 +354,7 @@ unsigned char damon_probe_hits_mvsum(int probe_idx, struct damon_region *r,
- 	unsigned long window_len, left_window, left_window_bp;
- 
- 	sample_interval = ctx->attrs.sample_interval ? : 1;
--	aggr_interval =  ctx->attrs.aggr_interval ? : 1;
-+	aggr_interval = ctx->attrs.aggr_interval ? : 1;
- 	window_len = aggr_interval / sample_interval;
- 	if (time_after_eq(ctx->passed_sample_intervals,
- 				ctx->next_aggregation_sis))
-diff --git a/mm/damon/stat.c b/mm/damon/stat.c
-index d90a43becadd..f6e6c4857ff8 100644
---- a/mm/damon/stat.c
-+++ b/mm/damon/stat.c
-@@ -30,7 +30,7 @@ static const struct kernel_param_ops enabled_param_ops = {
- static bool enabled __read_mostly = IS_ENABLED(
- 	CONFIG_DAMON_STAT_ENABLED_DEFAULT);
- module_param_cb(enabled, &enabled_param_ops, NULL, 0600);
--MODULE_PARM_DESC(enabled, "Enable of disable DAMON_STAT");
-+MODULE_PARM_DESC(enabled, "Enable or disable DAMON_STAT");
- 
- static u64 estimated_memory_bandwidth __read_mostly;
- module_param(estimated_memory_bandwidth, ullong, 0400);
--- 
-2.25.1
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209060155.2911=
+04-1-liujinlong176@163.com?part=3D1
