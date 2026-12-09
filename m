@@ -1,57 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796807783;
-	b=wFPVh2cLpZZqMGmdAYl5C+NxyRkIs6nEAsbhZBqyT9GCGy/rR8oti47AXnAHGHD37TTt
-	 N9IY6Ob3sWYxsBPnyzVzMAvuTGhIQfVx9IyAY1UtjoEXoYWQPoelvH83uwA747JiCjwcI
-	 lsQhG25z+kLc7mYRP/7lhZpV2/tbEacYsUl9HUW/Zf9WqCNLZyK7AKoaPiMlvrfwXGGAu
-	 kJycg3URvkb+zC39l8xNObG5soC3yNyzZNT9G+JNbN9/pbVYas0dkQkmqfUHPkqUdfJEq
-	 YYr6gSr+LbZAVuYmJx4ReZDckxh6Ae/ygW+/wwKbH51AZImF3K0REMtocCdVBg3l6kA==
+	t=1796808966;
+	b=Of/7vRTRvHTtK+nBX7sxIsJpEcxBAAwg+HqOLarUodVtoLA0LJrdmGtS2YMvu53RhPpw
+	 oofkJPHi47FAUA0L0evBM5iJoip4A3ykQGhIQGQwgAfix138juMZ0bHwT/9ztwH72fYWC
+	 +sSpwDkd20eUPlc7lF+mMCmPbMbNX4D3uXddzDT+Gs8XGIyh2x8rOXLmn5wGw7yHGvU+U
+	 5RG71cn5ubhAQH/D39ftTjMSvBrReUX9kvcLaVJ0yWNPa0h3z0DXP4Tqe2wyXdsYoEFww
+	 4MaYHp1/YfRtM5nyZikRB02hKHsNpT1xDHUX8QFSDeXsy35mlZMQI8ctH9kvq3VFxYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796807783;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=t+nw3fb73idSBY8z/+hMMdwcj/CWj6Rg5IwwMqkLWGs=;
-	b=gsXObjPXen8bApf6WLRIXRpImYwVmCeExylCxSH1NMmYLEncacbGdODl4dvehBS+txCq
-	 CzskfqZEFFGnXAMu4UDqBqcDxOa6hqQe1GX2mbS7rjoeIGnTu03UMQPqY1DFjkgABGiI1
-	 zLmmQugfuFoT60Py/0oVvCAFZZcVvlYttyvUZTachQP5ODcCalIcGuUbKY0hb79XvdUGM
-	 2u4ZzTifjm5G6IVMtb1brxTNmi55dM8Yu+7nXoAqGlH2drh3mC/cbfXskMLKrcLX9yICi
-	 zrhFh+0az4wBuo34n0w2turSh0vnlvbhuDkLBQnpfcP5iKgboz3NzLxB0ZCe64iEy8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796808966;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=7sZYBIz5zbS5MRhVz4A2ysydb13DvITQSTeqexnGNcc=;
+	b=vKu/w1enoWgPvEb0nGu569rvkyUxCWvKGaOnn24E7nlAvbomDSX64VG7bHwYYvwyi/qE
+	 3txpzWdovjs4LQltAWdDeSk17CbDxHiCNrtn1SKtlpxFoRLc8K9hc6A/yLiH7KkxiReLX
+	 Vdn2qlYa3qpLbxWVoGe6pHKp4fDVmTAbRdK/vHIk44ApA8V/unxjxonW5sZL/4cEUubhs
+	 RAXDLH05pDIMhsmImiFTx9M3FIC0Leh+szLpf753/FZ64W0R/gxA32JxgHPPSe6+fgt/s
+	 39XGAow2wvhLqpCE1HZE6ysUdCzB5H/2vzkwr/AriUOrUMayayf9DdZ5+hvaih/F3yA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=elHEtRLU;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eqUgS7Om;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33389606A31D
-	for <damon@lists.linux.dev>; Wed,  9 Dec 2026 09:16:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33389606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3317F606A32D
+	for <damon@lists.linux.dev>; Wed,  9 Dec 2026 09:36:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=elHEtRLU
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=t+
-	nw3fb73idSBY8z/+hMMdwcj/CWj6Rg5IwwMqkLWGs=; b=elHEtRLUGvDPYgQX9E
-	YKyfIzeDDCOanWEa2veYYzwipzGJy+dU7UjEmQiXZZeLrEQdh700/ORGjooTxAQx
-	efAMf/MzekYBCkP7KSr1f1jZ69ESHVnFCio0ZgOYvqFbauvOlRYkfeCil4PiWJvb
-	ZlSyhmLOCsMh0mtmbB1TBl+Zo=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgD3P5s_HBlrM3BTKw--.989S2;
-	Wed, 09 Dec 2026 17:15:44 +0800 (CST)
-From: liujinlong176@163.com
-To: sj@kernel.org
-Cc: akpm@linux-foundation.org,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	liujinlong <liujinlong@kylinos.cn>
-Subject: [PATCH] damon/lru_sort: fix div-by-zero from invalid active_mem_bp
-Date: Wed,  9 Dec 2026 17:15:43 +0800
-Message-Id: <20261209091543.846766-1-liujinlong176@163.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eqUgS7Om
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91D761F0092B;
+	Wed,  9 Dec 2026 09:36:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796808965;
+	bh=7sZYBIz5zbS5MRhVz4A2ysydb13DvITQSTeqexnGNcc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=eqUgS7Om9yOzEo/sDdHOWRzGwxI+uxc1/Lm7t7UJ+aG9RXq4AjehIWQJPjENB+Jr9
+	 sASGalakglbIu9qvwH+WGXeickrguISHGThBD+4bwEzUcLgbyIiHV8NCJKJmRSESa3
+	 VBU8RPrbOQfn+Umvd61/qGo/cCKJKyB5PgQk/3qFeec6+RqN7AZrxBHLliI7Y2/rp1
+	 MZcVPomHgRNgbkAKSy/JsnFx/75XJ4mrwVMdiPegNOh5f9p8LNuVUMjUKRbOUF/CiT
+	 +UztyrRG/3FDuhNWoVQE3v/hjC8wrdNCMpq2ocq/TMLPYOHY13lCLtLR9CdNP2n+lJ
+	 zWnpimrtpHVyg==
+Message-ID: <sashiko-outbox-258407@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] damon/lru_sort: fix div-by-zero from invalid
+ active_mem_bp
+Reply-To: sashiko-reviews@lists.linux.dev
+To: liujinlong176@163.com, sj@kernel.org
+Cc: akpm@linux-foundation.org, damon@lists.linux.dev, linux-mm@kvack.org, liujinlong <liujinlong@kylinos.cn>
+In-Reply-To: <20261209091543.846766-1-liujinlong176@163.com>
+References: <20261209091543.846766-1-liujinlong176@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -61,43 +60,59 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgD3P5s_HBlrM3BTKw--.989S2
-X-Coremail-Antispam: 1Uf129KBjvdXoWruF1rtFW8Xw4kJw4rCr1kGrg_yoWDJFX_Ka
-	yvqFyUZr98XF90gF1qqryfZrWvv3WDury5WFW5tw18J3sayr4aqrn7Grn3XF47trWjyFW7
-	Z3W7ur1kuwnYkjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU8Ha0PUUUUU==
-X-CM-SenderInfo: xolxyxxqor0wqrxwqiywtou0bp/xtbC6AA4S2sZHEB2OAAA37
+Date: Wed, 09 Dec 2026 09:36:05 +0000
 
-From: liujinlong <liujinlong@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mm/damon: lru_sort re-adds reverted active_mem_bp check on
+  false panic claim
+--
 
-active_mem_bp is a permyriad (1/10000) ratio but the module
-parameter has no upper bound check.  Values above 10000 cause
-unsigned underflow in 10000 - active_mem_bp + 2, producing
-invalid target_value for quota goals.  When the wrapped value
-is zero, damos_quota_score() divides by it via mult_frac(),
-causing a kernel panic.
+commit dadb46b27536cb2117bbe7f8b1fc95631e5cdea4
+Author: liujinlong <liujinlong@kylinos.cn>
 
-Reject values above 10000.
+damon/lru_sort: fix div-by-zero from invalid active_mem_bp
 
-Signed-off-by: liujinlong <liujinlong@kylinos.cn>
----
- mm/damon/lru_sort.c | 2 ++
- 1 file changed, 2 insertions(+)
+This commit rejects active_mem_bp values above 10000 with -EINVAL in
+damon_lru_sort_add_quota_goals().
 
-diff --git a/mm/damon/lru_sort.c b/mm/damon/lru_sort.c
-index 64e086985eb5..044c304422c7 100644
---- a/mm/damon/lru_sort.c
-+++ b/mm/damon/lru_sort.c
-@@ -233,6 +233,8 @@ static int damon_lru_sort_add_quota_goals(struct damos *hot_scheme,
- 
- 	if (!active_mem_bp)
- 		return 0;
-+	if (active_mem_bp > 10000)
-+		return -EINVAL;
- 	goal = damos_new_quota_goal(DAMOS_QUOTA_ACTIVE_MEM_BP, false,
- 			active_mem_bp);
- 	if (!goal)
--- 
-2.25.1
+> diff --git a/mm/damon/lru_sort.c b/mm/damon/lru_sort.c
+> index 64e086985eb55..044c304422c7b 100644
+> --- a/mm/damon/lru_sort.c
+> +++ b/mm/damon/lru_sort.c
+> @@ -233,6 +233,8 @@ static int damon_lru_sort_add_quota_goals(struct damo=
+s *hot_scheme,
+> =20
+>  	if (!active_mem_bp)
+>  		return 0;
+> +	if (active_mem_bp > 10000)
+> +		return -EINVAL;
+>  	goal =3D damos_new_quota_goal(DAMOS_QUOTA_ACTIVE_MEM_BP, false,
+>  			active_mem_bp);
+>  	if (!goal)
 
+[Severity: Medium]
+Can active_mem_bp above 10000 still trigger the divide-by-zero panic
+described in the commit message?
+
+damon_lru_sort_apply_parameters() commits param_ctx via damon_commit_ctx(),
+where damos_commit_quota_goal() rejects a zero target_value with -EINVAL
+since commit 610c4438fb66 ("mm/damon/core: error damos_commit_quota_goal()
+for zero target_value").
+
+active_mem_bp =3D=3D 10002 therefore fails before reaching damos_quota_scor=
+e(),
+and other values above 10000 wrap to a non-zero target_value.
+
+This exact check was intentionally reverted in commit dd07497616f2
+("Revert \"mm/damon/lru_sort: error out for >10000 active_mem_bp\"") after
+the core check was added, changing non-10002 values above 10000 from
+-EINVAL to accepted.
+
+If rejecting wrapped values above 10000 is desired on its own merits, the
+commit message should describe that change and justify overturning that
+revert; otherwise this patch can be dropped.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209091543.8467=
+66-1-liujinlong176@163.com?part=3D1
