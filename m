@@ -1,56 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826408;
-	b=PZ5JGKZdrt7c0pTbbZpSjZsXV310GXdyBtOyo7fI+mM37IuaCEmGh0tv91foYgAuunht
-	 2D1ziyMYR5A6C0Ef/R/LjLh1w+UiV4Q7pj99Bb5BhGDTi5RkYUiatzZU7/A+10Eaz4BV3
-	 hUAKDY1MM0f4Ktf4Dptj5f50j6xyuIaZcwg+nz03dilnJVleHeRF99/sb/F1RQ028tDXP
-	 3pRKr/nfHs/kEhNEmCMhvPOQluNfYbM6uTXEzD0EXGNGfuYKi0LLyD+/+DbPY32NPT9CF
-	 MVbCxJgzYNzonz1DcrZwBH6GWLIFiPgRuue+GCAC/FIdjrPTsbt12oVe7btc6fquQ4A==
+	t=1796827088;
+	b=0fexccMAp+4uofZEHEKDqjHWf+LET1iwe7Tdkt69Vi9vWGzwC9FZ8pjNglmBOc1YQQFu
+	 s1TqLG23Kj6Vj0WdZEBQ5k5fwxXt5MlayOze8jPe/3+FBEOGBMrXsvBNicq5RPyXH8gtk
+	 2cdT9jdLL0/SyiYc4m6mTNyfF1vPS586OJSNiwgjRRlZ8M91SwqUN2b6AUj6oD+XzU+F/
+	 ecCzM4lvpehAHGb83IclcpW++1r9Np/XqXjz+BNYOwGJWc6vZlo9yZFyDlfcbXde380p6
+	 RUuBtg8jIQjVuPV/lg8Xi9SbtFLFDxnGYCW2wMRRQyXtDc6TKngOF6qBvO9BsmBso3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826408;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Mt70Aeh1+sePyODNA/lDG6etoMcCpm2bAuN2HCP+9qk=;
-	b=rb7uVWJ1EcCoHQYFPw/sCLifs9wU+qrX0LqIz6p7rUzG1zgvWGi8bdbT9NBdjvP+bbAo
-	 zuBLrblITcDnlLON7152qwKe9K2eJAcPxo+R+KoJ+FxGZsCXzZc4LzUpe0hNxGyBhnaf9
-	 0ltveozTKMzaoCDDX7Z/65h5hLFFHrIcVwiYy93+NekFia7FB1isN7QRFbagZt01733af
-	 6eiRoWzHp8ojYdQ8CkZcDQSL3habEkK8tIgpuVw1t9rfFwbxYcc3dvL1kfOnuB0ueW9Ma
-	 HMiL797OagVU78o8Z1nA1JxGg1ebX+UlydJpx0hXp5BKYFcMwd1QYg6HWKCxVUOcG3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796827088;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=+V7csZKQeQwtIt8GZzDKeqIVLrTtVvy6W+T6O6yXzdY=;
+	b=L5be3cgFvRBaXhtel0AnCshNh+GiKWta/brZhW107shtypRDaOcqwWWiSCGd+YnCv9B7
+	 P83JxmBHHFbGaTSmSzl7k3WPzkRLc0vPAtQFjB9vNd5r0sibfxAsQb6UYX6Lzgn7ysrW5
+	 9zy3kJBFp9Kua+J1//CXUpqmhZ7fz5qbFFATfCJAkFUmnl5U1YhRrd4NrjTmZXuq1p8lz
+	 DV6oPmGiuH6BzZe8Bkglwc4G1HoMXL9B+lANC8GGOBHviUQ1SJon02fj8cR57aySp1K++
+	 zwcQJmRXEYtHTafnQF9Oa14s42qFnum2/L3esAKF3wdsx7Xzusnx8urF1KOfipkr6+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i3WS1K9s;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L+8j9KJv;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3C44606A31D;
-	Wed,  9 Dec 2026 14:26:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85151606A31D
+	for <damon@lists.linux.dev>; Wed,  9 Dec 2026 14:38:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85151606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i3WS1K9s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77EBA1F00A11;
-	Wed,  9 Dec 2026 14:26:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796826408;
-	bh=Mt70Aeh1+sePyODNA/lDG6etoMcCpm2bAuN2HCP+9qk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i3WS1K9sKt3vzlOVlovl+d6FukNzFEaCrTckHylVBxskAdlGQDtn0u5CC5ch1zxdL
-	 vRdkCj91LQWD/j5PBT/jRv/EMkk24WXJk33NPjpIRnSbRtXWA8FUCUHh34r/h4CUqU
-	 JVXrXpPTrOjHaIU6bvug57bgR30KPv08n79qf6JQtJ2qHC7rIrPuPMPd8UyKSn8ax7
-	 pb5kdaSBddLOSvoZ3eVMG+0kQ9bfO/mQn0aSMSB5D9lFggGVZPOehXXYIr4V5kaiot
-	 yhqV+Ve1Af38AKTWFsFl4y5qeEVW7nrW9faNvZumcsBzqbc4/JKCgxXDekXp4s8teX
-	 hXUqUmplChJxQ==
-From: SJ Park <sj@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: SJ Park <sj@kernel.org>,
-	stable@vger.kernel.org,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org
-Subject: [PATCH mm-hotfixes-unstable 2/2] mm/damon/paddr: return pfns covered address from damon_pa_phys_addr()
-Date: Wed,  9 Dec 2026 06:26:38 -0800
-Message-ID: <20261209142639.87202-3-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261209142639.87202-1-sj@kernel.org>
-References: <20261209142639.87202-1-sj@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L+8j9KJv
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so7838655e9.1
+        for <damon@lists.linux.dev>; Wed, 09 Dec 2026 06:38:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796827087; x=1797431887; darn=lists.linux.dev;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=+V7csZKQeQwtIt8GZzDKeqIVLrTtVvy6W+T6O6yXzdY=;
+        b=L+8j9KJvW9OfQiGKuI+uLmgB5UMErveZChipQ3000wA32bpJ0WebC1dvncfhuFZG/M
+         4yCMeBRfbZMGwWNScfIyAD/Ys6Bp+l7uCL3wknTrtpgxPcNgxLnVewPltsrASficAtxc
+         liuo4ksj4c6G3tjtC4EbTmbhDk3OPT7lSS7q7BvVXZxlYUOeQ41kFDb3w8K1SdAWjxvj
+         y7oQ3EDwDbpTYv+Y51I4fDhcnr9rnDug8fP0NVW5a2MJMeeYev5BL4mKh8tmMaj6Ee2s
+         wueCDb9OVS9ubJOdzRv3tnqF/zvFE8YREePkgTmPBAOh5j4KS+4osCrSibo5MLOUbhvV
+         XeDg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796827087; x=1797431887;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=+V7csZKQeQwtIt8GZzDKeqIVLrTtVvy6W+T6O6yXzdY=;
+        b=Dx3k9LDP1TPd4mgW2fk9E1S1l79gKr2kmGlhadcAk+z+2lB0mN0Xg+jmuBWF1wK80e
+         ehTOIQHsaicn/0NSS9sepmEewyE0vZ3wc0N3sXwn1GfoZzSUzMCWyPBtXfKIzNGEsd6P
+         pewUBKsjndzDkUpjJpl7vHx2M4+YmxtFLjNnV15IbXuaQOYodPwQf0K4gyrTg2A054YK
+         wse26bOcHrSJtzg2otVg/po/LY77bleztc0s/FnsIB1bOtSYFOUlg4I9h908RxtosMEF
+         RLbRLaM535Bi6XKzR8/LOR1cNYnkXvgQyjVZ3knpQr7ZGENj7U2p+VuMRcHccsq/23Ew
+         pEDA==
+X-Forwarded-Encrypted: i=1; AL+hErEpOna3M0Rj5pU3qOJYOz1fDj34AEJJABS0YFXrQHqxnAmELmgViMSGG7PgBE+fosCKHnOGWg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8ZTbPDZdV/ZPonzyaVWGys0a+2rNF+xJZOWyHExcCSlJuRAwQl
+	IZgibYZ6T6LbeGvXIw0K0jVurWl36m927Jq8bDXIbYfMzxkPeeaJFllXqYFWDHtb
+X-Gm-Gg: AZFdTZdOvHnmH38MpSv6JvANwyN93/LAhxL8h4N+arq/xVCpYspSRTN8DJmz577pi3X
+	iU4IKp65GExSpF/jNRpAC/v6bqWurwYNvRHxqRSML7H3P3W8t843ubO1oDlLaNcWI7olGH7WCbi
+	E1WOahbyTfxwEjZ7yhNoRPPKXAopcCMZQwsjaFwoZEzxvoUWVkOiY+FbOK8hvm3TvzluN2ydLHW
+	DfusyFdqilmZGOkD68UytMv/VWxNI8pvN7HwoGMODYU8126QoeQvmdm225dAXdJoxFtg+ILgeeK
+	xE9Gy3kxANJFNb0pNuAsDmIFNTJHcAGn/Gj2ABUGHZWGXq2lElFTYmkFx5aov+sdxUaFuWedRg5
+	/f/HCfn1U2UKJz+ZMHEgVsONs8gbI9OB8uZ6OgRqMEHLJooS4OYRdwr9+ZMGkOpXbq2Lw+SsFvd
+	XAZVnxSTm7wGxZzGenUe8eBnn2zjhCLuxSDs9zgp/xeLq6rtPrdfD24YZjyc0tKpBEWPQEgRPWq
+	9jiV8F9SYdWdToaDv4PgZb8K0VxkwAz9yDkD8TdzeIz6b2XpU97RS9Th/ySmdDEABj7IcIffVkn
+	bgezH4s53SxtaMF1tEWLNehE64xttxrbCYweJAE8O+o=
+X-Received: by 2002:a05:600c:474e:b0:4bb:8508:7fb3 with SMTP id 5b1f17b1804b1-4bc0ed0c5f6mr54983285e9.11.1796827086681;
+        Wed, 09 Dec 2026 06:38:06 -0800 (PST)
+Received: from [192.168.1.85] ([2001:818:ea89:7900:b672:72b5:959d:7309])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11cf9aa0sm42319675e9.9.2026.12.09.06.38.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 06:38:05 -0800 (PST)
+From: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
+Date: Wed, 09 Dec 2026 14:37:44 +0000
+Subject: [PATCH] mm/damon/core: fix typo and grammar in
+ damos_apply_target() comment
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -60,60 +92,74 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261209-damon-typos-v1-1-af6579947c78@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIwNL3ZTE3Pw83ZLKgvxiXTNjU4vE1OSUFEsjcyWgjoKi1LTMCrBp0bE
+ QfnFpUlZqcgnICKXaWgCvm+VfbwAAAA==
+X-Change-ID: 20261209-damon-typos-6358aecdd927
+To: SJ Park <sj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, damon@lists.linux.dev, 
+ linux-mm@kvack.org, Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796827085; l=1895;
+ i=bxrrosbusiness@gmail.com; s=20261208; h=from:subject:message-id;
+ bh=qlRsAG9FK/D8wT4ro5+uwJGnI5M6pVVVhHJFN5tNqXE=;
+ b=l/1eW5gZQoix0vK6KVX/eMeOZtdfQ2BF5+RtZGV5bhmoeQDwYD9vvzzv5ByUDtVeGDnLzIWgb
+ 666vs1M38HeAZ67ad8Z8hq9WFBJtJB8Oo+zTChpWxXp6R/T837yN/Nn
+X-Developer-Key: i=bxrrosbusiness@gmail.com; a=ed25519;
+ pk=KM1QkBkYvA3nQnry8mB1NdkNa6LYq1rcCFck9zuD41M=
 
-DAMOS action handling functions for the physical address space, such as
-damon_pa_pageout(), walks folios of the given region.  The walk start
-and end addresses are calculated entirely in the phys_addr_t.  To
-retrieve the folio in the loop, it converts the current walking address
-to pfn.  To advance to the next folio, the pfn is again converted to the
-physical address.
+The comment in damos_apply_target() that follows the
+damon_do_apply_schemes() call misspells the function name as
+"damon_do_apply_scheems()". Fix the spelling.
 
-In some systems, phys_addr_t and pfn may have different types.  For
-example, in 32bit systems having Physical Address Extension, phys_addr_t
-is 64 bits while pfns use 32bits (unsigned long).  In such systems,
-converting a high physical address to pfn may lose some information. The
-physical address that is converted back from the information-loss pfn
-could be lower than the original address.
+The same comment also reads "and not violating", which does not match
+the preceding "doesn't lose". Reword it to "and doesn't violate".
 
-As a result, the walk loop can continue infinitely.  The user impact is
-bad.  From the user's perspective, DAMON stops doing the expected work.
-The kdamond fully consumes the assigned CPU.  The kdamond does not
-respond to any user request.  Users cannot stop the infinite loop, until
-the system is rebooted.  The issue is not likely to happen on real
-usages. The real users would not set such extremely high address
-regions, and test their setup before deploying to the production.
+No functional change.
 
-Fix the issue by setting an upper limit of the physical addresses.  The
-limit is set to the highest address that pfn-based conversion can be
-done without the information loss.
-
-Closes: https://sashiko.dev/#/bug/linux-05c97aa2-c84c-453e-936d-ddab87da4f5b
-Fixes: ac733f921d4f ("mm/damon/paddr: respect folio end for DAMOS_STAT")
-Fixes: 1613ac9edf38 ("mm/damon/paddr: respect folio end for DAMOS actions except STAT")
-Cc: <stable@vger.kernel.org> # 7.4.x
-Signed-off-by: SJ Park <sj@kernel.org>
+Signed-off-by: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
 ---
- mm/damon/paddr.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+This is a comment-only change, based on damon/for-next
+(1ae6517ac9f7).
 
-diff --git a/mm/damon/paddr.c b/mm/damon/paddr.c
-index 1ef4ed1d86af..b18a2bf897ec 100644
---- a/mm/damon/paddr.c
-+++ b/mm/damon/paddr.c
-@@ -19,7 +19,12 @@
- static phys_addr_t damon_pa_phys_addr(
- 		unsigned long addr, unsigned long addr_unit)
- {
--	return (phys_addr_t)addr * addr_unit;
-+	phys_addr_t pa;
-+
-+	pa = (phys_addr_t)addr * addr_unit;
-+	if (sizeof(phys_addr_t) != sizeof(unsigned long))
-+		pa = min(pa, PFN_PHYS(ULONG_MAX) - 1 + PAGE_SIZE);
-+	return pa;
- }
+The "scheems" typo in this comment was already pointed out by sashiko in
+its review of the RFC v5.1 of the original series, and SJ replied that
+it would be fixed in the next spin:
+https://lore.kernel.org/damon/20260411180333.79709-1-sj@kernel.org/
+
+The merged commit 2423bb5fbe81 still has the typo, so I am sending the
+fix.  While reading the comment I also noticed the "and not violating"
+wording and fixed it in the same patch.
+---
+ mm/damon/core.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/mm/damon/core.c b/mm/damon/core.c
+index 948029ec65cd..090f18cf9961 100644
+--- a/mm/damon/core.c
++++ b/mm/damon/core.c
+@@ -2984,10 +2984,10 @@ static void damos_apply_target(struct damon_ctx *c, struct damon_target *t,
  
- static unsigned long damon_pa_core_addr(
--- 
-2.47.3
+ 		damon_do_apply_schemes(c, t, r);
+ 		/*
+-		 * damon_do_apply_scheems() could split the region for the
++		 * damon_do_apply_schemes() could split the region for the
+ 		 * quota.  Keeping the new slices is an overhead.  Merge back
+ 		 * the slices into the previous region if it doesn't lose any
+-		 * information and not violating the max_region_sz.
++		 * information and doesn't violate the max_region_sz.
+ 		 */
+ 		if (damon_first_region(t) == r)
+ 			continue;
+
+---
+base-commit: 1ae6517ac9f77b72f0ba72ac4850a2f707c9e1c6
+change-id: 20261209-damon-typos-6358aecdd927
+
+Best regards,
+--  
+Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
+
