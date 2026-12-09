@@ -1,99 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796833973;
-	b=PQUCvzwH1lMPjZGt4X9BdO2ZIRYvDW0Ib/N++QBMAczhxjLnFETGTqYuJ0qholtNE1H5
-	 5Miw72IL7yUnvGfbqX9dNiYQnVPTkOje4BLVB+K2kssOGcmJ9e7xh2bOvxaAQM8J4nfZd
-	 uKKPvGdV2AGtL4gPGdtlb5YT6+p2TH2q365NaLmr9RHaMU0c5P3blXumclFeFN2V0Y9Bb
-	 5NAWVFOUhglg6GsDWkzFRLEC9tcXO2c4OzWxC4QKPi5k8Am9NWKLQlg9+ad6gaBBpPm5u
-	 gMsmRJjog7/zVGtJtab+bpW7BYqgUg7RZYlLVZ9aTtiRT/uSr1K+qdcIHDgvzAe2GRA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796833973;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.137
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796836740;
+	b=GlPMomRBON/mhHANzNKMoGlKgIXm4Hos52DBALNi20b6rsbmAergXl4erI5MfAZ3bD1N
+	 4KbNV4vHypGpougPBn9nff5WfWugPowqG3UUjZNjKK57sUr0psxIxsMV+1WanxuyuJmeH
+	 nWUHHBiZSTIvbRkKSv4SEoFKRPTY01Jozv+i+L3D0vUhtFOOlVGNEgIQCw2Lat7l7ln6S
+	 rD87DQp/aHqGETvcjbx9wgdB9Kr5VHN76QdGdkrB6go3zZxlg9yagRQlSQVkjUdmRH2RX
+	 j4fnWofgrCn1u9yeNSH94rMaW0BY9q7csCROUOQe7QRQZ3Am7IeCXirML4kDYuzEsug==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796836740;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=y1/RfvtMVZzhqdUkAPnSNnyG7Dt2svUY0VSna2WJeos=;
-	b=yFlkL8Pum+0Q9QBYfTvfJJ4jl6ysDv43nBtiFNwqBEhbZUcGNJDTXu2Zn/JwrR0gAF4Q
-	 ScYKsq8IBINapT6bkiEgvZ/K+iL7yfhscaIVKL1dzArCEXyQBza4RvplyuLjuVWhMYD7x
-	 m7ZxOUvxYbLsaDcMvt007GBVGhDQr1hCu/nCt3rQtz9JvSkB1EtVIoTWiy9i5mnXMDUV8
-	 ZZOM2ITRUAbdbFuxpNR9xVGgHMcjRQKCwOabsPtw+mC2zTM/Zhs/tQTlIJVfX3p9L99QZ
-	 Af2b2cmqx4p4X1g+a3+1povFmlaHfDtJVQTsGvm99uDwA8SDR7udYiDhTUzi7Jv3NHg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=crusoe.ai;
-	spf=pass smtp.mailfrom=crusoe.ai;
-	dkim=pass header.d=crusoe.ai header.i=@crusoe.ai header.a=rsa-sha256 header.s=google header.b=fcZAYT0O;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
-Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Subject:From:Date:Message-Id:
+	 To:Cc:In-Reply-To:References:X-Mailer;
+	bh=tb+GxXmf1xpJgKIWLVZ89DX99CR/4a+WEpiq786hj4I=;
+	b=cIJXgvzSuKNFlEa2YQrzp4fpmLQ34t9DccuiEDr8xPLM9xNXnhcXACmT8u8smcSB2uC4
+	 1a9Yr0VS3+ndmWzvy4ggir6x2Ia8/+Ca8CHvYSL1fSsHQswLApKDbFnsTZjrdaBd5Njnk
+	 bMC1/DBb9a2M7whZAyz332gyqkm9SdmWUjYDq6nwT/MQ5dwu/OuDzDrl9GbHBkLOWRI8l
+	 sZEPj1P8Mmoml8bncEakgvVmED70p51YOjkmWA42nbmmVS6mDzZ5kTNfBD5igFU1Y4yUG
+	 Lv/xywIlhaX/nk9TyN5sdAn94od2SJ0DvvuHpeTASacCocmJOsZ7rVKhNT03WTvSysg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EZcmXDjK;
+	arc=none smtp.remote-ip=74.125.227.137
+Received: from mail-pj2-f9.google.com (mail-pj2-f9.google.com [74.125.227.137])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF506606A330
-	for <damon@lists.linux.dev>; Wed,  9 Dec 2026 16:32:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF506606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=crusoe.ai
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crusoe.ai
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A94E4606A339
+	for <damon@lists.linux.dev>; Wed,  9 Dec 2026 17:18:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A94E4606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=crusoe.ai header.i=@crusoe.ai header.a=rsa-sha256 header.s=google header.b=fcZAYT0O
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c37939f91fso27151e87.0
-        for <damon@lists.linux.dev>; Wed, 09 Dec 2026 08:32:52 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796833971; cv=none;
-        d=google.com; s=arc-20260327;
-        b=WPCk9lEO/b6y9syxZIUR0fWsZYdrgYAz6YJJo8akYrmVbdwnZUIpGd904UzbndvtrN
-         DyPEbyVOeDHb1pn7mmXnu4pPPoG4an/e7gt/xrHzkg6XtRxXiszsK/uTfVJxmzeMo1G+
-         ECxwnokxLt99R6LZr6rhHCbznxOXPFCQF+jKbXaShclDusadEjG0nBcR4sns1ZfE3y/8
-         8YCtzHpvqP6i9RsKVnFwhMl6V6vjHguOl/esob2umWzz/gve731T6lCfja3uLZ8UyWTG
-         CyZ5kGQi7lKIz819C3ZZx4ui+BguS1K3tNgFM+tvf/8RTEgqiUNhWsPA3qmNxJEgOCTq
-         Jb6A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=y1/RfvtMVZzhqdUkAPnSNnyG7Dt2svUY0VSna2WJeos=;
-        fh=0uL8UjY8n9wgon4Adtslz2Cv5GdGiuEX5Cj5iSwxzdU=;
-        b=nllkfgYD0wbomvd0/vCN6dcTRyvz+M4TudeGiCdAsf7VgR3K/SL+6QU0hLCB3AdJyv
-         a5UwT1rLVACbAwv3ENmPp4Gx/69UurWfA2xaFOfKbHi1EA3A/iteWdot1esoUb85S3i+
-         J7alkKKc3HU/3tFwa2NpVV3uyoBSgQVxy36rCAzvteZ2mN5V1ibCGixp54h5zSirVQau
-         62nDSo6Qm+cXRdZQ/ebQsOBgktfIs58gjMYnM0kxgDbLh4b2oUydvo22DoXekjlmHCgD
-         qAKvc2JHbPWEdl3b2oXtMAWxboeXMDBZtU/MegqYAvqjynlnkWVFs6qa3CPIy6BuY5N2
-         flvQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EZcmXDjK
+Received: by mail-pj2-f9.google.com with SMTP id 98e67ed59e1d1-3b3bbd46625so346631a91.1
+        for <damon@lists.linux.dev>; Wed, 09 Dec 2026 09:18:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=crusoe.ai; s=google; t=1796833971; x=1797438771; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=y1/RfvtMVZzhqdUkAPnSNnyG7Dt2svUY0VSna2WJeos=;
-        b=fcZAYT0O62vTglBrCwaeGcLXDVWOoaqdkP3QERz5QK1l/59l4ckh8WM53FyFdZjrP3
-         evF01dEIt8dT/pNMDXpBsHVcq1uCgIeazF7uTCB8AOltdm0Sup/+5S9N3zXGu5nYPNxp
-         S00XOf55YPjBFYrP9btI5D/9OoP887YRsHQJoS0LiWn6GzaMNRiH/D7ioowRHnTwL5pL
-         vlgJ1BHOJ2igOEbSudsLtCObDupADcI7mw312lk85CjPj/rtsWpU85RP5/6Xbs1oZa8N
-         CxLpyOMLnq/MbG+1c7b3xxqx8H3RC0VTazjgxUUSpnYEg1zNubJZrzaJIOaVBjR/Jgsz
-         93Og==
+        d=gmail.com; s=20260707; t=1796836739; x=1797441539; darn=lists.linux.dev;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=tb+GxXmf1xpJgKIWLVZ89DX99CR/4a+WEpiq786hj4I=;
+        b=EZcmXDjKIlNcCOSETqrnweM0t7drqqMo5hqL4p2k8JBGHlzhD3eENkvBCqNDI90QKe
+         DMTM0hzG3JDJJw7u0xD2+QKIWB+0xNABrjXjPMiPgJnu7oPxb099BQ7dzOuRaN2hfVjo
+         LNmrmgp+cs2ZVNE2eFx2ptC4HBzFEyFkHGTteirfRTXKg2Gdx32W+64Ss40HWGbz2dUs
+         URa1YHITrIqStp9iwhmEjD8kTwgbFV4/rr74LVbUpgo9TwMrjnxolh1zUMhyF0p36hrQ
+         h35ycI0ULqHDUWMQ00AzeaYMNCjzPCoWTpdT87SBqRgo6DplBfhpD8DexxU98nn/Hf3B
+         HFzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796833971; x=1797438771;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796836739; x=1797441539;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=y1/RfvtMVZzhqdUkAPnSNnyG7Dt2svUY0VSna2WJeos=;
-        b=WTwgjQR6cEB6Yu/gGokVOVQzyUJJ/q1xCUhijqYKZgSLM4ZW9ZacBhJajVT4rVdoQj
-         deZEywuQhe0Sll/T2eNad8f0WbXIkAw5b7iZxleSILngTptnKoFaavwHEP1C7/NjMMiL
-         xOYaLPK54Aef6NSORPqsWQIhe3hKzlE/vPLhMq8bM7p5xcYgttnjTP8zWzzN6IeRo02D
-         3oiUIBDllh8Ki4tzw5L2JQ3khPWvkDIcGl5sDEKv1qaBAKEA9Hol7KuNLSi+URrTrGFM
-         a/ql2SvAEuoARDpFUQun866A4M+T4ki3OS28HXmzemv0bceldez8xUNzzibiE5xtrby3
-         dijw==
-X-Gm-Message-State: AB4q+uGMI+3mVKb9YCsQK48tpdGbFqrJvpiB2IyBEFQ4QbKWyI5hfxrh
-	EdnUX9jJl5Av5RKVCxH9cWHKy/bm4sR6HsUL0btRy2zqNjVC32awcKnApKiZ3ZaxEcdkRSOBk/n
-	hNfXbESLjRYZHx9868twl1tx6di2qKPGWED+fm4VFFw==
-X-Gm-Gg: AZFdTZeSF9i2W47DE2EcdsY+tvz0Kb8OIIzvhAixMIBPu7j+/2QaAj4YDDewipyhDvN
-	4k1I0Za94eWlmYRoLUXfriqBiA6mS5ANpk20NeKNsegOPqsCboWz0LXVL7mw/8XIDx/xqrF9Wm2
-	zFjTf0NUZVD3OvxFHXDYbGz01OEGdAf+EQDndQF33H7LF65V0opzj7QyZ5EpaQcCvEZ2Pk62Xwp
-	JNoYIOAfHBQwKWYa6NXxiEVHSri0AJzNtCL/zeMystIGViKT+ZF03w2x/x8ZFQ20bygBlVMfBPu
-	Ma8G8YQH5mNf8+7iJK+12Vl+5KlgwqOsRjnCTSwgKkfueteUDJ8p2JnC1kafIJinGjuFI+482da
-	DxFvYWhatDkjYH+0ZTBThsip7wAt9l9iGtTcop736dsEMk/Y343gCcWECQkJMNCCgFegrW4A=
-X-Received: by 2002:a05:6512:234b:b0:5c3:6228:46a0 with SMTP id
- 2adb3069b0e04-5c418eacc02mr5478e87.1.1796833970883; Wed, 09 Dec 2026 08:32:50
- -0800 (PST)
+        bh=tb+GxXmf1xpJgKIWLVZ89DX99CR/4a+WEpiq786hj4I=;
+        b=SnPVTbQaG5Vr3GM32/KNs3PYEh7IFOIOBfv7ngfXSDdJNzuMUndH+LHm/aHUFHa3Cr
+         tRymPQlCTfZdmlHZdpaI48sMwmnykkwOvz0fZ6ZIDmGyQVKTcMf7HhgrmmKUCdFr2Qud
+         H+YTcAXdmllHjVT1cv3wzwZp+kVEJR9DbMAAqZ9Y9b4qMCOwZUbeDwIc9epiN4PlTGyb
+         xYKjMS1pvpwaweywH6dOxh1YTKssC/i4/YNr7gILs+EpSEGQYIKIs/HJKRkRvMHK0h6k
+         hXANtWlojNojFwCtuOPE6T4vR2kSqo3BZqaW2hpHGoEa8mxmyjNjNqP8cswayHgTByCS
+         1Sbg==
+X-Gm-Message-State: AB4q+uE5MYpt5qxsg+wofZTCCxNEIh6DVPkyPgkumwNYvmh9yNjqpXKf
+	pCGh4yoDcg0ZTDkWKJidV/oW40P/XlqUPx6F0at0giUbZtTiwuhw9ggu
+X-Gm-Gg: AZFdTZfssfd+bk5OPhO+iihmMN/GM3U0w9BPMGw6d56+/nlqqQ8a7IDR/9FJytSC6uq
+	H0P9Wo8cMkvrhvlOHLsMJHKda8hChr8AJLgnYY4a2oMrUky5vdvRbetDzisH6a6NXVCTbTs/yf6
+	lhxrdxE5HJjCk6VLEE2M6G1Fs+VKGd2Z1wn5xnUhaN3EvUxPqqvYKAP/sYAULqkLg1sJvqSAm6t
+	hrgxxtEkv0oUr9v2roFjf0ynU6Im9Vdupd3nM226Xd+Qhs6rD9QDg7w+P1IMRXtBJgYZxFPLZPM
+	bOlXiAN6I6yO01rNO+MHx/zMp2sUAp0uM+FbP9Up4EgqUZlcW24KNkH1azT7ZStpElp6RRoKqZR
+	Eq6oHNd8KV1VwOyIr4t+OuYiutij4R0+lyN6ifHY8LpTKLi4rC8WaJWTEke3zEyhajj6yT8gtRk
+	p8skJWazMQCM251dzFzvxDuI0cTIH/tQq0H3nVOcLawApAsLYeit3rsviVOvOdhm8ChZTNkeQER
+	gCPnYazo45yASSt2Kuj27MubdwJVXdHOj97ectz9CIPtBrueuiEO31P8zGzWFvdn+9ZVOvtHURV
+	qMyiO5Qu7JPD83LPmpvIdjC6klUGlKvCCk1gGGenR/gEq3UXaWDX3inbNG7ZFX2POyaeYtjCP8G
+	1ffTzhjX9oZheiDwwArDxniv+NDH9VA2ZxBKLcIkaJGl1ErIg1cI93zeVGGWK6dhdrXeSdHTXGj
+	4INXSeU7I=
+X-Received: by 2002:a17:90b:3c02:b0:3b4:fcba:8c57 with SMTP id 98e67ed59e1d1-3b86f6ce7f2mr3868888a91.20.1796836738984;
+        Wed, 09 Dec 2026 09:18:58 -0800 (PST)
+Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89ce3a96csm168019a91.0.2026.12.09.09.18.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 09:18:58 -0800 (PST)
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -103,79 +89,36 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <CAFb32_CnxpWywxFYmhH5BZqxx1CoYZ9XmJtDWqyyCm5TsN6dUg@mail.gmail.com>
- <179681450814.135692.1840946302951004101.b4-reply@b4> <179683307705.459353.15076767731974111661.b4-reply@b4>
-In-Reply-To: <179683307705.459353.15076767731974111661.b4-reply@b4>
-From: Arijit Desai <arijit.desai@crusoe.ai>
-Date: Wed, 9 Dec 2026 08:32:39 -0800
-X-Gm-Features: Aa3M54p7g_xyAaHVgUj5wIg8EYz_S_gjkd0wuRlwmOGXJe9100FflYYOw6i0jxc
-Message-ID: <CAFb32_DRLVQL-nfzvQjWfz+=5XSnvW2WmKM8LG4CKKVujUzAMw@mail.gmail.com>
-Subject: Re: MGLRU: memory PSI misses swap-ins of repeatedly paged-out memory
-To: Aveline Noir <jm5905938@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: MGLRU: memory PSI misses swap-ins of repeatedly paged-out
+ memory
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Thu, 10 Dec 2026 04:15:41 +1100
+Message-Id: <179683654190.630058.17035695178112558014.b4-reply@b4>
+To: Arijit Desai <arijit.desai@crusoe.ai>
 Cc: damon@lists.linux.dev, hannes@cmpxchg.org, 
-	Kairui Song <kasong@tencent.com>, linux-mm@kvack.org, ryncsn@gmail.com, sj@kernel.org, 
-	yuzhao@google.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+ Kairui Song <kasong@tencent.com>, linux-mm@kvack.org, ryncsn@gmail.com, 
+ sj@kernel.org, yuzhao@google.com
+In-Reply-To: <CAFb32_DRLVQL-nfzvQjWfz+=5XSnvW2WmKM8LG4CKKVujUzAMw@mail.gmail.com>
+References: <CAFb32_CnxpWywxFYmhH5BZqxx1CoYZ9XmJtDWqyyCm5TsN6dUg@mail.gmail.com>
+ <179681450814.135692.1840946302951004101.b4-reply@b4>
+ <179683307705.459353.15076767731974111661.b4-reply@b4>
+ <CAFb32_DRLVQL-nfzvQjWfz+=5XSnvW2WmKM8LG4CKKVujUzAMw@mail.gmail.com>
+X-Mailer: b4 0.16.0
 
-> 1) Count the next swap-in after one recent refault, like the classic
->    LRU does. This also counts some read-once pages.
-> 2) Add a separate access check between the two pageouts.
->
-> Which one would you prefer? Looking forward to your thoughts.
+Hi Arijit,
 
-Thanks Aveline, good to know the active filter breaks for the same
-reason as the PSI issue I hit.
+On Wed, 09 Dec 2026 08:32:39 -0800 Arijit Desai wrote:
 
-I tried something close to 1): on MGLRU, treat a folio as active if it
-is in one of the two youngest generations. A page read back from swap
-lands there, so the next pageout keeps the workingset mark. I used it
-at the two madvise sites and in damon_pa_pageout().
+> Happy to turn it into a patch, and to share the diff and test.
 
-On mm-new it made MGLRU count every round on all four paths. On Redis,
-swap-ins dropped from ~500k to ~20k and p99 from ~0.9 to ~0.4 ms.
+Sounds good, go for it :) One thing: FG v9 is in mm-unstable now and
+it drops lru_gen_is_active() (active is refs-based there), so you may
+want to base it on that.
 
-Ported to FG v8, MADV_PAGEOUT and DAMOS vaddr also count every round.
-DAMON_RECLAIM counts only about a third (one early run): folios it
-fails to reclaim seem to go back to the oldest generation, so the
-check misses them. I'll follow up with a table.
-
-So 1) seems to work for madvise, but it also counts round 1 and braked
-harder than the classic LRU on Redis. The failed-reclaim case makes me
-think 2) may be needed too.
-
-Happy to turn it into a patch, and to share the diff and test.
+I'll do the DAMON active filter part, and happy to test your patch
+when it's ready.
 
 Thanks,
-Arijit
-
-On Wed, Dec 9, 2026 at 8:23=E2=80=AFAM Aveline Noir <jm5905938@gmail.com> w=
-rote:
->
-> Hi all,
->
-> I looked into this a bit more.
->
-> On Wed, 09 Dec 2026 22:08:28 +1100 Aveline Noir wrote:
->
-> > That matches current mm-new (fb7215802075), which has the MGLRU-FG v8
-> > refs rework; PSI still stays at 0 there.
->
-> This also happens without DAMON. On mainline and on mm-unstable with
-> FG v9, repeated MADV_PAGEOUT and process_madvise() on MGLRU leave PSI
-> at 0 on readback. memory.reclaim doesn't have this problem.
->
-> > I've tried a few approaches, but this seems trickier than it looks...
->
-> Without a scan between two pageouts, a page read back once and a page
-> used heavily after readback look the same to the kernel. So I see two
-> options:
->
-> 1) Count the next swap-in after one recent refault, like the classic
->    LRU does. This also counts some read-once pages.
-> 2) Add a separate access check between the two pageouts.
->
-> Which one would you prefer? Looking forward to your thoughts.
->
-> Thanks,
-> Aveline Noir
+Aveline Noir
