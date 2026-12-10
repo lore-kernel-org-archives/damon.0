@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796870643;
-	b=OrfdHz0FLobSJHip/vvpeJI92+hXi42eIqKf1BbwysYqGpY89UslCxzDmk22/I1TG/hy
-	 2Fza7SupssQtz82D7ihEey3U9upQAGcoCiLhh+S1ghMlizVyETDYCg9tYi4jsrK3HY/5H
-	 c2cPUoAG2CBfvyEGz9/q2Xb072Hnha74kDUDkb9yqpuDuj3pyKPGaw9kjzCknVBCeVOU+
-	 pMLePnya2jft3in+88yQGC1uFvSYW5KRV0+Hde7O+Sr9dFC12HnaUNs6MDUbrxv0AHvgF
-	 LvbcTgzN7HNXeoVE7II3rjDJKLMxi0AkN9AnX5dXhtSxuAjZz9tReSzQuddShrsnktg==
+	t=1796871002;
+	b=1cqG0E5zxLRUvxmT651pLS408HtdcDtU2SiMO/C0A1Dx661K3zG4TmuYStdhjnnhUouH
+	 7VbPCGEZreqFi9/cRnWLwv7W2OSvJ7RcqAspNEbkr2XVxL0GUJq7HPiopYyawZdNRl8pV
+	 iFtLwEjXQPegrt/9QNVWcOJHfJoGdFtVPczutf6EPyG+I4xdUNeyqHGQ2E0GZlWf68s8c
+	 +NPaUGY/1KUQWopKNxxYL8O4osx62Zz7ogerUc20a6RHLjIJls/C73h6uTi9+uVPymivy
+	 kOuopd9qzwwgrir2uCgefVHrjI6pOURhQ1BXzOvbN0FaIli0lNKSbGmB7b6RBLYF6cA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796870643;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=wDJZnL8ecYm5JD6SCs1Mmi+NucZcN7qhZQPtUNpRHN4=;
-	b=vetQMdR5OekN3im+q5JjtnZhfY5IBk8W7P5eGsPOPzrZk74WYKFlfHvREDRLWIB5f/Hp
-	 j7S94D5LSA36S9/dzJQtWJUfWhw0n4rjIs3uAyyuycX0NqzqqIbFIOQTyDqhJxnjk4Czw
-	 HX8iipgZgfYF6ZTMHkCZlRGjNCh3ZKlHPuk6BtAAuJzuqtRoTapC5C1xD7ZT+boRr4nuI
-	 ksHcs2mWRGtwfHxUdJ0FaR7SU1hTG+yGuSBhhGpWe7eQvhv8mDIEcS+31jwhnH9h7Xzot
-	 Zih/uIunzxUQ7EweUKkuePbLA03EnFmO4M7Nn7/S/xCNpw2bHAiYmJ+mTvd0IW+ta+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796871002;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=KSDEcLAMviKNb0Q/ml+9Y+PAvX3lor7+37GXS9DoauQ=;
+	b=E5lIP1zKxIiu2M2T32yoyxSlp5T3W02GJ8LTWCJ5eypI79Fa5Y8y3bmCXZj88xmUmfls
+	 cjEgCrI0F7a16tk5o3URU1JOS+iEUGGwELvFCuFAnsOxv/BG3gVw/qUT/QjbCrGRYqSjf
+	 push6nJLNZH3MPOwiJg27IozaJn5lRkdK+iGDsYhjLzdjYi1rsQ+nqBb7MdbzcrNqmiF0
+	 i2p+9Hy4YAJ8DQA7WLJAWQwa2rcTN8czDXWVoOgWwyy7O01omO8oviExpNe2GCiSRhJpU
+	 +YpFdA/OWtRGIat08zbB5o1JLbJAgO/HpvpCsSHIti173fevTg6FodebRMAjrbqdAXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L1lOe/ur";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YPHjuyXB;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27B08606A31A
-	for <damon@lists.linux.dev>; Thu, 10 Dec 2026 02:44:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3A94606A31D
+	for <damon@lists.linux.dev>; Thu, 10 Dec 2026 02:49:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3A94606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L1lOe/ur
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B9121F0092B;
-	Thu, 10 Dec 2026 02:44:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796870642;
-	bh=wDJZnL8ecYm5JD6SCs1Mmi+NucZcN7qhZQPtUNpRHN4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L1lOe/urCYBkvcPNtdBDFgnKeC21SarcbHS6dtq9g3VtPBaJ6bPr2AgCWqBQfIPx+
-	 dM/4Vvj0MawJEAqgKUc/MYZ95nboah6WJLltRbbpNncpYGXNoEKKMI08hzSkv0OLIe
-	 dxk90qs+eSI8RIENvVdLZLdcdre4/CqeC/OwgAqmsZCTQg6LghQUAh5nOmzJtE/LGX
-	 ISnfvrUwKENhHUfynl79JBMyt3290TGqtmHnyl5U3qt10qxCIhUvq8LYgY3Zp7vHbc
-	 DHTByhsNQWdPeYDLv9F8ejZwN8AZXIE39IL6LwMFTP+LJnNtyIDmGZZPVXtunoD0G7
-	 qCa4NBxrkF2Mw==
-From: SJ Park <sj@kernel.org>
-To: Aveline Noir <jm5905938@gmail.com>
-Cc: SJ Park <sj@kernel.org>,
-	Arijit Desai <arijit.desai@crusoe.ai>,
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YPHjuyXB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=KS
+	DEcLAMviKNb0Q/ml+9Y+PAvX3lor7+37GXS9DoauQ=; b=YPHjuyXBRTL4bLbNA0
+	x01vzKSg7H86QyK2u4yGyELmB8/SfRO8PJ05I3rH6/dUEUbu9YSgkerg+2RKjAtG
+	ezsgtdKQASxDS9EgmfweW4anEwoq77siMYlCrmYMOmcsGzFQj1Ki5Ke6CiaIsMML
+	xGr5tpoWcMrzfvwpBJbMZAvGM=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgAXoJ4+ExpraLOfKw--.59516S3;
+	Thu, 10 Dec 2026 10:49:35 +0800 (CST)
+From: liujinlong176@163.com
+To: sj@kernel.org
+Cc: akpm@linux-foundation.org,
 	damon@lists.linux.dev,
-	hannes@cmpxchg.org,
-	Kairui Song <kasong@tencent.com>,
 	linux-mm@kvack.org,
-	ryncsn@gmail.com,
-	yuzhao@google.com
-Subject: Re: MGLRU: memory PSI misses swap-ins of repeatedly paged-out memory
-Date: Wed,  9 Dec 2026 18:43:55 -0800
-Message-ID: <20261210024355.94712-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <179683307705.459353.15076767731974111661.b4-reply@b4>
-References: 
+	liujinlong <liujinlong@kylinos.cn>
+Subject: [PATCH v2 1/2] damon/core: fix 32-bit overflow in age and intervals score
+Date: Thu, 10 Dec 2026 10:49:33 +0800
+Message-Id: <20261210024934.1501204-2-liujinlong176@163.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261210024934.1501204-1-liujinlong176@163.com>
+References: <20261210024934.1501204-1-liujinlong176@163.com>
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -65,39 +65,77 @@ List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgAXoJ4+ExpraLOfKw--.59516S3
+X-Coremail-Antispam: 1Uf129KBjvJXoWxuF1UKF1kGw48CrWxXw1xuFg_yoW5WFWDpF
+	4rKw15Kr40y343Za1Fyay2q3W5Cry8GFnxCas3tw1xAF4Y93WSgFW8Jw1YyF13Cr9rXF1j
+	g39FkFy2yayqqaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jx-B_UUUUU=
+X-CM-SenderInfo: xolxyxxqor0wqrxwqiywtou0bp/xtbC5wA2SWsaE0BS0QAA35
 
-On Thu, 10 Dec 2026 03:17:57 +1100 Aveline Noir <jm5905938@gmail.com> wrote:
+From: liujinlong <liujinlong@kylinos.cn>
 
-> Hi all,
-> 
-> I looked into this a bit more.
-> 
-> On Wed, 09 Dec 2026 22:08:28 +1100 Aveline Noir wrote:
-> 
-> > That matches current mm-new (fb7215802075), which has the MGLRU-FG v8
-> > refs rework; PSI still stays at 0 there.
-> 
-> This also happens without DAMON. On mainline and on mm-unstable with
-> FG v9, repeated MADV_PAGEOUT and process_madvise() on MGLRU leave PSI
-> at 0 on readback. memory.reclaim doesn't have this problem.
-> 
-> > I've tried a few approaches, but this seems trickier than it looks...
-> 
-> Without a scan between two pageouts, a page read back once and a page
-> used heavily after readback look the same to the kernel. So I see two
-> options:
-> 
-> 1) Count the next swap-in after one recent refault, like the classic
->    LRU does. This also counts some read-once pages.
-> 2) Add a separate access check between the two pageouts.
+On 32-bit, damon_age_for_new_attrs() multiplies age by aggr_interval
+in unsigned long, which overflows after about 72 minutes of monitoring
+with default intervals, producing incorrect age values when monitoring
+attributes change.  damon_get_intervals_score() multiplies sz_region
+by aggr_samples in the same way, overflowing with regions larger than
+about 200 MB under default intervals, producing incorrect scores for
+interval auto-tuning.
 
-Because I'm still not familiar to MGLRU, I'd like to first hear what MGLRU
-developers think.  I would prefer to have a way that we don't need to change
-DAMON code ;) but definitely open and willing to hear any suggestion from MGLRU
-folks.
+Use div64_u64 for the age conversion and u64 intermediates with
+div_u64 and mul_u64_u64_div_u64 for the intervals score calculation
+to avoid both the overflow and 32-bit linking errors from raw 64-bit
+division.
 
+Fixes: 2f5bef5a590b ("mm/damon/core: update monitoring results for new monitoring attributes")
+Fixes: f04b0fedbe71 ("mm/damon/core: implement intervals auto-tuning")
+Signed-off-by: liujinlong <liujinlong@kylinos.cn>
+---
+ mm/damon/core.c | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-Thanks,
-SJ
+diff --git a/mm/damon/core.c b/mm/damon/core.c
+index a1ac9cd65c33..046f9acb1362 100644
+--- a/mm/damon/core.c
++++ b/mm/damon/core.c
+@@ -991,7 +991,8 @@ static bool damon_attrs_equals(const struct damon_attrs *attrs1,
+ static unsigned int damon_age_for_new_attrs(unsigned int age,
+ 		struct damon_attrs *old_attrs, struct damon_attrs *new_attrs)
+ {
+-	return age * old_attrs->aggr_interval / new_attrs->aggr_interval;
++	return div64_u64((u64)age * old_attrs->aggr_interval,
++			new_attrs->aggr_interval);
+ }
+ 
+ /* convert sample ratio in bp (per 10,000) to count */
+@@ -2379,20 +2380,21 @@ static unsigned long damon_get_intervals_score(struct damon_ctx *c)
+ {
+ 	struct damon_target *t;
+ 	struct damon_region *r;
+-	unsigned long sz_region, max_access_events = 0, access_events = 0;
+-	unsigned long target_access_events;
++	unsigned long sz_region;
++	u64 max_access_events = 0, access_events = 0;
++	u64 target_access_events;
+ 	unsigned long goal_bp = c->attrs.intervals_goal.access_bp;
+ 
+ 	damon_for_each_target(t, c) {
+ 		damon_for_each_region(r, t) {
+ 			sz_region = damon_sz_region(r);
+-			max_access_events += sz_region * c->attrs.aggr_samples;
+-			access_events += sz_region * r->nr_accesses;
++			max_access_events += (u64)sz_region * c->attrs.aggr_samples;
++			access_events += (u64)sz_region * r->nr_accesses;
+ 		}
+ 	}
+-	target_access_events = max_access_events * goal_bp / 10000;
++	target_access_events = div_u64(max_access_events * goal_bp, 10000);
+ 	target_access_events = target_access_events ? : 1;
+-	return mult_frac(access_events, 10000, target_access_events);
++	return mul_u64_u64_div_u64(access_events, 10000, target_access_events);
+ }
+ 
+ static unsigned long damon_feed_loop_next_input(unsigned long last_input,
+-- 
+2.25.1
 
-[...]
