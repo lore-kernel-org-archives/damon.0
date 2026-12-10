@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.245
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796893712;
-	b=G33HWT6c6wc7IWGszVKjFhuBK235T9vpPrFzJpu7flMFoUZdxJP2HOvchG9Y9ahqwwI+
-	 Fbu23A2YhTA2exWc6439qgPe4AgEnJziq3EhUdXAmiqf34qGD6jPXHoEe7vNVZT+3p8KE
-	 M+Bc5l6Af7HAJr8Kqg0ih0793kw51AIEjqo6ffheTnt6jcsVZlU47svQJE1MQpsvqn98y
-	 mlOX0StW2H6/yWtc/jkfI9WtRkRR3J/6J1QgCkqZCEDx+e+Cor6TkzLyfdFjNU+4xcgDo
-	 6VFQruilXEJNDQmnJIk09pEeGGzT2FDgUg1/EQPBMW7t9mlicA9bR0R/Zg+5w2aQt1Q==
+	t=1796913949;
+	b=q5pqKlZSJZIUECnzvVNEOMlJaeXE4RN02RoM2X+x+lOoPyDd9S8/2SmRQU9yaHI3KdTr
+	 aZZlMiCMLc7u4xY0+U4jv/Isi+TQ4aJcCmpaS/C7jIHnMfycDqSZEvbeVQNXH9gMZFel0
+	 CgqMIxJGoWUAepoAwqdv4xzdRAYc8fOi6V3IXlJ4A7yxTHMdfGfAWAHprKbF7Id2l0PpS
+	 wRS88WN3H8MXTKBBS6rV0BjmyyOjJfDM9oxxkhd/2AX2ckppDa+EECLnAibX/u+b3mojA
+	 dtt9PmRfsGFC0maQ5latwHhfFsCIt7iPKNDJ5rJlIS4CZs3dEyerV3U22P/mDH+L+jQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796893712;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=W36gehr4N4cLiEvnbqByKOBytpvwzjYIt57cNA9Vjxg=;
-	b=w35Y6bNcy6mV1AwbA4mOOlU4lkXIlUMqtNJ+/c0CA75VBq5+e/hSbsLYphGgMRA0hUGC
-	 lzB9OU2TRx+i1N/Cs/BGQfAs1vVovK6KlKduMhfyGyvsSgNv5naoXojeUZ8M4oRKjdbCf
-	 +vmZLATSdorOCWgA1HyikqRaUTuB5pvscsdM5WwCZ6pGnzfTi4N21lZRk+iOE+6B7rqud
-	 5jcQRTp15vY+FJeXvvxyS8Dizw9f1DWJSI2OX1wAP9K8Mibf4EqD5EnAd7JKG3EBvDoAM
-	 EV1GVzVguYLMxl1fcz9/qCJ0y6o3hpT1JP55kYDIh3UZzckhnKXQvSJfEqN87kyjWbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913949;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=09Q4Fb8drzQsqxVhQbj+Cm+RpA2Bwp8HpQ6yADWduus=;
+	b=Sq36N/zPd+c9jt0Sb8BzU225PgbYFoZtwZxb1pDQgk7fyV/7/xPqA+XpgAO54ZfcJ0Oz
+	 pEtZ0/KGourdVdERiWeIRzTQAJxdNi72kJ1NsdaPcGgkp/RgEG9d0vBIA88Edd53s0P5N
+	 mlIJZVKOyAWQPovFEm+6cIu5tjMYmaUpbM8ZxR/+5mIXbALsmHx4Ty875kfNzKDrac7Dl
+	 EQbflVnVf8yRmp/lMikiWp04x8vKs8diDT/q8wYYt2RUf1OdmnvN3vuQLePud6wx3Im4X
+	 0kE1I6ZNYaY2QbcJxRpzate0+VPdHCeK0AloTiBbAcrqVTkmfxq7lT1CkvghqfdtCAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AlOIzLwB;
-	arc=none smtp.remote-ip=95.215.58.245
-Received: from mta1.migadu.com (out-245.mta1.migadu.com [95.215.58.245])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkVkNoS6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13F79606A31A
-	for <damon@lists.linux.dev>; Thu, 10 Dec 2026 09:08:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13F79606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D118606A329
+	for <damon@lists.linux.dev>; Thu, 10 Dec 2026 14:45:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=AlOIzLwB
-X-Envelope-To: damon@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=nYGPmpG3VaG8DrP2MjG2KmV36ze7a4qlHD7+t1OGSDg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796893709; v=1; x=1797498509;
- b=AlOIzLwBL4P+K3MS3fd6pj3VVZK8dqet/c8Jp23QYZs3LUlyhxWCSaS0IECiDw2fhYRGAHbR
- 87jDXk0lFCdfBAEjcjIKFYJXnemxWe46FI5H7iRSn3abVmvLTiRMqnHNyH4CEj9pVA4IZpzmLID
- Q0+575f9X6qSuH8uoosd9aCU=
-X-Envelope-To: damon@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 6d5248126c70c192;
-	Thu, 10 Dec 2026 09:08:29 +0000
-X-Mizu-Trace-ID: 6d5248126c70c192
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <f8256750-6cfe-4033-86f0-cddef695f99e@linux.dev>
-Date: Thu, 10 Dec 2026 17:08:27 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkVkNoS6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD3011F00A07;
+	Thu, 10 Dec 2026 14:45:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796913949;
+	bh=09Q4Fb8drzQsqxVhQbj+Cm+RpA2Bwp8HpQ6yADWduus=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=DkVkNoS6ICtwKNTwVesffWEviACGI2piAFfyqdAQuCaeVJny+JK5DeMudmqOajVaW
+	 rocxPk8o74t9/GGD1nycKHv1CR7yOUxBUc9hBmE9XgiplDwbcfNB4nzABHXhVLwGyR
+	 WcHWtJJdPac7ZMGtS9OlYO//Cij7ceqVT0524bhRlieKWN1hW0e/rf8yI7SkhfJVdz
+	 JgmAl1SYIr48sDrfmlx0BgzxsA2pZFtFJ7C+invlI6CFHwMAN03qQ66t6rpqdiUlXG
+	 FjvVzD+a4irIpFYks9qI8mKMBA0qkEovUaK++MdEcmlix+RDoZRBgbpiCzIjzAJB6j
+	 x7IOTzRfkdymA==
+From: SJ Park <sj@kernel.org>
+To: liujinlong176@163.com
+Cc: SJ Park <sj@kernel.org>,
+	akpm@linux-foundation.org,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	liujinlong <liujinlong@kylinos.cn>
+Subject: Re: [PATCH v2 1/2] damon/core: fix 32-bit overflow in age and intervals score
+Date: Thu, 10 Dec 2026 06:45:40 -0800
+Message-ID: <20261210144541.28436-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261210024934.1501204-2-liujinlong176@163.com>
+References: 
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -58,43 +61,80 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/2] damon/core: fix 32-bit overflow in monitoring
- calculations
-To: liujinlong176@163.com, sj@kernel.org
-Cc: akpm@linux-foundation.org, damon@lists.linux.dev, linux-mm@kvack.org,
- liujinlong <liujinlong@kylinos.cn>
-References: <20261210024934.1501204-1-liujinlong176@163.com>
-Content-Language: en-US
-From: Enze Li <enze.li@linux.dev>
-In-Reply-To: <20261210024934.1501204-1-liujinlong176@163.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hello liujinlong,
+On Thu, 10 Dec 2026 10:49:33 +0800 liujinlong176@163.com wrote:
 
-On Thu, Dec 10 2026 at 10:49:32 AM +0800, liujinlong176@163.com wrote:
 > From: liujinlong <liujinlong@kylinos.cn>
 > 
-> Several monitoring calculations in mm/damon/core.c multiply values
-> in unsigned long, which is 32 bits on 32-bit architectures.  The
-> products overflow under normal operating conditions with default
-> parameters, producing incorrect results for region age tracking,
-> interval auto-tuning, and region merge weighted averages.
+> On 32-bit, damon_age_for_new_attrs() multiplies age by aggr_interval
+> in unsigned long, which overflows after about 72 minutes of monitoring
+> with default intervals, producing incorrect age values when monitoring
+> attributes change.  damon_get_intervals_score() multiplies sz_region
+> by aggr_samples in the same way, overflowing with regions larger than
+> about 200 MB under default intervals, producing incorrect scores for
+> interval auto-tuning.
 > 
-> Patch 1 fixes damon_age_for_new_attrs() and damon_get_intervals_score().
-> Patch 2 fixes damon_merge_two_regions().
+> Use div64_u64 for the age conversion and u64 intermediates with
+> div_u64 and mul_u64_u64_div_u64 for the intervals score calculation
+> to avoid both the overflow and 32-bit linking errors from raw 64-bit
+> division.
 > 
-> These are independent fixes but address the same class of 32-bit
-> overflow.  The fixes follow the same div64_u64 pattern used in earlier
-> DAMON 32-bit overflow fixes.
-> 
-[...]
+> Fixes: 2f5bef5a590b ("mm/damon/core: update monitoring results for new monitoring attributes")
+> Fixes: f04b0fedbe71 ("mm/damon/core: implement intervals auto-tuning")
 
-This series seems to be based on an old version of mm/damon/core.c.  In
-particular, patch 2/2 no longer applies.  Could you pls rebase this on
-the latest mm-new and repost?  It would also help sashiko to review the
-series on the current tree.
+Seems this patch is fixing two bugs.  Could you please split this patch for
+each bug?
+
+> Signed-off-by: liujinlong <liujinlong@kylinos.cn>
+> ---
+>  mm/damon/core.c | 16 +++++++++-------
+>  1 file changed, 9 insertions(+), 7 deletions(-)
+> 
+> diff --git a/mm/damon/core.c b/mm/damon/core.c
+> index a1ac9cd65c33..046f9acb1362 100644
+> --- a/mm/damon/core.c
+> +++ b/mm/damon/core.c
+> @@ -991,7 +991,8 @@ static bool damon_attrs_equals(const struct damon_attrs *attrs1,
+>  static unsigned int damon_age_for_new_attrs(unsigned int age,
+>  		struct damon_attrs *old_attrs, struct damon_attrs *new_attrs)
+>  {
+> -	return age * old_attrs->aggr_interval / new_attrs->aggr_interval;
+> +	return div64_u64((u64)age * old_attrs->aggr_interval,
+> +			new_attrs->aggr_interval);
+>  }
+>  
+>  /* convert sample ratio in bp (per 10,000) to count */
+> @@ -2379,20 +2380,21 @@ static unsigned long damon_get_intervals_score(struct damon_ctx *c)
+>  {
+>  	struct damon_target *t;
+>  	struct damon_region *r;
+> -	unsigned long sz_region, max_access_events = 0, access_events = 0;
+> -	unsigned long target_access_events;
+> +	unsigned long sz_region;
+> +	u64 max_access_events = 0, access_events = 0;
+> +	u64 target_access_events;
+>  	unsigned long goal_bp = c->attrs.intervals_goal.access_bp;
+>  
+>  	damon_for_each_target(t, c) {
+>  		damon_for_each_region(r, t) {
+>  			sz_region = damon_sz_region(r);
+> -			max_access_events += sz_region * c->attrs.aggr_samples;
+> -			access_events += sz_region * r->nr_accesses;
+> +			max_access_events += (u64)sz_region * c->attrs.aggr_samples;
+> +			access_events += (u64)sz_region * r->nr_accesses;
+>  		}
+>  	}
+> -	target_access_events = max_access_events * goal_bp / 10000;
+> +	target_access_events = div_u64(max_access_events * goal_bp, 10000);
+>  	target_access_events = target_access_events ? : 1;
+> -	return mult_frac(access_events, 10000, target_access_events);
+> +	return mul_u64_u64_div_u64(access_events, 10000, target_access_events);
+
+Sashiko raised a concern here.  Could you please address it?
+
 
 Thanks,
-Enze
+SJ
+
+[...]
