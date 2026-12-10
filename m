@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796867795;
-	b=VJvr9mqxhpZBN8Y6diiOSwSI8MiwXwMlu+jN8m1dnTUu97ks/7RN45v2qYzO3TVeMgBW
-	 Vl7z8QDHJlHvBxlZDDzD+8WgWl7uMYU8/jSVcs7kHNaBqNEXPXABENwmV5fFzxov0AQHV
-	 Ss9iPJnCaXb5PYwy5Q2yYSo/qg4rkak60If5N1JAr5w3fSluJx2lOXw7PB/rzKSOcftmi
-	 X7tEuff18+hPHAbW0DEBxZAERWBRuc+s3l8c++yk/76jaM+QZ9C8OGZPLItM0b+hIxBhW
-	 7oaiDGu2K89rz9yaRICWqmEeps9xSONEGzV8g0y89yucw/aM90mPp7LUkvHiQNFyMpg==
+	t=1796868299;
+	b=LyuQ/Frn6CxMhQ3HHCaA3lafKqqsblC39C6ENls8WRrtBt45x4dV8Q3wZK6hWdvfDMa8
+	 AzgzVpwGGM3kYbzhXJQw2tA8VjTo8bWHFcYl84gK0PJK2hzPUxRI2V1ipPYXI3oaeR9s/
+	 o0WJ9hoOu9RuBJ33uf87Gb/tpk5PXZnj+EKYcuXENiMxVikpn8WSiv8zdpRchm435JqR0
+	 9u3GBw4zqbjJI9VrIxE/nP/X9bJl0ZpzJESBavRGeJkn/0kB8hxWtuObG8kejyFoLc992
+	 7dhTIiBUkXi2z+nAWkwgN/Bq9Vfxha4vWd0oqkxvbbF/lS2sXD1PVa6VZDseWyBfv3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796867795;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=ehQQwh6e1iRNTyAcZlKU1y8TKziJ4ljylHL8Y1pma1M=;
-	b=OTf75Lss53vm9cF6SHPLk6N6hWQ9AMfpOtZnkTDeU6JmLxDed4YZkem5yCpO65iPQN5G
-	 qR75+yA3qliMGcBYHUpKIGaoQMFa/dyUhQoZuvqTFvNfOfdy9DOXgAoeBf26eu69gA27L
-	 JA6je5t7nvNnVB3hcrC2IV6i25osvtBjaaMyGDQEIMlHH0A0FoCTgasR/3NjO10cp2hXT
-	 pE5kfdVPXUBs46PKR0X1pjRhrwB4SuDBXCVkbppdDCApqQ6CBO+XSdCBADbUVY3gE0fNk
-	 blL7uWp/ZXpxm6P3jmbbqEfUAflqeADM51yKWtN/KQBuuusC18+bhoj6xKofu+6edDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796868299;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=lygkBXkFANyoIyQfQTWWHVodt8nssMgjtR9EdU7lSj8=;
+	b=NDr5zqnefCXPu+1s9JdQqIwzsB0HkHNXpz77l0i4S8X/npVrKX+Zd4OoB9AJ2CEc+oIq
+	 dlRCgIaVB4OO5WBizoG1Cxz58siMj5HRFgLq16HYCfxUXw6UksFqffzIhhFpqApbnHJYN
+	 c1kWK/FPF/tolSoOt1qUUYzSf78kR88BRCtADm7HD9caE3tXSZAfRR/nevsCqbBmNFmf7
+	 Fs4+KUNKVgxyiEtEE0/14ddzYFqX7KQpkityPXgqKSCABm/wD5jLCEhAR4/lS4N57oAM1
+	 8vztZkEx0vxie+Fic7yaG7Wb1PCtcm12B7kkHP32IQFe8GphyF5eAgjjT/4fWYQdIOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="H/r7fqA7";
-	arc=none smtp.remote-ip=117.135.210.2
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QEO1HTtd;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EF08606A323
-	for <damon@lists.linux.dev>; Thu, 10 Dec 2026 01:56:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EF08606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7356B606A31A
+	for <damon@lists.linux.dev>; Thu, 10 Dec 2026 02:04:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=H/r7fqA7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=eh
-	QQwh6e1iRNTyAcZlKU1y8TKziJ4ljylHL8Y1pma1M=; b=H/r7fqA7o+3dw7CA2L
-	V55O1FnkaufGxF9NhUgOkHRF6kz+ZUm3TFSVijIqmUqesBcCTqK9E0tk7UgSICDy
-	BmMc36NmnV4NAxjXc4qFGUCSEzi52Xedn14+DRXxzOaot6v032TrCccile2n15aa
-	8AWQhEVsmq+1Nl2cAZ0EvYvj4=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3fyK0BhprxhWCNw--.59629S2;
-	Thu, 10 Dec 2026 09:56:06 +0800 (CST)
-From: liujinlong176@163.com
-To: sj@kernel.org
-Cc: akpm@linux-foundation.org,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	liujinlong <liujinlong@kylinos.cn>
-Subject: [PATCH 0/2] damon/core: fix 32-bit overflow in monitoring calculations
-Date: Thu, 10 Dec 2026 09:56:02 +0800
-Message-Id: <20261210015604.1486685-1-liujinlong176@163.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QEO1HTtd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09C601F0092B;
+	Thu, 10 Dec 2026 02:04:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796868299;
+	bh=lygkBXkFANyoIyQfQTWWHVodt8nssMgjtR9EdU7lSj8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=QEO1HTtdR8pzAEYwkdXtwGkJCKDHzYGLVXez1qm7H7jpK2gQZu0c315iTRduuGqBc
+	 ZfbP3D/na6Z4zOfydTeyHXYvm6Ea0cLfBqj8O7W/bQcsbqQC5ZXpRxMnfRkgdC0d6+
+	 ksYlACegoZG5rdKqyF91Shkmm7Ax6wFxSGYjtFWemqqDU4xfWMf+RoagZG/TcXgbjm
+	 Mmt7PR8FpcXl8+MYia8g2pfKNoXwvnUOez+Go3H9B7pTJnL8jwwzRzOHMfoAc1vHCG
+	 +FDdkL+jrraS+rrU8r27ArtJZjYKy+W45ueWAF2rqlUa4OpgUuiKroDsx977xadgJZ
+	 8IS2GkV+WICow==
+Message-ID: <sashiko-outbox-259978@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] damon/core: fix 32-bit overflow in age and
+ intervals score
+Reply-To: sashiko-reviews@lists.linux.dev
+To: liujinlong176@163.com, sj@kernel.org
+Cc: akpm@linux-foundation.org, damon@lists.linux.dev, linux-mm@kvack.org, liujinlong <liujinlong@kylinos.cn>
+In-Reply-To: <20261210015604.1486685-2-liujinlong176@163.com>
+References: <20261210015604.1486685-1-liujinlong176@163.com>
+ <20261210015604.1486685-2-liujinlong176@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -61,36 +61,65 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3fyK0BhprxhWCNw--.59629S2
-X-Coremail-Antispam: 1Uf129KBjvdXoW7Gw4fGr1ktr1rKw43Gr48WFg_yoWfCFc_ua
-	4ktF98K3WkZFyaqFZF9r17Ary8ZayUZFyfua48Wr9rZ3s0ywnxur4kArWSvF1xXFs8AF43
-	J3WYvFySvwnYgjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IU8Hq2tUUUUU==
-X-CM-SenderInfo: xolxyxxqor0wqrxwqiywtou0bp/xtbC6BYQI2saBrbvIQAA3C
+Date: Thu, 10 Dec 2026 02:04:58 +0000
 
-From: liujinlong <liujinlong@kylinos.cn>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] mm/damon: 64-bit division in damon_get_intervals_score() breaks
+  32-bit link
+--
 
-Several monitoring calculations in mm/damon/core.c multiply values
-in unsigned long, which is 32 bits on 32-bit architectures.  The
-products overflow under normal operating conditions with default
-parameters, producing incorrect results for region age tracking,
-interval auto-tuning, and region merge weighted averages.
+commit 6b27de2148ceae8890c15d8aa56e4f50eb1d523d
+Author: liujinlong <liujinlong@kylinos.cn>
 
-Patch 1 fixes damon_age_for_new_attrs() and damon_get_intervals_score().
-Patch 2 fixes damon_merge_two_regions().
+damon/core: fix 32-bit overflow in age and intervals score
 
-These are independent fixes but address the same class of 32-bit
-overflow.  The fixes follow the same div64_u64 pattern used in earlier
-DAMON 32-bit overflow fixes.
+This commit widens the intermediate calculations in
+damon_age_for_new_attrs() and damon_get_intervals_score() to u64 to
+avoid 32-bit unsigned long overflows.
 
-liujinlong (2):
-  damon/core: fix 32-bit overflow in age and intervals score
-  damon/core: fix 32-bit overflow in region merge
+> diff --git a/mm/damon/core.c b/mm/damon/core.c
+> index a1ac9cd65c330..f02b988b0845e 100644
+> --- a/mm/damon/core.c
+> +++ b/mm/damon/core.c
 
- mm/damon/core.c | 23 +++++++++++++----------
- 1 file changed, 13 insertions(+), 10 deletions(-)
+[ ... ]
 
--- 
-2.25.1
+> @@ -2379,15 +2380,16 @@ static unsigned long damon_get_intervals_score(st=
+ruct damon_ctx *c)
+>  {
+>  	struct damon_target *t;
+>  	struct damon_region *r;
+> -	unsigned long sz_region, max_access_events =3D 0, access_events =3D 0;
+> -	unsigned long target_access_events;
+> +	unsigned long sz_region;
+> +	u64 max_access_events =3D 0, access_events =3D 0;
+> +	u64 target_access_events;
+>  	unsigned long goal_bp =3D c->attrs.intervals_goal.access_bp;
+> =20
+>  	damon_for_each_target(t, c) {
+>  		damon_for_each_region(r, t) {
+>  			sz_region =3D damon_sz_region(r);
+> -			max_access_events +=3D sz_region * c->attrs.aggr_samples;
+> -			access_events +=3D sz_region * r->nr_accesses;
+> +			max_access_events +=3D (u64)sz_region * c->attrs.aggr_samples;
+> +			access_events +=3D (u64)sz_region * r->nr_accesses;
+>  		}
+>  	}
+>  	target_access_events =3D max_access_events * goal_bp / 10000;
 
+[Severity: High]
+Does widening these variables to u64 break linking on 32-bit kernels?
+
+The division by 10000 above now operates on a u64 dividend, and just
+below this hunk mult_frac(access_events, 10000, target_access_events)
+expands to raw 64-bit / and % operators in include/linux/math.h.
+
+On 32-bit builds with CONFIG_DAMON=3Dy, this emits undefined references to
+__udivdi3, __umoddi3, or __aeabi_uldivmod and fails the link.  Both
+divisions need math64.h helpers such as div_u64() and
+mul_u64_u64_div_u64().
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210015604.1486=
+685-1-liujinlong176@163.com?part=3D1
