@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796872356;
-	b=jdSZHrdUh0DfcRfdFQlVHJOTU+sUVuEpt0bSF0ISnTzUqbgsSBJWr+zGuZ1oAc3I0uDv
-	 NA0b6qpPwsocma8wjDnlEN3j/hMbfEaTOGUsX6eXbTh6pbMmwU3VRv/z6D+dhItQaVuuW
-	 m4EQEBm9svqBq0DkODxfaB1/fTRiEsr+rvJoSgSLguebWACPbOMGh0JwmKFTdXQNq2vuE
-	 FVxzSjC19v+kLYUTQNsWiu/dyEhQi9wQ5Qw0wsFbzdPCuS8Q8wa7Zlb+GKmGHpQ6fHlkT
-	 i9x3msPQxNSbgp9fB9daaX6aEKw10noMdly6YE/s5nhGcyUA83TkFeXaAJm0BKh/Xnw==
+	t=1796872431;
+	b=R3AuPvaIOmwVXslbnMXpPPAK5iQe5RxjJlQvuOoe8Ng+VdEMeSSPtu0ogjzhfxto6Bzj
+	 HO7LWh5g8unjf3FHAN6zLzFAEAzHZgmcHXwDytA/tGJ/p3aNsobQlDlH0+uVaD6M6Tpp4
+	 WGm5FNjU8tFx55NDW+aiILVPyPhwnJJOQ9V/Sbn1j8Dbo9RtRGD77Rrdg1mf6yMNiOhCq
+	 dKX3kw5mJI1vqI6ad9Y/eMOX19bWSwznJRO+zmBvYV6TVywdJCpKjmHFuzuJnHpq7oo9m
+	 zKQ4C8C7LqWka5S5eRwNW1M/l4uSf6Ym+G5EbHRatlZoG3zlFuRFw4BqLXKi8USk5Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796872356;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796872431;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=FyZlhAEuRIMhWm8bvVo0CnEYIuUulpIHFMO6V3gszQA=;
-	b=KJDnqIkbwT3vem7g+5kRoQf925rk+Oe7fvBDzKfmIgl3ay7nM6nxiPiZ+JTTtG9G2iMS
-	 qyxXl5dqPCyJrYRmZY5x/Wu7EUN14XJmftSx6vQU0Xt9IxT3tnV4YePaqgHWyC2s6mmmu
-	 RjjP+JTfP82piLRAt4HMJc7yuVijGKck90YqmIbxM6bUkgXiHElbD4J8Ogbs3zGkky2Oz
-	 iWH2/nofGnwQM0d4MS2oqTlY3wEMe/IRDUho9oq7xkbn8L+sdN/SRsrcv6RuEhRclIrYW
-	 ke5IZq/zmuDLzCXrXW92Lw1yjyUGhZ44QlAIm13+C7kwVj5FUUL4vvt0eHw532k6/hw==
+	bh=rYhzXlwWA1CMbITkX8XB4uZzbVFKDHrEarRmCuxlLnA=;
+	b=kMb5KnqI8bR6993gh9ZUqqlzV7m6cYfOJnzwJpJOQpEJBnfbN88OjP67c/2LmR9vt+tZ
+	 N9CmTbv57sZ5tVYqFdeiJpt3NEPuNxyIlFUwDjOnaJhhvgMFYCN+S1JP+G1VQJ/VOB5+R
+	 dwbG2Zkzgmm6Ns/0YuTDyrZX4ZNDj140JhUk11LSP90tkqbLhfp2PH1toLmkrH7Nv5oGy
+	 man1ELctvGvf7CHn6wpkJ+c8tdgW4Z/wFJX6edhQf6Dt1uPMkcFV1UocfE0h4PSjF78Ao
+	 5AdwTHaZbQPbJfEd3bwgh/lji9PaKeZMuigbnTBRcbmXFnMlKDSzzLZFpC4FfeyvVnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S9Hp3xbb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fE4f5g7D;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A92C606A31A;
-	Thu, 10 Dec 2026 03:12:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11BB9606A31A;
+	Thu, 10 Dec 2026 03:13:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S9Hp3xbb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CCD81F0092B;
-	Thu, 10 Dec 2026 03:12:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fE4f5g7D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A80B31F00936;
+	Thu, 10 Dec 2026 03:13:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796872356;
-	bh=FyZlhAEuRIMhWm8bvVo0CnEYIuUulpIHFMO6V3gszQA=;
+	s=k20260515; t=1796872430;
+	bh=rYhzXlwWA1CMbITkX8XB4uZzbVFKDHrEarRmCuxlLnA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=S9Hp3xbb1KQGQ/M69dWfVL1MoSI+QPjRUOq/pmJmjm63pAEnHb24Fuc8soOpy97mj
-	 Jtaj3qZt2rz9OhOl76+rmHJT0NlgI06MYnrOMnV9xyJ0C257oQk4jBKS6A2XBvQSz+
-	 OZHnSCbexU8IvYMjXmWjRWPI6Uz+ZBzKdLKpOm/UKZ3IjOTPRS8X15SutUF5vhyJV9
-	 ao+rhCUQ0jKsSYT9++TNUA89GTmWXRMzO+hoQH3usAqXVoUn7XdNC3dU0i77W2+nqz
-	 RUcCWQCN5pul9TB18qfhd001xIy9x6zXPcDEuhZC4Bv7BRosJxb1sEb5geMFS0wB4z
-	 vpIGhHjoa5how==
+	b=fE4f5g7DUu/smkQUa1gnWvu31lcDu7JB9vhhjfVloboJowHYSNrFE9clImioFptgo
+	 SJjSWB6JNC8A7J8Qo3uEWPNOwn+IVUHocrBM0nKKtlq5kfis/XI0DNinVdyGv59RET
+	 JsG+oXtbLA5YrL4BmfN3sTt1ESb3Nf54De5JLXUA5F3luMC2ER8KQnYNfF/Ezgmz5V
+	 Cb3b514Gx2PmwMKB5tbzI6caw7oX3CEpOdELs2jSWvHVgG6fyQfkQYJw/O43yGvdjI
+	 xk+TBVlmug5Id/04UKVCdc2tLRe2XTZdxVzAq+T+g2Y/N1GE46G9tu/OZ2Cf/rYUDv
+	 qVjORTviVE0RA==
 From: SJ Park <sj@kernel.org>
 To: Enze Li <lienze@kylinos.cn>
 Cc: SJ Park <sj@kernel.org>,
@@ -47,11 +47,11 @@ Cc: SJ Park <sj@kernel.org>,
 	linux-mm@kvack.org,
 	linux-kselftest@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] selftests/damon/wss_estimation: handle early access_memory exit
-Date: Wed,  9 Dec 2026 19:12:28 -0800
-Message-ID: <20261210031229.95212-1-sj@kernel.org>
+Subject: Re: [PATCH v3 2/2] selftests/damon/damos_apply_interval: handle early access_memory exit
+Date: Wed,  9 Dec 2026 19:13:43 -0800
+Message-ID: <20261210031343.95380-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261210021206.112209-2-lienze@kylinos.cn>
+In-Reply-To: <20261210021206.112209-3-lienze@kylinos.cn>
 References: 
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
@@ -64,21 +64,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Thu, 10 Dec 2026 10:12:05 +0800 Enze Li <lienze@kylinos.cn> wrote:
+On Thu, 10 Dec 2026 10:12:06 +0800 Enze Li <lienze@kylinos.cn> wrote:
 
-> If access_memory exits immediately, wss_collected is empty and the
-> percentile check at the end crashes with:
+> If access_memory exits before the first update_schemes_stats(), the
+> schemes' stats stay None and reading nr_tried at the end crashes with:
 > 
->     IndexError: list index out of range
+>     AttributeError: 'NoneType' object has no attribute 'nr_tried'
 > 
-> Skip instead of fail when fewer than 40 snapshots were collected, since
-> an early exit of access_memory in repeat mode is most likely an
-> environment issue such as an OOM kill, not a DAMON failure.
+> Skip instead of fail when any scheme has no stats collected.  An early
+> exit of the target does not mean DAMON is broken.
 
-Looks good to me.
+Looks good to me.  Thank you for fixing this.
 
 > 
-> Fixes: b5906f5f7359 ("selftests/damon: add a test for update_schemes_tried_regions sysfs command")
+> Fixes: ce7a2834659f ("selftests/damon: add a test for DAMOS apply intervals")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Enze Li <lienze@kylinos.cn>
 
