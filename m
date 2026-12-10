@@ -1,95 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796858599;
-	b=t4sBjizEiBGL8Eg1ctfveOCd6m3C6nI39OFqe93IAzSY1xY4dU8pvxLbZqOp2b5G8j3e
-	 BntuT2u9au+4GEibwVihCslWjRFuWiDFwLp4obYOBnhwh0/HruegMvFAQ+/OI/tXwPxz1
-	 Ziwnw9LWtliyOeEujveYI0SF2+245ZaXw8OiwPfQQhvAxaY5Wy/rx8dAxlL/3pgoRRAwi
-	 Yomvc7/HNun4RSWOxXg7QQ7R0pW5TrI70av/XP6WC1bSTcPWwkCbZMf7IrjuiNIYrS4vr
-	 58Lyj6nbqXFga/jsmMC9Esc49Iu4h5xxUQP1rfeSyw0vgzO3YoI4EGMivsa9H/WfRWQ==
+	t=1796867793;
+	b=CZOX3NqYX9EviEZmPLeHukCIXVM6kGUCOkqNWErLJ1GWwCNvQJf6CyzSreEVc6Bv96hi
+	 QaWB2BlYhCkkhtReE5PFuvCBEkQWPCvGfu7Gs45GPXqgQD78MI4FXMau+ot0cCtEnN41J
+	 PW+Lae4/x60/NdVCyc6S+LUuNXmhLX8RmmA5GbpZuRWs3QS0bi8bYiIpIQIVZ7qmXPHiy
+	 1vBgu8Kl7qd25qETBOSUrm0wgLREWTiZgHYG9Z8Gg5JZ3zmmGjejoLy+wDWV/DY/GJbdL
+	 flWHoVQdY4UdP/1YT5Kt9OUSiHwrRuCdgU8/vWSx5hAupAHeBPODmW/OOS1eoF6uuCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796858599;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=araiCBhEha6neqH+u2eSWCIUgBeb1Ga/rzhCh/3Vio8=;
-	b=CHsSwheOBJQzSbotKSsnyCfszs7GtM+Fgwtxs7cVHP9d53oMA34alCGr9uV9wtRQtj4f
-	 3VJESy62DvkXGZt8eEqZLmTw6Qex0h5YJAf+m3NAiXVXKRShTsC8zmZsAAmsDrS3ynIOB
-	 vCOo9unyCGjR+X8SBR6FlwMVH3ysMXqXmRbEUqoAWekqtifdatjmYXpmsNoWkzAf8UBAf
-	 g6EGYivLG3ilwhA+U0C8tFMetAsxvPy9+huSIaFJI/ot7DIu6xt7RGpN9KNs1czvL1Raa
-	 HK9ZcXdOLvngZfOUnAozvB00WrKL+tpewsdXEEUvbdteSiCsNJBMixgIH0lATHdmIUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796867793;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=5YPLMCnU9imOlweYUx/oFKw0rtNS2S3Svscs/ZaLUMU=;
+	b=QYgT98Aa/PA6+jbuIzpd+A4BK1RC+vOz5M+rkgkvssyH5c1VmvdrXwMdwy44YRBr/NgQ
+	 ynF2w4HvEqtDT4bLwkqV6W3qoP+QdoQZytFpj5E/f0Kvy5FqQNpzcaISNWaVxejpAGvn8
+	 O2SKOYwMAm9A608deBT0iQKUtcQUC/TYZs3Dcdsh2gAKry6OagJxjtP/wWWjBGVKhKL36
+	 raylm7TkB8twGd2jXaWmkzIdQuM4XAD7umRKDEDZSY4AXp8r+AUCGabfhqTtTmVjW4XMA
+	 s/WuAdV6Xr7lBB4qwLN2RWJdaOh7W5pkMmz/Q98g3IaeqaWoRJiw9pd5/HTlWfZ3iTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cuX8vpBF;
-	arc=none smtp.remote-ip=74.125.224.139
-Received: from mail-yx2-f11.google.com (mail-yx2-f11.google.com [74.125.224.139])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pJ9w3aTs;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 723F0606A323
-	for <damon@lists.linux.dev>; Wed,  9 Dec 2026 23:23:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 723F0606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61EE7606A31A
+	for <damon@lists.linux.dev>; Thu, 10 Dec 2026 01:56:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61EE7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cuX8vpBF
-Received: by mail-yx2-f11.google.com with SMTP id 956f58d0204a3-67a51292ce3so372396d50.0
-        for <damon@lists.linux.dev>; Wed, 09 Dec 2026 15:23:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796858597; x=1797463397; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=araiCBhEha6neqH+u2eSWCIUgBeb1Ga/rzhCh/3Vio8=;
-        b=cuX8vpBFsJMjS2d4d2Fsv5tNe5e2pW5JGi1TT4JmDT4uGxqsTvfDTMUR29gbDT2Vd8
-         PwHCaLQFXNLk2+E5TaRtnx4bbtEXL64pBd2fGFELGaiu7W5OA72/ZBId6tq29ENi5xfT
-         z3K9VuAGQnJooPaaWPGI9EWSK87jInJjJMeMFkR9emKh4s9r38S8Tpv4WejIQFmfAzTU
-         BCeVRV+sR25dVMxD2ArXkTccNAaf7Yk5G+HWDl54dRlo7h87rq3WRq/EM86w0zh4zx9u
-         YVU278NxMO1rSQOt0+HNfwmXWDlFu/FUucBGuP8doETTTRsKVxrZxjnnTWUBDKuoMv8R
-         gVrQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796858597; x=1797463397;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=araiCBhEha6neqH+u2eSWCIUgBeb1Ga/rzhCh/3Vio8=;
-        b=pBl5083NzuMutzGut+1q2g72lNIPebfzWd3GptC50lW6SXb+T4QJ/uBaHsvYGiwmdG
-         F6pJGAje99TMFF6J/xbOgJAi2RtS6fAUsxDkzUM0jN+zJO5AynqKga6kolUqabJob5gS
-         /euHIS84m2dywjB1NNaHh9BGfJeXHfp671AkjB5yf0CvxwKb6heMqHfhNPMLBDznRKil
-         m6PNgBygvQxYYQS0/C0Q5GUXiDIJMmOJTlN6z7XKJ7KZIQjZ3BTaFVw4IyvRXWc6C742
-         GBkJhS1OJemluuJiUBvzhYLDG+iS3XHv664b5KtSGghgRyicNLiDq/ww62pzsXdzKlSh
-         AnyA==
-X-Forwarded-Encrypted: i=1; AL+hErEv4IPO8WcmlSo6cKtrCyV2xWO2sZ+IKY1Otudo8lRRMUBHibeywaZ5IaqtRRNZqUW0/WXb2A==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+sRbJLRz7v5aDAOmeo/7NksLVUShOHjCO4LIO0eenU62NfPQWd
-	+FVa1Rty5WHJg+S0LSqmsl6rXLicSD2mqtqG4ihHJU4vkVT2C+YvNt2AuRefRwBnw/aI
-X-Gm-Gg: AZFdTZcYj5zJyWyqOj2740Jjfg+IJ+yTkB0wsfak8TNFv0tLeU2+Q43Zc9I1Y4p10R1
-	HOrfyDzt0gxDGTs+l0O/V5zMqumnCsFcX/bQLXbRV8TZ4LTuxusdOPogYUo3Egl6bYC01B4N57X
-	MlNc1XiCBeZ6s/bT0/eNZ6A936oReBA36YXV2RKmuU6nUQqOJ+1v3D6bFG8M3iC6oyXsV7SZlFn
-	wrs4aTXX3gHriWH3rR1civPR+3BkpA/BMXW7+BV6QVgaTzMEyStog6on9Egvl+SzYrYWUhwLDl7
-	ZJukq/+bhKTYKemsTj+gf2WP1PbJVBFbqwHulsF55Fj1KAFnZEsfHrqRXAAaTke9HZrrKWPqcwN
-	j2w7zyNhGk0OStyCvAs23RlroWkqwva0jTBArSaNmgsooRo2Rl5YSrqJdU30orQDT9fIKjsgpKO
-	sKviDZDNpLrWu0aRk3pYXoIrlVza2GCAMBNlf1+cCIDvw5JljvE8GL5/3bT+SBO3aQ1VwzEbKf1
-	6dGV7jitUQvfwE3quV27/DdmczOH4+EsbTLLFIXwKXUNv4B0VflT6wnJGg0s45TJf6J9DDyqsoi
-	YDMToVt7MpMV3gO8p71KtGIuBAI1NkxZdfOIUtzgCkaihWhhDhylLaj98HMtnfIfymbgqw==
-X-Received: by 2002:a05:690e:bc1:b0:67d:ea17:7b19 with SMTP id 956f58d0204a3-6802dad8269mr1862522d50.33.1796858597416;
-        Wed, 09 Dec 2026 15:23:17 -0800 (PST)
-Received: from localhost.localdomain ([2600:1700:4577:1050:9881:7b8:66b4:e3c])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802cb14e8csm2034134d50.23.2026.12.09.15.23.16
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 09 Dec 2026 15:23:16 -0800 (PST)
-From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-To: SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: stable@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pJ9w3aTs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=5Y
+	PLMCnU9imOlweYUx/oFKw0rtNS2S3Svscs/ZaLUMU=; b=pJ9w3aTs5hDhnMQUb3
+	c/ec/IdRkJwAAdtVUeQKFOf1gjkFOfP9Y/Sl6RQZ7a3/3wntmbFC6wZ8v+Q9g995
+	t/ht4a5CXe7h3jXzTESZoAhT7jKpTiuI2KE41V3toHwuOowbUOhUvzh3FVpaXT8H
+	iTek8I8eK9gJROeeE7Ag+RW00=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wD3fyK0BhprxhWCNw--.59629S4;
+	Thu, 10 Dec 2026 09:56:06 +0800 (CST)
+From: liujinlong176@163.com
+To: sj@kernel.org
+Cc: akpm@linux-foundation.org,
 	damon@lists.linux.dev,
-	linux-mm@kvack.org
-Subject: Re: [PATCH mm-hotfixes-unstable 0/2] mm/damon: fix infinite folio walk loops from PHYS_PFN() info loss
-Date: Wed,  9 Dec 2026 15:23:15 -0800
-Message-ID: <20261209232315.96620-1-ravis.opensrc@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261209142639.87202-1-sj@kernel.org>
-References: <20261209142639.87202-1-sj@kernel.org>
+	linux-mm@kvack.org,
+	liujinlong <liujinlong@kylinos.cn>
+Subject: [PATCH 2/2] damon/core: fix 32-bit overflow in region merge
+Date: Thu, 10 Dec 2026 09:56:04 +0800
+Message-Id: <20261210015604.1486685-3-liujinlong176@163.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261210015604.1486685-1-liujinlong176@163.com>
+References: <20261210015604.1486685-1-liujinlong176@163.com>
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -100,13 +65,62 @@ List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3fyK0BhprxhWCNw--.59629S4
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tFWrJw1kKFy8XFWDKr45Jrb_yoW8tr15pa
+	n3t34YkrWagF13Z3y0ya4UZr1Yk3y7GF47uayFvw17A3Z3Xr15KFyxAay7C3ZrAr97Kw15
+	Zr9rGFykGF92vrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jBLvtUUUUU=
+X-CM-SenderInfo: xolxyxxqor0wqrxwqiywtou0bp/xtbC5xYQI2saBrbtoQAA3P
 
-Hi SJ,
+From: liujinlong <liujinlong@kylinos.cn>
 
-The fix for node_eligible_mem_bp reads correctly, and the sibling
-damon_pa_phys_addr() fix is the same shape.
+damon_merge_two_regions() computes size-weighted averages of
+nr_accesses, age, and probe_hits when merging two adjacent regions.
+The multiplications are done in unsigned long, which is 32 bits on
+32-bit architectures.  With default monitoring parameters and 2 GB of
+monitored memory, the age multiplication overflows after about 2
+seconds of monitoring, since each region can be up to ~200 MB and age
+increments every 100 ms.  The probe_hits multiplication overflows with
+regions as small as 17 MB when probe_hits is at its maximum of 255.
 
-Reviewed-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+The overflow produces incorrect weighted averages, corrupting the
+access frequency and age information that DAMOS schemes rely on for
+deciding which memory regions to target.
 
-Thanks,
-Ravi
+Use div64_u64 with u64 intermediates for all three calculations.
+
+Fixes: b9a6ac4e4ede ("mm/damon: adaptively adjust regions")
+Fixes: 57c6332f2548 ("mm/damon/core: introduce damon_region->probe_hits")
+Signed-off-by: liujinlong <liujinlong@kylinos.cn>
+---
+ mm/damon/core.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/mm/damon/core.c b/mm/damon/core.c
+index f02b988b0845..f70bb650ed0c 100644
+--- a/mm/damon/core.c
++++ b/mm/damon/core.c
+@@ -3578,14 +3578,15 @@ static void damon_merge_two_regions(struct damon_target *t,
+ 	unsigned long sz_l = damon_sz_region(l), sz_r = damon_sz_region(r);
+ 	int i;
+ 
+-	l->nr_accesses = (l->nr_accesses * sz_l + r->nr_accesses * sz_r) /
+-			(sz_l + sz_r);
+-	l->age = (l->age * sz_l + r->age * sz_r) / (sz_l + sz_r);
++	l->nr_accesses = div64_u64((u64)l->nr_accesses * sz_l +
++			(u64)r->nr_accesses * sz_r, sz_l + sz_r);
++	l->age = div64_u64((u64)l->age * sz_l + (u64)r->age * sz_r,
++			sz_l + sz_r);
+ 	l->ar.end = r->ar.end;
+ 	/* todo: do this for only installed probes */
+ 	for (i = 0; i < DAMON_MAX_PROBES; i++)
+-		l->probe_hits[i] = (l->probe_hits[i] * sz_l + r->probe_hits[i]
+-				* sz_r) / (sz_l + sz_r);
++		l->probe_hits[i] = div64_u64((u64)l->probe_hits[i] * sz_l +
++				(u64)r->probe_hits[i] * sz_r, sz_l + sz_r);
+ 	damon_verify_merge_two_regions(l, r);
+ 	damon_destroy_region(r, t);
+ }
+-- 
+2.25.1
+
