@@ -1,79 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796972770;
-	b=udvMpXopuWRHiSR5Z/cU3nlTpzaNG4yZRHkj/0f/MH3xmT8IYe9nlAJpsPzwzSlAYnPJ
-	 JaxSbJiLb9MCwNsb/+5MDyEbOfW66v2AhYDaHtzqYaSwplfiqLBetL3KGJbR0OmaQu/dG
-	 hTeKm7oyJyLdtCwK/8gFMtIrM6pFbuzSCFxka33Sd47VFrDfckN6Egb0FABhIeBBIUtuP
-	 n4RZ7VBs0C+Asf2qMAn+4ufUOQmcowNVYvBJbxoCxxDOMnjW0jRczcEgkh7T32AsvOeZ2
-	 V6vkh4qOzwX+g+GdRoAbYbaINKuhYUnmMi4EotEdWo/0KvPlIb6hxasooRVwEO2ZASw==
+	b=1Fogj3ASkPBi0CJUgZqahV+UCHONVDYgNgWloTNlaijbenmJe+nayVXi7cQtxyXFJFmO
+	 eNhbRo+dSILZJB7xTcqwamSxQYkEnTA+tDHbe7UtyDFwZ32WV9Py1QYe3slVy95OT9NwO
+	 +km6yAj/VHjPKLFNzXwMux91pz9CJMijtIoR8ZecEYkU3beor7TtP5pVOtzMIfbSM8T4U
+	 vWrvaaWif/WissuihKwyPuXTjpSSg8yr39rUVvZpIaACSyrTtmNZN5t3RkOfQtQwkw6no
+	 KdocKVd9vp8jwkwW1z5ClLAdSWSRKxWpq0TyT+M5CBYNHfvw0RQEY0eJs1sNfh87Bnw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796972770;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VL6VqpeV/zy3vyMZPuHwml8MUqkYBzM05BCrVUylBDw=;
-	b=la/bRSZBRpZdd+VhGDrlsIi9sZqOCqC76q3stxkbpcMhXd50z4MBFaF0muymnTnAcxqE
-	 aTRax9skp1L/e3JHpGIWE4niQLSUHFAzgIyWJ2HOW6Bxb5Fvte91AOMklCMuhhoSwhY+U
-	 BPTIl0fexdLXvW/b9nb8OnWXGUj06GvPSpP9o5XZ7SpB269cQv4Axcswvy/oFxQ3LbuNo
-	 QrdWQr+uoTzyAhi4B4W77bmKs6XdvxEaOopu5jA28QVBr+OlIcQvcw+QF/zvrPjwbdywX
-	 awuFRaxNay9saiyNhYEVOhpQB1IIAaRosY8DY7xWAPEJzIsXqBikhqMaW/dlhuOvNkw==
+	bh=Nb+eU0Z/B2Xwj0kKokYkkdfbCiakDTCerL/CuEftg98=;
+	b=qcFMOO0JA0ojXQqOVhlMa2egMBkWi4PL0yU5F3Hpmb1BWwEWaQtnkRV1nUWYkthmjfJE
+	 uNfac59x/hZvUmCtqw2bSbTKZ18Uv4XtmjJvrjAPHvZ2hNZoZSYkzf17q5a/Z5sr9KOm1
+	 GYH32mGw2pwq1Rx3I8nXyqmfMLWM/qMuHMC8SkS6Jx67w892YoX6jm4HSufYpuEEzJ1Rt
+	 ip5MIkuIwJTry3Cj6reZkEcSKu1ajl0l7PBpgdo9Dn5k8rqTSpCgG1xv4oSLCjQywdwab
+	 4lLVRItW595E8ugYQ2kxr9VU65WDpVR9IR2BVigFY4oSf3wudLLXxB8UyZZ0ecm1Y8g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sjo1LyIt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UohLngMg;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 510A160A261A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 775FE6073417;
 	Fri, 11 Dec 2026 07:06:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sjo1LyIt
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UohLngMg
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796972770;
-	b=NcWaqpi4/dIbN4KP2GaFwOpyL7iSwjDwwK7KWJlcr/EkVvpq25oeozwkAhi8kQCEVM+7
-	 SChGSlxcxfycU3bxhEmCPj8PzToBvbx/Wb1xfSbOcMATq1UUSunbTsDzx1XORBqWNUWdW
-	 9w4en8wn3nwKLb8P5Bo22eIvIm6iG/yy3VaAShGUUrAFdn+1wajTN4+imxvzx2+NQjMPk
-	 zeHCpC7ZkDTet6QmWbrXEvVd917DUZ9O8rh2IRtX4L51L2WFVT5nPJfHU4Kw8Jp4GHypg
-	 YXVH63z0jSclh5vgQd7D36fR0MlHV3cIVD1SnB1A5NYFoISGA8cG+xj7HCiZGnBONhQ==
+	b=pOi4QbDlT+a89GWNijvWvczaajBrQzvuuLW67915M2xITDGE3LdYO1SaTFvH2p8ehIw9
+	 3owBzMsi6o/2DLsGZMaIxXXOykNWU+7TnUhK8r9OWno9JJNpYaWhQwFAU+gItolBeJJ1r
+	 6MFXhDSCliT00sRUItkQaikwAOymmjDAhqilFCYvRPkdYFkzi3Zr0h/cAnunJadAAf8Q+
+	 mCufEvTL7tmKSAyPv3EH+1ULHSj5rvcVlRwSxlNz4OpV2JdKKZ2Vr7yXE1mfaIE7uT1Vm
+	 +fcgsjMGPkVby1Kf9X00ZzqtVLfYAAGlmmm88GL8i08sChZkfehKDIGKjZpvfhTi2tw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796972770;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=VL6VqpeV/zy3vyMZPuHwml8MUqkYBzM05BCrVUylBDw=;
-	b=1YLcH9+Hb5doLijJbktOfjgOAyVhxe6EcmV6pBOn6msDujaPNu23JZ/wl67PnrudnHw3
-	 PqPTD87Qa4AmuinZOCmL5TGatR16nS3SDn1iQdQBzzTaP098V+ODT8wK5muTceiTjiVhF
-	 OJLLMoLfQqaKt8qHNP0x3HNUJEOj7WPKXd0cb5Mn2FO1EFUKpA/CC4svNpiEfu3CIAg62
-	 bYRcaSvxC8NulyuvEvcck41YZjNTYRnAuk9ZYVMrwjIICaMFI7qhq1D+Pbyaas6V8MJhH
-	 DIfInhYwIPg1ZPqwKf7SH5wfERniQMKDFsDCysQESsQo/0C9tfQJvIbii57BseECzyA==
+	bh=Nb+eU0Z/B2Xwj0kKokYkkdfbCiakDTCerL/CuEftg98=;
+	b=TYkhFNfhDH0S4kBa3tv05Xqp+yb7bRk6+rYv5lsCt+Pfi/8vbmTruaM+83ZpHUvooJ7m
+	 wh4rjdUV0ZPz7ZXyj68+RPNT4NuPxRzRYWwAXN9Yh1R1KiFIG82+62xxU1VZ1blTOF5MI
+	 y12hdKVaiLX/fyVkFPs8s/hLwDGqtwHOgl0iIqyuUfV7BL8iBRKYG/3FviojhiUiF2P0+
+	 YKy9jmcf7Pn3XnD2duDXxqWATL//MPGtLBPtg1czNkiqUaMYY5IFdtFLA7uoAmQNVLzHD
+	 yw3B2p9YBPg9iCQZZ1XcFLUHOMLOK+PD+bZpRKCdw5wbjCothxnqKpal2CvqH0Vzdgw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 443781F0093B;
-	Fri, 11 Dec 2026 07:06:07 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id DAE2D1F00A13;
+	Fri, 11 Dec 2026 07:06:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796972770;
-	bh=VL6VqpeV/zy3vyMZPuHwml8MUqkYBzM05BCrVUylBDw=;
+	bh=Nb+eU0Z/B2Xwj0kKokYkkdfbCiakDTCerL/CuEftg98=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Sjo1LyIttpwn1f0FHMT1spglVTlLTq36vj5aw5PPRplpoL2L2JlPDALCPIqBW36ck
-	 kaGAFcS3tcpA7Z4hOt8R4WbRYn34s1Nn21d2IiSrQZdQ+kJREPliqHXwH4Xbx+siPf
-	 zy5Di3fuyx/+wVhzmXD++rUUx1SjBDy6uYmGk0xDMoWTvx+bnwkQKtlPKKaA6ymrnd
-	 KiawqkvX+v1s9EWzoLy8i8CWynNiy+UXnVadE+F2ygP9FFGXrjQVUVT/hOetckpJSm
-	 XUT/V91C1qDrAoMh/pSiILRQ+td6Gs1hoO2V25Ntyjr+zRZuH6Rp59vMLAa3W4SQqy
-	 OgVMWArmD41sw==
+	b=UohLngMgRshxrxBvt1Q7yCjIK09YdEtKDxVLJayZzbMVmkZq3m75O+DRWWmnLGnVd
+	 +tyk2vE8n8rUJOErDZpS1nrcoQvwU1AiOMXw/qxtycs+nipvmHxTK/jeNJA3LdI1DI
+	 pXo6U94txgY6lYsINmtxosc+mPXvm67FjRGwjeEs9P0aZYK8Ae36YBLkDixYjPRm/1
+	 uN6mKg7A3jhOJpjZ6bF71hD9xafTiH2qqgXyQvjee0tGxplxRE6r7KVJeX8+YmzpJc
+	 lUWtZMLXgIyXWx+HU1p1NUQGpZuxOvBe93VgaL9hzkoiqgyKr5PYX9En+PFSxx/H5x
+	 Y3s+72DeyvNNw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 68B4B52693;
-	Fri, 11 Dec 2026 07:05:31 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id BD75952688;
+	Fri, 11 Dec 2026 07:05:30 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:35 -0500
-Subject: [PATCH v7 49/65] mm/vmscan: keep kswapd's MGLRU OOM kill on common
- nodes
+Date: Fri, 11 Dec 2026 02:05:32 -0500
+Subject: [PATCH v7 46/65] mm: add N_MEMORY_COMPACTION node state
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -84,7 +83,7 @@ List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-49-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-46-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -145,11 +144,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=1491;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=5165;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=9b8o+dUo8zVRQemvojlJpCebCkfD6z5CJ/jvi0SUf7k=;
- b=I1pbT0voxKEXCOsxCnha3bs+XZYBa46vlRDl/cLWWr3NFHywadcoLHunWErREedE2zvyxpGh8
- Pc7m9OR1+NmA8aPDv6SE4Q+aN3/umFARwO4A9/TaNPBcV/d6fUQ8HEw
+ bh=zx0PwdGKHscTHFyTdj1PgaTvSnSxpCjJmjVuNDBjbUY=;
+ b=WGUAcPygZ13Goc4yzQgVOlhVpVP92Ia/zkbi2H4GnzSCZBjNoiE6g4SewwHfNkJEOxAiRTjLF
+ ecPpV+nIzldC8UoQZHs4LpnnTa5kMRP2ufjh5lExxnRa7SXNp2P2ufx
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -160,41 +159,135 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-Private nodes that permit reclaim are about to run kswapd.
+Add N_MEMORY_COMPACTION for the nodes compaction may operate on, and
+NODE_MEMORY_FEAT_COMPACTION for memory providers to select it.
 
-With MGLRU and min_ttl_ms set, kswapd invokes the OOM killer when every
-generation on its node is younger than the TTL. Its oom_control names
-no zonelist, nodemask or memcg, so the kill is global and the victim
-need not hold any memory on the node.
+Common memory carries every feature, so a mask with
+NODE_MEMORY_FEAT_COMMON must now include compaction.
 
-Exhaustion of a private pool fails its own allocations instead. Gate
-the OOM call on N_MEMORY_COMMON without changing aging, reclaim or
-memcg OOM handling.
+The state is internal and has no sysfs file. Internal states follow
+N_GENERIC_INITIATOR, so check sysfs coverage only for the states up to
+it.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- mm/vmscan.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ Documentation/mm/physical_memory.rst |  7 +++++++
+ drivers/base/node.c                  |  5 +++--
+ include/linux/nodemask.h             | 20 ++++++++++++++++----
+ mm/page_alloc.c                      |  4 ++++
+ 4 files changed, 30 insertions(+), 6 deletions(-)
 
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 16e09b04e34f..86c9589fa08f 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -4578,8 +4578,13 @@ static void lru_gen_age_node(struct pglist_data *pgdat, struct scan_control *sc)
- 	 * The main goal is to OOM kill if every generation from all memcgs is
- 	 * younger than min_ttl. However, another possibility is all memcgs are
- 	 * either too small or below min.
-+	 *
-+	 * The kill is global: the victim need not have any memory on this node.
-+	 * A private node is a fixed pool whose exhaustion fails its own
-+	 * allocations instead, so only a common node may OOM kill here.
- 	 */
--	if (!reclaimable && mutex_trylock(&oom_lock)) {
-+	if (!reclaimable && node_state(pgdat->node_id, N_MEMORY_COMMON) &&
-+	    mutex_trylock(&oom_lock)) {
- 		struct oom_control oc = {
- 			.gfp_mask = sc->gfp_mask,
- 		};
+diff --git a/Documentation/mm/physical_memory.rst b/Documentation/mm/physical_memory.rst
+index ddba7c890418..5d0a69f6c23c 100644
+--- a/Documentation/mm/physical_memory.rst
++++ b/Documentation/mm/physical_memory.rst
+@@ -182,6 +182,12 @@ nodes with particular properties as defined by ``enum node_states``:
+ ``N_GENERIC_INITIATOR``
+   The node has one or more Generic Initiators
+ 
++The following states are internal and not exported through sysfs:
++
++``N_MEMORY_COMPACTION``
++  The kernel compacts the node on its own initiative (kcompactd, proactive
++  and explicit compaction).
++
+ For each node that has a property described above, the bit corresponding to the
+ node ID in the ``node_states[<property>]`` bitmask is set.
+ 
+@@ -194,6 +200,7 @@ For example, for node 2 with normal memory and CPUs, bit 2 will be set in ::
+   node_states[N_MEMORY]
+   node_states[N_MEMORY_COMMON]
+   node_states[N_CPU]
++  node_states[N_MEMORY_COMPACTION]
+ 
+ For various operations possible with nodemasks please refer to
+ ``include/linux/nodemask.h``.
+diff --git a/drivers/base/node.c b/drivers/base/node.c
+index 56a1741a6a45..19f93cda90be 100644
+--- a/drivers/base/node.c
++++ b/drivers/base/node.c
+@@ -1000,8 +1000,9 @@ void __init node_dev_init(void)
+ {
+ 	int ret, i;
+ 
+- 	BUILD_BUG_ON(ARRAY_SIZE(node_state_attr) != NR_NODE_STATES);
+- 	BUILD_BUG_ON(ARRAY_SIZE(node_state_attrs)-1 != NR_NODE_STATES);
++	/* Node states after N_GENERIC_INITIATOR have no sysfs file. */
++	BUILD_BUG_ON(ARRAY_SIZE(node_state_attr) != N_GENERIC_INITIATOR + 1);
++	BUILD_BUG_ON(ARRAY_SIZE(node_state_attrs)-1 != N_GENERIC_INITIATOR + 1);
+ 
+ 	ret = subsys_system_register(&node_subsys, cpu_root_attr_groups);
+ 	if (ret)
+diff --git a/include/linux/nodemask.h b/include/linux/nodemask.h
+index 02908ef23a62..2757acffff2b 100644
+--- a/include/linux/nodemask.h
++++ b/include/linux/nodemask.h
+@@ -411,6 +411,8 @@ enum node_states {
+ 	N_MEMORY_PRIVATE,	/* memory outside the common pool */
+ 	N_CPU,		/* The node has one or more cpus */
+ 	N_GENERIC_INITIATOR,	/* The node has one or more Generic Initiators */
++	/* Internal states, not exported through sysfs */
++	N_MEMORY_COMPACTION,	/* mm compaction may operate on the node */
+ 	NR_NODE_STATES
+ };
+ 
+@@ -542,16 +544,26 @@ static __always_inline int node_random(const nodemask_t *maskp)
+ #define for_each_online_node(node) for_each_node_state(node, N_ONLINE)
+ #define for_each_node_with_cpus(node)	for_each_node_state(node, N_CPU)
+ 
+-/* Private nodes omit NODE_MEMORY_FEAT_COMMON. */
++/*
++ * Private nodes omit NODE_MEMORY_FEAT_COMMON. Their providers opt into
++ * individual MM services with the remaining bits.
++ */
+ #define NODE_MEMORY_FEAT_COMMON		BIT(0) /* add to fallback zonelist */
+-#define NODE_MEMORY_FEAT_ALL		NODE_MEMORY_FEAT_COMMON
++#define NODE_MEMORY_FEAT_COMPACTION	BIT(1) /* mm compaction */
++#define NODE_MEMORY_FEAT_ALL		(NODE_MEMORY_FEAT_COMMON | \
++					 NODE_MEMORY_FEAT_COMPACTION)
+ 
+-/* Private memory needs NUMA: node 0 holds all memory without it. */
++/*
++ * Common memory carries every feature. Private memory needs NUMA: node 0
++ * holds all memory without it.
++ */
+ static inline bool node_memory_features_valid(unsigned long features)
+ {
+ 	if (features & ~NODE_MEMORY_FEAT_ALL)
+ 		return false;
+-	return IS_ENABLED(CONFIG_NUMA) || (features & NODE_MEMORY_FEAT_COMMON);
++	if (features & NODE_MEMORY_FEAT_COMMON)
++		return features == NODE_MEMORY_FEAT_ALL;
++	return IS_ENABLED(CONFIG_NUMA);
+ }
+ 
+ /*
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index 41d89028826d..42059a257fef 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -204,6 +204,7 @@ nodemask_t node_states[NR_NODE_STATES] __read_mostly = {
+ #endif
+ 	[N_MEMORY] = { { [0] = 1UL } },
+ 	[N_MEMORY_COMMON] = { { [0] = 1UL } },
++	[N_MEMORY_COMPACTION] = { { [0] = 1UL } },
+ 	[N_CPU] = { { [0] = 1UL } },
+ #endif	/* NUMA */
+ };
+@@ -218,10 +219,13 @@ void __meminit node_set_memory_state(int nid, unsigned long features)
+ 		node_set_state(nid, N_MEMORY_COMMON);
+ 	else
+ 		node_set_state(nid, N_MEMORY_PRIVATE);
++	if (features & NODE_MEMORY_FEAT_COMPACTION)
++		node_set_state(nid, N_MEMORY_COMPACTION);
+ }
+ 
+ void __meminit node_clear_memory_state(int nid)
+ {
++	node_clear_state(nid, N_MEMORY_COMPACTION);
+ 	node_clear_state(nid, N_MEMORY_PRIVATE);
+ 	node_clear_state(nid, N_MEMORY_COMMON);
+ 	node_clear_state(nid, N_MEMORY);
 
 -- 
 2.56.1
