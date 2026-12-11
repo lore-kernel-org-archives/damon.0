@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797011093;
-	b=0koAklMKSz4FzkUiHaX8vhTfg6J/oKuElmh05Q3aBR1jCgHSwwJ90DwzUyCszUTxBeMP
-	 cYLPjd72RtnYipHIobCHLIps2xLv2v1DEVS249EPM4sJT7BslQc2wnAcCvQoyc8xfWqCt
-	 tK0w/vdzEtEuH6NHjyboqnUKAmc/3JIP8LbHGKj5yxpkex7QJlbrTFq2QBmyFqxMtoG4k
-	 NhbhHdHVs95nPtvCXszlEnrzFPPOOhYRS3rH3397Sr3tyWFHQMIwZhLPBdGCJQsMRlX+h
-	 5Y4hbiAbrGCNX6DyaKRKHXTl8k6tE8b5GM2fTkT70U9MR6aBN364d+dOHSYaVPPcr8Q==
+	t=1797012629;
+	b=oQ6NS+93fnpIwKV8756cp5DdD4xq8dt1/Rd+QEdWSPNwvSUsBN4fB3Ol4RvmYtGAKBBR
+	 dBAKcdnQji4BrlpbVvTa4AT6KERNey1N6Ghh7pl0B+CTcnHcSkn7nU7s54aK7ikuklPdW
+	 +76Yik8lvCv7naq8yQSqzS6X09tSqBN17+7PPw6wOAq8NPjjjjMO7p/hMesVtRwe2B1Ed
+	 FwYAqoR/z0/Mxo7movBYMShWiJNacfjiscqujnzf+BIybYdjAQNGvSUwCeGuzpekNQ8Kk
+	 bWPmXDhqB4tglh7Zlg2dK6Zm/bnIQJmOTG/iH3ps2RV1aK5ClEAbAnQ4Fg34VYdGG9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797011093;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797012629;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Vh8hYxBfDpSdKJoDpoAVedW0hFlITipAkOMMuNfls+s=;
-	b=Ms+yyFtf8TzUY0BgDQb6ksa7CMJ+6c5oOoSAuo3KHEIQsTlyZ2/2LhKy2Xj9NILSlo4K
-	 G+4qkYE4NKAWzgxRELehAfWwxqxiTmBTf0icbj0zjO8gkzEjnv4OI237TWnuOvPCBoRuk
-	 pA3WfmFJpkgkwpIEcH16HB04xUeGW+VqMUX1s6VVHNYZwvhxqgk4NNMZLkvDvW2NaCEV5
-	 M+fOxDZaFaisVktsMJvsb05TKz4W7SI7GaxhE0Lz0CqZZ2IVDxZbWbQR6RwQkUfoQ9t/F
-	 GZBeP1W/wZngOLOSFc0eH9P7buDMl2nwSJblW8jBR7iozsPy2mzfIMbebGcXZyj2eCg==
+	bh=kIMFywqlXSlSSqaiLX+NQewNzvbJYbvbZ2zJ5FDuCQE=;
+	b=XgBo6T0zMwRxvt4KfwYcHtWDEzVabaWXe/EACfEptxKnhArZwtJiBoJUAIlOjp3QJ8pf
+	 +56KgFIWzNQD3F2X6FrNh4Wp1OwSYk86Etzt0BbjTtBr4NQiZ78WzPVaEMQ4hFgFljloc
+	 xhGh6bhluU5GCkjJvAZROM0tuWEvCuxdrETyYX24Cg67ioWKUaryKmFJQB/4AI/cYBzhE
+	 Za0PznQCKJFLxCKjDA8M4WCxZUW9fLLrQy4vyVJyLg0WPY1AC+cpr++ivw96qJAYu/6+A
+	 8U4vRGkKUMJacZ90CWE090t9/yjXttZD8cmDsvye0abtxDddJMkZwf54RbvHRHdruzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jaxdwI9J;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RaciLoEA;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30C68606A681;
-	Fri, 11 Dec 2026 17:44:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 658B0606A330;
+	Fri, 11 Dec 2026 18:10:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jaxdwI9J
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5D451F01564;
-	Fri, 11 Dec 2026 17:44:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RaciLoEA
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D31721F01563;
+	Fri, 11 Dec 2026 18:10:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797011093;
-	bh=Vh8hYxBfDpSdKJoDpoAVedW0hFlITipAkOMMuNfls+s=;
+	s=k20260515; t=1797012629;
+	bh=kIMFywqlXSlSSqaiLX+NQewNzvbJYbvbZ2zJ5FDuCQE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jaxdwI9JlgM6RlzwTHJ3NQaV2FJ860TpNacME/9zeKen6v0PVrNyqKbcZMtiIY2SU
-	 Jye6Vk44YNr38qDwAkzoIyC7FA1uedroIY/woX6VaZefD2Jg6U3vMUiNoS/ZbCvr9o
-	 U/JkqlBdGj1xsFKkCh40hkbcUWWkTpRu3f38k8QXY+VN41KPHwqtmplKf7Z9VsSqN+
-	 Aw4ecb1x/T8a9dzX/xZ/wtE9BrNkiWdGAnpfPyMDdbk6Ksgt8XZYlYx8c7MwFW9ped
-	 YqRIobZYa7bsRRlZy+64iZWkg5s3NytkuOju+Q1YCX2ulYXEjPgnBgnw5MQ3lqhFz5
-	 NFJtsamDgGR1A==
-Message-ID: <sashiko-outbox-264162@kernel.org>
+	b=RaciLoEAeTFzecVbMU6bNEZOF9hI+juPurv5P7+wupjlTFSIVPmSBlKMzKmDgMEjX
+	 w6N1sqROeZiGMJUkgI8Dl5xcgZk/FIZzMzP+M+NchTKSwBwU6i31iC+OoTw8SkgyiM
+	 QELuwL21GRboj2aIu0BOIeuySIdusDqelLVpqGfMbLsFfTF9tu3YpBw5x+Jwi7n3Jc
+	 a4anBPl5XGc8lfoBeeRGsqlxhJYubvsD4X6hLPuBb7M0Iteh3TozIwi7UmbjlGxulT
+	 SAKmrKOv+2tLF6ELlZdYbPS8aoMMFZG/q35JWsj7OhBo0ybKgtNq+b8A9NPi77K2Gg
+	 HQlGbL/Y7/Ipg==
+Message-ID: <sashiko-outbox-264227@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 53/65] mm/vmscan: allow explicit reclaim of
- N_MEMORY_RECLAIM nodes
+Subject: Re: [PATCH v7 55/65] mm/vmscan: reclaim private nodes for memcg
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
@@ -84,9 +83,9 @@ To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
  Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-53-1be29f58c80f@gourry.net>
+In-Reply-To: <20261211-private-numa-nodes-v7-55-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-53-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-55-1be29f58c80f@gourry.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: damon@lists.linux.dev
@@ -98,69 +97,87 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 17:44:47 +0000
+Date: Fri, 11 Dec 2026 18:10:23 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm/vmscan: lockless node_state() check in reclaim_store() races
-  with hotplug
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mm: full-struct copy in build_reclaim_zonelist() risks torn
+  reads and latency
+- [Medium] mm: non-atomic full-struct zonelist copy in
+  build_reclaim_zonelist()
 --
 
-commit 9a5952e8b4eef032d6216340595c7b3a584a22de
+commit 88966c0b1734a2efe3ddb89be141b3ec2ec01161
 Author: Gregory Price (Meta) <gourry@gourry.net>
 
-mm/vmscan: allow explicit reclaim of N_MEMORY_RECLAIM nodes
+mm/vmscan: reclaim private nodes for memcg
 
-This commit switches MGLRU's debugfs interface from N_MEMORY_COMMON to
-N_MEMORY_RECLAIM and updates nodeN/reclaim to reject nodes that have
-N_MEMORY set without N_MEMORY_RECLAIM.
+This commit adds a per-node ZONELIST_RECLAIM zonelist built from
+N_MEMORY_RECLAIM and switches memcg reclaim in
+try_to_free_mem_cgroup_pages() to walk it so reclaim-capable private
+nodes are included.
 
-> diff --git a/mm/vmscan.c b/mm/vmscan.c
-> index 857d6a66a5d10..d244e51e4fdd2 100644
-> --- a/mm/vmscan.c
-> +++ b/mm/vmscan.c
+> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> index a092b719bb705..1db222367a413 100644
+> --- a/mm/page_alloc.c
+> +++ b/mm/page_alloc.c
 
 [ ... ]
 
-> @@ -8643,7 +8643,7 @@ static ssize_t reclaim_store(struct device *dev,
->  {
->  	int ret, nid =3D dev->id;
+> @@ -6093,6 +6097,24 @@ static void update_policy_zone(pg_data_t *pgdat)
+>  	}
+>  }
 > =20
-> -	if (node_state(nid, N_MEMORY_PRIVATE))
-> +	if (node_state(nid, N_MEMORY) && !node_state(nid, N_MEMORY_RECLAIM))
->  		return -EOPNOTSUPP;
-> =20
->  	ret =3D user_proactive_reclaim((char *)buf, NULL, NODE_DATA(nid));
+> +static void build_reclaim_zonelist(pg_data_t *pgdat)
+> +{
+> +	struct zonelist *lists =3D pgdat->node_zonelists;
+> +
+> +	/*
+> +	 * Preserve the exact fallback order when the candidates match: a second
+> +	 * build reads the node_load penalties the fallback build just added.
+> +	 */
+> +	if (nodes_equal(node_states[N_MEMORY_RECLAIM],
+> +			node_states[N_MEMORY_COMMON])) {
+> +		lists[ZONELIST_RECLAIM] =3D lists[ZONELIST_FALLBACK];
+> +		return;
+> +	}
 
-[Severity: Low]
-Can this two-bit node_state() check race with memory hotplug and spuriously
-return -EOPNOTSUPP?
+[Severity: Medium]
+Can this whole-struct assignment to lists[ZONELIST_RECLAIM] tear
+zoneref->zone pointers for concurrent memcg reclaimers?
 
-reclaim_store() reads N_MEMORY and N_MEMORY_RECLAIM without holding
-mem_hotplug_lock.  During first-memory online, node_set_memory_state() sets
-N_MEMORY before N_MEMORY_RECLAIM, leaving a window where both conditions
-hold on a common or reclaim-capable private node:
+During memory hotplug, online_pages() -> __build_all_zonelists() rebuilds
+zonelists in place under write_seqlock_irqsave(&zonelist_update_seq, ...)
+without stop_machine().  Concurrently, try_to_free_mem_cgroup_pages()
+walks ZONELIST_RECLAIM via shrink_zones() without zonelist_update_seq.
 
-CPU0                                 CPU1
+The compiler lowers the struct assignment to memcpy() over
+sizeof(struct zonelist) bytes, which does not guarantee atomic pointer
+stores (for example, x86_64 __memcpy uses rep movsb under
+X86_FEATURE_FSRM).  A concurrent reader can observe a torn zone pointer:
+
+CPU0                                CPU1
 online_pages()
-  node_set_memory_state()
-    node_set_state(nid, N_MEMORY)
-                                     reclaim_store()
-                                       node_state(nid, N_MEMORY) =3D=3D 1
-                                       !node_state(nid, N_MEMORY_RECLAIM)
-                                         <-- returns -EOPNOTSUPP
-    node_set_state(nid,
-                   N_MEMORY_RECLAIM)
+  __build_all_zonelists()
+    write_seqlock_irqsave(...)
+    build_reclaim_zonelist()
+      memcpy(&lists[ZONELIST_RECLAIM],
+             &lists[ZONELIST_FALLBACK],
+             sizeof(struct zonelist))
+                                    try_to_free_mem_cgroup_pages()
+                                      shrink_zones()
+                                        zonelist_zone(z)  <-- torn zone *
+                                        zone->zone_pgdat  <-- page fault
 
-The same window occurs during last-memory offline, because
-node_clear_memory_state() clears N_MEMORY_RECLAIM before N_MEMORY.  A
-concurrent write to nodeN/reclaim can then fail with -EOPNOTSUPP and cause
-userspace tooling to treat a reclaim-capable node as unsupported.
+In addition, copying the full struct zonelist (up to ~80 KiB per node
+with CONFIG_NODES_SHIFT=3D10) copies unused entries past the NULL sentinel
+for every possible node with interrupts disabled, extending IRQ-off
+latency and allocator stalls on zonelist_update_seq.
 
-Checking !(READ_ONCE(NODE_DATA(nid)->memory_features) &
-NODE_MEMORY_FEAT_RECLAIM), as node_memory_is_private() does, would avoid
-this multi-bit race without taking get_online_mems().
+Copying only the populated entries up to and including the NULL sentinel
+using WRITE_ONCE() on zoneref->zone would avoid both the torn reads and
+the unused tail copy.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D53
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D55
