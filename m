@@ -1,94 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796996221;
-	b=tuOaocOiMMBTYwtlYzzu+EHdzmF272rexddFKhznsY+JUXwDCSs2mhXUSmtQyU/rSg0e
-	 rOAA3Rg/QEeIktD6xj5ucC/1zFDmTMY26gV3r2QCwSwSDHZsxuv99v/096Pi10S86VaWR
-	 KuQD2Sx3Z1AWX5w3I/8SLOIUmnvhURc8+wZSiWCXFpUttXNYhUxR5ipvxIcKvVVf+nYX5
-	 W0h4Qfm+Q+JQPKMKu/joz63H3T4EBFrz2ghEsgcWjBcVGo5BBxfIj0EG6LIAIfeSAYT3S
-	 EPf8K5weBHBRikDfp4j1pVbsprEO7xC8FUZKxqa1UEY3CMFVgyWJ/rc8siDUw5fz4Zw==
+	t=1796996322;
+	b=B/yxmJ0nqEdnvC4c2sSDAh0m0KstILa6sGNTFArYywm4SDkG/jyX4XtcmGufx2cSUnFP
+	 d0b/NSifl1aWWGrXO72l54pXkkHAKFPX6fVmkzQcFBTwlkLDd5He/UhpX7IjZYwPru6b0
+	 GMbIWvcwrVqsMfR1AlzaR9zzo/pnf0Bh+0gJ7LEG3ZLgwdOI1Bcsc3Htc8qTvYnXe2a4m
+	 PtAoTOv9MKrM9RlbWP1GYeHA5t4chM7BnRtG9VN/nJT2ICi4rM9t7Is3Jau+TvJ2PZWi4
+	 ZIN5DCiOlEWM4P7HGc87H32HqKUEmFk+Zz1FF4NzQ122NJ/9TYsRpaFLFTHehVj+AOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996221;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=iCWZOoVWOGX2QArRuWEIg0iWuEd9fM/Z5wRhtlszQ8o=;
-	b=X0z9hxylUGoanz8MJmCRAFcls+Y5zgWR+7Qfkxb2paWmj4+HBHUUl2ylyX7PbmykQarV
-	 fu+6LvDFCRgeuRferCCxM/fmn2axwZO9Oa7OqWCUrmBCcsc6r061OIfCyc3mnMRSTwXYJ
-	 7T740pUtyOHnOWxbhEaVZdaoTuFqyVfqYlPlgZkxaiDM2ya07OD4f4i7g8JjiNFYhaZ70
-	 NH1effbsgYkNFLIsdWJDRSavTI+CyFfuep0MJJAo9D1MNZ1oakaDXSanjxl/w6JYqIfZU
-	 MxPXuCEh3oUErS/eA+oJBnIE6WiX0RRNPwbHsLe7dcpw6TS+vv8w8Q6M7A2O1XIumng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996322;
+	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
+	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ePT5ZtYu8w9GOKwtnqhDOHiKqVBktJ6J7km8JkyzBCc=;
+	b=GU6PC/kNlzFySQrmzqmU2YdP87EE9ukmp8JCquvNlJABOWVnpTl4tton1Mm9E/O9pnPU
+	 tYy88mdrodjpOw9HS3gmzTr224QWWSf23rB4QDCMYuIn6V9Yj3cIn275OJWREQjt0kq6K
+	 GlQBcs0+DWMmonIR7uwFwZK0K9spyd9NCmoq65BTgReDaRr0061VlYXale1+B9ioI8Fry
+	 MnkXHJybTqMNyEXp4iAyfFmVc0VPG310rmfyU/PyVRb19U8b/3mVgL6pbuDPz6a4UTHNJ
+	 WagQsEiHytduhvpaHzto642ylsOslkPRfsupHJ6asJAF26jlQ5VVua7TelpzWetg4Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYu4S9Iu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3908F606A682;
-	Fri, 11 Dec 2026 13:37:01 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYu4S9Iu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98ACD1F0092B;
-	Fri, 11 Dec 2026 13:36:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796996220;
-	bh=iCWZOoVWOGX2QArRuWEIg0iWuEd9fM/Z5wRhtlszQ8o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fYu4S9Iu7B8IRS1Y67vL8TI+hHSla82c+Kx+jsmP+VvvhaJRNYlwzHuGe5k1upfjF
-	 eplvPIJDo3P7XdOVO/srXuqjwp2SbqAJRKqCL9jQUuUwIhcy0zp7ueM5QgHwNt8jxV
-	 1TCcJ6cHQV/hLbbEd8NiEHrVPADbjlcDQzg+qTZtkutY5LionK/d5t+nCy9WuPRE41
-	 Ovch7wz2H/Z7avRvkEqwdGDIrplWYta8pskDu9/+G/iB/xyAuaisWZTt/UvULmZ6qC
-	 951cVG3ldCPasXolBgXQrzus7LVPK5HNYMOMiWX73eKJGD5RLDIC331b7iUD7atmH+
-	 PoKNHq9iG31wA==
-Message-ID: <sashiko-outbox-263530@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 35/65] mm/mempolicy: don't rebind policies onto
- private nodes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
- Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
- Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
- Hocko" <mhocko@suse.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Oscar
- Salvador" <osalvador@suse.de>, "Johannes Weiner" <hannes@cmpxchg.org>, "Suren
- Baghdasaryan" <surenb@google.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Zi
- Yan" <ziy@nvidia.com>, "Harry Yoo" <harry@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Greg
- Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Danilo
- Krummrich" <dakr@kernel.org>, "Johan Hovold" <johan@kernel.org>, "Joshua
- Hahn" <joshua.hahnjy@gmail.com>, "Rakie Kim" <rakie.kim@sk.com>, "Ying
- Huang" <ying.huang@linux.alibaba.com>, "Matthew Brost" <matthew.brost@intel.com>, "Byungchul
- Park" <byungchul@sk.com>, "Alistair Popple" <apopple@nvidia.com>, "SJ Park" <sj@kernel.org>, "Ingo
- Molnar" <mingo@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>, "Juri
- Lelli" <juri.lelli@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Dietmar
- Eggemann" <dietmar.eggemann@arm.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Ben
- Segall" <bsegall@google.com>, "Mel Gorman" <mgorman@suse.de>, "Valentin
- Schneider" <vschneid@redhat.com>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "Kees
- Cook" <kees@kernel.org>, "Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel
- Butt" <shakeel.butt@linux.dev>, "Kairui Song" <kasong@tencent.com>, "Barry
- Song" <baohua@kernel.org>, "Axel Rasmussen" <axelrasmussen@google.com>, "Yuanchu
- Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "David Rientjes" <rientjes@google.com>, "Len
- Brown" <lenb@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Nico Pache" <nico.pache@linux.dev>, "Ryan
- Roberts" <ryan.roberts@arm.com>, "Dev Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Usama
- Arif" <usama.arif@linux.dev>, "Kiryl Shutsemau" <kas@kernel.org>, "Xu Xin" <xu.xin@linux.dev>, "Chengming
- Zhou" <chengming.zhou@linux.dev>, "Lorenzo Stoakes" <ljs@kernel.org>, "Pedro
- Falcato" <pfalcato@suse.de>, "Jann Horn" <jannh@google.com>, "Chris Li" <chrisl@kernel.org>, "Kemeng
- Shi" <shikemeng@huaweicloud.com>, "Nhat Pham" <nphamcs@gmail.com>, "Youngjun
- Park" <youngjun.park@lge.com>, =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNs?=
- =?utf-8?b?ZSk=?= <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, "Waiman
- Long" <longman@redhat.com>, "Ridong Chen" <ridong.chen@linux.dev>, "Tejun
- Heo" <tj@kernel.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>, "Dave
- Chinner" <david@fromorbit.com>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Muchun
- Song" <muchun.song@linux.dev>, "Dan Williams" <djbw@kernel.org>, "Vishal
- Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
- Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
-Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-35-1be29f58c80f@gourry.net>
-References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-35-1be29f58c80f@gourry.net>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC4D7606A31D
+	for <damon@lists.linux.dev>; Fri, 11 Dec 2026 13:38:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC4D7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 2814c9e4f56811f19a56ed5b684f684d-20261211
+X-CTIC-Tags:
+	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
+	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
+	HR_SJ_DIGIT_LEN, HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM
+	HR_SJ_PHRASE, HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT
+	HR_TO_NO_NAME, SA_TRUSTED, SA_EXISTED, SN_TRUSTED, SN_EXISTED
+	SPF_NOPASS, DKIM_NOPASS, DMARC_NOPASS, UD_TRUSTED, CIE_BAD
+	CIE_GOOD_SPF, GTI_FG_BS, GTI_RG_INFO, GTI_C_BU, AMN_GOOD
+	ABX_MISS_RDNS
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:5cac29cf-0785-418f-866c-44c636823045,IP:20,
+	URL:0,TC:0,Content:0,EDM:-20,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
+	ON:release,TS:0
+X-CID-INFO: VERSION:1.3.19,REQID:5cac29cf-0785-418f-866c-44c636823045,IP:20,UR
+	L:0,TC:0,Content:0,EDM:-20,RT:0,SF:0,FILE:0,BULK:0,RULE:EDM_GE969F26,ACTIO
+	N:release,TS:0
+X-CID-META: VersionHash:7db8b62,CLOUDID:cb825b0e6b6be7244b751fa843a929f0,BulkI
+	D:2612112138363QE87CL8,BulkQuantity:0,SF:17|19|38|66|78|102|127|153|865|89
+	8,TC:nil,Content:0|15|50|99,EDM:1|-100,IP:-2,URL:99|1,File:nil,RT:nil,Bulk
+	:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,
+	BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_AEC,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,
+	TF_CID_SPAM_ULS
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 2814c9e4f56811f19a56ed5b684f684d-20261211
+X-User: lienze@kylinos.cn
+Received: from ubuntu [(111.193.136.161)] by mailgw.kylinos.cn
+	(envelope-from <lienze@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1843662245; Fri, 11 Dec 2026 21:38:32 +0800
+From: Enze Li <lienze@kylinos.cn>
+To: sj@kernel.org,
+	akpm@linux-foundation.org,
+	jm5905938@gmail.com
+Cc: damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	Enze Li <lienze@kylinos.cn>
+Subject: [PATCH v2] mm/damon/core: add kernel-doc for damon_set_target_pid()
+Date: Fri, 11 Dec 2026 21:37:50 +0800
+Message-ID: <20261211133750.62094-1-lienze@kylinos.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -98,83 +84,49 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 13:36:46 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm/mempolicy: mpol_rebindable_mems() misses offlining private
-  nodes
---
+damon_set_target_pid() has only a one-line comment that does not
+describe its parameters, its return value, or the ownership of the
+struct pid reference it takes.
 
-commit 6625d4e410249a3cbe91b5887aaccfd78a53f18d
-Author: Gregory Price (Meta) <gourry@gourry.net>
+Convert the comment to kernel-doc and document those.
 
-mm/mempolicy: don't rebind policies onto private nodes
+Signed-off-by: Enze Li <lienze@kylinos.cn>
+---
+Changes in v2:
+ - Drop the code change; document the constraint instead.
+ - Link to v1: https://lore.kernel.org/all/20261206061915.294783-1-lienze@kylinos.cn/
 
-This commit excludes private nodes from the nodemask used when recording
-the remap base in mpol_set_nodemask() and when rebinding policies in
-mpol_rebind_policy().
+ mm/damon/core.c | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-> diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-> index 0e06273efd80b..bc8c07bf540ce 100644
-> --- a/mm/mempolicy.c
-> +++ b/mm/mempolicy.c
-> @@ -418,6 +418,18 @@ static int mpol_new_preferred(struct mempolicy *pol,=
- const nodemask_t *nodes)
->  	return 0;
->  }
-> =20
-> +/*
-> + * Policies are rebound over the cpuset's nodes other than private ones.=
- A node
-> + * removed since the remap base was recorded keeps its position.
-> + */
-> +static void mpol_rebindable_mems(nodemask_t *dst, const nodemask_t *node=
-s)
-> +{
-> +	nodes_andnot(*dst, *nodes, node_states[N_MEMORY_PRIVATE]);
-> +	/* Cpusets keep common memory in every effective mask. */
-> +	if (WARN_ON_ONCE(nodes_empty(*dst)))
-> +		*dst =3D *nodes;
-> +}
+diff --git a/mm/damon/core.c b/mm/damon/core.c
+index 9995df4d9a61..38e80818570d 100644
+--- a/mm/damon/core.c
++++ b/mm/damon/core.c
+@@ -867,8 +867,17 @@ void damon_add_target(struct damon_ctx *ctx, struct damon_target *t)
+ 	list_add_tail(&t->list, &ctx->adaptive_targets);
+ }
+ 
+-/*
+- * Assign the struct pid of the given pid number to the given target.
++/**
++ * damon_set_target_pid() - Assign a struct pid to a monitoring target.
++ * @t:		The monitoring target to set the pid.
++ * @pid:	The pid number of the monitoring target process.
++ *
++ * This function finds the struct pid for @pid and assigns it to @t.  @t
++ * must be a newly created target that has no struct pid assigned yet,
++ * and hence this function must be called only once for a target.  The
++ * t->pid reference will be released by cleanup_target().
++ *
++ * Return: 0 on success, negative error code otherwise.
+  */
+ int damon_set_target_pid(struct damon_target *t, int pid)
+ {
 
-[Severity: Medium]
-Can mpol_rebindable_mems() fail to strip a private node that is being
-offlined?
+base-commit: 4c0a6ba4032362f1949e83fdf882d2d288379080
+-- 
+2.56.1
 
-In offline_pages(), node_clear_memory_state() clears N_MEMORY_PRIVATE
-before build_all_zonelists(), kcompactd_stop(), kswapd_stop(), and
-node_notify(NODE_REMOVED_LAST_MEMORY) update cpusets.  Until cpusets catch
-up, nodes_andnot() against N_MEMORY_PRIVATE leaves the private node set.
-
-With common nodes 0 and 2 and private node 1 being offlined:
-
-CPU0 (offline_pages)              CPU1 (set_mempolicy(MPOL_BIND, {2}))
-node_clear_memory_state(1)
-  clear N_MEMORY_PRIVATE bit 1
-  clear N_MEMORY_COMMON bit 1
-build_all_zonelists()
-kcompactd_stop() / kswapd_stop()
-                                  mpol_set_nodemask()
-                                    nsc->mask1 =3D {0, 2}
-                                    mpol_rebindable_mems()
-                                      cpuset_mems_allowed =3D {0, 1, 2}
-                                        <-- keeps offlining private node 1
-node_notify(NODE_REMOVED_LAST_MEMORY)
-  cpuset_handle_hotplug()
-    cpuset_hotplug_update_tasks()
-      mpol_rebind_policy(pol, {0, 2})
-        nodes_remap({2}, {0,1,2}, {0,2})
-          pol->nodes =3D {0}  <-- policy shifted from node 2 to node 0
-
-Because mpol_set_nodemask() records node 1 in pol->w.cpuset_mems_allowed,
-the subsequent hotplug rebind sees {0, 1, 2} !=3D {0, 2} and permanently
-remaps the policy from common node 2 to common node 0.
-
-In the same window, a concurrent cpuset_attach_task() or update_nodemask()
-can also pass a stale effective_mems mask to mpol_rebind_policy() and
-rebind a policy onto the offlining private node.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D35
