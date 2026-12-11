@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972763;
-	b=sqJ1smSiCPIdij2p67TyClAUGafOXWibdM/zwg0xvqzvTUXQ98qrD7JlnHU7ZUvpedlo
-	 BbMG5ssOJoebduEVSw8ZvXE2xlkigkRyJB3MPNvTpXKPxk0FzmxORKAOUWmkkUGdfiB7d
-	 5pzcE84QfMFB7gsrNxOo8nMvSZB3TEfN1RN/NiLBF6GFWluWIwLMvu60wx8vdw8z+yziE
-	 BawBHFiQ4iGd1YPzOf8CD0tWidRap0IUPrFJJ0w/tqZdviZWxh6epXInRYZeeUU9rKxp6
-	 Qo6v9dHDmuzFf3z5uTOOYRgDikT4LPP8cTJOF+dioo8qQB//J+HMPKbw75we0uYn2bA==
+	t=1796972764;
+	b=dkA3/RESOIkUF3cPF1IjOUeSwhIEbxM/RYaOrIY+4dW4L0zZpKWvWs2YfpEfOinzRQA+
+	 uLmYk+HstFIjT/bdixcYdJJya+sdBtZZyybfcrQwAtGoJ7CjmaUK6VsNmo/TGUaKyQM0C
+	 9UNL7+HYKUCvGt7uR389Of7DlPEdNlSATXQqK2BB+foh8tgWCeYuxEFnawT15x/qdsQYJ
+	 ru9j3Vw8ZL5TaTU0d3K9w6/99RqWQjnjp+P6kBgtGGnDVwBpiyEj6J/WtgnRhU+e7NiPb
+	 wLCkstCda2A6vXZmdOqvA/IOyHJMYPW1zNlYP4yCegkYKkPMcDtg0XK1fyHC/pjL9vA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972763;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972764;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bpiP+1vTKAbCAG0M/0gI2rHp/ez5mHT/aMqydZggwR8=;
-	b=xjJCVOPIH2rU4NHtlQrCchOs/yO/NZGAwLg3M03NbXfhGdKlZyFgeM6dgSojHI4m+4Bk
-	 OWQlovdgDSEP0MukZRWCTQ0JhhpupxJZSqgvjwhypTuh89mtKrrbL/v0KGLENgI/n52vx
-	 xIrSpKASk6yEWlI1BVn/qJ6oFSAgbczy6LOsnNM/N74jqKZVCqT0kAxTQyur6xRElepVj
-	 ms+rhc4tzOXxHGhp1xI8XKiIUpl3UFEJTYGP8cX+uY+E5502qsOvs6nfFSwqOaSKKuhHb
-	 L03rBbm6lEJQd1fKAvX5rKvNozn9bFWh/Q7nmwfN0QFIdW0cC0pOXwtpcpctZOhnA+Q==
+	bh=CElV7XVzI/7zDQy/N3DzSdsY7rmrOuWIvEFfEPhNgLg=;
+	b=23sSVN6m9KTfv3TwdmWnsB8m17E62FNNM42j5hdKC65zWsGXk07goRQuWFxKU/AaEmem
+	 BqBQyZ4lmqwYT/uhQetX2SE4ln29jaYZbjtN/IjOXUb3cxIsMl+u/IPyKZ8RZ85R9xmuL
+	 IHZWhXxIIQwJkeZjcNkYNzHqlC5O3qoVEVLlcxdYzRHXordS2zsiEMRH0w+Tk7taJKJPJ
+	 s1J5CddLEWs1DAgvABJ/Y+38xh1/K6roXlOEZ9kHrQG/G3RhncDcrqeOIu2DSqqdwSN71
+	 E3SrUVlLmY/CPVGePowwLVsNU35VRkGnkMIMxjhovpmjGn7BNgHFkkiwGX5q5p/cpjA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bdX2o1ed;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d29klz50;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0400606D57D;
-	Fri, 11 Dec 2026 07:06:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05D8160705FC;
+	Fri, 11 Dec 2026 07:06:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bdX2o1ed
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d29klz50
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972762;
-	b=y5LgejHCtPVc+nB5uUAWQNUisC7MAUccvWW0s8q4oC0Pka5vzLsvymcXKK/kdwaXq1wd
-	 NxChlVkpxDQLWOR5brUfxrcYrw/ns/PEckF7gSUTSF3WTvI9iajuIIUcXmu8kdBAmyPM4
-	 jhDiaubX+983joTQLO7rDDyEuqedvrkLV8Bul4KtU7lpLrHN7RXmsGpZXbWMxEYwgad5s
-	 whiAFLISDGuMcg4R3rf4PTNs3AdAtGnRX+NDwFbpv7uqAbHnRZwKNAeQf8cCoqAF2t9x5
-	 YS4V5n+VwMv1vih0Izu5uMTjjuvIBZHAWpgO3BbWmEFuma0KFjcXF1d7tSpLNwNHKRQ==
+	t=1796972763;
+	b=0oy727Wj4M0z4Lim6wA9LGiPZWgATpblrIW28ChQVvjN83wCPX10NTlBzE4zdjKc2KCK
+	 F9/xltScRNXzmSEQ9NMLIJ0hCcqT+oDKm/pSWrpsfD+cUEc20140/l90QnYWlvJSOJBvZ
+	 NJnSVl7nEDrdjs/nsqaO91wKKo60eyzZRLztAwFuorx9ezxwrzFuhdq8MZ6FeAYhjroxL
+	 qsd+tvx766US6hh+++M3LlwwmBSwZraa+o4RlMaZinTdctmSY1/GWRkdXtz9vBPBvq90A
+	 WKzsxc+NUcG7x/EI49Y3bPRBvTxJZRTU9Ud7LxRRiCmzAhLF5+xDVFoLnViXatkzczg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972762;
+	c=relaxed/relaxed; t=1796972763;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=bpiP+1vTKAbCAG0M/0gI2rHp/ez5mHT/aMqydZggwR8=;
-	b=v5vi2pf8hanMVmlv07sfszMVORJZt1jhdQJSHCGvoZjn5WYtcaRRJolimsOlObs0rI78
-	 5J7z4isxPR6n+QO6QWXUQ4g17bEys0mgItfqxQvWbNnWzMyz6VNi3mLauQKB+kjlUO5D8
-	 en9CIs39UPN5E4xSJmP+IzWgehSIc8kUI9RLq8mqy4ap5LE+ho68LATjWkHMt9PQYS3fq
-	 CeTT0t96tMqGE2vcONY2GrLsnFm9lDIB6SobnKwvqUp+4MIaSlkkf5QAe4XlcFbZeHfmg
-	 /E/E4uKB55dRNPfBBbE/zS6TizyI/ZbMoURtCneY/oDThg1f1jlm6lDiQdnVaQYlHJw==
+	bh=CElV7XVzI/7zDQy/N3DzSdsY7rmrOuWIvEFfEPhNgLg=;
+	b=utKobJnLIv18mi9nGqr0LbVb3W/ciuIPD5jdQO9rjcF7Jrgy7qxTjmbiMJ4kqGUkAIsv
+	 fBZfSbePH8+siequpHoi4aXfZ5/oBTpf6qP8oamMx0u2UENVoPUscJYCUSAtD1sWtD0yJ
+	 qXLRp+zOJJtjyM0TqHQQpmwqBJr/ilzg0bt0QCyk2SCrwWYw4tml57TLBR1RmYvPV+3Ea
+	 Iqaji45sNG4x6uwxsNEzCt4ZTCenumSmELDlsgPS6eEsgIYvKMOycjcbmzHqHdzYKY244
+	 1MDXVqPTyQZfhlmbP5M2nNHpEzgn2N8l/ueb3dp1/8JcPL7kVbpcZJtt/qXh37TmDYA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F25A11F00A06;
-	Fri, 11 Dec 2026 07:05:52 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id EE0B51F02802;
+	Fri, 11 Dec 2026 07:05:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972762;
-	bh=bpiP+1vTKAbCAG0M/0gI2rHp/ez5mHT/aMqydZggwR8=;
+	s=k20260515; t=1796972763;
+	bh=CElV7XVzI/7zDQy/N3DzSdsY7rmrOuWIvEFfEPhNgLg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=bdX2o1edmzLyGu6jP/y+DwznkBtwB6XIr3lWWiPvXyTBSrwSvdvhLDpo2u64BmxHQ
-	 Ak7KCtPKQ8oitocfNIiyTfbP4GZeQT6cvePbhXmwFskcfqlbS8YjAaMdLJTM2mot/P
-	 bu68YxikbS4E21H2JqG6IdjjPiFWEwNovhgh5lBOtKULxMgikzLi8dJ5w6AxX+G8eg
-	 m3kYjFHhPkv/oeWX/AnmYjrONYu2OYvZOWjRdpkWEOse+9Dr+xcroz+JE+BqLp+dlb
-	 q+g+ZUOtLLSe1v4lFBEzAMngxh9AIvHY+/K2owRGqo9bPKMxY1CcQEKvOWF3qKeo4w
-	 xAK8ALfquI7PQ==
+	b=d29klz50kcMLnauOQe8T6o5UKtcomy/LiV79CYki3duz0GI+Fmy6NVhPlLQIg4PuQ
+	 /YQLIARAtUw3dUd3i718AhHEDsTNohGTfPSt9fS9s4hGq7ENTbcJHeZBQnVpvusUxA
+	 4AuJsJkIKnKBVbk3es6A37nZ2ukhej7q2SuoIImERPONUYURVxfjCoiD3jckEcVO8b
+	 0X96C2mYxRbEihnGtc/9TSqtvbveBCFMxoDtQD4MVAja0xkFeEO/z8mQZIJmqENzpm
+	 0srQNEweseIslqONJshvIFfEFiAqcLAp8Qzge0sVSVJSqrP1fCb7hBDRc97gQ4bOCt
+	 AVCkFneN7unCw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6CDCA5265F;
+	by lkml.kernel.org (Postfix) with ESMTP id D299A52666;
 	Fri, 11 Dec 2026 07:05:28 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:21 -0500
-Subject: [PATCH v7 35/65] mm/mempolicy: don't rebind policies onto private
- nodes
+Date: Fri, 11 Dec 2026 02:05:23 -0500
+Subject: [PATCH v7 37/65] mm: refuse explicit reclaim and compaction of
+ private nodes
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -84,7 +84,7 @@ List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-35-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-37-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -145,11 +145,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972716; l=2633;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=1212;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=RUlFePA/4OlIiIMYfuYUzSyD2Qamqhq9bdUwqYoK/Mg=;
- b=qkE/r8k0iFKQluH5t2sYwfSoORAANdfeaK1pJK5+Fq532FnLEyiRb8X8KSJ6xdr6cdxmL+fTt
- CZslPw86xwlAbYba77MqOditjoubfrI4K7jtIuN85Jil6MBuFPCWvvc
+ bh=X2fun+krscd47dxfcMC/zPK8hNowxiLyCSK/YIN+w2I=;
+ b=RN4FUZvhHM3QAo5iNB6APCjhB6rSu5mqkk+wF04CTrsUVyXrENbnP81wJeb+9/LkEPpMhb226
+ xAp8Hqy//I2DBwfg2zVaRhg2EczI/b5qdHJcBRjjpUnx5loyv2YgrpF
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -160,81 +160,46 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-A cpuset can allow private nodes, and rebinding a policy to a new cpuset
-mask can move its nodes onto them:
-  - a static policy reapplies the raw user mask.
-  - relative and remapped policies follow node positions in the cpuset
-    mask.
+kswapd and kcompactd do not run on private nodes, but nodeN/reclaim and
+nodeN/compact name a node directly. Reject them for a private node with
+-EOPNOTSUPP.
 
-Ordinary policies cannot use private nodes.
-
-Rebind policies over the cpuset's nodes other than private ones, and
-record the remap base the same way, so adding or removing a private node
-moves no policy.
-
-Cpusets keep common memory in every effective mask, so a mask with no
-node left is a bug. Warn, and keep the whole mask rather than leave the
-policy empty.
-
-On systems without a private node, rebinding is unchanged.
+Memoryless nodes keep accepting the requests.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- mm/mempolicy.c | 22 +++++++++++++++++++---
- 1 file changed, 19 insertions(+), 3 deletions(-)
+ mm/compaction.c | 3 +++
+ mm/vmscan.c     | 3 +++
+ 2 files changed, 6 insertions(+)
 
-diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-index 0e06273efd80..bc8c07bf540c 100644
---- a/mm/mempolicy.c
-+++ b/mm/mempolicy.c
-@@ -418,6 +418,18 @@ static int mpol_new_preferred(struct mempolicy *pol, const nodemask_t *nodes)
- 	return 0;
- }
+diff --git a/mm/compaction.c b/mm/compaction.c
+index 99c58dc9e307..d59e9aa831ee 100644
+--- a/mm/compaction.c
++++ b/mm/compaction.c
+@@ -3028,6 +3028,9 @@ static ssize_t compact_store(struct device *dev,
+ 	int nid = dev->id;
  
-+/*
-+ * Policies are rebound over the cpuset's nodes other than private ones. A node
-+ * removed since the remap base was recorded keeps its position.
-+ */
-+static void mpol_rebindable_mems(nodemask_t *dst, const nodemask_t *nodes)
-+{
-+	nodes_andnot(*dst, *nodes, node_states[N_MEMORY_PRIVATE]);
-+	/* Cpusets keep common memory in every effective mask. */
-+	if (WARN_ON_ONCE(nodes_empty(*dst)))
-+		*dst = *nodes;
-+}
+ 	if (nid >= 0 && nid < nr_node_ids && node_online(nid)) {
++		if (node_state(nid, N_MEMORY_PRIVATE))
++			return -EOPNOTSUPP;
 +
- /*
-  * mpol_set_nodemask is called after mpol_new() to set up the nodemask, if
-  * any, for the new policy.  mpol_new() has already validated the nodes
-@@ -459,7 +471,8 @@ static int mpol_set_nodemask(struct mempolicy *pol,
- 	if (mpol_store_user_nodemask(pol))
- 		pol->w.user_nodemask = *nodes;
- 	else
--		pol->w.cpuset_mems_allowed = cpuset_current_mems_allowed;
-+		mpol_rebindable_mems(&pol->w.cpuset_mems_allowed,
-+				     &cpuset_current_mems_allowed);
+ 		/* Flush pending updates to the LRU lists */
+ 		lru_add_drain_all();
  
- 	ret = mpol_ops[pol->mode].create(pol, &nsc->mask2);
- 	return ret;
-@@ -567,13 +580,16 @@ static void mpol_rebind_preferred(struct mempolicy *pol,
-  */
- static void mpol_rebind_policy(struct mempolicy *pol, const nodemask_t *newmask)
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index f39a465b4cca..16e09b04e34f 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -8638,6 +8638,9 @@ static ssize_t reclaim_store(struct device *dev,
  {
-+	nodemask_t mems;
+ 	int ret, nid = dev->id;
+ 
++	if (node_state(nid, N_MEMORY_PRIVATE))
++		return -EOPNOTSUPP;
 +
- 	if (!pol || pol->mode == MPOL_LOCAL)
- 		return;
-+	mpol_rebindable_mems(&mems, newmask);
- 	if (!mpol_store_user_nodemask(pol) &&
--	    nodes_equal(pol->w.cpuset_mems_allowed, *newmask))
-+	    nodes_equal(pol->w.cpuset_mems_allowed, mems))
- 		return;
- 
--	mpol_ops[pol->mode].rebind(pol, newmask);
-+	mpol_ops[pol->mode].rebind(pol, &mems);
+ 	ret = user_proactive_reclaim((char *)buf, NULL, NODE_DATA(nid));
+ 	return ret ? ret : count;
  }
- 
- /*
 
 -- 
 2.56.1
