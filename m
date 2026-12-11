@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797005168;
-	b=Qj01nLhKahMEyS+rIEb7+UV808fn3AIApgVhpdwcQKCQq3IO9DLBOQs2dzvJw3fXdw3+
-	 mrEFaoiQqgZMR2CmAq52SENLCi19g0EUaXur4wbWCfR1fx7voDSUJ+UUa1vkyAxFDATwe
-	 NToPn3zrhI742VTqgvRziK+DFJ7yMQBPpu/XoVIPIC5okb8YMeivB7pAS9LcQ60iNhJxk
-	 nNT/LjpmaRzy3Nivg9B1EIvQM1tXwzLItWIEogVed7MdFyF+VV468BT6kC067Cu32Yrap
-	 dvDEWmIyT/iju+r2LmdS98JysZca+hg8ezyNm21VxE0EwRO2/JhagursflVzrXHZ8xw==
+	t=1797005452;
+	b=kl7QwYIlL0wc2JKTrVlEJTB+wHYqpgucpUFi570vb4U2iboor/PRPjumv+D/bkVzF1dZ
+	 ZCrZXgvuUxMZXtlVgKZJccbf2tF+BPZ0E5TgVNmrKOFQ09LV5L/3kAouRRd7UZgifPvS4
+	 5kzXdBXAS0JoLSWDILXnrT5B3EEXtiF1cCrgQN94t1kcAnl4T+5Eop0smMKTh2Co+giDE
+	 s+vFTLlTiK/PdnEexClKcvFrfsm9Qq5lGhZF/UZWQd4hTJnLJvkDJZu9lhvRKAQqB4Zpy
+	 e3K+jI/59HNBj4eXUhX2HAATsaOFI6iExZXWh7zbWnq0tlYAMnileDeZRSHnIoeHWiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005168;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005452;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=5PZC/EHOpcZgDPAQIXM0MkNzOrv/lhtqTkkyAoD+ab0=;
-	b=WKFxo+dfwnMUqvM3QTR53ISka9D9QtMKnWqqJTeSwJX4kRXJ4Pfpr2dVafgcVOlSFNj4
-	 x40gad1+1kxfzAF8rJvCOPu/AWNu747oAHk4cD82aYmEjwwTVTohe1smTatuxC2DWq5SA
-	 Og82N39yPydpJ4SvbKAkkj5YMK6G9wqoAuGrknmC2p0OKpw11ENXSLJwZnM5REWvJqSCk
-	 oul6A6UYSuLvEcM9aNOja7VjYjUr0LXnmeKutkresOzPRUD4qfOaPfIDsWmYJlpIyZdpA
-	 2fDFQqxOAY3PGswG9dWit6ftc1oGFM5ml83TjYGZox8zM35ENbQc/EzxXZS+SViy5Xw==
+	bh=GIoU1fDZaYD3sxwFXEpmvOe74xJJDsmuH6epgq7g2rY=;
+	b=CWu08tq6zrMDPEOAPd3MMo8uZ3Zm1u7l4ni10I+S1HpJpHZJ971dY0b0jPGlYmIuAQCS
+	 U9mOLlRpLgAyUSZTltYqZzhIyy4ZnI9g1T9cltcTtO9I/+ZsH+xef78sunMh5557XASZw
+	 TYhbx2rhU4loSKwlkwkA0auDRlz9HHqPTQdEXxJAJ8eoqrJh1+D3Ib19trEJ2MzPiaf/W
+	 X7qzQnLTAsYiDbIeI2H+qr2ZNxloMXjMcB6MipMY2SdXsVoRNCiJdkENR0oOI4LsyXcLD
+	 xqFwzV5jqgU4V3iu8YRwfkkt/AXPNvyFpoZz5OgKPRWHApZJ9Nowp6FtN54HLSiiHUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUFxG0bz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FyhbS638;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B348606A33E
-	for <damon@lists.linux.dev>; Fri, 11 Dec 2026 16:06:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A020A606A32D
+	for <damon@lists.linux.dev>; Fri, 11 Dec 2026 16:10:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUFxG0bz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12DBB1F01562;
-	Fri, 11 Dec 2026 16:06:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FyhbS638
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 207191F01563;
+	Fri, 11 Dec 2026 16:10:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797005168;
-	bh=5PZC/EHOpcZgDPAQIXM0MkNzOrv/lhtqTkkyAoD+ab0=;
+	s=k20260515; t=1797005452;
+	bh=GIoU1fDZaYD3sxwFXEpmvOe74xJJDsmuH6epgq7g2rY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nUFxG0bzZs6BML48oXFSmMfWdpMB+mS6LLTfHY8L3DDCZJCvArNYvLDpVt7paGHTd
-	 7+XMLdvlsYRlpzP5v4GoFXImRZ+F2PpuLQAUNBuByLLCyAqBAlJN/aWgalcGVY4+/p
-	 YtA9odbc5Wor52FsGMRRsw49IzfwaLMzbbRL+FaWe0wyc3ITTdQZ1VP3e8WpqpVYMM
-	 rWZr2QLSJTLKKSgNH+lOqZdFX2hLk+QhM1dz/tVNHwrb57T63xA6C2rSI3dWYPohOn
-	 O0bm0dgoRjzaGM9qE24MLpBZ/X84sTimVEEJMEWEFDLOkGqewORle2RAorgcJ+xbSK
-	 KAYPzYtVDFQDg==
+	b=FyhbS638FPut51mPjf2xOl7f7H22drpuPfYawhLH4ZsagxLjbkiQrLNLqQASUDixk
+	 SFPD+qu/BkP/VE4WEghmaU5wwKW4YH/8vBXU/DJdx/Dfb/zQSbIfY2ZHIcAfWYbGCL
+	 +bx0bNvYjemBDyAw42UGg5NzyRdU4WFVaEieK811ODBehs9IKY6wjFB3XVhYG+GRpp
+	 omElQQxNeullMu8I+HvGuB8DYEGkrkpBQc92DhHGxLNSM8BovbM926W79yiqVf7uN1
+	 ZE2PjxtLUywXIHKoMrlTvG8D0rhEbX59vVISfTUyxf5araLDbcC1XSjRbIeyiAIzps
+	 MnOHJ2tF/+Zfw==
 From: SJ Park <sj@kernel.org>
 To: Enze Li <lienze@kylinos.cn>
 Cc: SJ Park <sj@kernel.org>,
-	Aveline Noir <jm5905938@gmail.com>,
 	akpm@linux-foundation.org,
+	jm5905938@gmail.com,
 	damon@lists.linux.dev,
 	linux-mm@kvack.org
-Subject: Re: [PATCH] mm/damon/core: fix pid reference leak in damon_set_target_pid()
-Date: Fri, 11 Dec 2026 08:06:01 -0800
-Message-ID: <20261211160601.95257-1-sj@kernel.org>
+Subject: Re: [PATCH v2] mm/damon/core: add kernel-doc for damon_set_target_pid()
+Date: Fri, 11 Dec 2026 08:10:44 -0800
+Message-ID: <20261211161045.95446-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <e5ce8f2e-f484-4f2d-8801-cba2238c88aa@kylinos.cn>
+In-Reply-To: <20261211133750.62094-1-lienze@kylinos.cn>
 References: 
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
@@ -63,34 +63,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Fri, 11 Dec 2026 21:14:16 +0800 Enze Li <lienze@kylinos.cn> wrote:
+On Fri, 11 Dec 2026 21:37:50 +0800 Enze Li <lienze@kylinos.cn> wrote:
 
-> Hi SJ, Aveline,
+> damon_set_target_pid() has only a one-line comment that does not
+> describe its parameters, its return value, or the ownership of the
+> struct pid reference it takes.
 > 
-> Sorry about the late reply, and thank you the review.
+> Convert the comment to kernel-doc and document those.
 > 
-> On Sun, Dec 6 2026 at 10:38:45 AM -0800, SJ Park wrote:
-> > Hello Enze,
-> > 
-> > On Sun,  6 Dec 2026 14:19:15 +0800 Enze Li <lienze@kylinos.cn> wrote:
-> > 
-> [...]
-> > 
-> > In my humble opinion, however, asking kernel-space callers to use some
-> > functions with a caution is fine.  I don't feel like the rule is somewhat
-> > really difficult for callers.  I'm rather concerned if having a guard for
-> > unexisting issue makes me confused.  If the rule is unclear, we could improve
-> > the documentations.
-> > 
-> > So unless I'm missing something, I'd like to keep the code as-is and improve
-> > documentations if needed.
-> > 
-> 
-> Agreed.  The callers can follow the rule without a guard in the code,
-> and documenting it is a better way.  I'll send a v2 that only adds the
-> kernel-doc for damon_set_target_pid() shortly.
+> Signed-off-by: Enze Li <lienze@kylinos.cn>
+> ---
+> Changes in v2:
+>  - Drop the code change; document the constraint instead.
+>  - Link to v1: https://lore.kernel.org/all/20261206061915.294783-1-lienze@kylinos.cn/
 
-Sounds good, looking forward.
+I think you posted this too early.  Please give time to people for adding any
+comments after you shared your next version posting plan, from the next time.
+
+The patch looks ok to me.
+
+Reviewed-by: SJ Park <sj@kernel.org>
+
+I will add this patch to damon.git for-next tree [1] after 7.5-rc1 release.
+So, no action from your side is needed for now.
+
+[1] https://origin.kernel.org/doc/html/next/mm/damon/maintainer-profile.html#key-cycle-dates
 
 
 Thanks,
