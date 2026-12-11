@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796997290;
-	b=dfKRmqbVXLlAjRbhsvZmxVBwf4jRfR2bimD8epoyoqZeMTLWS4XO6h4zSRX3CvzKRDuH
-	 0JFA3dcIp2EW605eeM/ohmJpdh18H/vhA7/za7tjDrH7Rh042tYYODsbIehRm9eMJGMON
-	 UxcIKBlEqREJ5cQ3PQhrW2fVqXJMHjQNHFoM+wVMAgA+Kwm8SIwP5gvriQivJCtM+XSwx
-	 glCQlLRqi10g+17To0OiL1tfdUv3JCC62gwPxJ2wYhw8yqpTcaW51C8yqeyIsUwsmMoDr
-	 at1HgclKbPaaRAjZMy8lEPHaO37Yr5nBbO96Jveb/pDthWEiYmmS+XFW+8RlXWzpWcg==
+	t=1796999209;
+	b=HQvCZwSSouxYMt1UBvghni92FOCVWi7Zo0eDqkpqygDs6MfOxO2yC0ZwVU5RsgBgKVIb
+	 YVKzada3vrHtKI4C2i0NjXdTvYKm8WBGzG4Xd4KGICMGenZR/V7AkrKe5FB3o7gL00m4V
+	 0hhax0F++a7JLEXBhPUfRYn8YJdw8Dovs1r7/xjAl6XL35n87dbq+8/GO1M0XxO6X+8Zp
+	 xwO0NoIva9CGOfGfbZNQgug/6j1NujkLkGEFXJCDwITAhGDJxZHj1RRGEBNtWApxV9iRn
+	 I4Gro3mnFUh7jBiH/giPQd/jRJ+t2HfxZUxfQ60gTlXKds5jzl2Gg5U8ftKTlnRk4iA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796997290;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999209;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=PbHorRWId7DEWqGE58pYDu08Pt3XVfofISlM1bRNhaY=;
-	b=VdJaxGKsMkeGBnUEP+WTih1QJUN1hmZ1N4YhjO7pn2uWLS3B+Zgs6/4DHa2RQxHt9skM
-	 o5e4pXf3+5CQtUWs1H4KJL9A9RBW/fbgjZXeHsKboWtdybRItSnT1ysI9nJxn/qY3rw2Z
-	 y81ZjPs8zHO7Mke1iVT7MxAW5XMQHZF9gKt+f826+B18/3xRc0pz8ZwZB1L/Ambnjk14p
-	 d5zVK/tLCjaRJs7eu4D/ajF/ldLU+8BTfW4g3SGu8efYt/Wg0M3G+zb1Y6yeWidCH67NZ
-	 QnX/AwDZ6y+xhatYSYWrJcMv2rxUHWZVe1e/mCIpGyEgo11kdlk/8NvRJF5vdfikuMw==
+	bh=T1IJAh0t4vRLVobn+egS6Toymd0/16Sf8byv8a1UeDo=;
+	b=DQA40suAbptO1YSyDUE73tb47MA0pllFsiSOVXN3Swti/Hg4DuGp6rcoHN+TewLYaDOC
+	 i1EwTTZQ34DJdTPXDaH8w3mQjz7fxDy6U1+KVBQA0nxbjqJxCL7BQzAu3sy86tz5gYO26
+	 wxJp0LoIztRTBRochZ0vVS8txamVoCE6hQcHD2xsVJyzjSXCbBal6B5pKfI2zj85urAvo
+	 8NhaTz8Fxf7W7N1aa45yk9ft9sDFpUx1mE0u3+u+d6/t2dZw1rD3nCnDSRqEwrz7zYo51
+	 7haWyc6yEi2rGemZ42perXMwL7NGO8eWT0z/5t+Cl6zqMqunJyMuyaXbNZbPr5mbKEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=myFnIgSy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QtDf0jWQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 598F0606A325;
-	Fri, 11 Dec 2026 13:54:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 484B8606A31A;
+	Fri, 11 Dec 2026 14:26:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=myFnIgSy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D48E51F0093B;
-	Fri, 11 Dec 2026 13:54:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QtDf0jWQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6706E1F01564;
+	Fri, 11 Dec 2026 14:26:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796997289;
-	bh=PbHorRWId7DEWqGE58pYDu08Pt3XVfofISlM1bRNhaY=;
+	s=k20260515; t=1796999208;
+	bh=T1IJAh0t4vRLVobn+egS6Toymd0/16Sf8byv8a1UeDo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=myFnIgSyVedlbCa+b2egHAo2SYQZfNvqPfu8PJ18mPDhW+AnEuGPAjcq2JTK+dsiq
-	 62MfbAgpOkV3S7KKWpMxOeKhiVlo5fnxXVwsNRd9eenQozL3aUSw2ZTTzE7cemE0Jd
-	 vd5mT8KMfj+GXR16+4CcjlXXcSxLNw+VkfviCYoWBrw+mx3vIz+j/i8tJAlDrizXXi
-	 SBTe5oysNrZ0Lp56ULp+CxbnO9GrR4ggRCJE9yu+jc51U0E2YlUQUbdoRwDXindIIo
-	 80wHhfFLJ3OhHG3jZUlk3EOFjWkSfgWPtyTpF4gdqKEHzHipAVlM46+v6unVUmsO27
-	 iZeF2Agxp4Zvg==
-Message-ID: <sashiko-outbox-263571@kernel.org>
+	b=QtDf0jWQmlqP4A8pj6o5IAtylJH5eirHSuTe32NaiunWlPnwDsGIHKocJ8EEn+nOW
+	 M4hlrD+esCBcaSW+EFHUtOC2VrM/ntmoAaHDgarUIxH9FM0JgFoHgkGiUxds9N5NHf
+	 6kPcBFgGkbgd1rQ4iN92b2tqseA/WLjpFdG14iMepsqqKB3WenkYJo4Ew+517+5j+W
+	 Cd3piovLAwdlfsh7rn8H9kmLW9ymUgxtuw113XyBoW/R7Dz/OMNUtA2xwTAItXrl4j
+	 SgPWvYsnujKeekG9EmeKy+00OhSKx0PYul3rtykFuP2CT0mhPnPLN2aGxPoE4DW44N
+	 RtnGzoe88O3yA==
+Message-ID: <sashiko-outbox-263676@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 36/65] mm/mempolicy: keep private nodes out of
- migrate_pages() destinations
+Subject: Re: [PATCH v7 38/65] mm/page_alloc: keep private memory out of
+ reclaim reserves
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
@@ -84,9 +84,9 @@ To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
  Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-36-1be29f58c80f@gourry.net>
+In-Reply-To: <20261211-private-numa-nodes-v7-38-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-36-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-38-1be29f58c80f@gourry.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: damon@lists.linux.dev
@@ -98,51 +98,57 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 13:54:44 +0000
+Date: Fri, 11 Dec 2026 14:26:43 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] mm/mempolicy: kernel_migrate_pages() leaves private nodes in
-  old mask
+- [Low] mm: __setup_per_zone_wmarks() skips tracepoint on private-node
+  early continue
 --
 
-commit a077a3a6522e40b20e10dfdf9b54058a9042cc7c
+commit d184b7bd7f10f08b580e8a6cf7de1f006909050b
 Author: Gregory Price (Meta) <gourry@gourry.net>
 
-mm/mempolicy: keep private nodes out of migrate_pages() destinations
+mm/page_alloc: keep private memory out of reclaim reserves
 
-This commit removes private memory nodes from the destination nodemask in
-kernel_migrate_pages() before calling do_migrate_pages(), returning -EINVAL
-if no destination nodes remain.
+This commit excludes private memory nodes from the global reserve total
+and lowmem watermark denominator, and zeros watermarks for zones on
+private nodes.
 
-> diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-> index bc8c07bf540ce..1e3a39e2cced4 100644
-> --- a/mm/mempolicy.c
-> +++ b/mm/mempolicy.c
-> @@ -1962,6 +1962,8 @@ static int kernel_migrate_pages(pid_t pid, unsigned=
- long maxnode,
->  	}
+> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+> index a94a619a237e8..b7ab5bb7591d0 100644
+> --- a/mm/page_alloc.c
+> +++ b/mm/page_alloc.c
+
+[ ... ]
+
+> @@ -6715,6 +6722,16 @@ static void __setup_per_zone_wmarks(void)
+>  		u64 tmp;
 > =20
->  	task_nodes =3D cpuset_mems_allowed(current);
-> +	/* Private memory is not a migration destination. */
-> +	nodes_andnot(task_nodes, task_nodes, node_states[N_MEMORY_PRIVATE]);
->  	if (!nodes_and(*new, *new, task_nodes))
->  		goto out_put;
+>  		spin_lock_irqsave(&zone->lock, flags);
+> +		/* No kswapd runs for a private node to restore watermarks. */
+> +		if (node_state(zone_to_nid(zone), N_MEMORY_PRIVATE)) {
+> +			zone->_watermark[WMARK_MIN] =3D 0;
+> +			zone->_watermark[WMARK_LOW] =3D 0;
+> +			zone->_watermark[WMARK_HIGH] =3D 0;
+> +			zone->_watermark[WMARK_PROMO] =3D 0;
+> +			zone->watermark_boost =3D 0;
+> +			spin_unlock_irqrestore(&zone->lock, flags);
+> +			continue;
+> +		}
 
-[Severity: Medium]
-Should private nodes also be stripped from *old before calling
-do_migrate_pages()?
+[Severity: Low]
+Should this early continue still emit trace_mm_setup_per_zone_wmarks(zone)
+before unlocking zone->lock?
 
-Leaving N_MEMORY_PRIVATE in *old while stripping it from *new shifts node
-weights and ordinal positions in node_remap().  With private node 1 and
-common nodes 0, 2, 3, migrating {0,1,2} to {0,1,3} trims *new to {0,3} and
-remaps node 2 to node 0 instead of node 3, leaving node 3 empty.
+When a private node transitions from memoryless to populated, its
+watermarks are overwritten from non-zero values to 0 without firing the
+tracepoint.  Tracers subscribed to kmem:mm_setup_per_zone_wmarks miss the
+update and keep stale values, unlike setup_per_zone_lowmem_reserve().
 
-Each private node left in *old also causes a wasted full-mm page-table walk
-in migrate_to_node() -> queue_pages_range(), since queue_folios_pmd() and
-queue_folios_pte_range() skip non-common folios.  cpuset_migrate_mm()
-strips N_MEMORY_PRIVATE from both from and to to avoid this.
+Sharing the tracepoint and spin_unlock_irqrestore() tail with an if/else
+would emit the update and avoid duplicating the unlock.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D36
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D38
