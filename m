@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972770;
-	b=iiIMLHRIuqVmNN6tp5dF6dAcSFh89uc4jQZWhRw0ouleY50a652kY8JUbld1P5EAHvxP
-	 7PsjOAUK2iMPrBLHz0DANUyReOYkWkos3THuTh05hmvz84/wQPtQ6ZulDoI/nSyAJmvdy
-	 VzS4OEuOxPULRHCXQ6S2DnpJqwXJ6Pg5K9OyQgxP1KTut9UCXkY3jM2CdGpThSFFpH1l1
-	 U4uwZASytGsZGLIGLEHh2GRYB1wHD7+qvMZeVzsQNMhfRRbLE5cZThF8wpT9CCsnFZmlN
-	 EJx2E3xkrsVnc4xpOM5WI7fimsY+ntiHlRTuKqfzQMBWOpTrbmWwrwIIE34BaVXu7Qg==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796972765;
+	b=zcKKp23gpXYEVNOlsqi8LeBeW2ZjFtKkI8KIYiDGmd7XKqWwsoCQray5rsiB9PwZ7mKC
+	 aJpbDuMfj+PCwNsVQciOqvfTy9Shkk1WZuBzBz2LcrOilp9ktYfoDf743jg+4jtneXMEB
+	 0rVrO1ORUTlpBwfP931ruJAkfswhhMoXYI9fDHpQxQljAFzPW+E+9r0cs4d4E21yo6YRC
+	 TnBWwYtTw1YNw+V1k3w0uUNP+a8RXCfpvLCDasT+vFkOH4VUaXsx4nZnHRnzS9aMLF19/
+	 UfkoE8PyqoyabXmpWqdojDSmHbGCPzX4LIiGtQy5aemcFRuC+ob1bM658ZCG6TN9rZw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972770;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972765;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5Q4/FwTv9NbZ8bbFc2509tJm1Vt0L5UX6yZ3MxqxGgw=;
-	b=S1YihWm8APu+ixoqFui4+Vkdvgb15SHqvAYprBBM6I99DwYsBrUIjN00j9a00SFrihKV
-	 rYxv6oKmbbqR0EJKn6jn5lWqfLHfYpIRMdWVxKzMeyNSBicToe1q0z5Uwxjw4Lsqz7V2v
-	 IExpTTiaA9fUzA8Gt/ejyiEg7kNUAWdjdL/oUVN+GFZF88CQnc4A5Cpydne8qK3YDubAJ
-	 SUT3ggQsJ/Cx1yP97BL6HzQ5VgnRtncdDAHgO7gtd+y4IT/f13kJwSkPWmLgXqOYx6Uq7
-	 nM7m9DKyJYpW71wAEaR1Y10NXaZLkzkpayyU8GrRIt4ONww3SHMJjVOdlh3iQ74r5yQ==
+	bh=Fml8V+o/Ai8KXxsJJngrDOWx6KIWpz6y4NAFcNyP/gk=;
+	b=aijMmz/K+T1ACYEpyBohMtpHDww2jfnOzTiw/xLPqk8S0AZHxpRec5RihuPakpWnmziu
+	 Mitmdn+6pwxlmULwcDtlIZwpoa0tYGjLPRl5EgFd/ZCdANRrO80FRuW1uV5FqXgOyGe54
+	 Wwzbol5GXBuDL7GDSUTzm9dEuGJnKSyEAuBBCSElmfKb88tvRbBO7zvgKvMXHxYKCB4gx
+	 2C87mSa+7lDlxOD7YcUuhQBIGCwWKi7WZkb4vpng3bx3zuwCgXj0cSGAqlR6G8H9ITWZ5
+	 vUFkSISFIUiK2fNCOrjwkg9kjQ1mRqbm2Z3BP4m3BVzl+/5sN93z7lwiVRCoyftwSXg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gNyKbuO7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDpSXCZP;
+	arc=fail smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E9E66073434;
-	Fri, 11 Dec 2026 07:06:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B28F56071290;
+	Fri, 11 Dec 2026 07:06:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gNyKbuO7
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDpSXCZP
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972770;
-	b=qmpzv+O25+PKYxU2B7SMinaxsYMvy0JOV+PT+2ZbSzVNuTP3K68fILfoHCrlHTTZCcse
-	 AmuLYw4KB+HKsgWk9JtMoXetALLVsS8rE/6ofFj+tgJ/Zn1IjS0fgeZ5vRGgQnYLHaxbr
-	 ynJ+FjG+Q1V33xqICnQMetZkJUJNJ/Mu/2mgHJZNALyOcdImGpX8kqG86ouJ6KDtPV5wY
-	 P7m/PVnkt30FvoVAA7rj/fRUq5sxlqiuU5lwk1D778kXfaa4Xzmi86vWCCGEMc5X4HuJz
-	 QVjlAdSSunNiPdYEzJ3iyh9gkTC2o0iUDS1HeA6mgYQmtIloGeBCY+f5S5sWO4tE0ow==
+	t=1796972765;
+	b=Pn0QLxunSoxp3BJjv0XHJVzkp9ZBemu64iduJeJpP+f2bHEI1/NriV2XFOaSK9cUO4WN
+	 BpTyuBRoQhG+YTjaTxzu8exZqcu1vYYTTD/nTSoAqWkVAqfsNnHbzZj/4+Ithh+kaZ6T4
+	 +Fl0Vuv2lsB4KvZRAxmL3cPHPdbyRmpdBB9dT8MsTviDxBCZ79brRUYIeTG4XYl+hfWhR
+	 AD2VDdbfPJVk49LQmQJ5LvSSoSePFioUiCKxIvBQSvu09RWYH4LrRHqUagmSywMpbaJOF
+	 Oku3sWxO11dpm51brojN5HdedaM1zhSmKfkaj9MkcIfSJk63/fyQnALocRdQuGNMgJA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972770;
+	c=relaxed/relaxed; t=1796972765;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5Q4/FwTv9NbZ8bbFc2509tJm1Vt0L5UX6yZ3MxqxGgw=;
-	b=sKSTI+xRyx1WmtT5TpojI4DR9YCS39MaJhjloTHqbPVbGhFK5q/wEFAc3VpLw2lQYAXf
-	 N6otdD/SVAZjkBdrFJPWMo5e05+FuXofLbenkg777GP586oTrdnP+7LCBWH/CSH8ToCpc
-	 lqBcr+L3fucn4ckmrsf1Yn26hKsV49uNltWBAxgE6bq1xMs4jajaypUuHDIS6SBImgaLu
-	 iICps9F+Lt5NaVt6yEHyoG5V6wE38YBtL2R4GFBFdFSnMi/+p42LFULBdTWMDSIuL9Ufu
-	 G6P7BY74ZDO+KOaisQoQ+AVsjlx7o96IcbaDrzTBblVpPQWjDE2tbB3ugqug61tMhcw==
+	bh=Fml8V+o/Ai8KXxsJJngrDOWx6KIWpz6y4NAFcNyP/gk=;
+	b=ChhSYxAmjHCDGu33Pdzju+jAN53tCCbULV3X8m8QlNM4CBAbpuN3YIlhkiT3Y5GDUmEt
+	 8WxPdifEwsDizZwRSn5MeifNB8oWTjURWjYBPG8ep3/jI6RcU8dnWnvkBqrjjEB3wi2mb
+	 lArJugg9KJ9ia0tt6bsPUi/tQ00tP5YsrvPeGg48TJ9HMGJT63BgLm97tU6j5EBQcrwjq
+	 64cJ1vhnPaYulJ5eCA+b1hjaNqsxHxOsUOV/Ynlvy1XYnhckqPL0s6NQIzvTFrfTUw+jh
+	 vSFMHj7ikrpAv6oICeffaDSJcQKzpuvrwqO/VJ3DM7Ws1TsHzEDKBx3jFkOx+JeC3QQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1F3901F02EF4;
-	Fri, 11 Dec 2026 07:05:51 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E78C11F01832;
+	Fri, 11 Dec 2026 07:06:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972770;
-	bh=5Q4/FwTv9NbZ8bbFc2509tJm1Vt0L5UX6yZ3MxqxGgw=;
+	s=k20260515; t=1796972765;
+	bh=Fml8V+o/Ai8KXxsJJngrDOWx6KIWpz6y4NAFcNyP/gk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gNyKbuO7INTXXEKz0X3Vsbfq5xZ0il6Sat/XOwBLS65QoZj8ypNBLIiFHsitVLkVu
-	 0zujAVVh3KA5JY+BxpAXE+CrtNmZrzXOujO8gWQnblXLcbPWt4Xd3QOoWKHXJ+5sPp
-	 Kk0lDy8ltP+P85RKvgXmnUf/vyXxgykD8rutdP9mQmxyGvXx+g1BdIBMj24em7mARh
-	 Lw/cdFX9cXoj0cSNjY+ldWbgoRYhKi4XKqKXq49bPnmmfrtFpishCW6fs+hU0vEdSx
-	 YRtPsHsel5P1FC6EdhuPg+y5XDYXXXhzb/9vn6aQJwrGKUSUWFjYp+AcgEFFgctqNG
-	 kH0MMp6s5BhYQ==
+	b=ZDpSXCZPk2wzB0YW3KlzQEaVafcZoMRgEF0dsu4qeJNgjKh0vdAbF9ZgkEaV7yCr5
+	 9otKUsxzvgftFQ1OWRQqUJ9NgFQkOD+aERZTEp4+EB67G/gwHXq2n+tm06ZgDiSS2B
+	 2VeFUWs0iyYTxV6HUB+rbJEz4c6G28GfIEuDREIeXnL1CKSvp+vakPK/zuwTpvgEWS
+	 jOrm1NN7rUy9bY7ng+VLU+bwWA9a5DyVDJ8vqo/kHhC46uWOgpxu0sKdYqfDTh5RgW
+	 2QU0Vy/X+MU398mXM8KP81tnNBF3/imJ2JJy/Hh2oMU8YnofTur2YGD2VhK60bvZ0o
+	 ZSVXPqMkIFBng==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 38E1C5265B;
-	Fri, 11 Dec 2026 07:05:28 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1DC6E5267D;
+	Fri, 11 Dec 2026 07:05:30 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:20 -0500
-Subject: [PATCH v7 34/65] cgroup/cpuset: ignore private nodes when matching
- OOM victims
+Date: Fri, 11 Dec 2026 02:05:29 -0500
+Subject: [PATCH v7 43/65] mm: fail private placement on exhaustion instead
+ of OOM killing
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -84,7 +84,7 @@ List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-34-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-43-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -145,11 +145,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972716; l=1788;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=4477;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=WvbPhPpxh/knco+GCKJ/ZD7w+ZouUOw803/b0znDQ40=;
- b=kRZ36Q8fZckqkDID6Yu0Ux5EgdIhtWwGJGNACLkklleZjHh6T2XZCSKVDh+caDo/2G4ytUYa4
- c3aWcPA1qsgAPGtui7MMuR7CO2AupMJy3UZvYoHU8+yp4eUZVSzKatK
+ bh=F0/B3EEdrnaJJVuqxfqZUnDifFWWead7crUTJFXpsIk=;
+ b=1ZhAa/g3FSIhf84aGhVNipkQ4EhSVRahcKxNLkJn9TeFmo/7zeMgEVW/Xa7fPwD5scnc6NLzy
+ 0awwOR8NjYnAx00UdOJU9gNPtLewtnE2+EPMgnEmf2UX3bxOXf+C4lO
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -160,51 +160,133 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-When the OOM killer matches tasks by cpuset, it looks for a victim
-whose mems_allowed intersects the allocating task's mems_allowed. This
-assumes a shared node means shared ordinary memory.
+Exhausting a private pool does not indicate system-wide pressure. The
+faulting task need not own the pages that filled the node, and killing
+it need not release any of those pages.
 
-Private nodes break that assumption. If two cpusets partition common
-memory but both allow a private node, an OOM in one could kill tasks in
-the other and free nothing the allocating task can use.
+Skip global OOM selection for private allocations and SIGBUS userland
+faults that would have otherwise caused an OOM.
 
-Initially, private memory allocations will never invoke the OOM killer,
-so only common memory pressure reaches this check.
-
-Leave private nodes out of the intersection.
+Kernel callers, including GUP and unshare, operate normally.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- kernel/cgroup/cpuset.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ include/linux/sched.h |  1 +
+ mm/internal.h         | 22 ++++++++++++++++++++++
+ mm/memory.c           |  6 +++++-
+ mm/page_alloc.c       |  7 +++++++
+ mm/swap_state.c       |  3 +++
+ 5 files changed, 38 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
-index 8be1a555d16b..8811ded41f49 100644
---- a/kernel/cgroup/cpuset.c
-+++ b/kernel/cgroup/cpuset.c
-@@ -4647,15 +4647,18 @@ int cpuset_mem_spread_node(void)
-  * @tsk2: pointer to task_struct of some other task.
-  *
-  * Description: Return true if @tsk1's mems_allowed intersects the
-- * mems_allowed of @tsk2.  Used by the OOM killer to determine if
-- * one of the task's memory usage might impact the memory available
-- * to the other.
-+ * mems_allowed of @tsk2 on common memory nodes.  Used by the OOM
-+ * killer to determine if one of the task's memory usage might impact the
-+ * memory available to the other.
-  **/
+diff --git a/include/linux/sched.h b/include/linux/sched.h
+index adde12445b41..97f2ef76c454 100644
+--- a/include/linux/sched.h
++++ b/include/linux/sched.h
+@@ -1387,6 +1387,7 @@ struct task_struct {
+ 	short				il_prev;
+ 	u8				il_weight;
+ 	short				pref_node_fork;
++	bool				private_alloc_failed;
+ #endif
+ #ifdef CONFIG_NUMA_BALANCING
+ 	int				numa_scan_seq;
+diff --git a/mm/internal.h b/mm/internal.h
+index 3113e10f6fc0..ac7bc0873ff4 100644
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -66,6 +66,28 @@ bool madvise_free_try_prepare_folio(struct folio *folio, int nr_mappings);
+ void node_set_memory_state(int nid, unsigned long features);
+ void node_clear_memory_state(int nid);
  
- int cpuset_mems_allowed_intersects(const struct task_struct *tsk1,
- 				   const struct task_struct *tsk2)
- {
--	return nodes_intersects(tsk1->mems_allowed, tsk2->mems_allowed);
-+	nodemask_t shared;
++#ifdef CONFIG_NUMA
++static inline bool private_alloc_failed(void)
++{
++	return current->private_alloc_failed;
++}
 +
-+	nodes_and(shared, tsk1->mems_allowed, tsk2->mems_allowed);
-+	return nodes_intersects(shared, node_states[N_MEMORY_COMMON]);
- }
++static inline void set_private_alloc_failed(bool failed)
++{
++	if (in_task())
++		current->private_alloc_failed = failed;
++}
++#else
++static inline bool private_alloc_failed(void)
++{
++	return false;
++}
++
++static inline void set_private_alloc_failed(bool failed)
++{
++}
++#endif
++
+ /*
+  * Common memory is available to generic MM services. ZONE_DEVICE folios do
+  * not qualify even when their NUMA node is common.
+diff --git a/mm/memory.c b/mm/memory.c
+index 124b816b066c..17f41078b652 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -7010,8 +7010,10 @@ vm_fault_t handle_mm_fault(struct vm_area_struct *vma, unsigned long address,
+ 	 * Enable the memcg OOM handling for faults triggered in user
+ 	 * space.  Kernel faults are handled more gracefully.
+ 	 */
+-	if (flags & FAULT_FLAG_USER)
++	if (flags & FAULT_FLAG_USER) {
+ 		mem_cgroup_enter_user_fault();
++		set_private_alloc_failed(false);
++	}
  
- /**
+ 	lru_gen_enter_fault(vma);
+ 
+@@ -7038,6 +7040,8 @@ vm_fault_t handle_mm_fault(struct vm_area_struct *vma, unsigned long address,
+ 
+ 	if (flags & FAULT_FLAG_USER) {
+ 		mem_cgroup_exit_user_fault();
++		if (unlikely(ret & VM_FAULT_OOM) && private_alloc_failed())
++			ret = (ret & ~VM_FAULT_OOM) | VM_FAULT_SIGBUS;
+ 		/*
+ 		 * The task may have entered a memcg OOM situation but
+ 		 * if the allocation error was handled gracefully (no
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index 49fef3a6acfe..927059cdcffc 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -4147,6 +4147,10 @@ __alloc_pages_may_oom(gfp_t gfp_mask, unsigned int order,
+ 	 * failures more gracefully we should just bail out here.
+ 	 */
+ 
++	/* Exhausting a private pool is not a system OOM. */
++	if (unlikely(ac->alloc_flags & ALLOC_ZONELIST_PRIVATE))
++		goto out;
++
+ 	/* Exhausted what can be done so it's blame time */
+ 	if (out_of_memory(&oc) ||
+ 	    WARN_ON_ONCE_GFP(gfp_mask & __GFP_NOFAIL, gfp_mask)) {
+@@ -5190,6 +5194,9 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
+ fail:
+ 	warn_alloc(gfp_mask, ac->nodemask,
+ 			"page allocation failure: order:%u", order);
++	/* Larger fault allocations can fall back to order 0. */
++	if (!order && (ac->alloc_flags & ALLOC_ZONELIST_PRIVATE))
++		set_private_alloc_failed(true);
+ got_pg:
+ 	/* A rebuild during the walk may have handed out an ineligible zone. */
+ 	if (page && check_retry_zonelist(zonelist_iter_cookie)) {
+diff --git a/mm/swap_state.c b/mm/swap_state.c
+index 886b58bea86b..0ef795df4418 100644
+--- a/mm/swap_state.c
++++ b/mm/swap_state.c
+@@ -802,6 +802,9 @@ static struct folio *swap_cache_read_folio_sync(swp_entry_t entry, gfp_t gfp,
+ 	struct swap_io_ctx ctx = {};
+ 	struct folio *folio;
+ 
++	/* A failure reading a neighbor must not decide the fault. */
++	if (unlikely(private_alloc_failed()))
++		set_private_alloc_failed(false);
+ 	folio = swap_cache_read_folio(&ctx, entry, gfp, mpol, ilx, false);
+ 	swap_read_submit(&ctx);
+ 	return folio;
 
 -- 
 2.56.1
