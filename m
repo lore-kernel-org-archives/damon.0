@@ -1,93 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796973628;
-	b=4ZEBcZs09o7hXMSYnroV3qtuetJCyhIyVPsNVm87NeHZYLoCT9DnGzqGy6OoyUmlhwvX
-	 4+49Q0CU/gedUqlINS6FyeTb/2TTRAVIGZVLUM5lM6a1i6D24pNzwyX8hQZ/ZPG1s7WTa
-	 arCHxZTZYGU+ReGdY7XjSmucb+Ok3JmP4YoOLyQax0nRw9Gwla1TK4UpFOjfxBdZNXDVe
-	 KfgS8RLzNLxDXW8iiwIi3C3RZQlMm/PSmYl2XtPlSWPZIWOFXeGd9cGvIulz8Xd7PyR27
-	 KFlrmH3ARZCq/lJTRtx9GxpV9zqmJ1Y+heyqCFW3xWYb4QAY1UrHLJqJOgG0vxxXylQ==
+	t=1796973824;
+	b=A6zkDZHJ03l86sVnFaH9/TjWVfA8E2DHTmVFDqiOfvz2gomBl+/LUHmCAJnQljguJ7ky
+	 pq+2hdcINWIx+/bjpAeY5nRBi71EEqt2KvjCs6l07KJ1SQ9jZBJmSvQYbsvwR7O7kamqi
+	 AYphOnj5Ri02HE1+QN4RVTEuw4ZZWivnGVxsqRvWAc2VFgeS0RggtzcUxiF/mkQRDWd+z
+	 C3PX2EKYJf6mhUzm//0wj8hBIMSVuyFKAC3e1b5Lg+fr5T8HCp6Klos6eon2BSQ9aLKIa
+	 cDGma+m+ed2FkxthIumSEbcSNmSV3lM84IsxwFUJ6KqAlY0q4233o3lkxiNr44JwPpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796973628;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=e8DXnX6cRgAMJsnu2C3GRlx0ZT7kIKAhrXbiuiP6ORo=;
-	b=gtcEQC6tog0L+3Z2uM5Qf00A1BGHdynwu2A5mtyWxXdtqSC7ic5Bmz6E1jGpBgV6xAJk
-	 f8eFPg97XXuXmiPkDmffDpPZZwYdupl8O1oxdisPwL/orZJCtk/OX1YHxXhq3B/pud79Q
-	 PRHefsYDFVBirIcAdo+9I0WeT8VbVfsbWqWk/L6njekEgG9CQUQ30QX9fJF6iKIZo1khs
-	 m2qhVsW944txKu7OQ5Y8BSO5MkVQCTSs/RaNRf9ansUQXwbeFj1cZ3ekUBOAyK0678LRT
-	 8P40xIPmb4HmIsKZsMjDMv685pP0bduzaObdhsXU1LnDJhQEiK+w1Mg3fXRwvBHLnkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796973824;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=rqB7UqBibRupqoSkHr77Io2/X+iFMxLDPEvQgN+0i1c=;
+	b=vszxYJtP6nHVwftFLF/63ZbxNNKrtFssk2VDs6GeVIjD7KFRlOT2gFykRlf5bSaaSQVz
+	 UyN5m1fLNGweWdGD/qoGvnfr+JDUsI+fjpyzMgLZnAuFyJfhxcCGLF5LsHZoglWYKZPyD
+	 +m8a+CxtzpheyOZ/Kj1rg9AHaMX8kxuOClCddO9fpya1zs++OLCjCQGHmuWr9fNBPgRpr
+	 bKsEjQVM58xmRcnb5HobTsGqSDWZpacb7q4oc5oGBDIwgP1hVgyj6Pk5/2LxN96MrVkzb
+	 oOs2bkVd/WXjltBf5iymhZQ6bZVYwOZdhXHhkNC7dyF/bU/rDq3zlSItWDLuiaoMqsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fk3fq0+4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="C/XJV/Lk";
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAC83606A68B;
-	Fri, 11 Dec 2026 07:20:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 499C8606A31D
+	for <damon@lists.linux.dev>; Fri, 11 Dec 2026 07:23:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 499C8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fk3fq0+4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0731A1F00A10;
-	Fri, 11 Dec 2026 07:20:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796973628;
-	bh=e8DXnX6cRgAMJsnu2C3GRlx0ZT7kIKAhrXbiuiP6ORo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Fk3fq0+4jr1NrsVhZzL1lFRb41mE0rUPmECE9Mqq3pYWWACRDCBr1FXHlWj9rRls9
-	 XE/sGSeOvxcdCCEzM8MSGxJWatmSOAtsGMjKgEsomzbWjxpbqZsS48Z2OGx5PMhX1H
-	 vIWrx/QoFmIMPgXcOUdAAqtFQOv+KNXG/RrRMB2fI93fNlURMMiHYJkHaP8OLppkoA
-	 XhYVNsWk2xk7lrYjCFYvFllunjm38Emp6EYiiQaAVjfIptIDw22x1HkZhljC5jhr+3
-	 2fXtffm26pJifd9aD7ZwARA6KyyQgqlKz+pIwVXTFQ2Sis0+l0N8P/hYcpH/EQ/O32
-	 DI1m+zrdHYDEQ==
-Message-ID: <sashiko-outbox-262756@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 01/65] nodemask: add node-state iterators
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
- Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
- Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
- Hocko" <mhocko@suse.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Oscar
- Salvador" <osalvador@suse.de>, "Johannes Weiner" <hannes@cmpxchg.org>, "Suren
- Baghdasaryan" <surenb@google.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Zi
- Yan" <ziy@nvidia.com>, "Harry Yoo" <harry@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Greg
- Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Danilo
- Krummrich" <dakr@kernel.org>, "Johan Hovold" <johan@kernel.org>, "Joshua
- Hahn" <joshua.hahnjy@gmail.com>, "Rakie Kim" <rakie.kim@sk.com>, "Ying
- Huang" <ying.huang@linux.alibaba.com>, "Matthew Brost" <matthew.brost@intel.com>, "Byungchul
- Park" <byungchul@sk.com>, "Alistair Popple" <apopple@nvidia.com>, "SJ Park" <sj@kernel.org>, "Ingo
- Molnar" <mingo@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>, "Juri
- Lelli" <juri.lelli@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Dietmar
- Eggemann" <dietmar.eggemann@arm.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Ben
- Segall" <bsegall@google.com>, "Mel Gorman" <mgorman@suse.de>, "Valentin
- Schneider" <vschneid@redhat.com>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "Kees
- Cook" <kees@kernel.org>, "Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel
- Butt" <shakeel.butt@linux.dev>, "Kairui Song" <kasong@tencent.com>, "Barry
- Song" <baohua@kernel.org>, "Axel Rasmussen" <axelrasmussen@google.com>, "Yuanchu
- Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "David Rientjes" <rientjes@google.com>, "Len
- Brown" <lenb@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Nico Pache" <nico.pache@linux.dev>, "Ryan
- Roberts" <ryan.roberts@arm.com>, "Dev Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Usama
- Arif" <usama.arif@linux.dev>, "Kiryl Shutsemau" <kas@kernel.org>, "Xu Xin" <xu.xin@linux.dev>, "Chengming
- Zhou" <chengming.zhou@linux.dev>, "Lorenzo Stoakes" <ljs@kernel.org>, "Pedro
- Falcato" <pfalcato@suse.de>, "Jann Horn" <jannh@google.com>, "Chris Li" <chrisl@kernel.org>, "Kemeng
- Shi" <shikemeng@huaweicloud.com>, "Nhat Pham" <nphamcs@gmail.com>, "Youngjun
- Park" <youngjun.park@lge.com>, =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNs?=
- =?utf-8?b?ZSk=?= <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, "Waiman
- Long" <longman@redhat.com>, "Ridong Chen" <ridong.chen@linux.dev>, "Tejun
- Heo" <tj@kernel.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>, "Dave
- Chinner" <david@fromorbit.com>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Muchun
- Song" <muchun.song@linux.dev>, "Dan Williams" <djbw@kernel.org>, "Vishal
- Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
- Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
-Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-1-1be29f58c80f@gourry.net>
-References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-1-1be29f58c80f@gourry.net>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C/XJV/Lk
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so3001495e9.1
+        for <damon@lists.linux.dev>; Thu, 10 Dec 2026 23:23:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796973823; x=1797578623; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rqB7UqBibRupqoSkHr77Io2/X+iFMxLDPEvQgN+0i1c=;
+        b=C/XJV/Lkph55UypHACMBKEtY1vqZPwTmy3SeKBrviZVjxDsQmLzPLUS1UeN4EoXoGh
+         Sbu1n9OBnOHsf33cNBIJzEawz3FfDcYhi+OK0S7b0rYrM3XhShnQL+wzRhYxpG0YrIFD
+         z2T8nmPysvVBWQB/1LTRcpNqrHPMu6IeTqJZ0rrGijOj6r7nQ0m8TVVB2PKqQTvS21WP
+         DveUpWeTfTkrNO+0Bc0dtisQU0xN9UKi11WgJJfPbeXLJeXRmZRf9P1OVGdXF2/MxQGr
+         ffhOkd4Q0p5VXH4wJgKOQA/AKe/PsycfK1qVrHhHfWank8ynY3aCyrTRgtt8hfw8tp3v
+         Y/pw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796973823; x=1797578623;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rqB7UqBibRupqoSkHr77Io2/X+iFMxLDPEvQgN+0i1c=;
+        b=tNOR9p/cf7GDzpANcIxZoUd+zMJwrbHH9HyCtinL51g5HmdpQR85XXb09wG7Ebc/gF
+         my2yInJd7D9bMPXRiQ2X1nGjh8mS2pNjUGBfHMDhuBP2K2iIuS69Qy3JhHCNTgD5jTld
+         W5sL1ghR7aB+0k6mQj4SibK50HMoW4qKSSKR4pNIXsxlhvddzk8UyRvv0WLVD2sBc/Lb
+         o2SvXnSKQJseNASowZ6RJwHZKXCaEjM3YWqWDKmBDYB+moMb1ClzwcLQ8Wb7eqph1xvN
+         SDf6R4rCULLFoaT/pb34pi/RMNaGfRKL6yU/EzW6Wqz2CbrZWQ2hQf5nhAeJwm1wEUCK
+         pliQ==
+X-Forwarded-Encrypted: i=1; AL+hErHQRgIPQsBpr16lxwyL8UG/rL5ImU6qPtjPVzET8jytfonS6s9giKQ3kVPXWw8yXaU2RcCySQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/7Utmf9Nm12q4eYk0ip1Kwk7pWgwP1U73sIV/wAT2J46yOYA+N
+	KsBWqesE3uGC+Qy2FKJSwWHyzJvYQ4A+WSZWsTms8Wu6a5qgMPpGqoZb
+X-Gm-Gg: AZFdTZfxqurRrxLf8W8PUwzkbWkWlPFiqjfbafpNNiVeFAcL1Ws6jgZXLDq5Kqs9PzO
+	nVYTCfoDk1hYd+JVkzUvJZa9f016Y4RaKG4cd0y01AC0GtCF+8T3iko1ImOijHtGZcAlvbHl//C
+	z+9o0ubn91Y5nfR6ww/KFCbV3x+7E4bf88Q0E5OxX8e2j1abfavO6jRYqiWgwkDFiqRzqER5Ryh
+	reznzhTdyckFwb0iujrBebyBew7OvZ0q8BFmP3nBp/VZlUtQUrHctKL4VMzbS6qeQuFVI+OyuQD
+	hg2e9jdW+QwksOXRNzdA6T21xuzCz6cwnf/h5rLGp+2O0EKQEuNIy/4KL4XhDO8XgI0aIzt5IFV
+	y6texTv7w08cQDbXw1BV5GvPxCnDRR5rytL5ZUORxv7GPpjljBlUmbmy51h9ZxPge2OOMJsRUn4
+	/7+Dvyg7qRN9ZD5HIlmp4cWr68AjFoDQvs2dzn5eTC/Sl74vBHrIZ4JzyBgAzSxL0Azve3i6uqU
+	im/LIVGWtcKF8Y8I1JfgVfB+rNLJaPQ/eCrN2bzvg+Ot/kmJB1Gum20ylByUsEQI2P3epIB6G1V
+	xzUmNleJRm5uEo2fOoqeYVPBDPl0A73IwauJPg80u0OSvB2QRbyDItN89jtHUw==
+X-Received: by 2002:a05:600c:4e90:b0:4bc:2463:d83d with SMTP id 5b1f17b1804b1-4bc27a06ebamr29403245e9.15.1796973822672;
+        Thu, 10 Dec 2026 23:23:42 -0800 (PST)
+Received: from barros-lenovo-ideapadloq.lan ([2001:818:ea89:7900:5e73:4c2e:6c44:5c72])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a47e991sm21599075e9.6.2026.12.10.23.23.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 23:23:42 -0800 (PST)
+From: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
+To: SJ Park <sj@kernel.org>
+Cc: Krishna Iyer <kiyer@crusoe.ai>,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org
+Subject: Re: mm/damon: CPU TLB hides THP accesses (damon-tests THP 'always' case)
+Date: Fri, 11 Dec 2026 07:22:48 +0000
+Message-ID: <20261211072250.206907-1-bxrrosbusiness@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261211014919.93383-1-sj@kernel.org>
+References: <20261209192616.314864-1-bxrrosbusiness@gmail.com> <20261210021341.94285-1-sj@kernel.org> <20261210161528.13158-1-bxrrosbusiness@gmail.com> <20261211014919.93383-1-sj@kernel.org>
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -97,87 +98,41 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 07:20:19 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] nodemask: duplicate first/next helpers and unaddressed API
-  naming feedback
---
+On Thu, 10 Dec 2026 17:49:18 -0800 SJ Park <sj@kernel.org> wrote:
 
-commit 26a6cf8bf99d69d92aa1621edb8024c376e6922b
-Author: Gregory Price (Meta) <gourry@gourry.net>
+[...]
+> So increasing masim's working set size in proportion to the system memory or
+> STLB could be one of options to make the tes more reliable.
 
-nodemask: add node-state iterators
+The STLB is probably the better guide: even on this CPU the reach is
+2 GiB on P-cores and 4 GiB on E-cores (per CPUID).
 
-This commit adds first_node_state() and next_node_state() for walking
-arbitrary node states, along with for_each_node_mask_state() to iterate
-the intersection of a nodemask and a node state.
+[...]
+> Could you elaborate what exactly you are trying to do about it, and why?
 
-> diff --git a/include/linux/nodemask.h b/include/linux/nodemask.h
-> index 607373bd83ee6..90bdcffa42ea9 100644
-> --- a/include/linux/nodemask.h
-> +++ b/include/linux/nodemask.h
-> @@ -411,6 +411,11 @@ enum node_states {
-> =20
->  extern nodemask_t node_states[NR_NODE_STATES];
-> =20
-> +/* Iterate the nodes in a mask that also belong to the specified state. =
-*/
-> +#define for_each_node_mask_state(node, mask, state)			\
-> +	for_each_and_bit(node, nodes_addr(mask),			\
-> +			 nodes_addr(node_states[state]), MAX_NUMNODES)
-> +
->  #if MAX_NUMNODES > 1
->  static __always_inline int node_state(int node, enum node_states state)
->  {
-> @@ -435,6 +440,12 @@ static __always_inline int num_node_state(enum node_=
-states state)
->  #define for_each_node_state(__node, __state) \
->  	for_each_node_mask((__node), node_states[__state])
-> =20
-> +#define first_node_state(state)	first_node(node_states[state])
-> +static __always_inline unsigned int next_node_state(int nid, enum node_s=
-tates state)
-> +{
-> +	return next_node(nid, node_states[state]);
-> +}
-> +
->  #define first_online_node	first_node(node_states[N_ONLINE])
->  #define first_memory_node	first_node(node_states[N_MEMORY])
->  static __always_inline unsigned int next_online_node(int nid)
-> @@ -481,6 +492,12 @@ static __always_inline int num_node_state(enum node_=
-states state)
->  #define for_each_node_state(node, __state) \
->  	for ( (node) =3D 0; (node) =3D=3D 0; (node) =3D 1)
-> =20
-> +#define first_node_state(state)	0
-> +static __always_inline unsigned int next_node_state(int nid, enum node_s=
-tates state)
-> +{
-> +	return MAX_NUMNODES;
-> +}
-> +
->  #define first_online_node	0
->  #define first_memory_node	0
->  #define next_online_node(nid)	(MAX_NUMNODES)
+For vaddr i would clear the accessed bits as
+set_pgidle does, then call flush_tlb_mm() once per target mm per
+sampling interval, outside the page table locks.  Like any prep, it
+would only run when the user asks for it.
 
-[Severity: Low]
-As reported by Yury Norov on v1 [1], should first_online_node,
-first_memory_node, next_online_node(), and next_memory_node() delegate to
-first_node_state() and next_node_state() once below the #endif instead of
-duplicating both MAX_NUMNODES branches?
+Without a flush, a hot set that fits in the STLB looks idle: THP up
+to ~2 GiB here, and 4 KiB too, since x86 ptep_clear_flush_young()
+does not flush.
 
-Existing in-tree callers that walk node_states directly, such as
-next_node_with_fallback() and for_each_node_with_fallback() in
-kernel/workqueue.c, also remain unconverted.
+Flushing per region would be costly.  On x86 a 2 MiB flush exceeds
+tlb_single_page_flush_ceiling and flushes the whole mm (my first mail
+wrongly said "the range").  In a worst-case test (6 threads, 1000
+regions, 8 vCPU VM) per-region flushing cost ~10 points of
+throughput, and one flush per mm per sample ~2 (n=2).
 
-In addition, for_each_node_mask_state() still uses its v1 name rather than
-matching the existing nodemask/cpumask naming convention (such as
-for_each_node_mask_and() or for_each_node_state_and()).
+I have a prototype on damon/next.  With it, 16 MiB of THP goes from
+0/20 to 20/20 and 4 MiB of 4 KiB pages from 0/20 to 19.9/20, with
+about one flush per sampling interval.
 
-[1] https://lore.kernel.org/r/awMK9V6TbU9Xtzn9@yury
+Is this what you had in mind for DAMON_PREP_SET_FLUSH_PGIDLE?  If so,
+I can send it as an RFC.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D1
+Thanks,
+Guilherme
