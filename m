@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797004956;
-	b=qJP3oiWAbNU85BzMKMxpXckgDxaMFkU/Jd/ems3aoTQEuwKlzD3ytB8H/i0P+lii8s4m
-	 vs29O+9AnvLC4dwgQyi/MHTUL5XnkV2mObHXnzmYTcIXsW6pkiY6mAQ5KXXiAnTVMTxR2
-	 yoFfHV0MQ8fdvAq1pmpAsVB4sKgJEndq3+mTMgZk0+kDkwvKHBxeM2Vk1hoIZMFsDvY7b
-	 Uj6Cy1HKpasDfPwb0J32ZUvFqF7/FNGGkaAHDTma47nMGT4BdJCTbSldEL7hS3hdtK7jn
-	 iXl/g/T/4RC9zCt0oU1FSX9Y9UFIpYim2avonf6G1z23Uh1NeDgooqzfB8kTWg644lA==
+	t=1797005127;
+	b=pBJ/I1fnXo1W5Cn5QMtc+FYgMafAUPpmEASQNlF7vTj+316w0+fYKZYuT1z3A0Z0IE1K
+	 nGIRllNfRnm1Z6yqy1B20W5kUmpw5ubOPWimqMkhGDlvVNO575f229VoKqJ4/cV/IhlG9
+	 14SL5txJvE36BUSoKVmMq7Fnsi8/zZaStV7I1Vs2x8mNYX//9sY5L51DZP+z9hm9CCoUW
+	 aCZ1nwyivI/dYtw2SlkUEgV7vxDAMD26EblqoAOPZ/iIBD3Bvov75LsZJWpneHt/c///+
+	 kS1+XotoFRwfvQ4ecEgaamPXC4rHidQFPuVpspykfhgSZVsp7tRqBRj6wi5gp1oMJag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797004956;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005127;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=j7VoiRCww11DKaHfxQMPrV3Fj7SkDNdX33myc1AHndE=;
-	b=dsSZqAita9qFBCX5vWfUEA8k4HWLh8pota4AeQpx0yOHaPGtpcFzv7hG5lFJjDMInU7t
-	 6k4p5FKjPbUsSGaDs5WceQvmLsjjy7lLT4fVS0ky2XgMk5Fhh5B45NC4m0kZ/5nFkGHJR
-	 kPsWedwWxe6UOl935DQsQVLS3yGPMgkpul9JGu5KZEkgOrRcOgX40ziyFic7Q1yp6gBne
-	 nD3+c7ggy5EtIPZFwMvvILzRxQgTOeHF2BgiD9Kb7NFc5bPi4o+id7xB+t7AqeAQJEu//
-	 lF+sqLhIeDBLw00/tC/pPK+XYm2AhM8SHQJ1EFvriaj7RGCEf+9BNspG17rveTb0gdQ==
+	bh=3ImZICvqviwFTSAHWBxB+wHcT+iDnGddOOhpip/nG8U=;
+	b=xLRxQK+i81n7GB99QEZ5p2fKbOC0BSU26mX0Z1bfq8gel5WZxsKScv2TPE7iwR2VYBrw
+	 wcpYF2f1FskT6VGI4SFlIANnVTSAVQULHpu6OgTAXOS0MiREsTNsZgHd8xo6OurPxZiUe
+	 bVrgg7j89QCzpegHslnRRNrGeaYPiet43U6N2V6CD9UtTORdAOUffKGhiY2SdzEw34Z7L
+	 aDwBi4wwbpFmhj/g28TSHL7Xc8UoAQnhQYRKH2feDd/htjkVGMm/gjbKxfgO2OvlMv1mg
+	 SaluUCGZAfx3zw39Bj/cpCA/F0rgdxN1wplXi9pChRFa4jgzt7TFxQR/kG5Ws0ShxPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8jbL9CW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjrR9mSg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E206606A32E
-	for <damon@lists.linux.dev>; Fri, 11 Dec 2026 16:02:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C0C2606A31A
+	for <damon@lists.linux.dev>; Fri, 11 Dec 2026 16:05:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c8jbL9CW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 161FB1F01564;
-	Fri, 11 Dec 2026 16:02:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjrR9mSg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F17C71F01564;
+	Fri, 11 Dec 2026 16:05:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797004956;
-	bh=j7VoiRCww11DKaHfxQMPrV3Fj7SkDNdX33myc1AHndE=;
+	s=k20260515; t=1797005127;
+	bh=3ImZICvqviwFTSAHWBxB+wHcT+iDnGddOOhpip/nG8U=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c8jbL9CW+u0Nw9ExMP6ODKIyizZ9AKK4/95ayHjxjhJ7ubFz+EctZSbeA6KBuCxAK
-	 wQ+O0GyNGSlC9DqCnDTaSarKLXRTtSDHPXGm3YQPJ/K6Ldy46kf1CUZ9Ij+biQkDhj
-	 cb1bO8AtNgG+nFOUgqjnuXwU1hqiZx6O5SI1jSTuUVbApS9RhjfELUWWK0RQWC4/7y
-	 KgISvwfdCKzYWXP0wa5Iyy/y8CTkD/JLLfiPD5mdts6up82gK9JsmLLgKrLwK92MdS
-	 DoMW910nTE7kGJyZ6kdPFNCUEkgyQk4Rz0PFB2LFI4/LuAXacjZ7hbBAGJYqUNP3rd
-	 98ObxYNHD1zqA==
+	b=gjrR9mSgUVCVaRvjEHEu8YV0BsFx3hkTs6SR7qfT5cNfpj7p7sNB8X47fpfH8bUp/
+	 gwj+NCOqNkgBDpYy4RUq8uod7IoIx4zGGFKlEGKywaAkDP6H5j+01ue3/pCEKnvydj
+	 H5K2+NYkynFtGtYjzR74vZm2UDSjcdHIofn7T/FI1EO9NZVG6aoc61QQEvvyMUXUmU
+	 OytvZRXtQxjVzLOHYJ93tlDdvE3Tpr1Sgvw/azoNmydI8bQqj8dnRAo4jmPblXTBm6
+	 4Rl3A99Oyfl2ieY8jbIztij/4bSyoI+kHRPqM+QVpa4rjX63NdYCNLpNRrQXpKgxd1
+	 zD4LZ5WEnXkRQ==
 From: SJ Park <sj@kernel.org>
 To: liujinlong176@163.com
 Cc: SJ Park <sj@kernel.org>,
@@ -47,11 +47,11 @@ Cc: SJ Park <sj@kernel.org>,
 	linux-mm@kvack.org,
 	Enze Li <enze.li@linux.dev>,
 	liujinlong <liujinlong@kylinos.cn>
-Subject: Re: [PATCH v3 5/5] mm/damon/core: fix 32-bit overflow in probe_hits weighted average
-Date: Fri, 11 Dec 2026 08:02:28 -0800
-Message-ID: <20261211160229.94928-1-sj@kernel.org>
+Subject: Re: [PATCH v3 0/5] mm/damon/core: fix 32-bit overflow in monitoring calculations
+Date: Fri, 11 Dec 2026 08:05:19 -0800
+Message-ID: <20261211160519.95102-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261211030914.2026084-6-liujinlong176@163.com>
+In-Reply-To: <20261211030914.2026084-1-liujinlong176@163.com>
 References: 
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
@@ -64,28 +64,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Fri, 11 Dec 2026 11:09:14 +0800 liujinlong176@163.com wrote:
+Hello Liujinjong,
+
+On Fri, 11 Dec 2026 11:09:09 +0800 liujinlong176@163.com wrote:
 
 > From: liujinlong <liujinlong@kylinos.cn>
 > 
-> damon_merge_two_regions() computes the size-weighted average of the
-> probe_hits of the two regions being merged.  probe_hits is an unsigned
-> char, but the multiplication with the region size is done in unsigned
-> long, so on 32-bit systems the product overflows once a region is larger
-> than about 17 MB when probe_hits is at its maximum of 255.
+> Several monitoring calculations in mm/damon/core.c multiply values in
+> unsigned long, which is 32 bits on 32-bit architectures.  The products
+> overflow with the default parameters, producing incorrect results for
+> region age tracking, interval auto-tuning, and the weighted averages
+> computed when merging regions.
 > 
-> The merged region then has wrong probe hit counts for the DAMOS filters
-> to work on.
+> The five fixes are independent, but address the same class of 32-bit
+> overflow.  The divisions use div_u64() and div64_u64() to keep the
+> products in 64 bits on both 32-bit and 64-bit builds.
 > 
-> Use div64_u64() with u64 intermediates for the calculation.
+> liujinlong (5):
+>   mm/damon/core: fix 32-bit overflow in age conversion
+>   mm/damon/core: fix 32-bit overflow in intervals score
+>   mm/damon/core: fix 32-bit overflow in nr_accesses weighted average
+>   mm/damon/core: fix 32-bit overflow in age weighted average
+>   mm/damon/core: fix 32-bit overflow in probe_hits weighted average
+> 
+>  mm/damon/core.c | 27 +++++++++++++++------------
+>  1 file changed, 15 insertions(+), 12 deletions(-)
 
-Looksg good.
+Thank you for this series.  Looks good overall, except patch 2.  Please check
+my comment on it.
 
 > 
-> Fixes: 57c6332f2548 ("mm/damon/core: introduce damon_region->probe_hits")
-> Signed-off-by: liujinlong <liujinlong@kylinos.cn>
+> ---
+> 
+> Changes in v3:
+> - Rebase onto the latest mm-new, as Enze Li and SeongJae Park asked.  The
+>   region merge patch now follows the damon_for_each_probe() loop.
+> - Split the series into one patch per overflow.
+> - Use div64_u64() instead of mul_u64_u64_div_u64(), which can raise a
+>   #DE on x86_64, as Sashiko reported.
+> 
+> v2: https://lore.kernel.org/all/20261210024934.1501204-1-liujinlong176@163.com/
 
-Reviewed-by: SJ Park <sj@kernel.org>
+Please add complete changelog for all previous revisions.  Also, please read
+and follow my comment about re-posting timing that I replied to v2.
 
 
 Thanks,
