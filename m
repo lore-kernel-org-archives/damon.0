@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796973824;
-	b=A6zkDZHJ03l86sVnFaH9/TjWVfA8E2DHTmVFDqiOfvz2gomBl+/LUHmCAJnQljguJ7ky
-	 pq+2hdcINWIx+/bjpAeY5nRBi71EEqt2KvjCs6l07KJ1SQ9jZBJmSvQYbsvwR7O7kamqi
-	 AYphOnj5Ri02HE1+QN4RVTEuw4ZZWivnGVxsqRvWAc2VFgeS0RggtzcUxiF/mkQRDWd+z
-	 C3PX2EKYJf6mhUzm//0wj8hBIMSVuyFKAC3e1b5Lg+fr5T8HCp6Klos6eon2BSQ9aLKIa
-	 cDGma+m+ed2FkxthIumSEbcSNmSV3lM84IsxwFUJ6KqAlY0q4233o3lkxiNr44JwPpg==
+	t=1796975619;
+	b=pdhr4hiO/HywqfnmDLAZLvqNWgXGUGJXrqrrNTy3+4Fqnv88U9gVePCGwvMs5Gezcvni
+	 +prMxFBXmum+01dxQK5asmURaUGuIL59Kag3RQqtz5MRDM1UZVcdouznWmsVSHqlIyRuI
+	 bmtXOklHDl/dKo32mtL3tndrA/ujcZtu4hkw7IRQgEwE1+3QlF9uK43XlGkRpwigXkvKM
+	 g/hhmQIZcJzW0PxTdM2Kz/dAHmUVg1ZFBLXAsG6GBXa60LRpeZk8hG844TqIdxgFkilhh
+	 D/CRf1mOPYGTlXSFS2oyVcTilykifFxV3B7mA1FLdxwsHnQFvGUrOKa5h4jE6QHH3SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796973824;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=rqB7UqBibRupqoSkHr77Io2/X+iFMxLDPEvQgN+0i1c=;
-	b=vszxYJtP6nHVwftFLF/63ZbxNNKrtFssk2VDs6GeVIjD7KFRlOT2gFykRlf5bSaaSQVz
-	 UyN5m1fLNGweWdGD/qoGvnfr+JDUsI+fjpyzMgLZnAuFyJfhxcCGLF5LsHZoglWYKZPyD
-	 +m8a+CxtzpheyOZ/Kj1rg9AHaMX8kxuOClCddO9fpya1zs++OLCjCQGHmuWr9fNBPgRpr
-	 bKsEjQVM58xmRcnb5HobTsGqSDWZpacb7q4oc5oGBDIwgP1hVgyj6Pk5/2LxN96MrVkzb
-	 oOs2bkVd/WXjltBf5iymhZQ6bZVYwOZdhXHhkNC7dyF/bU/rDq3zlSItWDLuiaoMqsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796975619;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=zAHktWkoP3Qam3h1aK/q7/Jv/0erWIyrwBc1zZe83hs=;
+	b=U9BTNU4+/HI0U3dyfXu+sGRJlp11oNiaYYQ6TaElfmDttPtZsKuXgEKOeZWdGqCZTjgY
+	 0xRg8f8IrdyOfcKAExtt4PHegMWzbZncM7o6qHDsfim5aSPCVOKUreDicazn8+fb+f8vO
+	 BHcQZUqTQ2XH2OjLN4CQEZ3sGml/v5p62iDr2z8ZO4rA8nFH8yPLsLHFZtBvaJN9v2+lI
+	 P3eQVTxNbBdM7bIhGuHkDeqNS8aCEoBEKuuHT3IllQIFXURH0JBDGImovOYpDWZYIgWXo
+	 37B8m9YrQ+dAkqAC1khJx2lATC9MlL9FsdczCZrJgSyIIiOkzdAPMdTKGf738rtPJlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="C/XJV/Lk";
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NTFtaW1i;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 499C8606A31D
-	for <damon@lists.linux.dev>; Fri, 11 Dec 2026 07:23:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 499C8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E28E9606A32E;
+	Fri, 11 Dec 2026 07:53:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C/XJV/Lk
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so3001495e9.1
-        for <damon@lists.linux.dev>; Thu, 10 Dec 2026 23:23:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796973823; x=1797578623; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rqB7UqBibRupqoSkHr77Io2/X+iFMxLDPEvQgN+0i1c=;
-        b=C/XJV/Lkph55UypHACMBKEtY1vqZPwTmy3SeKBrviZVjxDsQmLzPLUS1UeN4EoXoGh
-         Sbu1n9OBnOHsf33cNBIJzEawz3FfDcYhi+OK0S7b0rYrM3XhShnQL+wzRhYxpG0YrIFD
-         z2T8nmPysvVBWQB/1LTRcpNqrHPMu6IeTqJZ0rrGijOj6r7nQ0m8TVVB2PKqQTvS21WP
-         DveUpWeTfTkrNO+0Bc0dtisQU0xN9UKi11WgJJfPbeXLJeXRmZRf9P1OVGdXF2/MxQGr
-         ffhOkd4Q0p5VXH4wJgKOQA/AKe/PsycfK1qVrHhHfWank8ynY3aCyrTRgtt8hfw8tp3v
-         Y/pw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796973823; x=1797578623;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rqB7UqBibRupqoSkHr77Io2/X+iFMxLDPEvQgN+0i1c=;
-        b=tNOR9p/cf7GDzpANcIxZoUd+zMJwrbHH9HyCtinL51g5HmdpQR85XXb09wG7Ebc/gF
-         my2yInJd7D9bMPXRiQ2X1nGjh8mS2pNjUGBfHMDhuBP2K2iIuS69Qy3JhHCNTgD5jTld
-         W5sL1ghR7aB+0k6mQj4SibK50HMoW4qKSSKR4pNIXsxlhvddzk8UyRvv0WLVD2sBc/Lb
-         o2SvXnSKQJseNASowZ6RJwHZKXCaEjM3YWqWDKmBDYB+moMb1ClzwcLQ8Wb7eqph1xvN
-         SDf6R4rCULLFoaT/pb34pi/RMNaGfRKL6yU/EzW6Wqz2CbrZWQ2hQf5nhAeJwm1wEUCK
-         pliQ==
-X-Forwarded-Encrypted: i=1; AL+hErHQRgIPQsBpr16lxwyL8UG/rL5ImU6qPtjPVzET8jytfonS6s9giKQ3kVPXWw8yXaU2RcCySQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/7Utmf9Nm12q4eYk0ip1Kwk7pWgwP1U73sIV/wAT2J46yOYA+N
-	KsBWqesE3uGC+Qy2FKJSwWHyzJvYQ4A+WSZWsTms8Wu6a5qgMPpGqoZb
-X-Gm-Gg: AZFdTZfxqurRrxLf8W8PUwzkbWkWlPFiqjfbafpNNiVeFAcL1Ws6jgZXLDq5Kqs9PzO
-	nVYTCfoDk1hYd+JVkzUvJZa9f016Y4RaKG4cd0y01AC0GtCF+8T3iko1ImOijHtGZcAlvbHl//C
-	z+9o0ubn91Y5nfR6ww/KFCbV3x+7E4bf88Q0E5OxX8e2j1abfavO6jRYqiWgwkDFiqRzqER5Ryh
-	reznzhTdyckFwb0iujrBebyBew7OvZ0q8BFmP3nBp/VZlUtQUrHctKL4VMzbS6qeQuFVI+OyuQD
-	hg2e9jdW+QwksOXRNzdA6T21xuzCz6cwnf/h5rLGp+2O0EKQEuNIy/4KL4XhDO8XgI0aIzt5IFV
-	y6texTv7w08cQDbXw1BV5GvPxCnDRR5rytL5ZUORxv7GPpjljBlUmbmy51h9ZxPge2OOMJsRUn4
-	/7+Dvyg7qRN9ZD5HIlmp4cWr68AjFoDQvs2dzn5eTC/Sl74vBHrIZ4JzyBgAzSxL0Azve3i6uqU
-	im/LIVGWtcKF8Y8I1JfgVfB+rNLJaPQ/eCrN2bzvg+Ot/kmJB1Gum20ylByUsEQI2P3epIB6G1V
-	xzUmNleJRm5uEo2fOoqeYVPBDPl0A73IwauJPg80u0OSvB2QRbyDItN89jtHUw==
-X-Received: by 2002:a05:600c:4e90:b0:4bc:2463:d83d with SMTP id 5b1f17b1804b1-4bc27a06ebamr29403245e9.15.1796973822672;
-        Thu, 10 Dec 2026 23:23:42 -0800 (PST)
-Received: from barros-lenovo-ideapadloq.lan ([2001:818:ea89:7900:5e73:4c2e:6c44:5c72])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a47e991sm21599075e9.6.2026.12.10.23.23.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 23:23:42 -0800 (PST)
-From: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
-To: SJ Park <sj@kernel.org>
-Cc: Krishna Iyer <kiyer@crusoe.ai>,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org
-Subject: Re: mm/damon: CPU TLB hides THP accesses (damon-tests THP 'always' case)
-Date: Fri, 11 Dec 2026 07:22:48 +0000
-Message-ID: <20261211072250.206907-1-bxrrosbusiness@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261211014919.93383-1-sj@kernel.org>
-References: <20261209192616.314864-1-bxrrosbusiness@gmail.com> <20261210021341.94285-1-sj@kernel.org> <20261210161528.13158-1-bxrrosbusiness@gmail.com> <20261211014919.93383-1-sj@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NTFtaW1i
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8F571F0092B;
+	Fri, 11 Dec 2026 07:53:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796975618;
+	bh=zAHktWkoP3Qam3h1aK/q7/Jv/0erWIyrwBc1zZe83hs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=NTFtaW1iC+WQzpIrLSYjKqZ1rchzU7hslcUFAm5wwdF5L4CfV//rCDVbHBUWKJMAh
+	 SXZdUoWtdcDwnAOWLFpR75sX7/UDWkwP467zoSAwLjU9UgAgU7DzrRaxsPkDHZovbs
+	 VTJ94Q6yQKrE1Be2LeEr38zdv2gzH05ZAhq1QKVZr+hA6D3COjYSQ5Vo28AGZWtRMi
+	 TuJpPkt+u7pdMAiAzpC+QJBzJdAHlIv73HW2vzp1N+PjFIYfn7RJt+4/RsAzozu6D7
+	 fpi3qap2SqNcGoeFA8QVS85NB3o2giPQvPQZLhoPlYk53D+FUkFcs6REF7HiaVQaBW
+	 SHS7UN0Kcd49A==
+Message-ID: <sashiko-outbox-262819@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v7 05/65] mm/mempolicy: keep interleave and tmpfs mount
+ policies on common memory
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
+ Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
+ Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
+ Hocko" <mhocko@suse.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Oscar
+ Salvador" <osalvador@suse.de>, "Johannes Weiner" <hannes@cmpxchg.org>, "Suren
+ Baghdasaryan" <surenb@google.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Zi
+ Yan" <ziy@nvidia.com>, "Harry Yoo" <harry@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
+ Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Greg
+ Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Danilo
+ Krummrich" <dakr@kernel.org>, "Johan Hovold" <johan@kernel.org>, "Joshua
+ Hahn" <joshua.hahnjy@gmail.com>, "Rakie Kim" <rakie.kim@sk.com>, "Ying
+ Huang" <ying.huang@linux.alibaba.com>, "Matthew Brost" <matthew.brost@intel.com>, "Byungchul
+ Park" <byungchul@sk.com>, "Alistair Popple" <apopple@nvidia.com>, "SJ Park" <sj@kernel.org>, "Ingo
+ Molnar" <mingo@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>, "Juri
+ Lelli" <juri.lelli@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Dietmar
+ Eggemann" <dietmar.eggemann@arm.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Ben
+ Segall" <bsegall@google.com>, "Mel Gorman" <mgorman@suse.de>, "Valentin
+ Schneider" <vschneid@redhat.com>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "Kees
+ Cook" <kees@kernel.org>, "Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel
+ Butt" <shakeel.butt@linux.dev>, "Kairui Song" <kasong@tencent.com>, "Barry
+ Song" <baohua@kernel.org>, "Axel Rasmussen" <axelrasmussen@google.com>, "Yuanchu
+ Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Baolin
+ Wang" <baolin.wang@linux.alibaba.com>, "David Rientjes" <rientjes@google.com>, "Len
+ Brown" <lenb@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Nico Pache" <nico.pache@linux.dev>, "Ryan
+ Roberts" <ryan.roberts@arm.com>, "Dev Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Usama
+ Arif" <usama.arif@linux.dev>, "Kiryl Shutsemau" <kas@kernel.org>, "Xu Xin" <xu.xin@linux.dev>, "Chengming
+ Zhou" <chengming.zhou@linux.dev>, "Lorenzo Stoakes" <ljs@kernel.org>, "Pedro
+ Falcato" <pfalcato@suse.de>, "Jann Horn" <jannh@google.com>, "Chris Li" <chrisl@kernel.org>, "Kemeng
+ Shi" <shikemeng@huaweicloud.com>, "Nhat Pham" <nphamcs@gmail.com>, "Youngjun
+ Park" <youngjun.park@lge.com>, =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNs?=
+ =?utf-8?b?ZSk=?= <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, "Waiman
+ Long" <longman@redhat.com>, "Ridong Chen" <ridong.chen@linux.dev>, "Tejun
+ Heo" <tj@kernel.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>, "Dave
+ Chinner" <david@fromorbit.com>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Muchun
+ Song" <muchun.song@linux.dev>, "Dan Williams" <djbw@kernel.org>, "Vishal
+ Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
+ Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
+Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
+In-Reply-To: <20261211-private-numa-nodes-v7-5-1be29f58c80f@gourry.net>
+References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-5-1be29f58c80f@gourry.net>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -98,41 +98,101 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 11 Dec 2026 07:53:34 +0000
 
-On Thu, 10 Dec 2026 17:49:18 -0800 SJ Park <sj@kernel.org> wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] mm: unbounded relative nodelist in mpol_parse_str() corrupts
+  mpol_to_str()
+- [Medium] mm/mempolicy: do_mbind() passes unfiltered nmask to
+  queue_pages_range()
+--
 
-[...]
-> So increasing masim's working set size in proportion to the system memory or
-> STLB could be one of options to make the tes more reliable.
+commit 4612247dcec993fcd7fe49d2290b157491d72e50
+Author: Gregory Price (Meta) <gourry@gourry.net>
 
-The STLB is probably the better guide: even on this CPU the reach is
-2 GiB on P-cores and 4 GiB on E-cores (per CPUID).
+mm/mempolicy: keep interleave and tmpfs mount policies on common memory
 
-[...]
-> Could you elaborate what exactly you are trying to do about it, and why?
+This commit restricts boot interleave policies, weighted interleave sysfs
+entries, mpol_set_nodemask(), and tmpfs mpol=3D nodelists to N_MEMORY_COMMON
+so private nodes are excluded from ordinary memory policy nodemasks.
 
-For vaddr i would clear the accessed bits as
-set_pgidle does, then call flush_tlb_mm() once per target mm per
-sampling interval, outside the page table locks.  Like any prep, it
-would only run when the user asks for it.
+> diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+> index 03974f08d3ae4..0bd4a02f4393c 100644
+> --- a/mm/mempolicy.c
+> +++ b/mm/mempolicy.c
 
-Without a flush, a hot set that fits in the STLB looks idle: THP up
-to ~2 GiB here, and 4 KiB too, since x86 ptep_clear_flush_young()
-does not flush.
+[ ... ]
 
-Flushing per region would be costly.  On x86 a 2 MiB flush exceeds
-tlb_single_page_flush_ceiling and flushes the whole mm (my first mail
-wrongly said "the range").  In a worst-case test (6 threads, 1000
-regions, 8 vCPU VM) per-region flushing cost ~10 points of
-throughput, and one flush per mm per sample ~2 (n=2).
+> @@ -439,9 +439,15 @@ static int mpol_set_nodemask(struct mempolicy *pol,
+>  	if (!pol || pol->mode =3D=3D MPOL_LOCAL)
+>  		return 0;
+> =20
+> -	/* Check N_MEMORY */
+> +	/* Check N_MEMORY_COMMON */
+>  	nodes_and(nsc->mask1,
+> -		  cpuset_current_mems_allowed, node_states[N_MEMORY]);
+> +		  cpuset_current_mems_allowed, node_states[N_MEMORY_COMMON]);
+> +	/*
+> +	 * Memory hot-remove can leave the cpuset with no common node for a
+> +	 * moment. A relative mask cannot be folded onto an empty set.
+> +	 */
+> +	if (nodes_empty(nsc->mask1))
+> +		return -EINVAL;
 
-I have a prototype on damon/next.  With it, 16 MiB of THP goes from
-0/20 to 20/20 and 4 MiB of 4 KiB pages from 0/20 to 19.9/20, with
-about one flush per sampling interval.
+[Severity: Medium]
+Does do_mbind() still pass the unfiltered user nmask to queue_pages_range()
+after mpol_set_nodemask() strips private nodes from new->nodes?
 
-Is this what you had in mind for DAMON_PREP_SET_FLUSH_PGIDLE?  If so,
-I can send it as an RFC.
+Before this change, N_MEMORY could only drop memoryless nodes, which cannot
+hold mapped folios. With N_MEMORY_COMMON, mpol_set_nodemask() strips private
+nodes into new->nodes without updating nmask, and do_mbind() still passes
+that unfiltered nmask to queue_pages_range().
 
-Thanks,
-Guilherme
+Because queue_folio_required() tests folio_nid(folio) against qp->nmask with
+MPOL_MF_INVERT, folios on a stripped private node are skipped. An mbind()
+with MPOL_BIND across a common and private node and MPOL_MF_MOVE |
+MPOL_MF_STRICT leaves folios stranded on the private node and returns 0.
+
+Passing (new && new->mode !=3D MPOL_LOCAL) ? &new->nodes : nmask to
+queue_pages_range() would align migration with the effective policy nodemas=
+k.
+
+[ ... ]
+
+> @@ -3545,6 +3549,11 @@ int mpol_parse_str(char *str, struct mempolicy **m=
+pol)
+>  			goto out;
+>  	}
+> =20
+> +	/* A relative nodelist names positions in the allowed set, not nodes. */
+> +	if (nodelist && !(mode_flags & MPOL_F_RELATIVE_NODES) &&
+> +	    !nodes_subset(nodes, node_states[N_MEMORY_COMMON]))
+> +		goto out;
+> +
+>  	new =3D mpol_new(mode, mode_flags, &nodes);
+>  	if (IS_ERR(new))
+>  		goto out;
+
+[Severity: Medium]
+Can skipping the subset check for MPOL_F_RELATIVE_NODES cause mpol_to_str()
+to emit a malformed mount option?
+
+Previously, nodes_subset(nodes, node_states[N_MEMORY]) bounded every parsed
+bit to < nr_node_ids. With that check skipped for relative policies,
+nodelist_parse() accepts any bit below MAX_NUMNODES and mpol_parse_str()
+stores the mask directly in new->nodes.
+
+In mpol_to_str(), !nodes_empty(nodes) tests MAX_NUMNODES bits while
+nodemask_pr_args(&nodes) caps %*pbl formatting at nr_node_ids bits via
+__nodemask_pr_numnodes().
+
+Mounting tmpfs with a relative nodelist whose positions are all >=3D
+nr_node_ids succeeds, but reading /proc/mounts emits a trailing colon with
+an empty nodelist (for example mpol=3Dbind=3Drelative:), which fails on rem=
+ount.
+Mixed lists silently drop positions >=3D nr_node_ids.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D5
