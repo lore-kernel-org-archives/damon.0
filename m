@@ -1,94 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797013571;
-	b=RXoervdw9WN0qBB+9Kgau8s66xTYPh1UWaeKHpE5ihymWhmuYcjyxYD4ikXb9BrhAuJw
-	 SziZRvUltfiepSsGgXLEiCvIj9E4TKgDTxaTxmDlfRtbxds2OuGurfq57lYUw5SzN9evF
-	 4zvbVNu7TgHf9Nvi/Sc9ZVTPy9Ew9xmkXvo2SDwpQT2Bm12OUY2695p4PqhlPa3woWJHK
-	 VYrB48Edl/x5n8UkHh2MZ0N6DMgH+tZwr2WaGQ6texUw7Hmm7pYyfU3WCfJx9ZtN4maHF
-	 Z6ht5fCRDhaejtPAmU+7iQWeBcrv2nPtgp/B2v3EoK5SINvoWGXOYXu5HWRhU0y9KyQ==
+	t=1797015103;
+	b=h3E4z9R9Y1UyBcN6AsYVHc/xOcZbs1Sk3JqdegC0rHmcwxBrFZQIB7P9OzjdvTD0WAIS
+	 1Fn2fyUJdNnBkbXVr9919IquMcG3CsjhhDTrZ0rw8I5iyDnwvkHcyVLL5tioxKHhVWhJL
+	 y4TjHAoBrnN8AKoeVhRxlW71a/n2gdfq0rqN6hfHA3QQroeShIdDx/uVNCw2Ht1PmoyV3
+	 p/qIaJaMdxUAwJIhP/h2tQByaurPoBh6sFKqLcYF6fyEO8fPtUPwzD4FiI0MJcI9cAMIQ
+	 8pmsxAO96mN8NqANQOj2hVAPTJyXj9jvipI+EeiqZ1ftkcsiERKUlXVH3ruWjovdNyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797013571;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=EhFcCYwG053lX4l00Y//BvqZT6sYsu8cVaSJc9GdOjg=;
-	b=W6duadaCeL/jkaLAlNeNHAzMC//norm8ZCe8XkyvlxCRjqy/O6MNxQDc4a99ANHG9ZkU
-	 iOQRukYGdJYr/HUAJ1pqHbMx5vDQ5cHY+/jAMpGCEi+M0uuV64IEnps/hKcc1G0xSkAu6
-	 q8AEVETi+aTk8Il8VoYYs/z2RDW1TIwqAw74NVpPT3WPc6dVsnGFuNfKiNU8vRcskDTSA
-	 Cfc6RoIObEwMVmC9FTGHy6Bo/7II44D1Am0jom8YUd4BJPOkFDkYXB4DHWbs8iFcSwFXH
-	 e9pCR0lISQcfg5ojze+R5i5Otnb7DaiE6lxsDBl8N22jZntJIeMiXIeKDibEHPBzBYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797015103;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=bAAumjJnXz0bf81L5fvu7v9lRjlsdRD5BkUEtJUMT7E=;
+	b=MMEu+zzUfcBuHItFV3SpYawRxzDRBNuuy5Ddnf7whwXSnLs9KxnlCh32+gzcgn9CwBog
+	 8Ios1olBcps9Ic3HdFtugbbEDiTsm+edVaJXhhs1btBsw80XIQCzPq9djCvrGc4HKZHUq
+	 7/Gxq7awwIMzyApS0s2fQmYQmKfSnUEiB9auVylcqYEoTvCwwcwK3OxXJBJFRI6Tl6rEc
+	 MMLyojMFtJFPm6mi50ID5/S+0keXx36sWnez1MxayBI6mfdgXBLXho/ABlC/724izWl2y
+	 y79/rWgU4N5sFki1UO6tnN4hOmzvTFTbYLFq8qj88N9BUI22MHDB28Zy2slUnLgMsQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Wb5/ioRl";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MZWriO9X;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 928CA606A31D;
-	Fri, 11 Dec 2026 18:26:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C4BD606A31A
+	for <damon@lists.linux.dev>; Fri, 11 Dec 2026 18:51:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C4BD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wb5/ioRl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 465E81F01562;
-	Fri, 11 Dec 2026 18:26:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797013571;
-	bh=EhFcCYwG053lX4l00Y//BvqZT6sYsu8cVaSJc9GdOjg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Wb5/ioRl0Cm8cPRE2wxciEUIJmJSNviz+80RGw2gINGS/jLJVA9er2dRVoITckHq1
-	 xGXcN93IrXKLDAiSYFBQYdBO9V0WG8kdZLbe/IGXuxEKRcRVIvn3d8H+OlJKs/6sCw
-	 eCrQWPHSObem0UXrW+75T68cpgm1y6tWgVX4PFlxLE76W7FhwkZSwp9N1fSjEFqmMH
-	 92w6XY2aqDsbtqH2algDK6371YWJHugtGi/1w9xCDmjk2ZB8wKAfgpfVUgC2Nw/mTr
-	 IqyQ12AqwMjow96XwXI8t8veSLph7PX2hC9Jy9RGIPHLX8VRHUah9AO2hc1F2fkNaL
-	 kwBfamfQiyq0A==
-Message-ID: <sashiko-outbox-264287@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 57/65] mm: restrict explicit migration to
- N_MEMORY_MEMPOLICY
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
- Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
- Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
- Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
- Hocko" <mhocko@suse.com>, "Andrew Morton" <akpm@linux-foundation.org>, "Oscar
- Salvador" <osalvador@suse.de>, "Johannes Weiner" <hannes@cmpxchg.org>, "Suren
- Baghdasaryan" <surenb@google.com>, "Brendan Jackman" <brendan.jackman@linux.dev>, "Zi
- Yan" <ziy@nvidia.com>, "Harry Yoo" <harry@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Shuah
- Khan" <skhan@linuxfoundation.org>, "Randy Dunlap" <rdunlap@infradead.org>, "Greg
- Kroah-Hartman" <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, "Danilo
- Krummrich" <dakr@kernel.org>, "Johan Hovold" <johan@kernel.org>, "Joshua
- Hahn" <joshua.hahnjy@gmail.com>, "Rakie Kim" <rakie.kim@sk.com>, "Ying
- Huang" <ying.huang@linux.alibaba.com>, "Matthew Brost" <matthew.brost@intel.com>, "Byungchul
- Park" <byungchul@sk.com>, "Alistair Popple" <apopple@nvidia.com>, "SJ Park" <sj@kernel.org>, "Ingo
- Molnar" <mingo@redhat.com>, "Peter Zijlstra" <peterz@infradead.org>, "Juri
- Lelli" <juri.lelli@redhat.com>, "Vincent Guittot" <vincent.guittot@linaro.org>, "Dietmar
- Eggemann" <dietmar.eggemann@arm.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Ben
- Segall" <bsegall@google.com>, "Mel Gorman" <mgorman@suse.de>, "Valentin
- Schneider" <vschneid@redhat.com>, "K Prateek Nayak" <kprateek.nayak@amd.com>, "Kees
- Cook" <kees@kernel.org>, "Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel
- Butt" <shakeel.butt@linux.dev>, "Kairui Song" <kasong@tencent.com>, "Barry
- Song" <baohua@kernel.org>, "Axel Rasmussen" <axelrasmussen@google.com>, "Yuanchu
- Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, "Baoquan He" <baoquan.he@linux.dev>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "David Rientjes" <rientjes@google.com>, "Len
- Brown" <lenb@kernel.org>, "Pavel Machek" <pavel@kernel.org>, "Nico Pache" <nico.pache@linux.dev>, "Ryan
- Roberts" <ryan.roberts@arm.com>, "Dev Jain" <dev.jain@arm.com>, "Lance Yang" <lance.yang@linux.dev>, "Usama
- Arif" <usama.arif@linux.dev>, "Kiryl Shutsemau" <kas@kernel.org>, "Xu Xin" <xu.xin@linux.dev>, "Chengming
- Zhou" <chengming.zhou@linux.dev>, "Lorenzo Stoakes" <ljs@kernel.org>, "Pedro
- Falcato" <pfalcato@suse.de>, "Jann Horn" <jannh@google.com>, "Chris Li" <chrisl@kernel.org>, "Kemeng
- Shi" <shikemeng@huaweicloud.com>, "Nhat Pham" <nphamcs@gmail.com>, "Youngjun
- Park" <youngjun.park@lge.com>, =?utf-8?b?TWF0dGhldyBXaWxjb3ggKE9yYWNs?=
- =?utf-8?b?ZSk=?= <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, "Waiman
- Long" <longman@redhat.com>, "Ridong Chen" <ridong.chen@linux.dev>, "Tejun
- Heo" <tj@kernel.org>, =?utf-8?b?TWljaGFsIEtvdXRuw70=?= <mkoutny@suse.com>, "Dave
- Chinner" <david@fromorbit.com>, "Roman Gushchin" <roman.gushchin@linux.dev>, "Muchun
- Song" <muchun.song@linux.dev>, "Dan Williams" <djbw@kernel.org>, "Vishal
- Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
- Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
-Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-57-1be29f58c80f@gourry.net>
-References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-57-1be29f58c80f@gourry.net>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MZWriO9X
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso622641f8f.1
+        for <damon@lists.linux.dev>; Fri, 11 Dec 2026 10:51:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797015102; x=1797619902; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bAAumjJnXz0bf81L5fvu7v9lRjlsdRD5BkUEtJUMT7E=;
+        b=MZWriO9XpRWKXdnDR9zvL0H2OmUCTvhRdG+qbpCRF5zu7/CwCjV6RWhbN0yTOa1spa
+         8UXGB2iGbSKRCI2rRSnhLL/BqC9EXgCoahMN7vMysH27wRKz1dhSJD76qXCRxGPnKPmt
+         lWi2qrmiiyfItJmg7N4/VjLZKMQsEae5yxxwzT9SbxRdtUrZ7ppwvW6z87cvnekOBop7
+         Dx2AQB70lhLTfIkvXqko2xv6H1UB4t0+/zmCpljIccHPSEc7ijmA+ToktWtHzDCjUx8l
+         FrFHtMpf95GSca7woN8tLktFgKH1i942sx1/wYbs35zfMLjG+v64ccYI6IZjfbH5ylG1
+         BEYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797015102; x=1797619902;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bAAumjJnXz0bf81L5fvu7v9lRjlsdRD5BkUEtJUMT7E=;
+        b=AcughQivlqLDYpEDUmFiUpQmqwnNB+u40hQoft0mjmbQhTnasdjo2zKRPagIfk+T9P
+         dfZixDtjkHf/0KdMhlGBibctu/Qy8xLv8CcUfY28sc3LYfXIGBL32e5Ru7jFZ1xczf5H
+         5dGw/1rAPv3MaI23K5QNlzBT/kjecr0byD7ev0dUSn5GY/MBwPJHePgAb7+BzPGCqmuR
+         CNWJHQqbR7QgWpxTSqWrMOlH5HniJJFAjp+FnQFDPrFucQP5/84n0uaX5zSMmIhtCJTD
+         0QGTxu5e0XX2/ENkBkzV62wwy9kCMejhIiSSoHfPOyFrsa/tP2w5Ow6OsSKPVR4JQIFo
+         1cQw==
+X-Forwarded-Encrypted: i=1; AL+hErF1tW02oUn1CwPaKB6GLze5t8spiFFbd76LHvaZZhkugr/7fNJ3fEzknC2XR9A7Hr+JtEQEQw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/8GblBmCxK1Iv0BKUqPslTu/A9zJgmFJ0M2XYFF6SI9JmM4ejk
+	G/gIF+RGhzogIFcMeOjgrF665CT57haXecZp55gyMpqPLmA8Rd+fXNHr
+X-Gm-Gg: AZFdTZdn7sBODOU123SRTrOtP559fea6vQ5tlAXX/9RrZYHgGdIQnz7hOd0aF3zISDN
+	grEHfTf0o7qakyxrR2puNeuJ9KRY4VVo8T5396/7SUueKxH1DbSCz43wgMrt/nqgvFJJJshjsZL
+	rFMDOTvjIZMkkQTG0m0ntH/2GSZGsj33d73pIKywTQ4p2fqfODfTRdvAD71SlOKIfiSACevajD5
+	puZMA2oN3akSMbC5QvHXitiK6v6jOblnfsr6oiJCGUx/+wP6IoglXnH7GwWFWVrWGh40KwM8IYU
+	ujX0Cmjrt1apjUktdAF0kRPDpzltdJoMiQQDqbtohH2NHdvJ4iJgB/q3fYj8FdaLAJL/2V7oWzL
+	jtSYHgqxxTykBrXSfaLUBajFGh+tuEjCjM65eF3msUvYt9CmW0BmiChw2BT6+Gid2kCMmJFciAw
+	i27kGjQYhRvBUzJ4KNhi95vvXRAl0qkU2ahFLV1SGbQC1mx7tGaIyR4v1x8sOSmYkOjLfeTw1iy
+	pXZAUEy7mleWfQKGD1ipMkqe3hybTSe6WgRAXCbpZ7mIAFXHmCbl8PEmHWM/5O73WT6z2GFEMDE
+	/GPiZld4qrVPO6dKimwLJ5HHUcYPj3Ot+conJyfBx+nL4WzkeNVLcA28LyfOlw==
+X-Received: by 2002:a05:600c:3b2a:b0:4bb:6752:8400 with SMTP id 5b1f17b1804b1-4bc27a10e15mr72870095e9.17.1797015101672;
+        Fri, 11 Dec 2026 10:51:41 -0800 (PST)
+Received: from barros-lenovo-ideapadloq.lan ([2001:818:ea89:7900:5e73:4c2e:6c44:5c72])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e341e7ab52sm7498080f8f.28.2026.12.11.10.51.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 10:51:41 -0800 (PST)
+From: Guilherme Pinto Barros <bxrrosbusiness@gmail.com>
+To: SJ Park <sj@kernel.org>
+Cc: Krishna Iyer <kiyer@crusoe.ai>,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org
+Subject: Re: mm/damon: CPU TLB hides THP accesses (damon-tests THP 'always' case)
+Date: Fri, 11 Dec 2026 18:51:36 +0000
+Message-ID: <20261211185137.142553-1-bxrrosbusiness@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261211161549.95682-1-sj@kernel.org>
+References: <20261209192616.314864-1-bxrrosbusiness@gmail.com> <20261210021341.94285-1-sj@kernel.org> <20261210161528.13158-1-bxrrosbusiness@gmail.com> <20261211014919.93383-1-sj@kernel.org> <20261211072250.206907-1-bxrrosbusiness@gmail.com> <20261211161549.95682-1-sj@kernel.org>
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -98,86 +98,23 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 18:26:06 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mm: folio_allows_mempolicy() exposes private folios to
-  cpuset_migrate_mm()
---
+On Fri, 11 Dec 2026 08:15:48 -0800 SJ Park <sj@kernel.org> wrote:
 
-commit 46da68807ea2104106c6509b7be64c35688da602
-Author: Gregory Price (Meta) <gourry@gourry.net>
+[...]
+> What is the real problem that you want to fix?  Just DAMON selftest reliance?
+> Or, do you have some real issues?
 
-mm: restrict explicit migration to N_MEMORY_MEMPOLICY
+Honestly, the selftest led me here.
 
-This commit adds folio_allows_mempolicy() and uses it instead of
-folio_is_common_memory() in queue_folios_pmd(), queue_folios_pte_range(),
-and __add_folio_for_migration() so explicit migration can act on folios
-on N_MEMORY_MEMPOLICY private nodes.
+But the blind spot also hits actions that need to find hot memory.
+With vaddr migrate_hot (256b0c7faa84) in a 2-node VM, 512 MiB of hot
+THP was never migrated in 40 s (DAMON saw 0/20).  With
+set_flush_pgidle, all 512 MiB moved within 8 s.  paddr is likely
+affected too, but I have not tested it.
 
-> diff --git a/mm/mempolicy.c b/mm/mempolicy.c
-> index 1e3a39e2cced4..42afffa0e7409 100644
-> --- a/mm/mempolicy.c
-> +++ b/mm/mempolicy.c
-> @@ -709,7 +709,7 @@ static void queue_folios_pmd(pmd_t *pmd, unsigned lon=
-g addr,
->  		return;
->  	}
->  	folio =3D vm_normal_folio_pmd(walk->vma, addr, pmdval);
-> -	if (!folio || !folio_is_common_memory(folio))
-> +	if (!folio || !folio_allows_mempolicy(folio))
->  		return;
->  	if (!queue_folio_required(folio, qp))
->  		return;
-> @@ -767,7 +767,7 @@ static int queue_folios_pte_range(pmd_t *pmd, unsigne=
-d long addr,
->  			continue;
->  		}
->  		folio =3D vm_normal_folio(vma, addr, ptent);
-> -		if (!folio || !folio_is_common_memory(folio))
-> +		if (!folio || !folio_allows_mempolicy(folio))
->  			continue;
->  		if (folio_test_large(folio) && max_nr !=3D 1)
->  			nr =3D folio_pte_batch(folio, pte, ptent, max_nr);
+Since it is a prep, only users who enable it pay the flush cost.
 
-[Severity: Medium]
-Can cpuset_migrate_mm_workfn() now migrate folios off a private
-N_MEMORY_MEMPOLICY node?
-
-cpuset_migrate_mm() filters mwork->from against
-node_states[N_MEMORY_PRIVATE] at queue time and runs do_migrate_pages()
-asynchronously on cpuset_migrate_mm_wq without mem_hotplug_lock.
-
-When a private N_MEMORY_MEMPOLICY node P loses its last memory in
-offline_pages(), node_clear_memory_state() clears P from N_MEMORY_PRIVATE
-before node_notify(NODE_REMOVED_LAST_MEMORY, ...) calls
-cpuset_handle_hotplug(), so nodes_andnot() leaves P in mwork->from:
-
-CPU0 (hotplug)                 kworker (cpuset_migrate_mm_wq)
-offline_pages(P)
-  node_clear_memory_state(P)
-  node_notify(...)
-    ... -> cpuset_migrate_mm()
-      /* P not in N_MEMORY_PRIVATE, kept in mwork->from */
-      queue_work(mwork)
-online_pages(P)
-/* folios faulted onto P */
-                               cpuset_migrate_mm_workfn()
-                                 do_migrate_pages(..., MPOL_MF_MOVE_ALL)
-                                   migrate_to_node(mm, P, ...)
-                                     queue_folios_*()
-                                       <-- migrates private folios
-
-If P is re-onlined and folios are faulted onto it before the work item
-runs, cpuset_migrate_mm_workfn() calls do_migrate_pages() with
-MPOL_MF_MOVE_ALL.  queue_folios_pmd() and queue_folios_pte_range() then
-accept and migrate those private folios, including shared ones.
-
-Passing an internal common-only flag from cpuset_migrate_mm_workfn()
-through do_migrate_pages() to queue_folios_pmd() and
-queue_folios_pte_range() would keep the walk-time guard for cpusets.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D57
+Thanks,
+Guilherme
