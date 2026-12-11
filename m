@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992631;
-	b=IhBE7QCtdXJbhINXESrwKU9RXjgEp8JspgqyDmySuNJBlIM2Bilj1xhfGAsrxo8EcCMN
-	 AvBI7Cbrqsucm0h16WSK6n4niD1Vm2saDiPY/HDiKS9cmtQ5+KM7aE64lqdX1M6M1XrfB
-	 4/baxr1I/qcfPyVcxGE4GgiebsxRBqHtLmIENLGh+kJtFZ7kejVkcy9YnCtQJXAyyrLnH
-	 38GGnhYCo92AZT0uX2dtgdzV40085dBU/kGP/wPnHCiw9YLB82RAaWUauJlfpl79W2Va/
-	 zr+AsMCCpaSf/7UPE5LXgI/iE4ZMZQPivfykuFpoZAP9Rf21ovg/fx6+yG03t92XJEQ==
+	t=1796993843;
+	b=dtxecUzy32KNyDL+Fm31N9/IsZo8lKgTtHk7yl+27cKWTCsGKbuaHtdIsFJIvv7cFs+O
+	 RgWM6QAR8W28iL7tWbIWBbmLWyF5SZSZVLllM9JbrhOAqJKISny/7bSjult5DeGPB8Q9P
+	 V982jtvnMW1Q90clpd+SxmSosn8pbBvgRT53HkTDnsbdpoDMDkPI2jEFFPvIG6+ovduif
+	 bkCKFkz6BXDUrRCDHFk4T4bzjzOe4sr3QA9XIvCcJQDW9efHRZ1Rq9C69jnur/8i0nJPE
+	 nPeTOq3RyA81t3ehJyFgAKf0M9LVpkHorDpu/6fln2q5OhgPsH6QGJhT+r9rk61L/Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992631;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796993843;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=uFRIBf7ALnRb3e3GoFmLBC/BchGGRSiIVihQZu2a7pg=;
-	b=QXi3rKUkYyiaB3W88/l73H9Mbx9/tkgmlSxwMstqPEBC2HVvjFzME0x0iYA8nE7cBIAL
-	 G3+XAK298gjLVEQXOY3I2hLCDh0gIb9i9ug2Zd27HGTjFdNXpG3By0OWPLT/XHK8JrEKI
-	 gL+f+cHthaSJwonCShWlTl1BEtscB9QzgjZcMJh/HoJ8jkQpNp1m9BOpbH0/HTZ1hEKOC
-	 qNJFwzV/sBoC7MC1yo8VkaU1hta0sDXHvHxQU0sGb7Cosxefj2/TJ4njXVFPjPsZCmz6d
-	 Qtg2LoAYv4uZqF46S6hUAluN2R+EJZalLw5YClm3yy3nXiQcNIWCvaNF6UXB4oY4ROQ==
+	bh=PYNcZNNH6tRa6EcKc4iwJdB/MmZXEXJt+/6VnxZhIFo=;
+	b=gfEl3NiDByEPNhNr2M0CUAjlzlnA1sqNOUzsIRedvqZnO+jIok/b8v81cYwJ8XCEA6G6
+	 qvmaffbU4naqxoVHO0yeibikE2DkhvUdCfCzHJL728J+MawZchCDi0ZR18jVmNwiGcZye
+	 s4YSELRdGwv8YwMKKQMYBk44wXBNPL1UWlX40PkqkF5V61+ctpdorlJXNTRoOTuROkaMZ
+	 xokaA8jgBexXACCfDeikcF9cuVrDVIdE+QA5TpLL3H6bJesnR6o15nVAfkdBVsWNfN/r4
+	 dqYBIdt/A8MAlRzIcYQDkJ54PXsjZmm7o+kbV1LollXZqssZ9HUbsc19Il4WtKC/g6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nzaOvf/H";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="brmF4zk/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 192B8606B015;
-	Fri, 11 Dec 2026 12:37:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9304606A33F;
+	Fri, 11 Dec 2026 12:57:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nzaOvf/H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FD391F0092B;
-	Fri, 11 Dec 2026 12:37:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=brmF4zk/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C73D71F0092B;
+	Fri, 11 Dec 2026 12:57:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796992630;
-	bh=uFRIBf7ALnRb3e3GoFmLBC/BchGGRSiIVihQZu2a7pg=;
+	s=k20260515; t=1796993843;
+	bh=PYNcZNNH6tRa6EcKc4iwJdB/MmZXEXJt+/6VnxZhIFo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nzaOvf/HkbbN8qonBs+KZ1q8x4y6Vna2OEo2/kkGOmXJ7L8tbFdCsoddmyP26tUty
-	 i4xX/DBtkwNxP2cDd4bebuKx0Vp65Mop1VhTyCfOme9wEbFlwjG2DtX7zqwWyGEbNu
-	 /8Jxc0Oa/b9l8aFDsXtPSBdN3lKrwTuKx1l1YYfbuirj3CnJm3Dlu+5Nv/0gUuWaax
-	 5WPZ5aT4JSwD6FnrbiusbT7n7BkIbdDUSAz/us7VEWp2jPZNjfmViJdkugxdHW4Cha
-	 /UgvkEQZ/Zpxip2cPduOjGDThNxB5DZL4DDfYh0VyL17cI3N9SKtEeDcDS6y1LZV6m
-	 j++HAcElBKc4Q==
-Message-ID: <sashiko-outbox-263401@kernel.org>
+	b=brmF4zk/iisuC7xHjfKxa0kQjX0GTPeSCQ1XEBcQCO24Y8reesVhbXiZKTxQkDaXv
+	 6znR0CRVacF6wYAAV/ANgnZry62aiZSmherv6D/vAINRADTpVzX3ICWYH2uhWiAcbI
+	 ry9tuq5iuHKbKtwT6VssiX8RMpFkm6lZgh3emX131T4PhZqTzX3ZOUQE83Y2DRVHNg
+	 k+PMyECXlgPNeJusnJ3ezz1Fgifdv4Xh3ANH2IxLWuSy/TjwCfEkpaDRQ87gPtzo/l
+	 a2nbR9XvX3pqggZhJs+/uEwqJJtoFsJsv3HFfc2gPF5ATC+GQkSlyPGIseMtSzS8wB
+	 +7U5qj4WQeCOQ==
+Message-ID: <sashiko-outbox-263444@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 31/65] mm/memory_hotplug: keep private memory out of
- the auto-movable ratio
+Subject: Re: [PATCH v7 32/65] cgroup/cpuset: inherit common memory when a
+ nodemask is private only
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
@@ -84,9 +84,9 @@ To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
  Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-31-1be29f58c80f@gourry.net>
+In-Reply-To: <20261211-private-numa-nodes-v7-32-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-31-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-32-1be29f58c80f@gourry.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: damon@lists.linux.dev
@@ -98,59 +98,169 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 12:37:06 +0000
+Date: Fri, 11 Dec 2026 12:57:17 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] docs/mm: auto_movable_ratio doc overstates dynamic group
-  kernel-zone fallback
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] cgroup/cpuset: cpuset_migrate_mm() fails to strip offlined
+  private nodes
+- [Medium] cgroup/cpuset: v1 update_nodemask() returns -ENOSPC before
+  -EBUSY/-EACCES
+- [Medium] cgroup/cpuset: remove_tasks_in_empty_cpuset() ignores
+  mems_private_only()
 --
 
-commit 8c3ee5f5993d2ddf09bbab13f7fa13f9c61dad95
+commit 9d0e0285bc06759492e7fc68db15efed9a9fe608
 Author: Gregory Price (Meta) <gourry@gourry.net>
 
-mm/memory_hotplug: keep private memory out of the auto-movable ratio
+cgroup/cpuset: inherit common memory when a nodemask is private only
 
-This commit excludes zones and dynamic memory groups on private memory nodes
-from auto-movable ratio accounting and onlines private memory to
-ZONE_MOVABLE under the auto-movable policy, documenting this behavior under
-auto_movable_ratio.
+This commit updates cpuset nodemask calculation, validation, hotplug
+handling, and memory migration so that cpusets with only private memory
+nodes inherit common memory from their parent in v2 and reject or
+evacuate tasks in v1.
 
-> diff --git a/Documentation/admin-guide/mm/memory-hotplug.rst b/Documentat=
-ion/admin-guide/mm/memory-hotplug.rst
-> index 0207f87251421..e63bf67be93c0 100644
-> --- a/Documentation/admin-guide/mm/memory-hotplug.rst
-> +++ b/Documentation/admin-guide/mm/memory-hotplug.rst
-> @@ -523,6 +523,17 @@ The following module parameters are currently define=
-d:
->  				 present, for example, because of some firmware
->  				 allocations.
+> diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+> index 089f22e4a71a8..fd4ed5395359b 100644
+> --- a/kernel/cgroup/cpuset.c
+> +++ b/kernel/cgroup/cpuset.c
+
+[ ... ]
+
+> @@ -2688,15 +2714,27 @@ static void cpuset_migrate_mm(struct mm_struct *m=
+m, const nodemask_t *from,
+>  	}
 > =20
-> +				 Memory on private memory nodes is not
-> +				 accounted, like ZONE_DEVICE memory: ordinary
-> +				 kernel allocations cannot use it, even in a
-> +				 kernel zone.
-> +				 The ``auto-movable`` policy onlines it to
-> +				 ZONE_MOVABLE, which keeps it offlinable, unless
-> +				 the ratio is 0 or its memory group already has
-> +				 memory in a kernel zone. Explicit
-> +				 ``online_kernel`` and ``online_movable`` are not
-> +				 affected.
+>  	mwork =3D kzalloc_obj(*mwork);
+> -	if (mwork) {
+> -		mwork->mm =3D mm;
+> -		mwork->from =3D *from;
+> -		mwork->to =3D *to;
+> -		INIT_WORK(&mwork->work, cpuset_migrate_mm_workfn);
+> -		queue_work(cpuset_migrate_mm_wq, &mwork->work);
+> -	} else {
+> +	if (!mwork) {
+>  		mmput(mm);
+> +		return;
+>  	}
+> +
+> +	/*
+> +	 * Private nodes are never migration destinations, and migration
+> +	 * leaves pages on them alone. Remap only common nodes, so a private
+> +	 * node in one mask cannot shift the positional remap of the others.
+> +	 */
+> +	nodes_andnot(mwork->from, *from, node_states[N_MEMORY_PRIVATE]);
+> +	nodes_andnot(mwork->to, *to, node_states[N_MEMORY_PRIVATE]);
+> +	if (nodes_equal(mwork->from, mwork->to)) {
+> +		kfree(mwork);
+> +		mmput(mm);
+> +		return;
+> +	}
+> +
+> +	mwork->mm =3D mm;
+> +	INIT_WORK(&mwork->work, cpuset_migrate_mm_workfn);
+> +	queue_work(cpuset_migrate_mm_wq, &mwork->work);
+>  }
 
-[Severity: Low]
-Is this accurate for dynamic memory groups?
+[Severity: Medium]
+Can an offlined private node remain in mwork->from here?
 
-In auto_movable_zone_for_pfn(), group->present_kernel_pages is only checked
-for static memory groups.  Dynamic memory groups only check online sections
-within the current unit (or skip the check when unit_pages =3D=3D nr_pages)=
-, so
-kernel-zone memory in another unit does not prevent onlining to ZONE_MOVABL=
-E.
+offline_pages() clears N_MEMORY_PRIVATE in node_clear_memory_state()
+before node_notify(NODE_REMOVED_LAST_MEMORY) reaches cpuset_migrate_mm().
+cs->old_mems_allowed still holds the offlined private node while the new
+mask does not, so nodes_andnot() leaves it in mwork->from.
 
-Should this mention that for dynamic memory groups, the fallback only appli=
-es
-to the current unit, matching the commit message?
+As a result, every private-node hot-unplug needlessly queues
+do_migrate_pages() scans.  If update_nodemask() or cpuset_attach() races
+in that window, the leftover node can also equalize nodes_weight() in
+do_migrate_pages() and remap pages off a still-allowed common node.
+
+Intersecting both masks with node_states[N_MEMORY_COMMON] instead of
+subtracting N_MEMORY_PRIVATE would strip both online private nodes and
+already-offlined nodes.
+
+> @@ -2904,6 +2942,14 @@ static int update_nodemask(struct cpuset *cs, stru=
+ct cpuset *trialcs,
+>  			  top_cpuset.mems_allowed))
+>  		return -EINVAL;
+> =20
+> +	/*
+> +	 * In v1, if a mask has no common memory nodes, it's treated as empty
+> +	 * because there is no effective-mems inherited fallback. As a result,
+> +	 * we treat this state the same as-if there was no memory at all.
+> +	 */
+> +	if (!is_in_v2_mode() && mems_private_only(&trialcs->mems_allowed))
+> +		return -ENOSPC;
+> +
+>  	/* No change? nothing to do */
+>  	if (nodes_equal(cs->mems_allowed, trialcs->mems_allowed))
+>  		return 0;
+
+[Severity: Medium]
+Does returning -ENOSPC before validate_change() break v1 error
+precedence?
+
+cpuset1_validate_change() checks child-subset (-EBUSY) and parent-subset
+(-EACCES) before -ENOSPC.  Writing a private node outside the parent's
+mems_allowed now returns -ENOSPC instead of -EACCES, and shrinking a
+parent below a child's mask returns -ENOSPC instead of -EBUSY.
+
+Moving this check into cpuset1_validate_change() alongside its existing
+-ENOSPC check would preserve the expected error order.
+
+> @@ -3094,7 +3140,7 @@ static int update_prstate(struct cpuset *cs, int ne=
+w_prs)
+> =20
+>  /*
+>   * Check to see if a cpuset can accept a new task
+> - * For v1, cpus_allowed and mems_allowed can't be empty.
+> + * For v1, cpus_allowed can't be empty and mems_allowed must have common=
+ memory.
+>   * For v2, effective_cpus can't be empty.
+>   * Note that in v1, effective_cpus =3D cpus_allowed.
+>   *
+> @@ -3107,7 +3153,8 @@ static int cpuset_can_attach_check(struct cpuset *c=
+s, struct cpuset *oldcs,
+>  	bool cpus_updated, mems_updated;
+> =20
+>  	if (cpumask_empty(cs->effective_cpus) ||
+> -	   (!is_in_v2_mode() && nodes_empty(cs->mems_allowed)))
+> +	   (!is_in_v2_mode() && (nodes_empty(cs->mems_allowed) ||
+> +				 mems_private_only(&cs->mems_allowed))))
+>  		return -ENOSPC;
+
+[Severity: Medium]
+Can this cause remove_tasks_in_empty_cpuset() to fail and strand tasks in
+an empty v1 cpuset during back-to-back memory offlines?
+
+remove_tasks_in_empty_cpuset() only checks nodes_empty(parent->mems_allowed)
+when picking a target ancestor and does not retry on -ENOSPC.  If C0 is
+offlined from child {C0, P3} under parent {C0, C1, P3} and C1 starts
+offlining before the evacuation worker runs:
+
+CPU0 (offline C1)               kworker (evacuate child)
+offline_pages(C1)
+  node_clear_memory_state(C1)
+  kcompactd_stop()
+                                remove_tasks_in_empty_cpuset(child)
+                                  !nodes_empty(parent->mems_allowed)
+                                  cgroup_transfer_tasks(parent, child)
+                                    cpuset_can_attach_check(parent, ...)
+                                      mems_private_only()  <-- -ENOSPC
+  node_notify(...)
+    cpuset_handle_hotplug()
+      parent cleared to empty
+      child skipped (already empty)
+
+Because cpuset_can_attach_check() checks mems_private_only() against live
+node_states, it rejects parent with -ENOSPC and aborts evacuation.  When
+cpuset_handle_hotplug() later runs for C1, child is already empty so
+evacuation is never rescheduled, leaving its tasks stranded.
+
+Checking mems_private_only(&parent->mems_allowed) in
+remove_tasks_in_empty_cpuset()'s ancestor loop (or retrying the next
+ancestor on -ENOSPC) would prevent stranding the tasks.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D31
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D32
