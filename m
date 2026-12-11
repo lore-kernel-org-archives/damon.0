@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972782;
-	b=VWqVcGDfVBXpp5HZ4jx+vUyWdLGZ1Ag2Oolc0h5Efa+mMMrUVSBqWZb0aonxJdTg50rn
-	 QUi12JIXVkGc+iwJsVlhkXHWYhcXD+X/ucYsfZyArpUsf5I3j0SWXNLTmFNxTlMQ4xXrn
-	 JXP55nmFrF8bQMrywdk1AkGugTnHcX09XaAq4dsShmjBcQNqShfV//N5I3E7+0LXaOrw7
-	 HRgdnvxGwbE5qhNDntHECuCn/3ebR7IGJZlOvnVZwyFbW25X2b2jAtqfel1DylUag6x4m
-	 NE2zRKrojmhGA6v15XRFcD3QyvSW/dJ68tivZ622GHbdN8/vb6ojBkk46nGcoXM6oKw==
+	t=1796972783;
+	b=FrSS/zZ32vSKFxariX5vfhrlBsCOntNKlrbpQ9juD8oWV2exxEx/KQ5qgq6SdGK5IqjX
+	 NMWTpEfjY/tq+EH7D+/vSSnKQKOEI4KOziD+f5ngEmXWubUrc+EevU94u5B2Sif8y8hhC
+	 V1XkVAb/3DA0kV3y7ngsCzd8inpbzCsWFIHLc7Y78xgugka7k49BZIK6vdo32L7t4lz98
+	 7d4ig7pebZoQmIS0LzSksiEGS8O+46ZZkNkBw4mRozUiuepMXCugDTS5iQeD+MjWjOYlN
+	 jp8gSl1FBgME07np65jb63v+vyI+g0oHksLXiyiBVpew6ozvdT4lMb8FbyghLdx+b/w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972782;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972783;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7TG1DNKal8lXynZEyQT6bRqy3ZjNk25F8nZd8AycLlk=;
-	b=keVCAlRZXvmd82IHwjAAVD9WXhdrcRyYOUeCvKqSVWAiXtXgvIf9ygERDMn3dyvL0rsB
-	 TxsozEBZ9ELGzx7ZKnCzMZyNirwec92wfbcVVxXVRse4fagU2AznlSB531/ygVNkI2xVi
-	 UA9rCID7i959QPhu1/oIwKwQEP7KaN91jAT01UewLPdte+WOlGFpMbrCsQV+hY6oTqicI
-	 q2eJztCHgL4xUnieFbs4YKWwN2AkeXaoyFKbx8OafThg1Epvxpre8DPXzsxjl+YVF5/4y
-	 lso3TG+xGQyDlf++uB8Lhfi3usWO8M9CJkhHCvHEAHNRmFfVCnnGjb4R+v0zuJlEN7Q==
+	bh=bx3/KuISTxYrCDeH3w6N/B/X4B3R6Pqa6UwC+kgOT7c=;
+	b=lt4vq5JigrpRUvdHDQymEFvNFutZXLBjfkN6DYaAOmNV+Zt988IOI9l4LVbYSH16J/au
+	 /9Qozp9BaJ62Zyqke+kE+RJEcNSvWcUFQ0CNreJW71jIzVl/E0xPMWxwIONfgwSLZlQ18
+	 g6NlgRT3lB4ifk24mSldpKmE7qWVDggthcHAcohcAl4wiScDAGEbgm215v5kf24ifUEDt
+	 euqctckKUXBa/y5GP7+3iJ+3BU4eWbwAfd3uHAX9zUFD3jyqw1qyemnNrLlQ1z5Nd09fD
+	 q76XKcNf2rsLnQ6i9Bu0wNwnVM+K4MGL3hnfgzCK+PNftRFZDHnU8D9r/5I2mBlEsTw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nEUJsNIy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUA8EbF8;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5126F60785E7;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7E7E60A382E;
 	Fri, 11 Dec 2026 07:06:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nEUJsNIy
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUA8EbF8
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796972782;
-	b=QW/jziFalGfoJgjolDxpq7MSvk2voF8l+INWDVAz9fMmhlzJJ/TwxC1P1giOKXDMgEDj
-	 IfNOJFf+BgMjxTVuPVHlR6eqvoYLtkU2W2bbbsXx9macQ0KHtdUjWaDzB5McxqD9FjKqX
-	 JQgg55UiIoebBvRwp26xVIXYRsRKNdh8SJU+Uph8sTLEI+zNaH1VIopbM2OnKPdTvD9QT
-	 s4I5EwisxyvEv9ubhhVfn1mls2PhU2MnjMhA4cYT8HBv72EV89AeOg5V3+2BGgv8IumFM
-	 judgaCeos3G41mlJTc0iAwhQd/55gfoDZJTgmXhvHdO1RQUNcnG9mSgGVw0gvT5PBlA==
+	b=FyHmQt+G5oDIzi3KhFW91Q2grnl0BeZLZwFIRzKu536sK8C1y2XASFI9YihrZdSNDDkk
+	 L6aXb/1rihYID9pXL0WpXCvA4bRN8pzXzfYh3pw6O6aIsFtjtMFOinLw31xr40e69a+EY
+	 zt98lkuF7ZK07a75Haz0MDaONkQqdE0/n0fIi/MsDjgBBpEivUSugsscSeTcVBXffJJzk
+	 vAHuEYrO8TjFMAHv2J3sJ6Ya6t5etpetpZi0zpdHb/2lFVFfDUm91n+OBJR/hJyXcxLnN
+	 D27I9pgrIMeYn31K/roifTOmJthkElzkIVgjpiEBOUqZSISOwtTpeGHnAVSHjQPxaBA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796972782;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7TG1DNKal8lXynZEyQT6bRqy3ZjNk25F8nZd8AycLlk=;
-	b=y4Z85vE79dcYB6DowF88m2sj/Mu+RU7TSJpbZUJybormGInVMqssNw+xO39bKAJlpRf7
-	 EO1bJe6nZ53xSlDGY1dFjGfLXi25+Vh4vopq6qL2xrVVSuM9dXPFevUKbhFLHjkh1V5+j
-	 uKlFOWyN8bXc8wCDYkZXAwI0K2ZF98R8NirBFO9/0nsXR3sNsPiwX+wrDN5RABuwntdC/
-	 8wi7KjU2Hbp8KAVXUePQjAXlg5zpfKocne+4FBcUWtBLIJJ1B1gk8gsUvtakB/MMHWT+S
-	 7mtPnetOcUxcerV0yMbgRpr9RceIutCNkqG1hmJ/YLloUXOQsRfGXfFVMViLWPtlpHw==
+	bh=bx3/KuISTxYrCDeH3w6N/B/X4B3R6Pqa6UwC+kgOT7c=;
+	b=ohtxDOHvoLiGTZeIyUq9UIaZnjkwEt2CT3BhAwPbGv/V24Nax6E97od31hUuZVwm2eSI
+	 YlcwH89YZNaEYfLOBmICWCTI8WwLghlZx9hLZ7aNaRktnJiTE8F9FdlHDa2lZl3RGDFcT
+	 bp5fJdgD9flCMg4lfAtsO3fwD4Z2KQs1LGB2MV2S9UsO5chSOeYRPfncKz39KRVlOUNPk
+	 yzXtREDNJXmJwiYl92mHR9Myr398v3fiQ66CjUMI28eW2znXh8dsh9Bv9LW/5dg7RBluC
+	 tkH9dmwUIiwd8MShcFjpILVV0OwT2+DtLwkh1i09d2aKlygX+AqDNbMPiube3JlCZMg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C744F1F0181E;
-	Fri, 11 Dec 2026 07:06:10 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id C6B991F00AD5;
+	Fri, 11 Dec 2026 07:06:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796972782;
-	bh=7TG1DNKal8lXynZEyQT6bRqy3ZjNk25F8nZd8AycLlk=;
+	bh=bx3/KuISTxYrCDeH3w6N/B/X4B3R6Pqa6UwC+kgOT7c=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=nEUJsNIyogquPfEf0D+rWseiTHpjcp2XpK6kwKbdwrfBKGXMkBnNEGR+bXGvYEG5z
-	 sOFJJ+o3k5RJjE/bOeHbFRtu/jOY8q2pmu96iSDM+YiX+Cl6x2zKCGv1zA+XlnXaxa
-	 uRA1Ru/PFyJTjQmyKAzSf/5i+/GpJOWmafhUhdeCAWraNaOsVRUQIQ99YA48JZH4jw
-	 EJmwEZ9TlKm40F2ThTL1fy1eIfRMdE1kPCTu/Jx6ZkYIggEHsA3/NTwvc/Ryzy/yzG
-	 lym/XG06vsc+g2NJaJAK0tabZdU+v2REUGDdUppudx98N1cE1uPa3tK/MkBztUMSXl
-	 00oEo796gWFsw==
+	b=dUA8EbF8QGIB6YUupgFJKC3fOGwXed+aFVcDwdZKoUohfrTsb5ppf0sqRQvffNd/r
+	 xsQa/+Agl90W8vEbU5l7Oey778O+TV/xZ8mSDaRoO8QPLIKQyzURhQ+5y4FSD+C+dr
+	 7XS/Q1NPVVSGGsoIdQOnlWa20huEcKFxxIKzu1wtJBrehQ4K08Y71rb/Upuk+KUYPW
+	 5VDNQLbx22VRC4Uc7sV2YnACtPb9BmAv0iL66Ks6kh4Lzhy9KaJGfIHId+cVlg2CgN
+	 G2eg1hOT0Qg/0gcnzuXkx3Zy4Ae3ra/uTnt09/vMdPqG6PKRQD/5vYqcPZEcrjdh6s
+	 ajckO0C1BxBwQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3F347526A3;
-	Fri, 11 Dec 2026 07:05:32 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 9B52552697;
+	Fri, 11 Dec 2026 07:05:31 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:39 -0500
-Subject: [PATCH v7 53/65] mm/vmscan: allow explicit reclaim of
- N_MEMORY_RECLAIM nodes
+Date: Fri, 11 Dec 2026 02:05:36 -0500
+Subject: [PATCH v7 50/65] mm/shrinker: skip global non-NUMA-aware shrinkers
+ on private nodes
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -84,7 +84,7 @@ List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-53-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-50-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -145,11 +145,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=2444;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=1297;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=q68yLL0ngi6K6IrrTtzIupVHLFeHj8J7ldPVaIN521g=;
- b=hy+q07DC4w9r8WXkTzOUMhaFzNJk9Q4B02zsGc0u3fDqbjFKdkBqJ36JekLkoTkW7JGEwSeCi
- 6QGz5QECsNLB28xYXso2DbBY0gGFTtJ8aOyOEbai25FtZCM7QWWcDYU
+ bh=zPngn6OZBniOPmcVGJQcXmruvQPBF9JxXzpnpdb28PQ=;
+ b=sWEuvo2Q2fFWZMW5R5JzIZVyiCYBeCsE5SWXcjTdDtSR52wmfLqj5ggRK80/0enaFZ6UBS/of
+ oou01hg2TUzD4bo53+AogrNirxrD3rcTiVrLDJrb+KFhR0Icqt1ZTth
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -160,76 +160,43 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-nodeN/reclaim refuses private nodes, and MGLRU's debugfs interface
-walks and accepts only common nodes. A private node that opts into
-reclaim should be reachable through both.
+Reclaim on a private node can call non-NUMA-aware shrinkers. They scan
+global caches and can credit pages freed on common nodes to reclaim on
+the private node, where those pages cannot satisfy an allocation.
 
-Use N_MEMORY_RECLAIM instead:
- - walk N_MEMORY_RECLAIM nodes in MGLRU's debugfs interface.
- - reject nodeN/reclaim for nodes with memory but without
-   N_MEMORY_RECLAIM. Memoryless nodes keep accepting the request.
+Skip non-NUMA-aware shrinkers in the global walk on non-common nodes.
+
+Keep NUMA-aware shrinkers available to reclaim local objects, including
+the deferred split queue for private THPs (relevant when someone calls
+MADVISE syscalls).
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- mm/vmscan.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ mm/shrinker.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 857d6a66a5d1..d244e51e4fdd 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -6101,7 +6101,7 @@ static void *lru_gen_seq_start(struct seq_file *m, loff_t *pos)
- 	do {
- 		int nid;
- 
--		for_each_node_state(nid, N_MEMORY_COMMON) {
-+		for_each_node_state(nid, N_MEMORY_RECLAIM) {
- 			if (!nr_to_skip--)
- 				return mem_cgroup_lruvec(memcg, NODE_DATA(nid));
- 		}
-@@ -6126,13 +6126,13 @@ static void *lru_gen_seq_next(struct seq_file *m, void *v, loff_t *pos)
- 
- 	++*pos;
- 
--	nid = next_node_state(nid, N_MEMORY_COMMON);
-+	nid = next_node_state(nid, N_MEMORY_RECLAIM);
- 	if (nid == MAX_NUMNODES) {
- 		memcg = mem_cgroup_iter(NULL, memcg, NULL);
- 		if (!memcg)
- 			return NULL;
- 
--		nid = first_node_state(N_MEMORY_COMMON);
-+		nid = first_node_state(N_MEMORY_RECLAIM);
- 	}
- 
- 	return mem_cgroup_lruvec(memcg, NODE_DATA(nid));
-@@ -6204,7 +6204,7 @@ static int lru_gen_seq_show(struct seq_file *m, void *v)
- 	DEFINE_MAX_SEQ(lruvec);
- 	DEFINE_MIN_SEQ(lruvec);
- 
--	if (nid == first_node_state(N_MEMORY_COMMON)) {
-+	if (nid == first_node_state(N_MEMORY_RECLAIM)) {
- 		const char *path = memcg ? m->private : "";
- 
- #ifdef CONFIG_MEMCG
-@@ -6307,7 +6307,7 @@ static int run_cmd(char cmd, u64 memcg_id, int nid, unsigned long seq,
- 	int err = -EINVAL;
- 	struct mem_cgroup *memcg = NULL;
- 
--	if (nid < 0 || nid >= MAX_NUMNODES || !node_state(nid, N_MEMORY_COMMON))
-+	if (nid < 0 || nid >= MAX_NUMNODES || !node_state(nid, N_MEMORY_RECLAIM))
- 		return -EINVAL;
- 
- 	if (!mem_cgroup_disabled()) {
-@@ -8643,7 +8643,7 @@ static ssize_t reclaim_store(struct device *dev,
+diff --git a/mm/shrinker.c b/mm/shrinker.c
+index 4fbdade6d2f6..aa1377be999e 100644
+--- a/mm/shrinker.c
++++ b/mm/shrinker.c
+@@ -633,6 +633,7 @@ static unsigned long shrink_slab_memcg(gfp_t gfp_mask, int nid,
+ unsigned long shrink_slab(gfp_t gfp_mask, int nid, struct mem_cgroup *memcg,
+ 			  int priority)
  {
- 	int ret, nid = dev->id;
++	bool common_node = node_state(nid, N_MEMORY_COMMON);
+ 	unsigned long ret, freed = 0;
+ 	struct shrinker *shrinker;
  
--	if (node_state(nid, N_MEMORY_PRIVATE))
-+	if (node_state(nid, N_MEMORY) && !node_state(nid, N_MEMORY_RECLAIM))
- 		return -EOPNOTSUPP;
+@@ -675,6 +676,9 @@ unsigned long shrink_slab(gfp_t gfp_mask, int nid, struct mem_cgroup *memcg,
+ 			.memcg = memcg,
+ 		};
  
- 	ret = user_proactive_reclaim((char *)buf, NULL, NODE_DATA(nid));
++		if (!common_node && !(shrinker->flags & SHRINKER_NUMA_AWARE))
++			continue;
++
+ 		if (!shrinker_try_get(shrinker))
+ 			continue;
+ 
 
 -- 
 2.56.1
