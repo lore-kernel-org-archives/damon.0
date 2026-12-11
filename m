@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796972729;
-	b=oa1dzQ4DD2DLNCw7bEK9doRGAu44MGfQR+qfLoW9/pxHrdzctZDnfeav6XTUDivfcIBy
-	 dfxy/7ugAD2mDGZ1/WUyRCuzNZR9MAyJbXzB8n3akH6mX/DubdA5DUktBmFshH257OQFu
-	 Nceg8m/ZIaF7Vbrne4Cm4yZ15FDnIAb5P9dEBuKWNryyzJ6dt3sQe8ixe6wWu/jmWFA9U
-	 4iu+8oc8s/Yl0Y3NcFTNTrw3gryWubn5id0/gryZYAtg/ojzPiIK41CYSzfD53ZusyPlq
-	 JuBHYcuoiwD+zYEG5t2fyHF3XaXoEMIuKMywXfGhB0RWcc9Wdv9qzaf1D+axIOPjIgA==
+	t=1796972730;
+	b=xaBiXzizRiJL9v0Kf5DOD9dPIW66MEHfY8Zfex1dfN6q3bjnOAdt7qwj5bxtXtJoY/Dj
+	 zC8Mjvg9ZgVXgTJ6+GqG57uuWna5cHah4CUXpu+RIvA5JTWux9sXeicDO8viAED22PeWj
+	 05e7Ut9/6kaqjf1mwh7xpAmfxmDzp7fcmdzMPAOLQnsUvJ0Ib/vr5KM6CjVwVpS0Eo5+X
+	 i6JVqIe2yYDPpTHrmGnCt/mni8NiCMDKaKZK9nzSOySaspdOEY3BJ5dADXXqgySA5NXUD
+	 0JHb+7HYNwvCfs6awC2kSpjPJxNS8p33brhay9lkLVeWV/+VwJJRMNpyCLHH7nK9a6A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972729;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972730;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ee79xbTJKgXU4YvTz1S2LPA9XzilalaBVfFAZEelRfs=;
-	b=PTifJckp+38T7xagdnsBEV5nokJqqlTKXGWTH4fl+Pvk6hjqp9NA+Ruac3GAiSlUQuKh
-	 UWtUnCAy/gyzUrgOHH+kLquLy5F9Sn78WUDyJNlVOM01789yfOR2h/mtiEwuLe7balHgV
-	 WXUc1dlF7Rps0mcRu6CygfGjg4igVmUJw4LfcnSeqv1ZzsI+cdzOrZXkO7Y32jLY6QM3j
-	 tbBDTH5lImZ0dPs4DdPKnLRbETEks7yqxvZ4BdOlH/OBGxqrJ8JfgvKGwr9kkpBq2Fcze
-	 xTZMK9lsh2di2/OVm2d74KSMmuFCW8pJr2470d38wau+QX8Aw1BHwgncgj8K7GDBq9g==
+	bh=mbrQaKXDvaHYVPdAxuewZwgKCKODV2ZH8TgDtCbH2K8=;
+	b=e5h2oR7wQIaYwKx/ZRkty23W7qX25XbkyRbSq+GQjNdPLnWWIe6YuQEE7fd/lVzmDBM1
+	 C/GL1KTi3GUb9EAKqruYyFsX5cWxz8Q108NjDhU8GO++EU2Hm3HzNC08ERf7oFNDQrdxm
+	 e7L3vOcA75lujztsbGOJRMyJ6vXHK2Cj20g9n7TV7+OUfvHWH4lLLRxK/Aj64wJbc2DLc
+	 /AOyOaGB/1jC84d0kf9aZIKzHkZ/JwXaO5WOKWxT7qVHQonBrLby+vowtFqaQle+BXkzX
+	 z4jv4EWl1AilYc7TGrD+um8CAgIJ1kQRKHXg5ZsR2kQ3d99r/wMjeEi1T05yjVHrgiA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSYG2vE8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mZtSyUiJ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A527B606A6A6;
-	Fri, 11 Dec 2026 07:05:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46A28606A6BB;
+	Fri, 11 Dec 2026 07:05:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSYG2vE8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mZtSyUiJ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972729;
-	b=rvgEb/mUOA/vBCFJVAODdqnLA0M6py6Sh3M/9JicDTTmYBHv6yXkLdXrOWXXgnmPXesM
-	 Jfn8afepswyxdxWVEf+89AIw+iY8fLLGCzz5FBH5PngsXrT9ivP/zjv1g1m53dL52P8ZK
-	 65btSY3a6WOLH+FfCLBs8hMJPsGXG6bVAFq8owPH3hdaDUT5noWFG6c4rDj6UA2oXpmNQ
-	 uv8EuDrxcqeNfN/PQlyTd71eA1MJV+NTu5Fsr+lzXGdWoKgKCSS6cjiWz2bprd0Mvaspl
-	 RJdOCicR97tD6HTA3wqYIQCoaMqp85L7in8HcYC3nGJBssKUvTvqBuR33U3+TC6+XZg==
+	t=1796972730;
+	b=Z62rQpURI+7FNutB3mj7AbzLJzUxiHvHbk0bJG+lJd9MKpkQVLrVIsQhYkIfjF5iuTBn
+	 XHehnWHlOlkzP9+7vXwVRZHC1CR+1o94SLejHbMM0wNl0n54BV/rXnmddqALeWh5tr/ac
+	 jCClgvbUVe0c88e/Q1uR1+u9pHQ3zItJJ2/PFM0QusDzDXGyEpcHLACdW6U4d4Dh0I2zW
+	 RGogAadpzSPNvBU0n4Zqmf6pvMw1FvgOm3vYXEsjPH0vINsIXFrm5eVDeBurO2OEfLiXq
+	 LZL+LT0WbnU64jaVlSSV8gb+4Dfgll/rmDzqnGvEdKX3i8Cv3xdxwFJ9t4bmzayKFWQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972729;
+	c=relaxed/relaxed; t=1796972730;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ee79xbTJKgXU4YvTz1S2LPA9XzilalaBVfFAZEelRfs=;
-	b=KkwOM9VWMEljk9NRx0tiCWGM5DjVYc5/gHAnVrdWs1HqyIKYHUz9U5fgU3mqTQnLKe4k
-	 6Tpsiwn/fidzI3i51LQlUntDNK/ohHbcefnGp0ZiOQBPsB6fNCOIrIL1gaqWWap7NoERH
-	 vWbKrg5gg/S9e/zhJVZtCFFjyZ8vVwFpTzdN++cR7a2Ol8ABF+D08D4ahl6WoSLw9JLgg
-	 lILQrg3M9XJmZxluy9Af9tRhrPeCquL01CUv7EaFrSMyDyCwMG0eJK63wYz6pb5sYemzL
-	 B1piUfc4DPUg5MxQrNkEHe8tlGHTyqTw8sR4rAb3k2F/NX1ueOaCkOQCi4EYjmvgvtQ==
+	bh=mbrQaKXDvaHYVPdAxuewZwgKCKODV2ZH8TgDtCbH2K8=;
+	b=dQOjB00A6fF65DgVLpEbi0Adax87Hnl9+7HyXdSJcGHjyVQaJ461UbWbOJOTSVISplCD
+	 EyGBAgWnekHeheymgaoSNtSqWnBw6/etBy5IERgdBEGdDR2EaZCY2cyAPuHakP+ej19Yp
+	 XleHE/1ORGrUHb5CkJaE88qUKdAIC3rOd3u1K/a+7IpN/aI8inMMmFb/66wNO8IhLcJ0f
+	 PFekh5W5naWWbuyK7Ntpmp8t2pA/3HsKqXyD213b8AzkvC7jk3Cm7G90GnugmlcxqwGuJ
+	 0fIR/9gfaAsMCZNlPm+b/zoG9psxkSmzsakU1xCRnEGIYXhpz5v9DcqXY5J5qRNXutQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 99E971F00A17;
-	Fri, 11 Dec 2026 07:05:24 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id C02521F0092B;
+	Fri, 11 Dec 2026 07:05:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972729;
-	bh=ee79xbTJKgXU4YvTz1S2LPA9XzilalaBVfFAZEelRfs=;
+	s=k20260515; t=1796972730;
+	bh=mbrQaKXDvaHYVPdAxuewZwgKCKODV2ZH8TgDtCbH2K8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WSYG2vE8pIi8NtwiC0HpO6Csqm8KtWx8Wqctk7mYjM5tWixWg2dB7yzn40kB1+16p
-	 koziHRc0f1DKIMQ7N3xz72AGt6BVyz2/84RV3oLcx97gpCsnnnA49g4oViPvBtP7h/
-	 X+dyLC193ZxlZOQWixaUKAIdjX7CWWGIokRePLP9pDFB9vLMPrG+VlDzF0zl/YXt3u
-	 ZfzX659duIj/XenNPa/vyylI8OjhC4ft8hpeyfBYMbqxFDG+QLXR9n9l9m0hbnuac5
-	 VCyijzUS+tjwPHK6RyWaMhUkTrbZoSSRayzShY0c1kY2bA/L4RIaQY/BGOqTTNoFfx
-	 xY+G8CGxxyVDQ==
+	b=mZtSyUiJOhDNT8pBT1x8sjwPH5jNnsL6fOHqmJ3pA3kJpaoj8t9+G+Iv2+Nc8D5F1
+	 EgiPe5LIJIG4nu0m0nJ8KLqaTncIBnbqoNCvB7OCwbL8AMXWMrURd2ibqiQkYik6hn
+	 pbW/r+VyRBCIkec9R/lVeokouFDC9AknLElIqyI99bVPmK7MZKYopDqQxDFIL2lqpi
+	 oayd7rKGTdi0Rm1W62IhZyIir4cdoIsImFng84bkXKg++ye9w3Tf8nQ+PUonpN5bM+
+	 9YPZIs9F6EgnCvSLIeT8e0gVN9fLaM7obC1c/Cd157YL8wmEB3PQ2Jqe5Bn0dJAS+C
+	 Cyybf0rCMslfg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B3E71525E3;
-	Fri, 11 Dec 2026 07:05:21 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 24088525EB;
+	Fri, 11 Dec 2026 07:05:22 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:04:49 -0500
-Subject: [PATCH v7 03/65] mm: introduce the common-memory node state
+Date: Fri, 11 Dec 2026 02:04:51 -0500
+Subject: [PATCH v7 05/65] mm/mempolicy: keep interleave and tmpfs mount
+ policies on common memory
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -83,7 +84,7 @@ List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-3-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-5-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -144,11 +145,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972715; l=6041;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972715; l=4938;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=ajsO63VrYOt1/B86M9EiwRSYqxX+EUlgXltSDFFhAuY=;
- b=ovLhdxUamIutXOFpmjhe6ePwgZMkAZh8F1XnXuGWz17IjBoLmmMMjp7H69YEeulQkfb1rbbm6
- vEvvipUTbmOBFTQBPn75kVZ4KJQIjvN77tpDRQgOJF58abAH1ktAtpC
+ bh=ppdwbEqmL07xZhs2M5vxV5zyHl5kv/H18m8DJcW4eX4=;
+ b=oprERyA0sah89pWVwDKQYkZ/aRn7CJPIa99/gHs+Bbg2VLjmn58oBl5nVT35zxUUhO4JURN5o
+ wJanwHSo+QvD8oOQewIm+mXG8UzTC76gzeJgj3zfUQSOznaheRQIkBP
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -159,157 +160,140 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-N_MEMORY is overloaded with two meanings:
-  1) a node has memory.
-  2) a node's memory is reachable via ordinary allocation or
-     an arbitrary MM service may use that memory.
+Use N_MEMORY_COMMON for boot mempolicy calculations and their per-node
+sysfs entries (weighted interleave weights).
 
-Allow N_MEMORY to mean #1, and introduce N_MEMORY_COMMON to mean #2.
+Restrict the node set mpol_set_nodemask() applies to set_mempolicy()
+and mbind() masks to N_MEMORY_COMMON nodes. Memory hot-remove can leave
+a cpuset with no common node for a moment, and a relative mask cannot
+be folded onto an empty set, so fail with -EINVAL when the set is
+empty.
 
-N_MEMORY_COMMON nodes contain "common memory" capable of being managed
-arbitrarily by the kernel MM based solely on zone membership. Following
-commits convert relevant N_MEMORY users to N_MEMORY_COMMON.
+A tmpfs mpol= nodelist must name only N_MEMORY_COMMON nodes, and an
+interleave policy without a nodelist defaults to them. A relative
+nodelist names positions in the allowed set rather than nodes, so it is
+not checked against them.
 
-Expose the state via `has_common_memory` so userspace can identify
-the memory available to ordinary allocations and common MM services.
-
-Add has_memory to the docs while we're here.
+This excludes private nodes from ordinary policy nodemasks, just as
+memoryless nodes are excluded today.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- Documentation/ABI/stable/sysfs-devices-node | 17 +++++++++++++++++
- Documentation/mm/physical_memory.rst        |  8 +++++++-
- drivers/base/node.c                         |  2 ++
- include/linux/nodemask.h                    |  9 ++++++++-
- mm/page_alloc.c                             |  3 +++
- 5 files changed, 37 insertions(+), 2 deletions(-)
+ mm/mempolicy.c | 41 +++++++++++++++++++++++++----------------
+ 1 file changed, 25 insertions(+), 16 deletions(-)
 
-diff --git a/Documentation/ABI/stable/sysfs-devices-node b/Documentation/ABI/stable/sysfs-devices-node
-index 2d0e023f22a7..0a2cf3088233 100644
---- a/Documentation/ABI/stable/sysfs-devices-node
-+++ b/Documentation/ABI/stable/sysfs-devices-node
-@@ -10,6 +10,15 @@ Contact:	Linux Memory Management list <linux-mm@kvack.org>
- Description:
- 		Nodes that are online.
+diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+index 03974f08d3ae..0bd4a02f4393 100644
+--- a/mm/mempolicy.c
++++ b/mm/mempolicy.c
+@@ -213,10 +213,10 @@ static void reduce_interleave_weights(unsigned int *bw, u8 *new_iw)
+ 	int nid;
  
-+What:		/sys/devices/system/node/has_memory
-+Date:		December 2012
-+Contact:	Linux Memory Management list <linux-mm@kvack.org>
-+Description:
-+		Nodes that have memory.
-+
-+		This memory may or may not be reachable via standard
-+		allocations, see has_common_memory for details.
-+
- What:		/sys/devices/system/node/has_normal_memory
- Date:		October 2002
- Contact:	Linux Memory Management list <linux-mm@kvack.org>
-@@ -29,6 +38,14 @@ Description:
- 		Nodes that have regular or high memory.
- 		Depends on CONFIG_HIGHMEM.
+ 	/*
+-	 * N_MEMORY can change while wi_state_lock is held. Remember the
+-	 * nodes contributing to sum_bw so all passes use the same set.
++	 * N_MEMORY_COMMON can change while wi_state_lock is held. Remember
++	 * the nodes contributing to sum_bw so all passes use the same set.
+ 	 */
+-	for_each_node_state(nid, N_MEMORY) {
++	for_each_node_state(nid, N_MEMORY_COMMON) {
+ 		node_set(nid, nodes);
+ 		sum_bw += bw[nid];
+ 	}
+@@ -439,9 +439,15 @@ static int mpol_set_nodemask(struct mempolicy *pol,
+ 	if (!pol || pol->mode == MPOL_LOCAL)
+ 		return 0;
  
-+What:		/sys/devices/system/node/has_common_memory
-+Date:		November 2026
-+Contact:	Linux Memory Management list <linux-mm@kvack.org>
-+Description:
-+		Nodes whose memory ordinary allocations may use without
-+		requesting the node explicitly, and that kernel memory
-+		management services manage.
-+
- What:		/sys/devices/system/node/nodeX
- Date:		October 2002
- Contact:	Linux Memory Management list <linux-mm@kvack.org>
-diff --git a/Documentation/mm/physical_memory.rst b/Documentation/mm/physical_memory.rst
-index 2e67e8b23a99..86a7d6080535 100644
---- a/Documentation/mm/physical_memory.rst
-+++ b/Documentation/mm/physical_memory.rst
-@@ -168,7 +168,12 @@ nodes with particular properties as defined by ``enum node_states``:
-   The node has regular or high memory. When ``CONFIG_HIGHMEM`` is disabled
-   aliased to ``N_NORMAL_MEMORY``.
- ``N_MEMORY``
--  The node has memory(regular, high, movable)
-+  The node has online memory (regular, high, movable).  This is a topology and
-+  accounting state. Presence in this mask does not mean ordinary allocations
-+  can use the node's memory. See ``N_MEMORY_COMMON``.
-+``N_MEMORY_COMMON``
-+  Ordinary allocations and memory management services may use the node's
-+  memory.
- ``N_CPU``
-   The node has one or more CPUs
- ``N_GENERIC_INITIATOR``
-@@ -184,6 +189,7 @@ For example, for node 2 with normal memory and CPUs, bit 2 will be set in ::
-   node_states[N_NORMAL_MEMORY]
-   node_states[N_HIGH_MEMORY]
-   node_states[N_MEMORY]
-+  node_states[N_MEMORY_COMMON]
-   node_states[N_CPU]
- 
- For various operations possible with nodemasks please refer to
-diff --git a/drivers/base/node.c b/drivers/base/node.c
-index dcdc8626627a..cc6696d1390f 100644
---- a/drivers/base/node.c
-+++ b/drivers/base/node.c
-@@ -965,6 +965,7 @@ static struct node_attr node_state_attr[] = {
- 	[N_HIGH_MEMORY] = _NODE_ATTR(has_high_memory, N_HIGH_MEMORY),
- #endif
- 	[N_MEMORY] = _NODE_ATTR(has_memory, N_MEMORY),
-+	[N_MEMORY_COMMON] = _NODE_ATTR(has_common_memory, N_MEMORY_COMMON),
- 	[N_CPU] = _NODE_ATTR(has_cpu, N_CPU),
- 	[N_GENERIC_INITIATOR] = _NODE_ATTR(has_generic_initiator,
- 					   N_GENERIC_INITIATOR),
-@@ -978,6 +979,7 @@ static struct attribute *node_state_attrs[] = {
- 	&node_state_attr[N_HIGH_MEMORY].attr.attr,
- #endif
- 	&node_state_attr[N_MEMORY].attr.attr,
-+	&node_state_attr[N_MEMORY_COMMON].attr.attr,
- 	&node_state_attr[N_CPU].attr.attr,
- 	&node_state_attr[N_GENERIC_INITIATOR].attr.attr,
- 	NULL
-diff --git a/include/linux/nodemask.h b/include/linux/nodemask.h
-index 90bdcffa42ea..c3b984105bd1 100644
---- a/include/linux/nodemask.h
-+++ b/include/linux/nodemask.h
-@@ -398,7 +398,14 @@ enum node_states {
- #else
- 	N_HIGH_MEMORY = N_NORMAL_MEMORY,
- #endif
--	N_MEMORY,		/* The node has memory(regular, high, movable) */
+-	/* Check N_MEMORY */
++	/* Check N_MEMORY_COMMON */
+ 	nodes_and(nsc->mask1,
+-		  cpuset_current_mems_allowed, node_states[N_MEMORY]);
++		  cpuset_current_mems_allowed, node_states[N_MEMORY_COMMON]);
 +	/*
-+	 * N_MEMORY indicates online memory exists on the node - it is used
-+	 * to manage per-node meta-data and topology decisions.
-+	 * N_MEMORY_COMMON indicates whether the node can satisfy arbitrary
-+	 * allocations and whether a service should manage that node's folios.
++	 * Memory hot-remove can leave the cpuset with no common node for a
++	 * moment. A relative mask cannot be folded onto an empty set.
 +	 */
-+	N_MEMORY,		/* the node has memory */
-+	N_MEMORY_COMMON,	/* common pool (fallback zonelist) */
- 	N_CPU,		/* The node has one or more cpus */
- 	N_GENERIC_INITIATOR,	/* The node has one or more Generic Initiators */
- 	NR_NODE_STATES
-diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 88d507f93b1a..ddb04b72a160 100644
---- a/mm/page_alloc.c
-+++ b/mm/page_alloc.c
-@@ -203,6 +203,7 @@ nodemask_t node_states[NR_NODE_STATES] __read_mostly = {
- 	[N_HIGH_MEMORY] = { { [0] = 1UL } },
- #endif
- 	[N_MEMORY] = { { [0] = 1UL } },
-+	[N_MEMORY_COMMON] = { { [0] = 1UL } },
- 	[N_CPU] = { { [0] = 1UL } },
- #endif	/* NUMA */
- };
-@@ -211,10 +212,12 @@ EXPORT_SYMBOL(node_states);
- void __meminit node_set_memory_state(int nid)
- {
- 	node_set_state(nid, N_MEMORY);
-+	node_set_state(nid, N_MEMORY_COMMON);
- }
++	if (nodes_empty(nsc->mask1))
++		return -EINVAL;
  
- void __meminit node_clear_memory_state(int nid)
- {
-+	node_clear_state(nid, N_MEMORY_COMMON);
- 	node_clear_state(nid, N_MEMORY);
- }
+ 	VM_BUG_ON(!nodes);
  
+@@ -2104,7 +2110,7 @@ bool apply_policy_zone(struct mempolicy *policy, enum zone_type zone)
+ 	 * if policy->nodes has movable memory only,
+ 	 * we apply policy when gfp_zone(gfp) = ZONE_MOVABLE only.
+ 	 *
+-	 * policy->nodes is intersect with node_states[N_MEMORY].
++	 * policy->nodes is intersect with node_states[N_MEMORY_COMMON].
+ 	 * so if the following test fails, it implies
+ 	 * policy->nodes has movable memory only.
+ 	 */
+@@ -3398,11 +3404,11 @@ void __init numa_policy_init(void)
+ 
+ 	/*
+ 	 * Set interleaving policy for system init. Interleaving is only
+-	 * enabled across suitably sized nodes (default is >= 16MB), or
+-	 * fall back to the largest node if they're all smaller.
++	 * enabled across suitably sized common memory nodes (default is
++	 * >= 16MB), or fall back to the largest node if they're all smaller.
+ 	 */
+ 	nodes_clear(interleave_nodes);
+-	for_each_node_state(nid, N_MEMORY) {
++	for_each_node_state(nid, N_MEMORY_COMMON) {
+ 		unsigned long total_pages = node_present_pages(nid);
+ 
+ 		/* Preserve the largest node */
+@@ -3474,8 +3480,6 @@ int mpol_parse_str(char *str, struct mempolicy **mpol)
+ 		*nodelist++ = '\0';
+ 		if (nodelist_parse(nodelist, nodes))
+ 			goto out;
+-		if (!nodes_subset(nodes, node_states[N_MEMORY]))
+-			goto out;
+ 	} else
+ 		nodes_clear(nodes);
+ 
+@@ -3506,7 +3510,7 @@ int mpol_parse_str(char *str, struct mempolicy **mpol)
+ 		 * Default to online nodes with memory if no nodelist
+ 		 */
+ 		if (!nodelist)
+-			nodes = node_states[N_MEMORY];
++			nodes = node_states[N_MEMORY_COMMON];
+ 		break;
+ 	case MPOL_LOCAL:
+ 		/*
+@@ -3545,6 +3549,11 @@ int mpol_parse_str(char *str, struct mempolicy **mpol)
+ 			goto out;
+ 	}
+ 
++	/* A relative nodelist names positions in the allowed set, not nodes. */
++	if (nodelist && !(mode_flags & MPOL_F_RELATIVE_NODES) &&
++	    !nodes_subset(nodes, node_states[N_MEMORY_COMMON]))
++		goto out;
++
+ 	new = mpol_new(mode, mode_flags, &nodes);
+ 	if (IS_ERR(new))
+ 		goto out;
+@@ -3901,6 +3910,9 @@ static int wi_node_notifier(struct notifier_block *nb,
+ 
+ 	switch (action) {
+ 	case NODE_ADDED_FIRST_MEMORY:
++		/* Weighted interleave spans only common memory. */
++		if (!node_state(nid, N_MEMORY_COMMON))
++			break;
+ 		err = sysfs_wi_node_add(nid);
+ 		if (err)
+ 			pr_err("failed to add sysfs for node%d during hotplug: %d\n",
+@@ -3932,10 +3944,7 @@ static int __init add_weighted_interleave_group(struct kobject *mempolicy_kobj)
+ 	if (err)
+ 		goto err_put_kobj;
+ 
+-	for_each_online_node(nid) {
+-		if (!node_state(nid, N_MEMORY))
+-			continue;
+-
++	for_each_node_state(nid, N_MEMORY_COMMON) {
+ 		err = sysfs_wi_node_add(nid);
+ 		if (err) {
+ 			pr_err("failed to add sysfs for node%d during init: %d\n",
 
 -- 
 2.56.1
