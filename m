@@ -1,79 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796972765;
-	b=zcKKp23gpXYEVNOlsqi8LeBeW2ZjFtKkI8KIYiDGmd7XKqWwsoCQray5rsiB9PwZ7mKC
-	 aJpbDuMfj+PCwNsVQciOqvfTy9Shkk1WZuBzBz2LcrOilp9ktYfoDf743jg+4jtneXMEB
-	 0rVrO1ORUTlpBwfP931ruJAkfswhhMoXYI9fDHpQxQljAFzPW+E+9r0cs4d4E21yo6YRC
-	 TnBWwYtTw1YNw+V1k3w0uUNP+a8RXCfpvLCDasT+vFkOH4VUaXsx4nZnHRnzS9aMLF19/
-	 UfkoE8PyqoyabXmpWqdojDSmHbGCPzX4LIiGtQy5aemcFRuC+ob1bM658ZCG6TN9rZw==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796972771;
+	b=kpAchY8NT/fHD0qPmTZbypCOKd7ixaf8J3gvQknRE763KbDYaibGKPVeA/HqA5YbIb49
+	 A/DWwKf3OSiB8Ufhz38+NKLI4RiG8mVqBXkD2t1Vmzxcr4/fbXJQF8IAG/DZumzkYC+pu
+	 a/o0hjKwXLSgGJhhbI9Nr48k6ULqF3vvRvZErpk/L4RUMFWU4tN81FfbBazYIRnpj8yf4
+	 EiB+mCJDjrRUaga+PGNmHKFXkCxAmAiuf0oSISniu99zguXcxkY1A5q+IYmgpHsbGnRi4
+	 uZW5lnwX0eP4TNoTYAQhaB+WedqsR8f3L80mGatMM1CeAX/1ufiIx/DRZD7sAMhGhUA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796972765;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796972771;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Fml8V+o/Ai8KXxsJJngrDOWx6KIWpz6y4NAFcNyP/gk=;
-	b=aijMmz/K+T1ACYEpyBohMtpHDww2jfnOzTiw/xLPqk8S0AZHxpRec5RihuPakpWnmziu
-	 Mitmdn+6pwxlmULwcDtlIZwpoa0tYGjLPRl5EgFd/ZCdANRrO80FRuW1uV5FqXgOyGe54
-	 Wwzbol5GXBuDL7GDSUTzm9dEuGJnKSyEAuBBCSElmfKb88tvRbBO7zvgKvMXHxYKCB4gx
-	 2C87mSa+7lDlxOD7YcUuhQBIGCwWKi7WZkb4vpng3bx3zuwCgXj0cSGAqlR6G8H9ITWZ5
-	 vUFkSISFIUiK2fNCOrjwkg9kjQ1mRqbm2Z3BP4m3BVzl+/5sN93z7lwiVRCoyftwSXg==
+	bh=GLh9GzdEC2h2Ow4K690CT0Y1Yf/Sc/skMcG3xDEh4kc=;
+	b=0xqpX4ycC1Yz7JVP7xCNMpYJulGOWm/YhrQe/w0IoXD9YkSr6FYWvlZmstQZ7zGYJOfx
+	 60ARGLd4gmixX1qm1evzWXdIpTmIBZfoFWjXYiJTuwtDEUZB94Hy3B9DVxIBfnWjEsXuS
+	 zW4e3h9yYftwuy8oWO4sWLS25jTqofE4qh/baTaYwHDTX1eXNVUW1F94YD2YcuKBpeTWB
+	 iiXWwm+p1ETfURSimgKKKJx1CZ4B4WR0ScSIwyhqY20oYCrvObaTspHAL+lRQE3qaA6kI
+	 9MbiUEouwXvAVa410GrAeyNqdPp+AdtggeS6aKqm1Yin7LzlND8ZUt2Urb2e8Wa4vhw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDpSXCZP;
-	arc=fail smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GMujkmim;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B28F56071290;
-	Fri, 11 Dec 2026 07:06:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE6F606A338;
+	Fri, 11 Dec 2026 07:06:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZDpSXCZP
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GMujkmim
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796972765;
-	b=Pn0QLxunSoxp3BJjv0XHJVzkp9ZBemu64iduJeJpP+f2bHEI1/NriV2XFOaSK9cUO4WN
-	 BpTyuBRoQhG+YTjaTxzu8exZqcu1vYYTTD/nTSoAqWkVAqfsNnHbzZj/4+Ithh+kaZ6T4
-	 +Fl0Vuv2lsB4KvZRAxmL3cPHPdbyRmpdBB9dT8MsTviDxBCZ79brRUYIeTG4XYl+hfWhR
-	 AD2VDdbfPJVk49LQmQJ5LvSSoSePFioUiCKxIvBQSvu09RWYH4LrRHqUagmSywMpbaJOF
-	 Oku3sWxO11dpm51brojN5HdedaM1zhSmKfkaj9MkcIfSJk63/fyQnALocRdQuGNMgJA==
+	t=1796972771;
+	b=T3QJAD8UfwtLkddClTMvrg8INTA3jwp/nkfrzxyOHWmR6O0XjefCUPlQaO0B5S6BFZ+e
+	 7pNWNPSq1y/0YJuMhy37qZL/tL++bQ1L9jK3hXDM6jnE0D+YfZPn1Ne7VDNCvMmRr2GPd
+	 bf4wAFEjdWsl0uXBYRA2edhw9vBBM1TJbZOTEwkE6+vcTdfsPSZOr0MPUvCvR6pF4MnKU
+	 2k+KmG2SVSdzsAlkCP329BOmr+uxkYY+UDc+ROuU4peubiI/Oa5oTUevuXQQuIWx3VSIQ
+	 FDStZGssjF2+CV64HMC11/rLDA5GYmzcxjV5B5kyTPnuohqJAW4sg6/Y23Kgy2loIHA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796972765;
+	c=relaxed/relaxed; t=1796972771;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Fml8V+o/Ai8KXxsJJngrDOWx6KIWpz6y4NAFcNyP/gk=;
-	b=ChhSYxAmjHCDGu33Pdzju+jAN53tCCbULV3X8m8QlNM4CBAbpuN3YIlhkiT3Y5GDUmEt
-	 8WxPdifEwsDizZwRSn5MeifNB8oWTjURWjYBPG8ep3/jI6RcU8dnWnvkBqrjjEB3wi2mb
-	 lArJugg9KJ9ia0tt6bsPUi/tQ00tP5YsrvPeGg48TJ9HMGJT63BgLm97tU6j5EBQcrwjq
-	 64cJ1vhnPaYulJ5eCA+b1hjaNqsxHxOsUOV/Ynlvy1XYnhckqPL0s6NQIzvTFrfTUw+jh
-	 vSFMHj7ikrpAv6oICeffaDSJcQKzpuvrwqO/VJ3DM7Ws1TsHzEDKBx3jFkOx+JeC3QQ==
+	bh=GLh9GzdEC2h2Ow4K690CT0Y1Yf/Sc/skMcG3xDEh4kc=;
+	b=T/yyOubPb5ZKXI8Ag1+S1CBcRLDPuyfUzIH27qdJ8+onYOnuCARKO+3vditGEyCHzyzi
+	 XRHwdDiajbBLEuD+9Tiae3BNvwSPuPx8yNxLwGTjpe4kXvRdEIZaBkiEHzUPXLvAr05So
+	 9CDOsIQ6lblumHaibOBODt8D8Z62i5Frij5zy4DEYeBnAky+0JD/IRb22b6aBz3rAyt15
+	 2a88BS6FUQj5v2U3nEklR2oc8LzYmpBoZpbbTVpKvvPEC7gDpijYPY8DtwGcX2eihQpGw
+	 QHJREfN2qCZUoVUnAdQpZjCzJv9mHGUNgjEgfzatCv/RAnZWv3cHn8ybAY765LG7+Yg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E78C11F01832;
-	Fri, 11 Dec 2026 07:06:02 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4D6891F00A2D;
+	Fri, 11 Dec 2026 07:05:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796972765;
-	bh=Fml8V+o/Ai8KXxsJJngrDOWx6KIWpz6y4NAFcNyP/gk=;
+	s=k20260515; t=1796972771;
+	bh=GLh9GzdEC2h2Ow4K690CT0Y1Yf/Sc/skMcG3xDEh4kc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ZDpSXCZPk2wzB0YW3KlzQEaVafcZoMRgEF0dsu4qeJNgjKh0vdAbF9ZgkEaV7yCr5
-	 9otKUsxzvgftFQ1OWRQqUJ9NgFQkOD+aERZTEp4+EB67G/gwHXq2n+tm06ZgDiSS2B
-	 2VeFUWs0iyYTxV6HUB+rbJEz4c6G28GfIEuDREIeXnL1CKSvp+vakPK/zuwTpvgEWS
-	 jOrm1NN7rUy9bY7ng+VLU+bwWA9a5DyVDJ8vqo/kHhC46uWOgpxu0sKdYqfDTh5RgW
-	 2QU0Vy/X+MU398mXM8KP81tnNBF3/imJ2JJy/Hh2oMU8YnofTur2YGD2VhK60bvZ0o
-	 ZSVXPqMkIFBng==
+	b=GMujkmimZRBLTTyNMB20iMJoPv1Z5Gs2UomcktvAAm5nlMMsS/SVukktL2bQX/Zx0
+	 rrmytqxIey2Lp+VA70BFrwt0KVLodrFh3VUhJFQvJTRDUvPaXWN01rihHuQWXh7LVJ
+	 XPfhBeynYT/6hkHbAlEpHm1Xtr9ZRumwTwQv02KDZsPP+VahnPPpCroHYYVYbQviCY
+	 ntI9thKaYpVFw3dQ0/96zHOkOEFJLVp76jPQlyk4bPRnxCIf2+7Cj13qBx/aT+hVsT
+	 P64tnWWq4TJPqcatDnNOtm1ueLIuUYwcoPjPShStKgfkmjUMzTPAoKXhuCzkr/er4B
+	 d9h3pOCvc+kdQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1DC6E5267D;
-	Fri, 11 Dec 2026 07:05:30 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 795EB52672;
+	Fri, 11 Dec 2026 07:05:29 +0000 (UTC)
 From: Gregory Price via B4 Relay <devnull+gourry.gourry.net@kernel.org>
-Date: Fri, 11 Dec 2026 02:05:29 -0500
-Subject: [PATCH v7 43/65] mm: fail private placement on exhaustion instead
- of OOM killing
+Date: Fri, 11 Dec 2026 02:05:26 -0500
+Subject: [PATCH v7 40/65] mm/page_alloc: add a private-node zonelist
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -84,7 +83,7 @@ List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-private-numa-nodes-v7-43-1be29f58c80f@gourry.net>
+Message-Id: <20261211-private-numa-nodes-v7-40-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 In-Reply-To: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
 To: Yury Norov <yury.norov@gmail.com>, 
@@ -145,11 +144,11 @@ Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org,
  cgroups@vger.kernel.org, nvdimm@lists.linux.dev, 
  linux-kselftest@vger.kernel.org
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=4477;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796972717; l=4407;
  i=gourry@gourry.net; s=20261120; h=from:subject:message-id;
- bh=F0/B3EEdrnaJJVuqxfqZUnDifFWWead7crUTJFXpsIk=;
- b=1ZhAa/g3FSIhf84aGhVNipkQ4EhSVRahcKxNLkJn9TeFmo/7zeMgEVW/Xa7fPwD5scnc6NLzy
- 0awwOR8NjYnAx00UdOJU9gNPtLewtnE2+EPMgnEmf2UX3bxOXf+C4lO
+ bh=HZ6JnYPpuFak/aEyzJ7V5OzgbYmC2eY8zgufRfTy+ek=;
+ b=tMdZR77v1lRxZnvmbOPkwDMVIdcy6KsvwvsQj0d10ezH1Jfn1AVX5NTBQ2/n44eslc+EyKPsY
+ yDvSREdFfUJATke0o/4ua08C6Agn0J4kMi3QYI4wNILMeXcIaY7QpHF
 X-Developer-Key: i=gourry@gourry.net; a=ed25519;
  pk=BZWDlx4htkR5KcvGjGtSDfx1tM0E5dlyBR43FEhjWVc=
 X-Endpoint-Received: by B4 Relay for gourry@gourry.net/20261120 with
@@ -160,133 +159,131 @@ Content-Transfer-Encoding: 7bit
 
 From: "Gregory Price (Meta)" <gourry@gourry.net>
 
-Exhausting a private pool does not indicate system-wide pressure. The
-faulting task need not own the pages that filled the node, and killing
-it need not release any of those pages.
+A private node carries N_MEMORY without N_MEMORY_COMMON, so the FALLBACK
+and NOFALLBACK zonelists already exclude it. That leaves no zonelist
+that can reach it.
 
-Skip global OOM selection for private allocations and SIGBUS userland
-faults that would have otherwise caused an OOM.
+Add ZONELIST_PRIVATE, which holds a node's local zones only if the node
+is private. Common nodes have an empty private zonelist.
 
-Kernel callers, including GUP and unshare, operate normally.
+Building it does not raise policy_zone: that describes the zones
+ordinary memory policies can use, and they cannot use private zones.
+
+Like the existing zonelists, it is sized for every zone of every node.
+That adds a zoneref (16 bytes on 64-bit) per possible zone, MAX_NUMNODES
+* MAX_NR_ZONES, to each pgdat. A smaller local-only zonelist type can be
+a follow-up if this matters.
+
+The list is local-only so explicit private allocations can target
+that pool without falling back to common memory on exhaustion.
 
 Signed-off-by: Gregory Price (Meta) <gourry@gourry.net>
 ---
- include/linux/sched.h |  1 +
- mm/internal.h         | 22 ++++++++++++++++++++++
- mm/memory.c           |  6 +++++-
- mm/page_alloc.c       |  7 +++++++
- mm/swap_state.c       |  3 +++
- 5 files changed, 38 insertions(+), 1 deletion(-)
+ include/linux/mmzone.h |  5 +++--
+ mm/mm_init.c           | 13 ++++++++++---
+ mm/page_alloc.c        | 18 +++++++++++++++---
+ 3 files changed, 28 insertions(+), 8 deletions(-)
 
-diff --git a/include/linux/sched.h b/include/linux/sched.h
-index adde12445b41..97f2ef76c454 100644
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -1387,6 +1387,7 @@ struct task_struct {
- 	short				il_prev;
- 	u8				il_weight;
- 	short				pref_node_fork;
-+	bool				private_alloc_failed;
- #endif
- #ifdef CONFIG_NUMA_BALANCING
- 	int				numa_scan_seq;
-diff --git a/mm/internal.h b/mm/internal.h
-index 3113e10f6fc0..ac7bc0873ff4 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -66,6 +66,28 @@ bool madvise_free_try_prepare_folio(struct folio *folio, int nr_mappings);
- void node_set_memory_state(int nid, unsigned long features);
- void node_clear_memory_state(int nid);
- 
-+#ifdef CONFIG_NUMA
-+static inline bool private_alloc_failed(void)
-+{
-+	return current->private_alloc_failed;
-+}
-+
-+static inline void set_private_alloc_failed(bool failed)
-+{
-+	if (in_task())
-+		current->private_alloc_failed = failed;
-+}
-+#else
-+static inline bool private_alloc_failed(void)
-+{
-+	return false;
-+}
-+
-+static inline void set_private_alloc_failed(bool failed)
-+{
-+}
-+#endif
-+
- /*
-  * Common memory is available to generic MM services. ZONE_DEVICE folios do
-  * not qualify even when their NUMA node is common.
-diff --git a/mm/memory.c b/mm/memory.c
-index 124b816b066c..17f41078b652 100644
---- a/mm/memory.c
-+++ b/mm/memory.c
-@@ -7010,8 +7010,10 @@ vm_fault_t handle_mm_fault(struct vm_area_struct *vma, unsigned long address,
- 	 * Enable the memcg OOM handling for faults triggered in user
- 	 * space.  Kernel faults are handled more gracefully.
+diff --git a/include/linux/mmzone.h b/include/linux/mmzone.h
+index 2246fcb63f03..3b89227cb821 100644
+--- a/include/linux/mmzone.h
++++ b/include/linux/mmzone.h
+@@ -1462,10 +1462,11 @@ enum {
+ 	ZONELIST_FALLBACK,	/* zonelist with fallback */
+ #ifdef CONFIG_NUMA
+ 	/*
+-	 * The NUMA zonelists are doubled because we need zonelists that
+-	 * restrict the allocations to a single node for __GFP_THISNODE.
++	 * NUMA nodes also have local-only zonelists that restrict allocations
++	 * to a single node, for __GFP_THISNODE and for private-node access.
  	 */
--	if (flags & FAULT_FLAG_USER)
-+	if (flags & FAULT_FLAG_USER) {
- 		mem_cgroup_enter_user_fault();
-+		set_private_alloc_failed(false);
-+	}
+ 	ZONELIST_NOFALLBACK,	/* zonelist without fallback (__GFP_THISNODE) */
++	ZONELIST_PRIVATE,	/* local private-node access, no fallback */
+ #endif
+ 	MAX_ZONELISTS
+ };
+diff --git a/mm/mm_init.c b/mm/mm_init.c
+index c253d1675f65..27e8251de95d 100644
+--- a/mm/mm_init.c
++++ b/mm/mm_init.c
+@@ -72,6 +72,15 @@ EXPORT_SYMBOL(__zero_page);
+ #ifdef CONFIG_DEBUG_MEMORY_INIT
+ int __meminitdata mminit_loglevel;
  
- 	lru_gen_enter_fault(vma);
++static const char * const zonelist_names[] __initconst = {
++	[ZONELIST_FALLBACK] = "general",
++#ifdef CONFIG_NUMA
++	[ZONELIST_NOFALLBACK] = "thisnode",
++	[ZONELIST_PRIVATE] = "private",
++#endif
++};
++static_assert(ARRAY_SIZE(zonelist_names) == MAX_ZONELISTS);
++
+ /* The zonelists are simply reported, validation is manual. */
+ void __init mminit_verify_zonelist(void)
+ {
+@@ -99,8 +108,7 @@ void __init mminit_verify_zonelist(void)
  
-@@ -7038,6 +7040,8 @@ vm_fault_t handle_mm_fault(struct vm_area_struct *vma, unsigned long address,
+ 			/* Print information about the zonelist */
+ 			printk(KERN_DEBUG "mminit::zonelist %s %d:%s = ",
+-				listid > 0 ? "thisnode" : "general", nid,
+-				zone->name);
++				zonelist_names[listid], nid, zone->name);
  
- 	if (flags & FAULT_FLAG_USER) {
- 		mem_cgroup_exit_user_fault();
-+		if (unlikely(ret & VM_FAULT_OOM) && private_alloc_failed())
-+			ret = (ret & ~VM_FAULT_OOM) | VM_FAULT_SIGBUS;
- 		/*
- 		 * The task may have entered a memcg OOM situation but
- 		 * if the allocation error was handled gracefully (no
+ 			/* Iterate the zonelist */
+ 			for_each_zone_zonelist(zone, z, zonelist, zoneid)
+@@ -2645,7 +2653,6 @@ void __init mm_core_init(void)
+ 	init_zero_page_pfn();
+ 
+ 	/* Initializations relying on SMP setup */
+-	BUILD_BUG_ON(MAX_ZONELISTS > 2);
+ 	build_all_zonelists(NULL);
+ 	page_alloc_init_cpuhp();
+ 	alloc_tag_sec_init();
 diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-index 49fef3a6acfe..927059cdcffc 100644
+index c6dea4756ac6..dc9a7e8866b2 100644
 --- a/mm/page_alloc.c
 +++ b/mm/page_alloc.c
-@@ -4147,6 +4147,10 @@ __alloc_pages_may_oom(gfp_t gfp_mask, unsigned int order,
- 	 * failures more gracefully we should just bail out here.
- 	 */
+@@ -5847,10 +5847,8 @@ static int build_zonerefs_node(pg_data_t *pgdat, struct zoneref *zonerefs)
+ 	do {
+ 		zone_type--;
+ 		zone = pgdat->node_zones + zone_type;
+-		if (populated_zone(zone)) {
++		if (populated_zone(zone))
+ 			zoneref_set_zone(zone, &zonerefs[nr_zones++]);
+-			check_highest_zone(zone_type);
+-		}
+ 	} while (zone_type);
  
-+	/* Exhausting a private pool is not a system OOM. */
-+	if (unlikely(ac->alloc_flags & ALLOC_ZONELIST_PRIVATE))
-+		goto out;
+ 	return nr_zones;
+@@ -6002,6 +6000,16 @@ static void build_node_zonelist(pg_data_t *pgdat, const nodemask_t *candidates,
+ 	pr_cont("\n");
+ }
+ 
++static void update_policy_zone(pg_data_t *pgdat)
++{
++	enum zone_type type;
 +
- 	/* Exhausted what can be done so it's blame time */
- 	if (out_of_memory(&oc) ||
- 	    WARN_ON_ONCE_GFP(gfp_mask & __GFP_NOFAIL, gfp_mask)) {
-@@ -5190,6 +5194,9 @@ __alloc_pages_slowpath(gfp_t gfp_mask, unsigned int order,
- fail:
- 	warn_alloc(gfp_mask, ac->nodemask,
- 			"page allocation failure: order:%u", order);
-+	/* Larger fault allocations can fall back to order 0. */
-+	if (!order && (ac->alloc_flags & ALLOC_ZONELIST_PRIVATE))
-+		set_private_alloc_failed(true);
- got_pg:
- 	/* A rebuild during the walk may have handed out an ineligible zone. */
- 	if (page && check_retry_zonelist(zonelist_iter_cookie)) {
-diff --git a/mm/swap_state.c b/mm/swap_state.c
-index 886b58bea86b..0ef795df4418 100644
---- a/mm/swap_state.c
-+++ b/mm/swap_state.c
-@@ -802,6 +802,9 @@ static struct folio *swap_cache_read_folio_sync(swp_entry_t entry, gfp_t gfp,
- 	struct swap_io_ctx ctx = {};
- 	struct folio *folio;
++	for (type = 0; type < MAX_NR_ZONES; type++) {
++		if (populated_zone(&pgdat->node_zones[type]))
++			check_highest_zone(type);
++	}
++}
++
+ static void build_zonelists(pg_data_t *pgdat)
+ {
+ 	int nid = pgdat->node_id;
+@@ -6010,6 +6018,10 @@ static void build_zonelists(pg_data_t *pgdat)
+ 			    ZONELIST_FALLBACK);
+ 	build_local_zonelist(pgdat, ZONELIST_NOFALLBACK,
+ 			     node_state(nid, N_MEMORY_COMMON));
++	build_local_zonelist(pgdat, ZONELIST_PRIVATE,
++			     node_state(nid, N_MEMORY_PRIVATE));
++	if (node_state(nid, N_MEMORY_COMMON))
++		update_policy_zone(pgdat);
+ }
  
-+	/* A failure reading a neighbor must not decide the fault. */
-+	if (unlikely(private_alloc_failed()))
-+		set_private_alloc_failed(false);
- 	folio = swap_cache_read_folio(&ctx, entry, gfp, mpol, ilx, false);
- 	swap_read_submit(&ctx);
- 	return folio;
+ #ifdef CONFIG_HAVE_MEMORYLESS_NODES
 
 -- 
 2.56.1
