@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796991989;
-	b=J+2aqw9fISOgneZSqUuMzTg7zXNwn6J/9PGH4oBY5vOmAJ0w1fkc3VtX78CZawsdx+47
-	 R6MjMbg31+W/TU4jTi36qL7QWpbLHB4Y7EyPWmNNOCB95Zm7ihqieImT8zNQFwUy3iR8F
-	 E+1e6NlSn3OOQgDFEfFomsr7CCImijjlc4cspgIF0FpmZmsLjpUOiPc6pDJBwOCTbYNxc
-	 fJjTZxk1fbAW8wPqvTfSBzZ8MOjJaXWoMyBTQiKCjSsQ49Y+r5qYPIbxtz/E9gX2SgWW/
-	 S5Xp4jgTuI5EyEOdMjhE40vruSTUbsWQZW5iRhNP9BW+PBGDfA4POqPL8lWDf5Q9SgQ==
+	t=1796992631;
+	b=IhBE7QCtdXJbhINXESrwKU9RXjgEp8JspgqyDmySuNJBlIM2Bilj1xhfGAsrxo8EcCMN
+	 AvBI7Cbrqsucm0h16WSK6n4niD1Vm2saDiPY/HDiKS9cmtQ5+KM7aE64lqdX1M6M1XrfB
+	 4/baxr1I/qcfPyVcxGE4GgiebsxRBqHtLmIENLGh+kJtFZ7kejVkcy9YnCtQJXAyyrLnH
+	 38GGnhYCo92AZT0uX2dtgdzV40085dBU/kGP/wPnHCiw9YLB82RAaWUauJlfpl79W2Va/
+	 zr+AsMCCpaSf/7UPE5LXgI/iE4ZMZQPivfykuFpoZAP9Rf21ovg/fx6+yG03t92XJEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796991989;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992631;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=c0kwZyiZo33EvbsakJFa1CZzu7UseXeWwohsGqHhvFY=;
-	b=bSItv0XrqT5NgMeCiOUU/1p+jHMtFNygfDbTS77cyRzMqcCzO8FFYFynsq7tOPzQ1Ju1
-	 gdI5x32ktUzvbhKSpuRecCUb0E3Tcmd9UDMK44N3WfuNRu+L12jp3gFGEjqd5Kp8boxtQ
-	 RgDP3owmawo8p0EMtkuZfLcWwLJ3SakVzeO0d2MkohUf7AYWyI1BEMWIdJD15zPbAp08x
-	 AkC1e6UcWMcW8P9fWBNoHRgP269Eqy+hq6tDUgMgS5k5Rpl0DJ69mU9Quusee/8N3csGD
-	 0+jzz4G1BShY26yV/ZgjE+1ztm9oIf4iq9W/7QMfldPoMxdMbzuysPs0EbBfDN7eg5A==
+	bh=uFRIBf7ALnRb3e3GoFmLBC/BchGGRSiIVihQZu2a7pg=;
+	b=QXi3rKUkYyiaB3W88/l73H9Mbx9/tkgmlSxwMstqPEBC2HVvjFzME0x0iYA8nE7cBIAL
+	 G3+XAK298gjLVEQXOY3I2hLCDh0gIb9i9ug2Zd27HGTjFdNXpG3By0OWPLT/XHK8JrEKI
+	 gL+f+cHthaSJwonCShWlTl1BEtscB9QzgjZcMJh/HoJ8jkQpNp1m9BOpbH0/HTZ1hEKOC
+	 qNJFwzV/sBoC7MC1yo8VkaU1hta0sDXHvHxQU0sGb7Cosxefj2/TJ4njXVFPjPsZCmz6d
+	 Qtg2LoAYv4uZqF46S6hUAluN2R+EJZalLw5YClm3yy3nXiQcNIWCvaNF6UXB4oY4ROQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OB+V6Idj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nzaOvf/H";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91E31606A31A;
-	Fri, 11 Dec 2026 12:26:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 192B8606B015;
+	Fri, 11 Dec 2026 12:37:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OB+V6Idj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F02E1F0092B;
-	Fri, 11 Dec 2026 12:26:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nzaOvf/H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FD391F0092B;
+	Fri, 11 Dec 2026 12:37:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796991989;
-	bh=c0kwZyiZo33EvbsakJFa1CZzu7UseXeWwohsGqHhvFY=;
+	s=k20260515; t=1796992630;
+	bh=uFRIBf7ALnRb3e3GoFmLBC/BchGGRSiIVihQZu2a7pg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OB+V6IdjMrEyLiKUGP3a3MCz7vyAtxib38cjAMRRBBbE3C96F6wG4Azo24OnJK1e9
-	 qopV4aYkUKqpN6DEmjJ3qJedly6EJCJX2YuFBEZxGy0ttL+BMY7ZSRbIgQjNbzPOc/
-	 RJhyfnVYWe5WeyxhjDfTAcghjiY2kqU1WvmgRSXSn9Z1UBXF4aAaWy90/K6nYqF5HC
-	 eyrFJ+ivqNfio9Uh6ogYtZ2li4KGcDEEn17rdT9+3ieOl4VQq0DU/oMGsO0SafBijb
-	 EW6oE6wMnDq7o8ugcKqxYt4cblF+VNfFXFBjrUUfBevMw75AaQH++32c7Qk9De0lve
-	 Xi/1+D/usEdhg==
-Message-ID: <sashiko-outbox-263383@kernel.org>
+	b=nzaOvf/HkbbN8qonBs+KZ1q8x4y6Vna2OEo2/kkGOmXJ7L8tbFdCsoddmyP26tUty
+	 i4xX/DBtkwNxP2cDd4bebuKx0Vp65Mop1VhTyCfOme9wEbFlwjG2DtX7zqwWyGEbNu
+	 /8Jxc0Oa/b9l8aFDsXtPSBdN3lKrwTuKx1l1YYfbuirj3CnJm3Dlu+5Nv/0gUuWaax
+	 5WPZ5aT4JSwD6FnrbiusbT7n7BkIbdDUSAz/us7VEWp2jPZNjfmViJdkugxdHW4Cha
+	 /UgvkEQZ/Zpxip2cPduOjGDThNxB5DZL4DDfYh0VyL17cI3N9SKtEeDcDS6y1LZV6m
+	 j++HAcElBKc4Q==
+Message-ID: <sashiko-outbox-263401@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 30/65] mm: keep private memory out of the system
- memory totals
+Subject: Re: [PATCH v7 31/65] mm/memory_hotplug: keep private memory out of
+ the auto-movable ratio
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
@@ -84,9 +84,9 @@ To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
  Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-30-1be29f58c80f@gourry.net>
+In-Reply-To: <20261211-private-numa-nodes-v7-31-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-30-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-31-1be29f58c80f@gourry.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: damon@lists.linux.dev
@@ -98,93 +98,59 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 12:26:23 +0000
+Date: Fri, 11 Dec 2026 12:37:06 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] mm: nr_free_pages() and common_file_pages() scan all NUMA
-  zones unconditionally
+- [Low] docs/mm: auto_movable_ratio doc overstates dynamic group
+  kernel-zone fallback
 --
 
-commit 5db96cc3ccf78fa939fe69cd1a75ad9ecd26b4c7
+commit 8c3ee5f5993d2ddf09bbab13f7fa13f9c61dad95
 Author: Gregory Price (Meta) <gourry@gourry.net>
 
-mm: keep private memory out of the system memory totals
+mm/memory_hotplug: keep private memory out of the auto-movable ratio
 
-This commit excludes private memory nodes from totalram_pages(),
-nr_free_pages(), and MemAvailable's file pagecache count, and switches
-several direct NR_FREE_PAGES readers over to nr_free_pages().
+This commit excludes zones and dynamic memory groups on private memory nodes
+from auto-movable ratio accounting and onlines private memory to
+ZONE_MOVABLE under the auto-movable policy, documenting this behavior under
+auto_movable_ratio.
 
-> diff --git a/mm/show_mem.c b/mm/show_mem.c
-> index b938cbcd774a1..1ff750df3df35 100644
-> --- a/mm/show_mem.c
-> +++ b/mm/show_mem.c
-> @@ -30,6 +30,24 @@ static inline void show_node(struct zone *zone)
->  		printk("Node %d ", zone_to_nid(zone));
->  }
+> diff --git a/Documentation/admin-guide/mm/memory-hotplug.rst b/Documentat=
+ion/admin-guide/mm/memory-hotplug.rst
+> index 0207f87251421..e63bf67be93c0 100644
+> --- a/Documentation/admin-guide/mm/memory-hotplug.rst
+> +++ b/Documentation/admin-guide/mm/memory-hotplug.rst
+> @@ -523,6 +523,17 @@ The following module parameters are currently define=
+d:
+>  				 present, for example, because of some firmware
+>  				 allocations.
 > =20
-> +/* File LRU pages on common nodes, whose reclaim frees common memory. */
-> +static unsigned long common_file_pages(void)
-> +{
-> +	unsigned long nr =3D 0;
-> +	int nid;
-> +
-> +	if (!IS_ENABLED(CONFIG_NUMA))
-> +		return global_node_page_state(NR_ACTIVE_FILE) +
-> +		       global_node_page_state(NR_INACTIVE_FILE);
-> +
-> +	for_each_online_node(nid) {
-> +		if (!node_memory_is_private(nid))
-> +			nr +=3D node_page_state(NODE_DATA(nid), NR_ACTIVE_FILE) +
-> +			      node_page_state(NODE_DATA(nid), NR_INACTIVE_FILE);
-> +	}
-> +	return nr;
-> +}
-> +
+> +				 Memory on private memory nodes is not
+> +				 accounted, like ZONE_DEVICE memory: ordinary
+> +				 kernel allocations cannot use it, even in a
+> +				 kernel zone.
+> +				 The ``auto-movable`` policy onlines it to
+> +				 ZONE_MOVABLE, which keeps it offlinable, unless
+> +				 the ratio is 0 or its memory group already has
+> +				 memory in a kernel zone. Explicit
+> +				 ``online_kernel`` and ``online_movable`` are not
+> +				 affected.
 
-[ ... ]
+[Severity: Low]
+Is this accurate for dynamic memory groups?
 
-> @@ -73,11 +90,27 @@ long si_mem_available(void)
->  }
->  EXPORT_SYMBOL_GPL(si_mem_available);
-> =20
-> +/* Free pages of common memory, the memory totalram_pages() counts. */
-> +unsigned long nr_free_pages(void)
-> +{
-> +	unsigned long nr =3D 0;
-> +	int nid;
-> +
-> +	if (!IS_ENABLED(CONFIG_NUMA))
-> +		return global_zone_page_state(NR_FREE_PAGES);
-> +
-> +	for_each_online_node(nid) {
-> +		if (!node_memory_is_private(nid))
-> +			nr +=3D sum_zone_node_page_state(nid, NR_FREE_PAGES);
-> +	}
-> +	return nr;
-> +}
+In auto_movable_zone_for_pfn(), group->present_kernel_pages is only checked
+for static memory groups.  Dynamic memory groups only check online sections
+within the current unit (or skip the check when unit_pages =3D=3D nr_pages)=
+, so
+kernel-zone memory in another unit does not prevent onlining to ZONE_MOVABL=
+E.
 
-[Severity: Medium]
-Can nr_free_pages() and common_file_pages() keep an O(1) fast path when no
-private memory nodes exist?
-
-Previously, nr_free_pages() was an inline read of
-global_zone_page_state(NR_FREE_PAGES), and si_mem_available() read the glob=
-al
-file LRU counters directly.  On every CONFIG_NUMA kernel, nr_free_pages() n=
-ow
-walks all online nodes and MAX_NR_ZONES zones via sum_zone_node_page_state(=
-).
-
-Because global_dirtyable_memory() now calls nr_free_pages(), buffered-write
-dirty throttling hits this O(nodes * MAX_NR_ZONES) scan via
-balance_dirty_pages() -> balance_domain_limits() -> domain_dirty_avail() ->
-global_dirtyable_memory(), adding cross-node overhead on large NUMA systems.
-
-common_file_pages() similarly walks all online nodes in si_mem_available().
-A static branch enabled only when a private memory node is online would keep
-the O(1) global vmstat reads in the common case.
+Should this mention that for dynamic memory groups, the fallback only appli=
+es
+to the current unit, matching the commit message?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D30
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D31
