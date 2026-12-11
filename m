@@ -1,48 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797012629;
-	b=oQ6NS+93fnpIwKV8756cp5DdD4xq8dt1/Rd+QEdWSPNwvSUsBN4fB3Ol4RvmYtGAKBBR
-	 dBAKcdnQji4BrlpbVvTa4AT6KERNey1N6Ghh7pl0B+CTcnHcSkn7nU7s54aK7ikuklPdW
-	 +76Yik8lvCv7naq8yQSqzS6X09tSqBN17+7PPw6wOAq8NPjjjjMO7p/hMesVtRwe2B1Ed
-	 FwYAqoR/z0/Mxo7movBYMShWiJNacfjiscqujnzf+BIybYdjAQNGvSUwCeGuzpekNQ8Kk
-	 bWPmXDhqB4tglh7Zlg2dK6Zm/bnIQJmOTG/iH3ps2RV1aK5ClEAbAnQ4Fg34VYdGG9g==
+	t=1797013571;
+	b=RXoervdw9WN0qBB+9Kgau8s66xTYPh1UWaeKHpE5ihymWhmuYcjyxYD4ikXb9BrhAuJw
+	 SziZRvUltfiepSsGgXLEiCvIj9E4TKgDTxaTxmDlfRtbxds2OuGurfq57lYUw5SzN9evF
+	 4zvbVNu7TgHf9Nvi/Sc9ZVTPy9Ew9xmkXvo2SDwpQT2Bm12OUY2695p4PqhlPa3woWJHK
+	 VYrB48Edl/x5n8UkHh2MZ0N6DMgH+tZwr2WaGQ6texUw7Hmm7pYyfU3WCfJx9ZtN4maHF
+	 Z6ht5fCRDhaejtPAmU+7iQWeBcrv2nPtgp/B2v3EoK5SINvoWGXOYXu5HWRhU0y9KyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797012629;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797013571;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=kIMFywqlXSlSSqaiLX+NQewNzvbJYbvbZ2zJ5FDuCQE=;
-	b=XgBo6T0zMwRxvt4KfwYcHtWDEzVabaWXe/EACfEptxKnhArZwtJiBoJUAIlOjp3QJ8pf
-	 +56KgFIWzNQD3F2X6FrNh4Wp1OwSYk86Etzt0BbjTtBr4NQiZ78WzPVaEMQ4hFgFljloc
-	 xhGh6bhluU5GCkjJvAZROM0tuWEvCuxdrETyYX24Cg67ioWKUaryKmFJQB/4AI/cYBzhE
-	 Za0PznQCKJFLxCKjDA8M4WCxZUW9fLLrQy4vyVJyLg0WPY1AC+cpr++ivw96qJAYu/6+A
-	 8U4vRGkKUMJacZ90CWE090t9/yjXttZD8cmDsvye0abtxDddJMkZwf54RbvHRHdruzw==
+	bh=EhFcCYwG053lX4l00Y//BvqZT6sYsu8cVaSJc9GdOjg=;
+	b=W6duadaCeL/jkaLAlNeNHAzMC//norm8ZCe8XkyvlxCRjqy/O6MNxQDc4a99ANHG9ZkU
+	 iOQRukYGdJYr/HUAJ1pqHbMx5vDQ5cHY+/jAMpGCEi+M0uuV64IEnps/hKcc1G0xSkAu6
+	 q8AEVETi+aTk8Il8VoYYs/z2RDW1TIwqAw74NVpPT3WPc6dVsnGFuNfKiNU8vRcskDTSA
+	 Cfc6RoIObEwMVmC9FTGHy6Bo/7II44D1Am0jom8YUd4BJPOkFDkYXB4DHWbs8iFcSwFXH
+	 e9pCR0lISQcfg5ojze+R5i5Otnb7DaiE6lxsDBl8N22jZntJIeMiXIeKDibEHPBzBYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RaciLoEA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Wb5/ioRl";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 658B0606A330;
-	Fri, 11 Dec 2026 18:10:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 928CA606A31D;
+	Fri, 11 Dec 2026 18:26:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RaciLoEA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D31721F01563;
-	Fri, 11 Dec 2026 18:10:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wb5/ioRl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 465E81F01562;
+	Fri, 11 Dec 2026 18:26:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797012629;
-	bh=kIMFywqlXSlSSqaiLX+NQewNzvbJYbvbZ2zJ5FDuCQE=;
+	s=k20260515; t=1797013571;
+	bh=EhFcCYwG053lX4l00Y//BvqZT6sYsu8cVaSJc9GdOjg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RaciLoEAeTFzecVbMU6bNEZOF9hI+juPurv5P7+wupjlTFSIVPmSBlKMzKmDgMEjX
-	 w6N1sqROeZiGMJUkgI8Dl5xcgZk/FIZzMzP+M+NchTKSwBwU6i31iC+OoTw8SkgyiM
-	 QELuwL21GRboj2aIu0BOIeuySIdusDqelLVpqGfMbLsFfTF9tu3YpBw5x+Jwi7n3Jc
-	 a4anBPl5XGc8lfoBeeRGsqlxhJYubvsD4X6hLPuBb7M0Iteh3TozIwi7UmbjlGxulT
-	 SAKmrKOv+2tLF6ELlZdYbPS8aoMMFZG/q35JWsj7OhBo0ybKgtNq+b8A9NPi77K2Gg
-	 HQlGbL/Y7/Ipg==
-Message-ID: <sashiko-outbox-264227@kernel.org>
+	b=Wb5/ioRl0Cm8cPRE2wxciEUIJmJSNviz+80RGw2gINGS/jLJVA9er2dRVoITckHq1
+	 xGXcN93IrXKLDAiSYFBQYdBO9V0WG8kdZLbe/IGXuxEKRcRVIvn3d8H+OlJKs/6sCw
+	 eCrQWPHSObem0UXrW+75T68cpgm1y6tWgVX4PFlxLE76W7FhwkZSwp9N1fSjEFqmMH
+	 92w6XY2aqDsbtqH2algDK6371YWJHugtGi/1w9xCDmjk2ZB8wKAfgpfVUgC2Nw/mTr
+	 IqyQ12AqwMjow96XwXI8t8veSLph7PX2hC9Jy9RGIPHLX8VRHUah9AO2hc1F2fkNaL
+	 kwBfamfQiyq0A==
+Message-ID: <sashiko-outbox-264287@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 55/65] mm/vmscan: reclaim private nodes for memcg
+Subject: Re: [PATCH v7 57/65] mm: restrict explicit migration to
+ N_MEMORY_MEMPOLICY
 Reply-To: sashiko-reviews@lists.linux.dev
 To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Norov" <yury.norov@gmail.com>, "Rasmus Villemoes" <linux@rasmusvillemoes.dk>, "David
@@ -83,9 +84,9 @@ To: =?utf-8?b?R3JlZ29yeSBQcmljZSAoTWV0YSk=?= <gourry@gourry.net>, "Yury
  Verma" <vishal.l.verma@intel.com>, "Dave Jiang" <dave.jiang@intel.com>, "Alison
  Schofield" <alison.schofield@intel.com>, "Shuah Khan" <shuah@kernel.org>
 Cc: linux-mm@kvack.org, linux-cxl@vger.kernel.org, damon@lists.linux.dev, nvdimm@lists.linux.dev
-In-Reply-To: <20261211-private-numa-nodes-v7-55-1be29f58c80f@gourry.net>
+In-Reply-To: <20261211-private-numa-nodes-v7-57-1be29f58c80f@gourry.net>
 References: <20261211-private-numa-nodes-v7-0-1be29f58c80f@gourry.net>
- <20261211-private-numa-nodes-v7-55-1be29f58c80f@gourry.net>
+ <20261211-private-numa-nodes-v7-57-1be29f58c80f@gourry.net>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: damon@lists.linux.dev
@@ -97,87 +98,86 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 18:10:23 +0000
+Date: Fri, 11 Dec 2026 18:26:06 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] mm: full-struct copy in build_reclaim_zonelist() risks torn
-  reads and latency
-- [Medium] mm: non-atomic full-struct zonelist copy in
-  build_reclaim_zonelist()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] mm: folio_allows_mempolicy() exposes private folios to
+  cpuset_migrate_mm()
 --
 
-commit 88966c0b1734a2efe3ddb89be141b3ec2ec01161
+commit 46da68807ea2104106c6509b7be64c35688da602
 Author: Gregory Price (Meta) <gourry@gourry.net>
 
-mm/vmscan: reclaim private nodes for memcg
+mm: restrict explicit migration to N_MEMORY_MEMPOLICY
 
-This commit adds a per-node ZONELIST_RECLAIM zonelist built from
-N_MEMORY_RECLAIM and switches memcg reclaim in
-try_to_free_mem_cgroup_pages() to walk it so reclaim-capable private
-nodes are included.
+This commit adds folio_allows_mempolicy() and uses it instead of
+folio_is_common_memory() in queue_folios_pmd(), queue_folios_pte_range(),
+and __add_folio_for_migration() so explicit migration can act on folios
+on N_MEMORY_MEMPOLICY private nodes.
 
-> diff --git a/mm/page_alloc.c b/mm/page_alloc.c
-> index a092b719bb705..1db222367a413 100644
-> --- a/mm/page_alloc.c
-> +++ b/mm/page_alloc.c
-
-[ ... ]
-
-> @@ -6093,6 +6097,24 @@ static void update_policy_zone(pg_data_t *pgdat)
+> diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+> index 1e3a39e2cced4..42afffa0e7409 100644
+> --- a/mm/mempolicy.c
+> +++ b/mm/mempolicy.c
+> @@ -709,7 +709,7 @@ static void queue_folios_pmd(pmd_t *pmd, unsigned lon=
+g addr,
+>  		return;
 >  	}
->  }
-> =20
-> +static void build_reclaim_zonelist(pg_data_t *pgdat)
-> +{
-> +	struct zonelist *lists =3D pgdat->node_zonelists;
-> +
-> +	/*
-> +	 * Preserve the exact fallback order when the candidates match: a second
-> +	 * build reads the node_load penalties the fallback build just added.
-> +	 */
-> +	if (nodes_equal(node_states[N_MEMORY_RECLAIM],
-> +			node_states[N_MEMORY_COMMON])) {
-> +		lists[ZONELIST_RECLAIM] =3D lists[ZONELIST_FALLBACK];
-> +		return;
-> +	}
+>  	folio =3D vm_normal_folio_pmd(walk->vma, addr, pmdval);
+> -	if (!folio || !folio_is_common_memory(folio))
+> +	if (!folio || !folio_allows_mempolicy(folio))
+>  		return;
+>  	if (!queue_folio_required(folio, qp))
+>  		return;
+> @@ -767,7 +767,7 @@ static int queue_folios_pte_range(pmd_t *pmd, unsigne=
+d long addr,
+>  			continue;
+>  		}
+>  		folio =3D vm_normal_folio(vma, addr, ptent);
+> -		if (!folio || !folio_is_common_memory(folio))
+> +		if (!folio || !folio_allows_mempolicy(folio))
+>  			continue;
+>  		if (folio_test_large(folio) && max_nr !=3D 1)
+>  			nr =3D folio_pte_batch(folio, pte, ptent, max_nr);
 
 [Severity: Medium]
-Can this whole-struct assignment to lists[ZONELIST_RECLAIM] tear
-zoneref->zone pointers for concurrent memcg reclaimers?
+Can cpuset_migrate_mm_workfn() now migrate folios off a private
+N_MEMORY_MEMPOLICY node?
 
-During memory hotplug, online_pages() -> __build_all_zonelists() rebuilds
-zonelists in place under write_seqlock_irqsave(&zonelist_update_seq, ...)
-without stop_machine().  Concurrently, try_to_free_mem_cgroup_pages()
-walks ZONELIST_RECLAIM via shrink_zones() without zonelist_update_seq.
+cpuset_migrate_mm() filters mwork->from against
+node_states[N_MEMORY_PRIVATE] at queue time and runs do_migrate_pages()
+asynchronously on cpuset_migrate_mm_wq without mem_hotplug_lock.
 
-The compiler lowers the struct assignment to memcpy() over
-sizeof(struct zonelist) bytes, which does not guarantee atomic pointer
-stores (for example, x86_64 __memcpy uses rep movsb under
-X86_FEATURE_FSRM).  A concurrent reader can observe a torn zone pointer:
+When a private N_MEMORY_MEMPOLICY node P loses its last memory in
+offline_pages(), node_clear_memory_state() clears P from N_MEMORY_PRIVATE
+before node_notify(NODE_REMOVED_LAST_MEMORY, ...) calls
+cpuset_handle_hotplug(), so nodes_andnot() leaves P in mwork->from:
 
-CPU0                                CPU1
-online_pages()
-  __build_all_zonelists()
-    write_seqlock_irqsave(...)
-    build_reclaim_zonelist()
-      memcpy(&lists[ZONELIST_RECLAIM],
-             &lists[ZONELIST_FALLBACK],
-             sizeof(struct zonelist))
-                                    try_to_free_mem_cgroup_pages()
-                                      shrink_zones()
-                                        zonelist_zone(z)  <-- torn zone *
-                                        zone->zone_pgdat  <-- page fault
+CPU0 (hotplug)                 kworker (cpuset_migrate_mm_wq)
+offline_pages(P)
+  node_clear_memory_state(P)
+  node_notify(...)
+    ... -> cpuset_migrate_mm()
+      /* P not in N_MEMORY_PRIVATE, kept in mwork->from */
+      queue_work(mwork)
+online_pages(P)
+/* folios faulted onto P */
+                               cpuset_migrate_mm_workfn()
+                                 do_migrate_pages(..., MPOL_MF_MOVE_ALL)
+                                   migrate_to_node(mm, P, ...)
+                                     queue_folios_*()
+                                       <-- migrates private folios
 
-In addition, copying the full struct zonelist (up to ~80 KiB per node
-with CONFIG_NODES_SHIFT=3D10) copies unused entries past the NULL sentinel
-for every possible node with interrupts disabled, extending IRQ-off
-latency and allocator stalls on zonelist_update_seq.
+If P is re-onlined and folios are faulted onto it before the work item
+runs, cpuset_migrate_mm_workfn() calls do_migrate_pages() with
+MPOL_MF_MOVE_ALL.  queue_folios_pmd() and queue_folios_pte_range() then
+accept and migrate those private folios, including shared ones.
 
-Copying only the populated entries up to and including the NULL sentinel
-using WRITE_ONCE() on zoneref->zone would avoid both the torn reads and
-the unused tail copy.
+Passing an internal common-only flag from cpuset_migrate_mm_workfn()
+through do_migrate_pages() to queue_folios_pmd() and
+queue_folios_pte_range() would keep the walk-time guard for cpusets.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-private-nu=
-ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D55
+ma-nodes-v7-0-1be29f58c80f@gourry.net?part=3D57
