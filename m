@@ -1,80 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797064326;
-	b=vxhmnwHxfP9D5alcrerv6xEFDRkiV9KMe/JhdOQxQSKnGst8RL63dUWNmhrmdpQxvwpf
-	 n0bQysBEqHKoSP2G9RHDV6mzBsPvrf17OpLIU25McVMYPQFG9O0XV16oxxpEiaBYgIUb5
-	 n2YYPcG8CyrsKjOueiHU+ZELB5+C/7vvDklkj73/pTlSbHvgygPG+5hjN8js6Z2B56SFi
-	 Y0RUl06SbdPVejKdAWzx3yNz/7jxRwqyN6qYR1EikBIoKlrSPNUpRN4s2Njfy9jtpmwm7
-	 RRX+Mf3fSt+23aklSLzFojuR07n/hQ4cNIF6o4SzbRI2r0MkCU8L2q7jjMG/bRRb+gw==
+	t=1797064692;
+	b=kjBNYb29Nom7xAI2pW5J3tmcoX+E7p0Jmk4G1yoWInvegRwDnrOb/1NTZh5cK9BbCGER
+	 i2m2AQ+y9blhGIaEbFPvUBatgoxbvC5Qa76jR6cWnAxq5xc1JKiIDCbwhcr/XGa4lLQy/
+	 4c5oMmcH5TfPh6sY9cQ0zF+/5x8l+V2+s9/U6h2O2NjjMM+W6Q4XMYOmzEwbA7EFKivLt
+	 k57eZsk76kTvr2R5Cw7SA1F0/GD8cxvQ4rg1RKSAFs4s9BQLxdPhG8IAvE5aeDSY+nRZt
+	 OEep0aAeofI/SK39KCX/2X7XER5+VJK5SmT0+4qDwUy0efIshRuRTPDQHkkU1Vz2Qpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797064326;
-	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=oWLx7kKFsL+1jDxQgzjZGF6EZSe5GYE8A4v/CTVemWY=;
-	b=yr4z5MKQsyPJx5nIEZhjQjFWL/5t5wotHubfdTsvkz50W53q8owsdsAianeV1yTm5mN7
-	 LvNk1VCHo2xoMAJTg0TSOh/y6J3RGSEBWMwpM19kc3ZdFZyHM4pCL1pKrJ97dlAZaTfjd
-	 SS/KVAVU4qJwUXG8AGdjUZr9S5etsaAjuBQCxAQ3KDbfv9FJ1zJRWBfK6LS4d+mdGZr3n
-	 fOhaveyUBFfUH6quaW3Bj2OBircdWGMlgrhpESyol5MAcgILb3JulkIZ4DgFXy7PXq8Yf
-	 nDmxEmAHNcKnqUAnC5FJGqHw1mIm84MNmbFQ2TKt+T8V5dJnZdPlpmf73MZV9qQ+fUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797064692;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=gCQtkix8skIbBDxWUtGsGKTgZ4SQRqxCt7v45i+AcmE=;
+	b=HLqqNFE3SM0XgNrcZDQf/ZFsIz6YltOcB0Crn/sdZC6McfkTOeEFBwnK4Ys1rm90Rso+
+	 Y15oB0odLqZokyf6yxucBpWOYKCAb3QDV90CCRWvmO9d2IZmdPlXedWpkOZzUzXf7XSGY
+	 AQr7EKMDjqLWoqteKXcBcgiLkC+I/KBGTGaC+0Td+/TWuOHjIbkSEvJR7O1e/milHaCux
+	 c+GfEyrRBXwiKKfmhBdduAFBLyhL1i+tr0K4VF4qEY8oaWptX3t0pKscWRr/yedrHv2FI
+	 SH+wmQe6g96utRy6K0FDXIuPHDOlRjoJLkLb9iWWjteLDkIpjlYWcli058OclhsPFPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oHscZZM/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCD0A606A31A
-	for <damon@lists.linux.dev>; Sat, 12 Dec 2026 08:32:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCD0A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 7833f60ef60611f19a56ed5b684f684d-20261212
-X-CTIC-Tags:
-	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
-	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
-	HR_SJ_DIGIT_LEN, HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM
-	HR_SJ_PHRASE, HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT
-	HR_TO_NO_NAME, SA_TRUSTED, SA_EXISTED, SN_TRUSTED, SN_EXISTED
-	SPF_NOPASS, DKIM_NOPASS, DMARC_NOPASS, CIE_BAD, CIE_GOOD_SPF
-	GTI_FG_BS, GTI_RG_INFO, GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:1fac8b46-9cb6-485f-9d36-a3b39396d9c5,IP:10,
-	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:10
-X-CID-INFO: VERSION:1.3.19,REQID:1fac8b46-9cb6-485f-9d36-a3b39396d9c5,IP:10,UR
-	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
-	elease,TS:10
-X-CID-META: VersionHash:7db8b62,CLOUDID:cebefaea9609bab7208e46720d3e1495,BulkI
-	D:261212163150BJX9S8TI,BulkQuantity:0,SF:17|19|66|78|81|82|102|127|136|153
-	|865|898,TC:nil,Content:0|15|50|99,EDM:-3|-100,IP:-2,URL:0,File:nil,RT:nil
-	,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,B
-	RR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 7833f60ef60611f19a56ed5b684f684d-20261212
-X-User: lienze@kylinos.cn
-Received: from ubuntu [(111.193.136.161)] by mailgw.kylinos.cn
-	(envelope-from <lienze@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 346370681; Sat, 12 Dec 2026 16:31:47 +0800
-From: Enze Li <lienze@kylinos.cn>
-To: sj@kernel.org,
-	shuah@kernel.org
-Cc: damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	Enze Li <lienze@kylinos.cn>
-Subject: [PATCH 2/2] selftests/damon: support 32-bit systems for access pattern age
-Date: Sat, 12 Dec 2026 16:31:26 +0800
-Message-ID: <20261212083126.596414-3-lienze@kylinos.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212083126.596414-1-lienze@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA338606A31A
+	for <damon@lists.linux.dev>; Sat, 12 Dec 2026 08:38:12 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oHscZZM/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3745B1F00936;
+	Sat, 12 Dec 2026 08:38:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797064692;
+	bh=gCQtkix8skIbBDxWUtGsGKTgZ4SQRqxCt7v45i+AcmE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=oHscZZM/rYgJK1LSl2Z59vQXZ7CCOeQg2gu5Htxw5iAXDYIEr2kabphR+UaQCYMpP
+	 d2SP1GFsLV0j1OlOP99cjV5vaXrIXg/oIDHZvGtMO8mY0HjVfY7wDygp/wFv23aswL
+	 AbfB6caZUjvfjL8Mq28LbE2jSb4llrrOFEEAe02bsYyUXKsVwTWUOtOrQSOMlO8Ekw
+	 Snm3S7fb7Ke8RhZUkiREQsL9MCtGVS+RZpD6uLW5te8Byn2xsM2Eatt59FBuCplgeF
+	 vJ5jNPDO1kMLDUOKdgrQiwf77zv9kZNv4DbxV1EEkplFCJB/EFCXyabQ/mh0Umimkg
+	 bsUUN9Xmo6y+w==
+Message-ID: <sashiko-outbox-265229@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 1/2] selftests/damon/_damon_sysfs: support 32-bit
+ systems for size range
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Enze Li" <lienze@kylinos.cn>, sj@kernel.org, shuah@kernel.org
+Cc: damon@lists.linux.dev, linux-mm@kvack.org
+In-Reply-To: <20261212083126.596414-2-lienze@kylinos.cn>
 References: <20261212083126.596414-1-lienze@kylinos.cn>
+ <20261212083126.596414-2-lienze@kylinos.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -84,73 +61,35 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sat, 12 Dec 2026 08:38:11 +0000
 
-sysfs_update_schemes_tried_regions_wss_estimation.py, damos_quota.py
-and damos_apply_interval.py set the age maximum to 2**64 - 1, which hits
-the same -ERANGE from kstrtoul() on 32-bit systems.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] selftests/damon: missing Fixes tag for 32-bit size range fix
+--
 
-Use _damon_sysfs.native_bit_width for the age maximum, as done for the
-size maximum.
+commit 20c3fbba2e697e781a3e0f282d36b1af9db9c193
+Author: Enze Li <lienze@kylinos.cn>
 
-Signed-off-by: Enze Li <lienze@kylinos.cn>
----
- tools/testing/selftests/damon/damos_apply_interval.py       | 6 ++++--
- tools/testing/selftests/damon/damos_quota.py                | 3 ++-
- .../sysfs_update_schemes_tried_regions_wss_estimation.py    | 3 ++-
- 3 files changed, 8 insertions(+), 4 deletions(-)
+> selftests/damon/_damon_sysfs: support 32-bit systems for size range
+>
+> The default maximum size of the DAMOS access pattern is 2**64 - 1.
+> DAMON sysfs stores the value in an unsigned long, so kstrtoul() rejects
+> it with -ERANGE on 32-bit systems and a default Damos() cannot start a
+> kdamond.
+>
+> Set the default to 2**native_bit_width - 1 instead.  This keeps the old
+> behavior on 64-bit systems and lets the tests run on 32-bit systems.
+>
+> Signed-off-by: Enze Li <lienze@kylinos.cn>
 
-diff --git a/tools/testing/selftests/damon/damos_apply_interval.py b/tools/testing/selftests/damon/damos_apply_interval.py
-index 0ad110be0fb9..b8f0c065abb2 100755
---- a/tools/testing/selftests/damon/damos_apply_interval.py
-+++ b/tools/testing/selftests/damon/damos_apply_interval.py
-@@ -23,14 +23,16 @@ def main():
-                     _damon_sysfs.Damos(
-                         access_pattern=_damon_sysfs.DamosAccessPattern(
-                             # >= 25% access rate, >= 200ms age
--                            nr_accesses=[5, 20], age=[2, 2**64 - 1]),
-+                            nr_accesses=[5, 20],
-+                            age=[2, 2**_damon_sysfs.native_bit_width - 1]),
-                         # aggregation interval (100 ms) is used
-                         apply_interval_us=0),
-                     # use 10ms apply interval
-                     _damon_sysfs.Damos(
-                         access_pattern=_damon_sysfs.DamosAccessPattern(
-                             # >= 25% access rate, >= 200ms age
--                            nr_accesses=[5, 20], age=[2, 2**64 - 1]),
-+                            nr_accesses=[5, 20],
-+                            age=[2, 2**_damon_sysfs.native_bit_width - 1]),
-                         # explicitly set 10 ms apply interval
-                         apply_interval_us=10 * 1000)
-                     ] # schemes
-diff --git a/tools/testing/selftests/damon/damos_quota.py b/tools/testing/selftests/damon/damos_quota.py
-index bdfd22f00079..4e8746a5d382 100755
---- a/tools/testing/selftests/damon/damos_quota.py
-+++ b/tools/testing/selftests/damon/damos_quota.py
-@@ -24,7 +24,8 @@ def main():
-                 schemes=[_damon_sysfs.Damos(
-                     access_pattern=_damon_sysfs.DamosAccessPattern(
-                         # >= 25% access rate, >= 200ms age
--                        nr_accesses=[5, 20], age=[2, 2**64 - 1]),
-+                        nr_accesses=[5, 20],
-+                        age=[2, 2**_damon_sysfs.native_bit_width - 1]),
-                     quota=_damon_sysfs.DamosQuota(
-                         sz=sz_quota, reset_interval_ms=quota_reset_interval)
-                     )] # schemes
-diff --git a/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_wss_estimation.py b/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_wss_estimation.py
-index 36e7ae5f826d..f5a770f8212b 100755
---- a/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_wss_estimation.py
-+++ b/tools/testing/selftests/damon/sysfs_update_schemes_tried_regions_wss_estimation.py
-@@ -20,7 +20,8 @@ def pass_wss_estimation(sz_region):
-                 schemes=[_damon_sysfs.Damos(
-                     access_pattern=_damon_sysfs.DamosAccessPattern(
-                         # >= 25% access rate, >= 200ms age
--                        nr_accesses=[5, 20], age=[2, 2**64 - 1]))] # schemes
-+                        nr_accesses=[5, 20],
-+                        age=[2, 2**_damon_sysfs.native_bit_width - 1]))] # schemes
-                 )] # contexts
-             )]) # kdamonds
- 
--- 
-2.53.0
+[Severity: Low]
+This fixes a bug where DamosAccessPattern.__init__() defaults self.size
+to [0, 2**64 - 1] on 32-bit systems.  Should this include:
 
+  Fixes: 306abb63a8ca ("selftests/damon: implement a python module for test=
+-purpose DAMON sysfs controls")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212083126.5964=
+14-1-lienze@kylinos.cn?part=3D1
