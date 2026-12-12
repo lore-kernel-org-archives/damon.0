@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797094382;
-	b=2s7824sCi/K+jnDxjTUPyK0rgrCfnHD849qdANYa6csUOurBgjHJpeHLN0tiD7MLeYZT
-	 xh2iefR8VZXXwWPrZbG4kEnKNxkcOOBBEWSECTf/X1xTo0TNHnDXICF3hg2SAph8Q0kCz
-	 WikHKlER7NnzQ3LbNrwpoUVpXa2uDnKg9xFNuRQQRYcCYfAsmI9P/I7/LCQxTXJuvY6UP
-	 rqGQtOqgJcslgPkt9c7u8gv07b+BTxMxodDhdy9GKo97zwyovtXXh6M7paHPr3+bye4Ih
-	 bmQsTH54ib+brn1WGIc0xGR5HgVIvI6Eb5l9i4GsjYBxdycxyTtaWhozS1ywJHD3s4A==
+	t=1797094885;
+	b=BVDd3dgE3OGiqE2SGY62M23d1aCxgRBjhPtQPJ4pOBMHy5G/TmLgZ/JIfLQ7j/BDdENr
+	 enrF/vzY87krLDPeSkvp+tVxkDQx0tnSzrUx9clcCGLOuwOoQ2RZ4lZWvR7VehUjkMjsA
+	 DaaO9595CJLegeYKnbGAuGmT6gEgI2YutqIHi4o/uTBIHCGiddpBoCDX1D0RvFTfP36yD
+	 strtMmKaJeYi2ZK8ZcKGA7ozT5tVlBHK4N99jKo51wAJrJZ43iiF7Pcm/WJF9q9o+82Qv
+	 fMbcXW/7LVmZMysYXRnYOdfUXMU7CsVkJZsT+oVMhxJdErOsSmWkRTa2VC+rzpP5OWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797094382;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797094885;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=eJ4mOAv+tSxOdqFFM+AFDYFktsJrNTUUg0F2WgbtSiY=;
-	b=R6VotK93eU7rhE2oZVa4zaSx+74vHda5fV7Lyxls7sMbtdrP3cyUvcxXkAUOhsLVR24F
-	 uUHsy9CLy/hDYhBz5wS5tlNio1hiD0ZXlNI5JIpvXkPJyTktiJGOX0d9No1GO94yJEl4Z
-	 IvQNSzZbvlY2Ijj+IQYdia2C4ovDM9hGYNY3IpS17j/xSedjOMIc/0PHa0LIZOMQj9/ml
-	 z/DzcceBKPsg5gZ1zCfF8PLGD6zM9dkUVyU3L/xA44AclwH1YUX4Zu/4lOSezfWzJE2VE
-	 umLcPqFglNuiISDvZyufEdw/qivQvq0yM6zR58DzPY7OjvAiYaMNYNJpP+2y66i+PQg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=hthAnx7M2NowGEh7gpmasxRG3PwAhSiQPVS0pIahEJQ=;
+	b=lbErxO+h/02pvONb2RN1LLsGIGmVjdKMBe4zSzHqTEfY7+EXFl1bOWW3mNLN2FzXuj+u
+	 J3dELfdg6LleXiSCZ89EksQssrrXUaM44EYlZZc4Mp2HUbT13oHki9EkK4Cr5ORvuh983
+	 j4VPU35kPZnAhTxa+mm/b+PXeVodlbs9rjhYDwLnoLvRzDl0MSnxwrlU+zOYwDym5mDHI
+	 qfHKx8B2KQeBpaZk6fZhdzBBqwEdgurIfH21vc7QHp8w7y9+ccim8qNYvNJzBKq53PlO/
+	 FSy6/ksv/opA4mct67zRwxuX0xz1DL138Ro3f1lvx3PYsK9VLZgPW24eNlPFSvpsyDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W9Mv49Od;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lRi1fhFD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1FED606A31A
-	for <damon@lists.linux.dev>; Sat, 12 Dec 2026 16:53:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD0C606A32C;
+	Sat, 12 Dec 2026 17:01:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W9Mv49Od
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6FA8D1F01562;
-	Sat, 12 Dec 2026 16:53:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lRi1fhFD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28CA91F01566;
+	Sat, 12 Dec 2026 17:01:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797094381;
-	bh=eJ4mOAv+tSxOdqFFM+AFDYFktsJrNTUUg0F2WgbtSiY=;
+	s=k20260515; t=1797094885;
+	bh=hthAnx7M2NowGEh7gpmasxRG3PwAhSiQPVS0pIahEJQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W9Mv49OdhEwxGoH9kphbgostAjCjsVh+Ueeou14UgSd2QCyBcsKu98otTlnNaI4k3
-	 Cgb6zvnh8DQnwNxyVsdWFIy91uh6Mt1XFiNHALegjvgBrD2Ftav09u6m4Vl1ZDzXYS
-	 Hhf1anecbrfI2OKws4+wksuf7Vm3G7rpCLgGhXUYjF2P/yIMX4NBPx20m0aeVkQHVT
-	 v14U5ojBbVmf7+JKeqQt+zsZMg+p+fZwHU2950/nksVpiotqFs+CJYifYeBYHFIcho
-	 JTRe5Wan//1giLJsbToSEm4nW4hhjIQMTXj/sUU5xYiMlAilwihSNj73nU3E37ccJo
-	 QjqAPZ+ipbFCQ==
+	b=lRi1fhFDF6T2J21R+JX/PT8MPHYg5C5SlMKC53peUa2rH2SzDNsrE+IA6KHlvVWB7
+	 3XjqQz1LRv/v28++6eHNUlKiF7wFJb6Nr4qNee0uLSih98oBDa3aMSry+LJdAXBX7B
+	 EBK0qrm37aO5kvg4WnxrlSQGc/MHwPNXGOwr2YkRdFGi0pDiy7+mWcNVRSpxzzB0B8
+	 Q6QA0cJ83f695mXnEVeXYfO2QmLKM6NtnfnaFcAXc5LhRAdjjQugD4DjmAj3VW/HeF
+	 anh5d8tB+iv4h4weQUbtCDbl6zh3MUtaMkdrkR4gMnSQnQ8SILbUD+ulZmrToovYoc
+	 9FGHI7mkwneVA==
 From: SJ Park <sj@kernel.org>
-To: sashiko-bot@kernel.org
+To: Enze Li <lienze@kylinos.cn>
 Cc: SJ Park <sj@kernel.org>,
-	"Enze Li" <lienze@kylinos.cn>,
 	shuah@kernel.org,
 	damon@lists.linux.dev,
-	linux-mm@kvack.org
-Subject: Re: [PATCH 1/2] selftests/damon/_damon_sysfs: support 32-bit systems for size range
-Date: Sat, 12 Dec 2026 08:52:48 -0800
-Message-ID: <20261212165249.159009-1-sj@kernel.org>
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH 2/2] selftests/damon: support 32-bit systems for access pattern age
+Date: Sat, 12 Dec 2026 09:01:17 -0800
+Message-ID: <20261212170118.159346-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-265229@kernel.org>
+In-Reply-To: <20261212083126.596414-3-lienze@kylinos.cn>
 References: 
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
@@ -62,44 +61,51 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Sat, 12 Dec 2026 08:38:11 +0000 sashiko-bot@kernel.org wrote:
+On Sat, 12 Dec 2026 16:31:26 +0800 Enze Li <lienze@kylinos.cn> wrote:
 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] selftests/damon: missing Fixes tag for 32-bit size range fix
-> --
-> 
-> commit 20c3fbba2e697e781a3e0f282d36b1af9db9c193
-> Author: Enze Li <lienze@kylinos.cn>
-> 
-> > selftests/damon/_damon_sysfs: support 32-bit systems for size range
-> >
-> > The default maximum size of the DAMOS access pattern is 2**64 - 1.
-> > DAMON sysfs stores the value in an unsigned long, so kstrtoul() rejects
-> > it with -ERANGE on 32-bit systems and a default Damos() cannot start a
-> > kdamond.
-> >
-> > Set the default to 2**native_bit_width - 1 instead.  This keeps the old
-> > behavior on 64-bit systems and lets the tests run on 32-bit systems.
-> >
-> > Signed-off-by: Enze Li <lienze@kylinos.cn>
-> 
-> [Severity: Low]
-> This fixes a bug where DamosAccessPattern.__init__() defaults self.size
-> to [0, 2**64 - 1] on 32-bit systems.  Should this include:
-> 
->   Fixes: 306abb63a8ca ("selftests/damon: implement a python module for test-purpose DAMON sysfs controls")
+> sysfs_update_schemes_tried_regions_wss_estimation.py, damos_quota.py
+> and damos_apply_interval.py set the age maximum to 2**64 - 1, which hits
+> the same -ERANGE from kstrtoul() on 32-bit systems.
 
-Makes sense to me.  Could we add this, Enze?
+Good catch, thank you for sharing this, Enze.
 
 > 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261212083126.596414-1-lienze@kylinos.cn?part=1
+> Use _damon_sysfs.native_bit_width for the age maximum, as done for the
+> size maximum.
 > 
+> Signed-off-by: Enze Li <lienze@kylinos.cn>
+> ---
+>  tools/testing/selftests/damon/damos_apply_interval.py       | 6 ++++--
+>  tools/testing/selftests/damon/damos_quota.py                | 3 ++-
+>  .../sysfs_update_schemes_tried_regions_wss_estimation.py    | 3 ++-
+>  3 files changed, 8 insertions(+), 4 deletions(-)
+> 
+> diff --git a/tools/testing/selftests/damon/damos_apply_interval.py b/tools/testing/selftests/damon/damos_apply_interval.py
+> index 0ad110be0fb9..b8f0c065abb2 100755
+> --- a/tools/testing/selftests/damon/damos_apply_interval.py
+> +++ b/tools/testing/selftests/damon/damos_apply_interval.py
+> @@ -23,14 +23,16 @@ def main():
+>                      _damon_sysfs.Damos(
+>                          access_pattern=_damon_sysfs.DamosAccessPattern(
+>                              # >= 25% access rate, >= 200ms age
+> -                            nr_accesses=[5, 20], age=[2, 2**64 - 1]),
+> +                            nr_accesses=[5, 20],
+> +                            age=[2, 2**_damon_sysfs.native_bit_width - 1]),
+
+What we need is ULONG_MAX.  Could we define ulong_max as
+ctypes.c_ulong(-1).value in _damon_sysfs and reuse it here?
+
+Same comment for other changes below.
+
+FYI, damos_access_pattern->max_age_region is 'unsigned int'.  So technically
+speaking, we should set this as UINT_MAX.  But the sysfs file do receive
+'unsigned long'.  If we set it ULONG_MAX, ->max_age_region will simply casted
+and be UINT_MAX.  Hence, this is fine in my opinion.
 
 
 Thanks,
 SJ
+
+[...]
