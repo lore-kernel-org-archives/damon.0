@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797261507;
-	b=N6ei4PYUzEMiJdx7n1WBYWM0bi1XsSzyIqXBDl/WwB/5cyZ92O8SeJiHZZF9Isj2s7ab
-	 Kkt5WqMeCSTe8wTAD6cB8S+YsXu1fgNnow1seokw35V0Kss58TG1ZKWLOt92CFKptkWbr
-	 tj3EcVi754DUtHpPR7Iq5F08z9Cng1j5fZCvEhkrVaztFewWuVDN/kqQb6xnH/jfC7Cip
-	 +w8SGeTYFM7y4L7EAfGEs9Gotsh24HJ93vKZWKb6r+w6KlV63OUQYWlOHoOI9FVEJddxW
-	 Wt9qo6+XMX+QtpZLyEd0/mnEdoLfCTGhJSIXe57+DYVbyOGgktI6D6PS+mdLwRD/fqQ==
+	t=1797261929;
+	b=0yvggVcXy4uFZz5z2gCqt8FGOqDY+f2BWeGdbmb4u7E24xv+uDGdRP4T8szg5gMJexlW
+	 YcRtGfL/nx+op8jtPUybiF1zsK+wQfnNJKbOH0qhpE46ZiZAEguaGxP2TBtK1A3XYKVJk
+	 1dSJifepR0/U6irUQjJCYilVQecf4kLhC7PULzaA5vqSnpgJ8DjYwccBwG49Ap3xJ6mH1
+	 0ouf5VVmjLVEkEWzgutYnJULNmbMi3qu8wLaXNRUbQ40wuFJ0B78NBcXz8B8gqISMRp4w
+	 w9KLFSjxkUxVkpKIeJjh/OqWTBEMByHmQYI3m3mpcSciKzw3Y6P2l5x4YROvx9EDNJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797261507;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797261929;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=W7MdLVDmeeixi9KH9h8LrpgsRbhGm4sFh+oEKseq2CY=;
-	b=Hp4JgtuBL7SRehEXI+60K6pUgHSiGL1B+DWmhrK4lQwhB8eMnhVuHGDPa0TMsxXbajNH
-	 lqqALlzxQCa7rm4ywomR0z7JLzJORPVOzxw1DTivH+R1GEsfvW8LOPAk88gCLf+4rvPUk
-	 vRTzxniX5mWC6KtsXT41eWe7aggsvBCTrhp8QSSIz197xB/20jbVde+88LwJ7gBro7bxj
-	 rgxfQf7CqXiivLe2xJ6em6mMLBUDIcnZ7y5mF/nZWtjmHDPw/NVcI7XqAeek3aPRnwssh
-	 lFDrlyZz0EYm1+PU8A1okPmkR90K+Enf2NZqbWFZ0zilvgqqpZgIgkQ2NwS9ROyApMg==
+	bh=PM7A3b6LcsgWhq3XeCy5cxPpCvFkiTj40Ah6nBF0y+Q=;
+	b=K37DIqMf4M5kjUPTZhKB7Zm6yu21fvlYdbUjJv6Qr1pMa+1BSSBPySacQm9M564wX46L
+	 AOy23u5w3dyqkthIm3EMHc+DKOudIzmiQJoNPz+e5zNtO7fKfo34IJ9wWkCV5vEa5VztC
+	 tNOPIgOJAyc4l8yySLxaRFVjfdRgGrFsGs9TzeuCUBah7PAIndLHk4YkvARVrG0RYoOt6
+	 lgXJQcpmOPg287zE+NOR9bSCveXzdeap616PCVw+tI/ytMQWloXc8DN1HnQJxTTF22bIo
+	 DOU/hYhj+Mzvv0Y9HDFJ+pPw1/GuJHmoP5ddgnEzbT57t4lkzqZKgFbCAhlyilnwkIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+sjbAKp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aaVtg+Jz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31DEA606A32F;
-	Mon, 14 Dec 2026 15:18:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 894AC606A330;
+	Mon, 14 Dec 2026 15:25:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+sjbAKp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 976EF1F01566;
-	Mon, 14 Dec 2026 15:18:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aaVtg+Jz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4C951F00936;
+	Mon, 14 Dec 2026 15:25:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797261506;
-	bh=W7MdLVDmeeixi9KH9h8LrpgsRbhGm4sFh+oEKseq2CY=;
+	s=k20260515; t=1797261929;
+	bh=PM7A3b6LcsgWhq3XeCy5cxPpCvFkiTj40Ah6nBF0y+Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=J+sjbAKpGB4XU5xkENmr7U7fdFFL2wvrJaL3WUA19tr8If51aYHYeeqcTbZc1Qo8S
-	 BjiCxEiT6SLw+uOHGzRBq0cNE0U0iqlB4Ehe7w1ZBsn09S1A8KDjLuhw/duciUrBa/
-	 ysHchTxQm3o6Td07oLZwaPZBdDO5Is9VzBRBC2XI/Jcvt1+2jGRbOReHnVDx1APd4L
-	 a8gZ8L8FOmmQNbagcXvi4ikbb6ZmhYfHz7nh1+ggi/0taAC5dqqG+3mApRoiVSEIKY
-	 NEDppxzvRObOFxyQ8ZeeAX9TA0JGlA17xnZ2ocaW6OaB3bRvYjNOfcXtaIf3OZ1r5E
-	 snFxmAVdLCGiA==
+	b=aaVtg+Jzsz9xGnCI8dF5n6qHJ0YNICtYBsmcjsPHRoU/eMUX4IVzmhOfScnzjqt4W
+	 bqXthP6czyPwbpqKzequcIWUc4kOOd9fcTxjNIH9Z5UgoL+JC5VPYKJ2SIGDLAyou4
+	 d5nG6x21Phsk0FuWHAcTdbK9j5uvG2vXwEeqTh/aSgwOx88AInUObY+xugGhEH36Cf
+	 pWp3JTOVYfSYOTAbeFTgZYkT7W36KEiqFcgar7NLelfg1bZl8yTJ+NyPvONMBqiDw2
+	 +qmMuovJK0IeJVRpzXX5oWnPWR9d49i3jsfrJDyHZbkBJ0U173jipTfsN/gEmaLyiW
+	 PnA1aCs2EGSpA==
 From: SJ Park <sj@kernel.org>
 To: Enze Li <lienze@kylinos.cn>
 Cc: SJ Park <sj@kernel.org>,
 	shuah@kernel.org,
+	akpm@linux-foundation.org,
 	damon@lists.linux.dev,
 	linux-mm@kvack.org,
 	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH 0/2] selftests/damon: add support for 32-bit systems
-Date: Mon, 14 Dec 2026 07:18:18 -0800
-Message-ID: <20261214151819.95903-1-sj@kernel.org>
+Subject: Re: [PATCH v2 0/2] selftests/damon: add support for 32-bit systems
+Date: Mon, 14 Dec 2026 07:25:21 -0800
+Message-ID: <20261214152522.97165-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <4cf65a09-5e3b-4082-89e4-06549436ac27@kylinos.cn>
+In-Reply-To: <20261214081531.501398-1-lienze@kylinos.cn>
 References: 
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
@@ -63,28 +64,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Mon, 14 Dec 2026 16:21:52 +0800 Enze Li <lienze@kylinos.cn> wrote:
+On Mon, 14 Dec 2026 16:15:29 +0800 Enze Li <lienze@kylinos.cn> wrote:
 
-> Hi SJ,
+> Hi,
 > 
-> On Sat, Dec 12 2026 at 9:06:20 AM -0800, SJ Park wrote:
-> > Hello Enze,
-> > 
-> > On Sat, 12 Dec 2026 16:31:24 +0800 Enze Li <lienze@kylinos.cn> wrote:
-> [...]
-> > 
-> > Looks good overall but I left a few comments for minor things.  Please address
-> > those.
-> > 
-> [...]
+> The 32-bit overflow fix series [1] needs to be validated on a 32-bit
+> system.  While reviewing that series and preparing the DAMON selftests
+> for that run, I found the tests fail to start at all on 32-bit systems:
+> the size and age maximums are written to sysfs as 2**64 - 1, which
+> kstrtoul() rejects with -ERANGE.  kdamonds fails to start and the tests
+> exit.
 > 
-> Thank you for the review.  All comments are addressed in v2 [1],
-> including the ulong_max conversion and the Fixes tags.
+> Make the selftests work on 32-bit systems.  Patch 1 sets the default size
+> maximum to ULONG_MAX in _damon_sysfs.py; patch 2 reuses it for the age
+> maximum in three callers.
+> 
+> Tested on both 32-bit and 64-bit systems, and all selftests passed.
+> 
+> Thanks,
+> Enze
+> 
+> Changes in v2 [2]:
+> - Use ULONG_MAX, obtained via ctypes.c_ulong(-1).value, instead of deriving
+>   the value from the native pointer width, as suggested by SJ.
+> - Add Fixes tags to both patches, as SJ suggested.
 
-Thank you Enze.  Nevertheless, from the next time, please reply to comments and
-share your revision plan before posting the new version.  And wait more time
-before posting the new version, so that others can comment if they have any
-opinion.
+As I also commented on v2, please share the revision plan first and wait for
+additional comments before posting a new version, from the next time.
+
+> 
+> [1] https://lore.kernel.org/all/20261211030914.2026084-1-liujinlong176@163.com/
+> [2] https://lore.kernel.org/all/20261212083126.596414-1-lienze@kylinos.cn/
+> 
+> Enze Li (2):
+>   selftests/damon/_damon_sysfs: support 32-bit systems for size range
+>   selftests/damon: support 32-bit systems for access pattern age
+
+All look good to me.  For the series,
+
+Reviewed-by: SJ Park <sj@kernel.org>
+
+I will add this series to damon.git for-next tree [1] after 7.5-rc1 release.  I
+might make minor commit messagee updates if it looks needed.  So, no action
+from your side is needed for now.
+
+[1] https://origin.kernel.org/doc/html/next/mm/damon/maintainer-profile.html#key-cycle-dates
 
 
 Thanks,
