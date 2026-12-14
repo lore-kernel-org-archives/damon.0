@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797262996;
-	b=W23sFgdn7LNmYX5/sbyN82obp0BQCvK01LkGikSRFd+QPNuIZMMunhh44C1F/ATzUCT2
-	 XqFh7aHKCGv3/SDevu9BCCjzshdMtGc/Cqrn+PwM6SvJNmLazjKURY/aK+qrkaVf6k6CE
-	 v2YMMDA1/gKZVsvpyEmRFJhMXnCdJ7C2Kc/nlmrHEff8zaBHapVzb8CjIfYzHLOfSBaj6
-	 mm2mWxn2kkQoiZUBME4Xt4KHwyH7gFrGESsDjdTBnL55I2Xa04AyQFvkeC5RjKbxZ9owp
-	 bdcqkFX6n7t/iNR+bUrrqsW2Vn7dgiT6q4gwatJJ15om5yuG9CivJR9C/C4OTOjng+w==
+	t=1797263289;
+	b=da0ZvqebZY7drvbHspPfOOM914x3E46Y25asTJDpm/ItQE64O0jnehkAraUuUdJKGk6g
+	 ZOTGDK3zccpx0lKEey9lhdEvF61z0hp2NUkzxGMnQv5q+2+viWCw5XTL0LoUcA171vFV5
+	 Y976Kn5f5Hcv6JzEGlOtD1aLoaZwF3W1sDroJfnlOKEEmybFHj4FvWuZYMX2tml11VeSL
+	 9Dd6TNI9AbTDNJgd1VALxgHTL5JHgGDTuYZhjmBfkK1Iu7XuvdcsuzTFiZacIjmikIoe5
+	 D3MgzXLWErOhSvzK/e19+Ff7u4eFN6VohA6Z49c4CWHef9yYO+Ev0+K3NEKgyWqbN7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797262996;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797263289;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=AfP2P3ke0XBBy+GiNoW3zmv8bH84PslA+3ZfMjS6lBk=;
-	b=hJNf2PVzZSYoeJ3PvpTzQ/6jpqe458JKa6jlf9ghyAG11PXpOaYnhObtdqa9+FojRU2i
-	 LzZz/Vlg/jW44T93u0sSxiNkuol9yVcer+vy8uwsG5577jiuOY3iuPD7n0KdbnE/eHg+J
-	 GS+hm3paak0DVGiChqoLvAU6/EmJmBkGSqH+eaWI93gpMeNPxGS8kgAjKseI3rHtUKXtf
-	 p3eY1F3QMc/Pxdj7cPuz7+NVHczhIH/a0sXFrTl5VrYx4l3zkK76tYru7nH3GHWiw+Xwi
-	 sdVleEyTvj/B5j7yktKE2n9xiCw/aiBveDVplCKyXPZKUrW2L9mxUbgUcFm0wzytYXw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=BCNsfe8yXTNNMVgOx4BDTO9YqqVqrEwslfruaX1sd/I=;
+	b=vWT92VGXNBRKqTELjhCFrqbk5k9/MXqEGVMRBzfG5QandzZug25N3jrFGGst3oUdZUWK
+	 S0qSdSHBksm/PNMVsZOGzlyb9XZ2iLl26G4OSFT+MzTL6zSMNoFdCRXyX7EUmTT0crBFk
+	 amnuhU1KzlOdeY2kcxIxuNoEtnRF2EzJYynWOZXTSjDF7y0uig7lfCJlr0ndqz7YvY3ej
+	 TXySlLHsJLog/1gJYevE/L/uEu8SblC8CbKD8mMF6tKm6h1+uLIiMr342PgWCzhqJnhw+
+	 VWEm7Z7zUsoivDy3iCGtMrfeNJ+NvDf1Q73yCALsFXZ8p9McVTpURdaG6WHEw5ysxmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ElXPr4tl;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9H1XwUS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1288606A31D
-	for <damon@lists.linux.dev>; Mon, 14 Dec 2026 15:43:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CE7F606A31D
+	for <damon@lists.linux.dev>; Mon, 14 Dec 2026 15:48:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ElXPr4tl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49E841F00936;
-	Mon, 14 Dec 2026 15:43:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9H1XwUS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4D871F01564;
+	Mon, 14 Dec 2026 15:48:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797262996;
-	bh=AfP2P3ke0XBBy+GiNoW3zmv8bH84PslA+3ZfMjS6lBk=;
+	s=k20260515; t=1797263289;
+	bh=BCNsfe8yXTNNMVgOx4BDTO9YqqVqrEwslfruaX1sd/I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ElXPr4tlAMYK5kZZXLfexxvYdoxCrsHexlIhcrdqHVUYSbDcbqNmmPfBXoACyvdBx
-	 +V/QzRhVGBuEkXqdBPQ52kqws4YpPKi0ABHplVsw0/k2OpHSk+niHHUvI9UfV9Zp5o
-	 UL9MIWJ73u1J7CuctTTxjuE9UH0orfi17txSzb/h1MS7qkfT62f5+kXPRjffPL/LTl
-	 XUDCF6DZG9+/uLmRVnh4W6KOQbKZ0PgNhEKur4+iwoaYFY71Eln5ObzxDj4frycBVm
-	 6/DTy7o7l3yi9z/ue3XOVyal0xOsxe0icXC0ipTPCMVEdCTw6ACgjC+IwZhNBCCYaV
-	 lDvsQ9VOFZNMA==
+	b=X9H1XwUS43YhxNHyoUwmvZovWXzr+/d6yGumnq3znN0LKy00bYS7zizWj2enpvz4y
+	 7UnA02OGZvKwJFA82qgx7PXCxjpDvvsHb6zdf2c3a4ptMdHH/HOiyBmUQLCj4UMM6V
+	 aXkf21a3Ai3i1ckK4HTu9sWDvdeKMtAu0t3RvH3jRzdDYVC9Uks17RwVNNF3kJOOn0
+	 ulXXnS9MGAs9G9HS0H/cH2G/rS3R4uUf2cBhaiPsnUJ2D98Zf1rA8fYhFlvAi0uXcb
+	 uhlDHqUrjD/4Ay7EfHeOcSe6mxUbk43A49p9OzfLYJKwGhqiFjB+PU5EdBnVqUYeOT
+	 lIruFSUAaIvBw==
 From: SJ Park <sj@kernel.org>
-To: sashiko-bot@kernel.org
+To: liujinlong176@163.com
 Cc: SJ Park <sj@kernel.org>,
-	liujinlong176@163.com,
-	"Andrew Morton" <akpm@linux-foundation.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
 	damon@lists.linux.dev,
 	linux-mm@kvack.org,
-	"Enze Li" <enze.li@linux.dev>,
-	"Aveline Noir" <jm5905938@gmail.com>,
+	Enze Li <enze.li@linux.dev>,
+	Aveline Noir <jm5905938@gmail.com>,
 	liujinlong <liujinlong@kylinos.cn>
-Subject: Re: [PATCH v4 2/5] mm/damon/core: fix 32-bit overflow in intervals score
-Date: Mon, 14 Dec 2026 07:43:07 -0800
-Message-ID: <20261214154309.98391-1-sj@kernel.org>
+Subject: Re: [PATCH v4 0/5] mm/damon/core: fix 32-bit overflow in monitoring calculations
+Date: Mon, 14 Dec 2026 07:48:01 -0800
+Message-ID: <20261214154801.98979-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-268106@kernel.org>
+In-Reply-To: <20261214081643.3788770-1-liujinlong176@163.com>
 References: 
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
@@ -65,81 +63,69 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Mon, 14 Dec 2026 08:30:20 +0000 sashiko-bot@kernel.org wrote:
+Hello liujinlong,
 
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Medium] mm/damon: score overflow and 32-bit truncation in
->   damon_get_intervals_score()
-> --
-> 
-> commit 7132fc4a565b450e68efb81283fc00139a132444
-> Author: liujinlong <liujinlong@kylinos.cn>
-> 
-> mm/damon/core: fix 32-bit overflow in intervals score
-> 
-> This commit changes damon_get_intervals_score() to accumulate region
-> access events in u64 and compute target_access_events and the returned
-> score using div64_u64_rem() and div64_u64().
-> 
-> > diff --git a/mm/damon/core.c b/mm/damon/core.c
-> > index dc0d62ee7c05d..b476b56bd49de 100644
-> > --- a/mm/damon/core.c
-> > +++ b/mm/damon/core.c
-> > @@ -2815,20 +2815,29 @@ static unsigned long damon_get_intervals_score(struct damon_ctx *c)
-> >  {
-> >  	struct damon_target *t;
-> >  	struct damon_region *r;
-> > -	unsigned long sz_region, max_access_events = 0, access_events = 0;
-> > -	unsigned long target_access_events;
-> > +	unsigned long sz_region;
-> > +	u64 max_access_events = 0, access_events = 0;
-> > +	u64 target_access_events, score, quotient, remainder;
-> >  	unsigned long goal_bp = c->attrs.intervals_goal.access_bp;
-> 
-> [ ... ]
-> 
-> >  	target_access_events = target_access_events ? : 1;
-> > -	return mult_frac(access_events, 10000, target_access_events);
-> > +	score = div64_u64_rem(access_events, target_access_events,
-> > +			      &remainder);
-> > +	quotient = div64_u64_rem(remainder * 100, target_access_events,
-> > +				 &remainder);
-> > +	return score * 10000 + quotient * 100 +
-> > +		div64_u64(remainder * 100, target_access_events);
-> >  }
-> 
-> [Severity: Medium]
-> Can the return expression overflow u64 in score * 10000 or truncate when
-> narrowed to 32-bit unsigned long?
-> 
-> When intervals_goal.access_bp is 0 (the sysfs default, accepted by
-> damon_valid_intervals_goal()), target_access_events is clamped to 1 and
-> score equals access_events.  On 32-bit systems, a 256 MiB region accessed
-> once makes score * 10000 wrap to 0 when narrowed to unsigned long.
-> 
-> damon_get_intervals_adaptation_bp() passes this score to
-> damon_feed_loop_next_input(), which saturates at score >= 20000 to halve
-> sample_interval.  When truncation wraps the score below 20000, the loop
-> increases sample_interval instead of decreasing it.
-> 
-> On 64-bit systems, score * 10000 also overflows u64 when
-> target_access_events is 1 and access_events exceeds U64_MAX / 10000.
-> 
-> Returning 20000 early once score >= 2 avoids both the 32-bit truncation
-> and the 64-bit overflow.
+On Mon, 14 Dec 2026 16:16:38 +0800 liujinlong176@163.com wrote:
 
-Maybe this can be done as a followup.  Not necessarily a blocker for this patch
-though, in my opinion.
+> From: liujinlong <liujinlong@kylinos.cn>
+> 
+> Several monitoring calculations in mm/damon/core.c multiply values in
+> unsigned long, which is 32 bits on 32-bit architectures.  The products
+> overflow with the default parameters, producing incorrect results for
+> region age tracking, interval auto-tuning, and the weighted averages
+> computed when merging regions.
+> 
+> The five fixes are independent, but address the same class of 32-bit
+> overflow.  The divisions use div64_u64() and div64_u64_rem(), which
+> 32-bit builds can link, and the intervals score is calculated in the way
+> mult_frac() does, so that no intermediate product needs to exceed 64
+> bits on both 32-bit and 64-bit builds.
+> 
+> liujinlong (5):
+>   mm/damon/core: fix 32-bit overflow in age conversion
+>   mm/damon/core: fix 32-bit overflow in intervals score
+>   mm/damon/core: fix 32-bit overflow in nr_accesses weighted average
+>   mm/damon/core: fix 32-bit overflow in age weighted average
+>   mm/damon/core: fix 32-bit overflow in probe_hits weighted average
+> 
+>  mm/damon/core.c | 35 +++++++++++++++++++++++------------
+>  1 file changed, 23 insertions(+), 12 deletions(-)
+> 
+> ---
+> 
+> Changes in v4:
+> - Fix the two 64-bit overflows in the intervals score that Sashiko and
+>   Aveline Noir reported.  The target access events and the score are
+>   calculated in the way mult_frac() does, by splitting the division into
+>   the quotient and the remainder, so that neither
+>   max_access_events * goal_bp nor access_events * 10000 is calculated.
+> - Add the changelogs of all previous revisions.
+> 
+> Changes in v3:
+> - Rebase onto the latest mm-new, as Enze Li and SeongJae Park asked.  The
+>   region merge patch now follows the damon_for_each_probe() loop.
+> - Split the series into one patch per overflow.
+> - Use div64_u64() instead of mul_u64_u64_div_u64(), which can raise a
+>   #DE on x86_64, as Sashiko reported.
 
-> 
-> -- 
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261214081643.3788770-1-liujinlong176@163.com?part=2
-> 
+Thank you for this series.  However, you didn't reply to my comments on v3.
+You ignored my reposting sequence suggestion that I replied to v2.  If you do
+so again from the next time, I will IGNORE the patch series.
+
+Patches look good to me.  For the series,
+
+Reviewed-by: SJ Park <sj@kernel.org>
+
+I will add this patch to damon.git for-next tree [1] after 7.5-rc1 release.  I
+might make a few minor commit messges if it looks needed.  So, no action from
+your side is needed for now.
+
+[1] https://origin.kernel.org/doc/html/next/mm/damon/maintainer-profile.html#key-cycle-dates
 
 
 Thanks,
 SJ
+
+[...]
