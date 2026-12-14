@@ -1,47 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236245;
-	b=givwvRWXl2Y8bX5NHWDx6CX8J6hXycw7qCNNamSDX6/kllIEoZxT6jjfDBdtWYV9FULz
-	 m60uxBeSqtx6NRmjmgXxCcRX0TNOtWZdliQkjEPnK3aKWaWQD68Vcj+I8QBng3q70zC+r
-	 yPoj3POj+JT1W/9cmPn2B7omS+DpynEkMXoRPaDlszhVhZnBVAZ6oXqZlBIYv7Kn/9KCl
-	 CmmHimBLsk8ZPsIOzvejiRY2f6iqSMzG9ruQJPiiO5tiuOCxZEh2CgywgZ6xM2vPv6/yr
-	 L5jrpC/e1X5jEbjQYq2vl6LffdUxiCNPrAhoUT+3R7yo1EgCRo090s8dmYdRTU3PUUw==
+	t=1797236248;
+	b=qAM0r42eTMc5blLYaFh0uuPHHCAeSX47v62+iurF2jTL2VIdwU53OyhjHpuDVoHcolr0
+	 1x4ZVfeupMN9b3kXeG5NKujIgS7STIIHkkUk9ELbZ2cCDQjX56TnPIt0cnfNdgMzM0sVy
+	 hJK0MDFKWae+MBZLrdnkFZEMFTzpomU0ntH9QJyqqrkZsH+zM5x7mbXjX5sdejOF5Wc/C
+	 pfAUNY6EgqgIGx+0IEv38ZL0kOdXd5d5QQgIianDrjkfrO9eL9Y+llhCpVJgkBSdLl0Cn
+	 fP2Oxut6Dh2xMOm1GY6esdMRARc5RIIvfTsHdMZC6Fkwyb09P40NonLqzDUR1DfLkVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236245;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236248;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=lzc508WoObSdFllEg6yWKIk8S5uP6XPfniBaCnvVCwk=;
-	b=AmC1euv6Yggin2xkL6AHKqBvz0AyRY0RjY5DCnUiucgwVzjOc0btWuKI1CderllkxEQf
-	 doOHbwA/xzap3XYAPnXo671eSJn9W0EUXk9SqOrIlB5XsRCuFhoWD5x5X3EBMyGz70Q/N
-	 W6I3zhlqyzfA20J9tFxQldBnW9LubPSlt2ZMlURBpv0B1s7e/rfCvJdGhfuOXo31CC+NA
-	 UqP8TXSiNDMe85+qe6t8FFdEj6j5XBVAH2q7cgqeR6GMaT59jemeXaSs9XipQLdQbPif0
-	 kSJCpurE/Wipe4dA7/QFTFf/GZGBtbSR6YWDeq2JWdZUDYDKpFGC4Tl1SJBOWwDXDIQ==
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=R6NDap8U7Eax4vSTnUzuNrCpmCMrvj4wp4mfrfWHeRA=;
+	b=oN3EU9/Tu3hQwph11dxcDaVV5F/Kn290K1L+iVIRDTvZXv5uVauMo/GC1GkLkCC6Xzs4
+	 9WlqwegggI6z4ep1J0WvTqVBd++mhnJH5SPMn+skUdNdDAb0uslkVmjb7g6/GNkLg9Wwd
+	 WO5co9KX4w9tG8P4Y6Ro7j6CcS1iI+Z4tcX4+QMNvSLQQnnTpiOgfzBLQGHx5aTMhrbFY
+	 O/o7wluwNEx8VDQ2bRL4I53qjmY8eUO6djF8o9AWh4PqsTGqc4XtEGP5iGZ+kxExG6pYv
+	 XpFtJdrp9phQCyBceaxl9dfjTB3SzKDSTo1F+mh7Qdi1N9bNYS+wojxALOJVY0J4AaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=L8h8v74Q;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Lt7gRNhZ;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ECEA606A693
-	for <damon@lists.linux.dev>; Mon, 14 Dec 2026 08:17:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ECEA606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D01606A33A
+	for <damon@lists.linux.dev>; Mon, 14 Dec 2026 08:17:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82D01606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=L8h8v74Q
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Lt7gRNhZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=lz
-	c508WoObSdFllEg6yWKIk8S5uP6XPfniBaCnvVCwk=; b=L8h8v74Q0KF5KeYUE8
-	148JP63VFhSeKbQMShU3zygjz2TLPW/haDOxXENWkBA7MsC3xGbk97pFhdI9/LfW
-	LDmYu0C6hEPIaHjGXTPAt7SeXGkykKQ14YzHV50BVSQ9i2K2H7C6WjilIfYAHzos
-	jLj8WJR/U3Pj4bgrlati+r9iM=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=R6
+	NDap8U7Eax4vSTnUzuNrCpmCMrvj4wp4mfrfWHeRA=; b=Lt7gRNhZzxlAQv9OdF
+	xVJXOmfZ+SzA1cP0DuoGvP8c6uYgDCkU3YJBhlGAxet5TZWentFUjxS6NViXfEwU
+	og6np86tcLPYtnxyFq3QcHzNgwf/cWY7l7D9aUijQmSICWo5HbTKzQtMg6gqEIBF
+	vAfcnoLeuUMFARkP6oXPhZQ9s=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgAX5pnrpR9r914XLw--.51307S4;
+	by gzsmtp4 (Coremail) with SMTP id PygvCgAX5pnrpR9r914XLw--.51307S2;
 	Mon, 14 Dec 2026 16:16:45 +0800 (CST)
 From: liujinlong176@163.com
 To: SeongJae Park <sj@kernel.org>
@@ -51,12 +50,10 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	Enze Li <enze.li@linux.dev>,
 	Aveline Noir <jm5905938@gmail.com>,
 	liujinlong <liujinlong@kylinos.cn>
-Subject: [PATCH v4 2/5] mm/damon/core: fix 32-bit overflow in intervals score
-Date: Mon, 14 Dec 2026 16:16:40 +0800
-Message-Id: <20261214081643.3788770-3-liujinlong176@163.com>
+Subject: [PATCH v4 0/5] mm/damon/core: fix 32-bit overflow in monitoring calculations
+Date: Mon, 14 Dec 2026 16:16:38 +0800
+Message-Id: <20261214081643.3788770-1-liujinlong176@163.com>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261214081643.3788770-1-liujinlong176@163.com>
-References: <20261214081643.3788770-1-liujinlong176@163.com>
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -67,83 +64,63 @@ List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgAX5pnrpR9r914XLw--.51307S4
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWFykur13WFyDXryDJw4Utwb_yoW5CFy3pF
-	4rGr15KrW0y343Za1SvFyxX3W5Cry8Wan8ua4ftw17Za1Y9r1FgFWUtw1Yy3W5Ar9rJF1Y
-	gwsFyFy29FWqqaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jvq2NUUUUU=
-X-CM-SenderInfo: xolxyxxqor0wqrxwqiywtou0bp/xtbC5w1HWmsfpe3SCgAA3T
+X-CM-TRANSID:PygvCgAX5pnrpR9r914XLw--.51307S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7WFy7KFW7Aw18WrWDJw13Arb_yoW8KF48pF
+	WfKrn8tr4DJ3W3X39avay7ZF1YyF95Ja1rWFZxK3yrAF4Yv3ZruFWI93WrCasrCr9rtF1S
+	qwnrX39ruayqq3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j773kUUUUU=
+X-CM-SenderInfo: xolxyxxqor0wqrxwqiywtou0bp/xtbC6A1HWmsfpe2Y0AAA3M
 
 From: liujinlong <liujinlong@kylinos.cn>
 
-damon_get_intervals_score() accumulates the access events of the regions
-by multiplying each region size by the number of aggregation samples, in
-unsigned long.  The product exceeds 2^32 once a region is larger than
-about 200 MB, with the default 20 samples per aggregation interval.
+Several monitoring calculations in mm/damon/core.c multiply values in
+unsigned long, which is 32 bits on 32-bit architectures.  The products
+overflow with the default parameters, producing incorrect results for
+region age tracking, interval auto-tuning, and the weighted averages
+computed when merging regions.
 
-The wrapped counts make the score wrong, so the auto-tuning selects the
-next monitoring interval from values that do not match the access
-pattern.
+The five fixes are independent, but address the same class of 32-bit
+overflow.  The divisions use div64_u64() and div64_u64_rem(), which
+32-bit builds can link, and the intervals score is calculated in the way
+mult_frac() does, so that no intermediate product needs to exceed 64
+bits on both 32-bit and 64-bit builds.
 
-Accumulate in u64.  Calculate the target access events and the score in
-the way mult_frac() does, by splitting the division into the quotient
-and the remainder.  div64_u64_rem() and div64_u64() are used instead of
-mult_frac() itself, because mult_frac() would do 64-bit divisions that
-32-bit builds cannot link.
+liujinlong (5):
+  mm/damon/core: fix 32-bit overflow in age conversion
+  mm/damon/core: fix 32-bit overflow in intervals score
+  mm/damon/core: fix 32-bit overflow in nr_accesses weighted average
+  mm/damon/core: fix 32-bit overflow in age weighted average
+  mm/damon/core: fix 32-bit overflow in probe_hits weighted average
 
-Neither max_access_events * goal_bp nor access_events * 10000 is
-calculated, since both can exceed 64 bits on large systems.  The score
-is calculated as the quotient times 10000 plus the score of the
-remainder, and the latter is again split into two steps of multiplying
-by 100, so that no product exceeds 64 bits unless the target access
-events exceed U64_MAX / 100.
+ mm/damon/core.c | 35 +++++++++++++++++++++++------------
+ 1 file changed, 23 insertions(+), 12 deletions(-)
 
-Fixes: f04b0fedbe71 ("mm/damon/core: implement intervals auto-tuning")
-Signed-off-by: liujinlong <liujinlong@kylinos.cn>
 ---
- mm/damon/core.c | 21 +++++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
 
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index dad66a02d9cd..68f54cd6e623 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -2479,20 +2479,29 @@ static unsigned long damon_get_intervals_score(struct damon_ctx *c)
- {
- 	struct damon_target *t;
- 	struct damon_region *r;
--	unsigned long sz_region, max_access_events = 0, access_events = 0;
--	unsigned long target_access_events;
-+	unsigned long sz_region;
-+	u64 max_access_events = 0, access_events = 0;
-+	u64 target_access_events, score, quotient, remainder;
- 	unsigned long goal_bp = c->attrs.intervals_goal.access_bp;
- 
- 	damon_for_each_target(t, c) {
- 		damon_for_each_region(r, t) {
- 			sz_region = damon_sz_region(r);
--			max_access_events += sz_region * c->attrs.aggr_samples;
--			access_events += sz_region * r->nr_accesses;
-+			max_access_events += (u64)sz_region * c->attrs.aggr_samples;
-+			access_events += (u64)sz_region * r->nr_accesses;
- 		}
- 	}
--	target_access_events = max_access_events * goal_bp / 10000;
-+	target_access_events = div64_u64_rem(max_access_events, 10000,
-+					     &remainder);
-+	target_access_events = target_access_events * goal_bp +
-+		div64_u64(remainder * goal_bp, 10000);
- 	target_access_events = target_access_events ? : 1;
--	return mult_frac(access_events, 10000, target_access_events);
-+	score = div64_u64_rem(access_events, target_access_events,
-+			      &remainder);
-+	quotient = div64_u64_rem(remainder * 100, target_access_events,
-+				 &remainder);
-+	return score * 10000 + quotient * 100 +
-+		div64_u64(remainder * 100, target_access_events);
- }
- 
- static unsigned long damon_feed_loop_next_input(unsigned long last_input,
+Changes in v4:
+- Fix the two 64-bit overflows in the intervals score that Sashiko and
+  Aveline Noir reported.  The target access events and the score are
+  calculated in the way mult_frac() does, by splitting the division into
+  the quotient and the remainder, so that neither
+  max_access_events * goal_bp nor access_events * 10000 is calculated.
+- Add the changelogs of all previous revisions.
+
+Changes in v3:
+- Rebase onto the latest mm-new, as Enze Li and SeongJae Park asked.  The
+  region merge patch now follows the damon_for_each_probe() loop.
+- Split the series into one patch per overflow.
+- Use div64_u64() instead of mul_u64_u64_div_u64(), which can raise a
+  #DE on x86_64, as Sashiko reported.
+
+Changes in v2:
+- Use div_u64 and mul_u64_u64_div_u64 in damon_get_intervals_score()
+  instead of raw division and mult_frac to avoid 32-bit linking errors.
+- Add missing Fixes tag for the age calculation in patch 2.
+
+v3: https://lore.kernel.org/all/20261211030914.2026084-1-liujinlong176@163.com/
+v2: https://lore.kernel.org/all/20261210024934.1501204-1-liujinlong176@163.com/
+v1: https://lore.kernel.org/all/20261210015604.1486685-1-liujinlong176@163.com/
+
 -- 
 2.25.1
 
