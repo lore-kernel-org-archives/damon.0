@@ -1,81 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236183;
-	b=276DAibQDkhCinDeLLHIZLPcNvlACkb92V6p4WgUElNdQsPm/lxlI0CQi466PQDXGYvL
-	 /Sm7R1uLmcZc6y+MLsFLWxy1tm/vs9k79zz0efMtggew3KZ++DR1tnUbPdfVFucyaIURE
-	 501X42RYgRxAqQUkv/in7ln0edDJjn/oGsvai4XXUcsPOlXs1/PVP1N8BwDK4SxKX331O
-	 F41RY5xCZ53Z1yqBkofrwuxPnfHWD5pcXAu224LXOTXLSxKma7V2BxoQtM1YeoHLG2eZz
-	 1DU2086UjIAnDMx2RN30UZ7IPZnX5a3EBRk+FSHX9hYHQKLB7RWAr5QocfDGz4v/k4w==
+	t=1797236242;
+	b=UliBfOjp7/HNIdJRvrI1yqSbb3aN/w//VBASBGwC9Ea4ztJ65whGwV3jZpXDHRWhRO3b
+	 r9LdEB0LV/pPHvLD4xgbSXa2UOzmrFPYb9mRK6/bP86EJseULwkCsY6Nm1j9XSWIIhO2S
+	 W5lLggAx9Uswpx7Xh7BzlKU1m+duIllbPcV8Am4dFoxA4irywNt0R9Mzhp9q/L4h5OoNF
+	 7msB4gXtVGkFXkpX4i+9MpWn9kII3gqXA7DMFEHNYyAu+vD7WKIy8Cgx/kG7F/mqpzRMu
+	 Buh1Cf3+U7+ufC8+cgNPTP/5D399VA2KHdnzIS1+0ZJ++d6GzzlJm6V2LyURASbv9WQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236183;
-	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
-	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Wpdq8ra0SrvKwfE+fxl5p3UHgr2qa8HQiYlYhBXnyhM=;
-	b=jzBdePo9UXkZoGbZu9j3Hdi1dALg99CuA/lLbiX34HOD4kcxKCO85pD3Etyv2zk70BXv
-	 mhU4n3UYzHueB2FAa20HPbttOUVb3pLl2236WRfB1tipUy4gb/F4DsaMGl06E6RCfezOg
-	 O/CH5Hd8ofsCyth+FxZ6O4/Nm8YNjZFQFXMa4EVnogKRNSN9VmkUzvN0N7ySJu3YKrXDv
-	 OwRXToc1o+vK5lsPuSpZkyieyv2CaAywyDgfPpPHTfCQUo6VUtG3WgQ6ieYt/0pPixdxN
-	 SNsXzGcR/mQqyFK1rdrtmN7giMwjTRezoihgZzPis+Jw4rJDPNRbGmdfvoOUvUIlUew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236242;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=o+aq6Ha4xMoErfbnA/ZXbgL+IjM/Y9MDIvORI6Ka0vU=;
+	b=yH2INwhutQjHIwMDsQ43DBOjrQ9XLEcJJVrcaBtlkanK0zHk6MyFcvL0BD8ALFLm1iKH
+	 2rMtlzoCfthCZGVkBi0ysqNRTJUcY55mhh9JuKL1dwZZOUszHIfDYXeim+yMJIlYPd3Gl
+	 PP5y5Zd6AyuA3F6bsXSxdUOmV9VFNk+b4vvZkpkqqb5hlKiY2CiCxAYJV++GLhAv/HtMK
+	 FhhiPY/uzWEcnrLb6pLyhvGWeNJ4kwEBm7vb8dz89ZBsO+x5qsdsvS7n4lk3M0A7KYMRg
+	 P6A1d23wJIbqjQMC8gwExA8Tt0/1bXKQWtoxxltcS3De9C70jzSZpqt/l1GaZQssh8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YIDcdaMe;
+	arc=none smtp.remote-ip=220.197.31.5
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD6A7606A31D
-	for <damon@lists.linux.dev>; Mon, 14 Dec 2026 08:16:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD6A7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 9fef55f8f79611f19a56ed5b684f684d-20261214
-X-CTIC-Tags:
-	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
-	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
-	HR_SJ_DIGIT_LEN, HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM
-	HR_SJ_PHRASE, HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT
-	HR_TO_NO_NAME, IP_TRUSTED, SRC_TRUSTED, SA_TRUSTED, SA_EXISTED
-	SN_TRUSTED, SN_EXISTED, SPF_NOPASS, DKIM_NOPASS, DMARC_NOPASS
-	UD_TRUSTED, CIE_BAD, CIE_GOOD_SPF, GTI_FG_BS, GTI_C_CI
-	GTI_FG_IT, GTI_RG_INFO, GTI_C_BU, AMN_T1, AMN_GOOD
-	ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:573bfbca-0260-4bd4-a194-568b43ee21bb,IP:10,
-	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:10
-X-CID-INFO: VERSION:1.3.19,REQID:573bfbca-0260-4bd4-a194-568b43ee21bb,IP:10,UR
-	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
-	elease,TS:10
-X-CID-META: VersionHash:7db8b62,CLOUDID:1c87ae86308c112564681856b37c9165,BulkI
-	D:26121416161520BV97TL,BulkQuantity:0,SF:17|19|38|66|78|102|127|136|153|85
-	0|865|898,TC:nil,Content:0|15|50|99,EDM:-3|-100,IP:-2,URL:99|1,File:nil,RT
-	:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP
-	:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_ULS
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 9fef55f8f79611f19a56ed5b684f684d-20261214
-X-User: lienze@kylinos.cn
-Received: from localhost.localdomain [(39.156.73.11)] by mailgw.kylinos.cn
-	(envelope-from <lienze@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1967263073; Mon, 14 Dec 2026 16:16:12 +0800
-From: Enze Li <lienze@kylinos.cn>
-To: sj@kernel.org,
-	shuah@kernel.org,
-	akpm@linux-foundation.org
-Cc: damon@lists.linux.dev,
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1E54606A6A3
+	for <damon@lists.linux.dev>; Mon, 14 Dec 2026 08:17:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1E54606A6A3
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=YIDcdaMe
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=o+
+	aq6Ha4xMoErfbnA/ZXbgL+IjM/Y9MDIvORI6Ka0vU=; b=YIDcdaMejytnBnyV39
+	v259kMiWH0yT/DFX1N5gjTaQ3sJPt4z52+Zj7ll+vv6QW6JxPPWpQosAcRJqEA0O
+	g6qd2SaJMPUi3betl1HTY3Sl3r3weJIl8rXNUVr4m9hYPQ3uTa1wf//7xtaJ/uGF
+	KH0EdpHz63PMg/go4ucH7Lho8=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgAX5pnrpR9r914XLw--.51307S3;
+	Mon, 14 Dec 2026 16:16:45 +0800 (CST)
+From: liujinlong176@163.com
+To: SeongJae Park <sj@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	damon@lists.linux.dev,
 	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org,
-	Enze Li <lienze@kylinos.cn>
-Subject: [PATCH v2 0/2] selftests/damon: add support for 32-bit systems
-Date: Mon, 14 Dec 2026 16:15:29 +0800
-Message-Id: <20261214081531.501398-1-lienze@kylinos.cn>
+	Enze Li <enze.li@linux.dev>,
+	Aveline Noir <jm5905938@gmail.com>,
+	liujinlong <liujinlong@kylinos.cn>
+Subject: [PATCH v4 1/5] mm/damon/core: fix 32-bit overflow in age conversion
+Date: Mon, 14 Dec 2026 16:16:39 +0800
+Message-Id: <20261214081643.3788770-2-liujinlong176@163.com>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261214081643.3788770-1-liujinlong176@163.com>
+References: <20261214081643.3788770-1-liujinlong176@163.com>
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -86,45 +67,47 @@ List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgAX5pnrpR9r914XLw--.51307S3
+X-Coremail-Antispam: 1Uf129KBjvJXoW7trW7XFW7tF4DWw17CFyDWrg_yoW8Gw1DpF
+	Z3tr18Gr4qqw15Xw15Aa9rJ34Ykr9rGFW7AF93K34jkFZ0q3W2qryjvrWYyFnFkry8AF4j
+	vry7ua4UZayDJ3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jxeOJUUUUU=
+X-CM-SenderInfo: xolxyxxqor0wqrxwqiywtou0bp/xtbC5w1HWmsfpe3R+AAA3i
 
-Hi,
+From: liujinlong <liujinlong@kylinos.cn>
 
-The 32-bit overflow fix series [1] needs to be validated on a 32-bit
-system.  While reviewing that series and preparing the DAMON selftests
-for that run, I found the tests fail to start at all on 32-bit systems:
-the size and age maximums are written to sysfs as 2**64 - 1, which
-kstrtoul() rejects with -ERANGE.  kdamonds fails to start and the tests
-exit.
+damon_age_for_new_attrs() converts a region age from the old aggregation
+interval to the new one.  The multiplication is done in unsigned long,
+which is 32 bits wide on 32-bit systems, so it overflows once age times
+the old aggregation interval exceeds 2^32.  With the default 100 ms
+aggregation interval this happens after about 72 minutes of monitoring.
 
-Make the selftests work on 32-bit systems.  Patch 1 sets the default size
-maximum to ULONG_MAX in _damon_sysfs.py; patch 2 reuses it for the age
-maximum in three callers.
+The converted age wraps, so region merging after an attributes change
+works on wrong ages.
 
-Tested on both 32-bit and 64-bit systems, and all selftests passed.
+Multiply in u64 and use div64_u64() for the division, which avoids the
+32-bit __udivdi3 helper.
 
-Thanks,
-Enze
+Fixes: 2f5bef5a590b ("mm/damon/core: update monitoring results for new monitoring attributes")
+Signed-off-by: liujinlong <liujinlong@kylinos.cn>
+---
+ mm/damon/core.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Changes in v2 [2]:
-- Use ULONG_MAX, obtained via ctypes.c_ulong(-1).value, instead of deriving
-  the value from the native pointer width, as suggested by SJ.
-- Add Fixes tags to both patches, as SJ suggested.
-
-[1] https://lore.kernel.org/all/20261211030914.2026084-1-liujinlong176@163.com/
-[2] https://lore.kernel.org/all/20261212083126.596414-1-lienze@kylinos.cn/
-
-Enze Li (2):
-  selftests/damon/_damon_sysfs: support 32-bit systems for size range
-  selftests/damon: support 32-bit systems for access pattern age
-
- tools/testing/selftests/damon/_damon_sysfs.py               | 4 +++-
- tools/testing/selftests/damon/damos_apply_interval.py       | 6 ++++--
- tools/testing/selftests/damon/damos_quota.py                | 3 ++-
- .../sysfs_update_schemes_tried_regions_wss_estimation.py    | 3 ++-
- 4 files changed, 11 insertions(+), 5 deletions(-)
-
-
-base-commit: 2a1bf643e45aca29e09262f0dcf2bad226ecc664
+diff --git a/mm/damon/core.c b/mm/damon/core.c
+index 9995df4d9a61..dad66a02d9cd 100644
+--- a/mm/damon/core.c
++++ b/mm/damon/core.c
+@@ -988,7 +988,8 @@ static bool damon_attrs_equals(const struct damon_attrs *attrs1,
+ static unsigned int damon_age_for_new_attrs(unsigned int age,
+ 		struct damon_attrs *old_attrs, struct damon_attrs *new_attrs)
+ {
+-	return age * old_attrs->aggr_interval / new_attrs->aggr_interval;
++	return div64_u64((u64)age * old_attrs->aggr_interval,
++			new_attrs->aggr_interval);
+ }
+ 
+ /* convert sample ratio in bp (per 10,000) to count */
 -- 
 2.25.1
 
