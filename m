@@ -1,59 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797263289;
-	b=da0ZvqebZY7drvbHspPfOOM914x3E46Y25asTJDpm/ItQE64O0jnehkAraUuUdJKGk6g
-	 ZOTGDK3zccpx0lKEey9lhdEvF61z0hp2NUkzxGMnQv5q+2+viWCw5XTL0LoUcA171vFV5
-	 Y976Kn5f5Hcv6JzEGlOtD1aLoaZwF3W1sDroJfnlOKEEmybFHj4FvWuZYMX2tml11VeSL
-	 9Dd6TNI9AbTDNJgd1VALxgHTL5JHgGDTuYZhjmBfkK1Iu7XuvdcsuzTFiZacIjmikIoe5
-	 D3MgzXLWErOhSvzK/e19+Ff7u4eFN6VohA6Z49c4CWHef9yYO+Ev0+K3NEKgyWqbN7A==
+	t=1797272674;
+	b=dXZfev9H4461caGFLMJ12rXQmlwfXqMRjRn9Ws6XqMlFCmqVKw4YFIPN/27AD12z++ek
+	 YWpGvBDQXnSEbOcLauBNuMtoZtdEMQOvUZi19xDL6tJMQfcctCwa9AZYs5w+66scxI9Ys
+	 w/8BWhypF54+N33MUcbjh9VR8shK4jlvs8fK727KUo0vdNezLMZ4YmCgmLh6+5NGKQvUb
+	 ykRnBK1YoqPBMlBkU7XISpEmvGQzu2ELZT2VQ09wMzxVLXLe1JndZyU1wQjTJyQze8FEI
+	 O34nQ0U5q0i5h4WwH4xBSCrpJH+aGzJTHs4tgQ7QvBxiu+ip8BIb2tYjzGVo+FkMV+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797263289;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=BCNsfe8yXTNNMVgOx4BDTO9YqqVqrEwslfruaX1sd/I=;
-	b=vWT92VGXNBRKqTELjhCFrqbk5k9/MXqEGVMRBzfG5QandzZug25N3jrFGGst3oUdZUWK
-	 S0qSdSHBksm/PNMVsZOGzlyb9XZ2iLl26G4OSFT+MzTL6zSMNoFdCRXyX7EUmTT0crBFk
-	 amnuhU1KzlOdeY2kcxIxuNoEtnRF2EzJYynWOZXTSjDF7y0uig7lfCJlr0ndqz7YvY3ej
-	 TXySlLHsJLog/1gJYevE/L/uEu8SblC8CbKD8mMF6tKm6h1+uLIiMr342PgWCzhqJnhw+
-	 VWEm7Z7zUsoivDy3iCGtMrfeNJ+NvDf1Q73yCALsFXZ8p9McVTpURdaG6WHEw5ysxmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797272674;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:Date:
+	 Message-Id:To:Cc:In-Reply-To:References:X-Mailer;
+	bh=WWJNl8NeD2SukKmU2BwmfNuczpSAdtJyrb8ds2PGZnk=;
+	b=SbsPCiWXteJqJIlayhqJl5DejPzx/XyX5KVKvBtwCa6QMv4htBAM8yrne2f7FDxXFgPA
+	 Jn3GM1ks61ni4y3Yncyq9fPvCc/L7cWQLEaKNsVIUQ51klQX6HKtbbuAU0j9tkESPLxNO
+	 WC+E/URfsFiem8qgvsS3EWcPLSlBs+qZ8lWCoPTlhdCsM22Yd/WFzfApo+ZhQvNqzLImv
+	 LF7LCNKN18lX3zmRcX1pQRLDMYs+OVjifvJ4jumMe89qYFabzugIqJ1x/yFdOU3Jd6pHE
+	 b2oZ+odnzhVbpu8mXQlPG6jyCIpNUj11y8gvrqngGp0Hnpua4WHtFPXjCpTPCK3cwEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9H1XwUS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bMf09uHP;
+	arc=none smtp.remote-ip=74.125.227.203
+Received: from mail-pi2-f11.google.com (mail-pi2-f11.google.com [74.125.227.203])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CE7F606A31D
-	for <damon@lists.linux.dev>; Mon, 14 Dec 2026 15:48:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65BCB606A31F
+	for <damon@lists.linux.dev>; Mon, 14 Dec 2026 18:24:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65BCB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9H1XwUS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4D871F01564;
-	Mon, 14 Dec 2026 15:48:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797263289;
-	bh=BCNsfe8yXTNNMVgOx4BDTO9YqqVqrEwslfruaX1sd/I=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X9H1XwUS43YhxNHyoUwmvZovWXzr+/d6yGumnq3znN0LKy00bYS7zizWj2enpvz4y
-	 7UnA02OGZvKwJFA82qgx7PXCxjpDvvsHb6zdf2c3a4ptMdHH/HOiyBmUQLCj4UMM6V
-	 aXkf21a3Ai3i1ckK4HTu9sWDvdeKMtAu0t3RvH3jRzdDYVC9Uks17RwVNNF3kJOOn0
-	 ulXXnS9MGAs9G9HS0H/cH2G/rS3R4uUf2cBhaiPsnUJ2D98Zf1rA8fYhFlvAi0uXcb
-	 uhlDHqUrjD/4Ay7EfHeOcSe6mxUbk43A49p9OzfLYJKwGhqiFjB+PU5EdBnVqUYeOT
-	 lIruFSUAaIvBw==
-From: SJ Park <sj@kernel.org>
-To: liujinlong176@163.com
-Cc: SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	Enze Li <enze.li@linux.dev>,
-	Aveline Noir <jm5905938@gmail.com>,
-	liujinlong <liujinlong@kylinos.cn>
-Subject: Re: [PATCH v4 0/5] mm/damon/core: fix 32-bit overflow in monitoring calculations
-Date: Mon, 14 Dec 2026 07:48:01 -0800
-Message-ID: <20261214154801.98979-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261214081643.3788770-1-liujinlong176@163.com>
-References: 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bMf09uHP
+Received: by mail-pi2-f11.google.com with SMTP id 41be03b00d2f7-ce17beaecd3so1116115a12.1
+        for <damon@lists.linux.dev>; Mon, 14 Dec 2026 10:24:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797272673; x=1797877473; darn=lists.linux.dev;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=WWJNl8NeD2SukKmU2BwmfNuczpSAdtJyrb8ds2PGZnk=;
+        b=bMf09uHPofMFc/WanGs9qtNtImXW2uoCXJLpUOO++4cnFLPUfikJFRpswJEFcyYy4f
+         yVjapyQ4M5oX1NlkseNXz63n0FDth6c5ImOjOn1hmJmtATWBlrRmPE71zzSO3C/r6BYY
+         FF3UjbIeiU9s3dKgSXRj2WzMySca4NEogrHmrzJ25eBEH2MzEEwi5ZAmg2SqHYuitSQu
+         boDm+JG1DB3K7JOzR8anOiBUBhVo+0K2jM0+dBq56lATPAVBnCcuAexs8DPb5+mGFM1K
+         avp37daVAKNEWc59oGZcd3WQdRgddKc1SlccR+LG3uLx4KWgo2+xXxMXhjswcZ2X/fn9
+         AQlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797272673; x=1797877473;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WWJNl8NeD2SukKmU2BwmfNuczpSAdtJyrb8ds2PGZnk=;
+        b=i/H9vgi1Rv0JCWByJRR00DMwJjPxjeWTLQ//kzwUBk4QH/H/mD7qkpGzupjxIdfts+
+         eIEZYl0JifWg1ut6woe5e471W7TXHS36lSoHW09lTFoDHm8mPFIMWMtd6nHvyp1uDaGs
+         TwKlwPn5mewEOnwzS4T512pG2tK86DDoMdtJ5MkWsCCriZpE3Hu042s7OlmpMK0M7hBL
+         EiiHqMiVDTi+ztdgK/QGFHNn3mYk6MHX+SinrathUbxMPf1eSBL1dvIbxCOOiY1tMAB4
+         aKLm5v5qE0lRz3ktyupJRVMrFxWLIPjU7rq2xdDoSiRiLmRA8hD2wIlDU9UIwEUH4c7a
+         jBaA==
+X-Forwarded-Encrypted: i=1; AL+hErHiy9do1la2A1i/iYyuPdSkroU90V/B59WZa5pyd+w08UcWarkjaQZwz29aCwXHeYaURwcQhg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/bLfRUi+WnyzcNzVXcVGyOsu02qZI6NBlKccsy6016o/dJy3ml
+	imJoYxb/E3FwaekM7Ve9fVvbi+UGgEVbEHKpYvDqsyQ+Om1UnLhugZY6
+X-Gm-Gg: AZFdTZcX0/gRWs5bTU4V6ybehw3Ej6tzUaax7iWizwku6r3E+tsKnkRMhP1Tk0Yo3i3
+	XC03Y6R6+C0RzBzoDhOUh8702Pdrk02W1/sEHX2FF0ChdfWOXwe0DRlu/kPdCQLvvMJhxFL2H33
+	FxDb/dsrhpiUdHZxUmuoexrqp71/JKwjhlBq/Z9QKSHWzyn8QaG5H6yFX+/jUHm1AtMGKJyCU6s
+	I4EytvhBkay2E4JH7S6te7Q+wnxscUscYa/1tWsfddP1uH057NDC2tkUlkP0dqUEa76uKWSs+HO
+	sovJk5onCIjPsn/sQ/lgy0abt5Oz1DcHbZTdvF9HoAsOvfwEq8Ar5+iVBPhkr+P5aeHQIjsAErd
+	hM+NFXuKu8Vy/fen+2IyMjVTBQXoskRph25hPyAzf3hK8UFNvuz9fNt6gjkJ5jzC8TOPK/CpPv3
+	C2TChNuAcFGzw52o+ni4bYw+IFumIOG/WLHAQwcO+CwUO8Q8j+q68ofObKhHSusdO+uh85Vvi6X
+	aV0X4x4YnE1jBvj4Y/nEcN9fowg9zx/opVwg9HUgOS3NKK323yXKxysZ7WktJuXZLYQNOpBJ8Ta
+	wKBbk84H3v76Q3lyrhEp4LSzM7W+LplfjqeOlVd3dop9p/scPINWoUO0v3mpY/2n9oxtPuaq8MA
+	/kGNlSo8dIQxDRjtO+jxlJuVXh5hhYVb9p9e45rr3+2mLVQu5yI9O2GmiJsMdADeTGKZKQHcmyx
+	E4CqSxqnY=
+X-Received: by 2002:a05:6a20:10ca:b0:424:366f:d02a with SMTP id adf61e73a8af0-424367f1894mr4950218637.41.1797272672662;
+        Mon, 14 Dec 2026 10:24:32 -0800 (PST)
+Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbbda42asm4133066a12.16.2026.12.14.10.24.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 10:24:32 -0800 (PST)
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -63,69 +90,34 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 1/2] selftests/damon/wss_estimation: handle early
+ access_memory exit
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Tue, 15 Dec 2026 05:06:05 +1100
+Message-Id: <179727156586.53.4795069381314079945.b4-reply@b4>
+To: Enze Li <lienze@kylinos.cn>
+Cc: Andrew Morton <akpm@linux-foundation.org>, damon@lists.linux.dev, 
+ linux-kselftest@vger.kernel.org, linux-mm@kvack.org, sashiko-bot@kernel.org, 
+ sashiko-reviews@lists.linux.dev, shuah@kernel.org, sj@kernel.org, 
+ Shuah Khan <skhan@linuxfoundation.org>, stable@vger.kernel.org
+In-Reply-To: <20261210021206.112209-2-lienze@kylinos.cn>
+References: <20261210021206.112209-1-lienze@kylinos.cn>
+ <20261210021206.112209-2-lienze@kylinos.cn>
+X-Mailer: b4 0.16.0
 
-Hello liujinlong,
+Hi Enze,
 
-On Mon, 14 Dec 2026 16:16:38 +0800 liujinlong176@163.com wrote:
+On Thu, 10 Dec 2026 10:12:05 +0800 Enze Li wrote:
 
-> From: liujinlong <liujinlong@kylinos.cn>
-> 
-> Several monitoring calculations in mm/damon/core.c multiply values in
-> unsigned long, which is 32 bits on 32-bit architectures.  The products
-> overflow with the default parameters, producing incorrect results for
-> region age tracking, interval auto-tuning, and the weighted averages
-> computed when merging regions.
-> 
-> The five fixes are independent, but address the same class of 32-bit
-> overflow.  The divisions use div64_u64() and div64_u64_rem(), which
-> 32-bit builds can link, and the intervals score is calculated in the way
-> mult_frac() does, so that no intermediate product needs to exceed 64
-> bits on both 32-bit and 64-bit builds.
-> 
-> liujinlong (5):
->   mm/damon/core: fix 32-bit overflow in age conversion
->   mm/damon/core: fix 32-bit overflow in intervals score
->   mm/damon/core: fix 32-bit overflow in nr_accesses weighted average
->   mm/damon/core: fix 32-bit overflow in age weighted average
->   mm/damon/core: fix 32-bit overflow in probe_hits weighted average
-> 
->  mm/damon/core.c | 35 +++++++++++++++++++++++------------
->  1 file changed, 23 insertions(+), 12 deletions(-)
-> 
-> ---
-> 
-> Changes in v4:
-> - Fix the two 64-bit overflows in the intervals score that Sashiko and
->   Aveline Noir reported.  The target access events and the score are
->   calculated in the way mult_frac() does, by splitting the division into
->   the quotient and the remainder, so that neither
->   max_access_events * goal_bp nor access_events * 10000 is calculated.
-> - Add the changelogs of all previous revisions.
-> 
-> Changes in v3:
-> - Rebase onto the latest mm-new, as Enze Li and SeongJae Park asked.  The
->   region merge patch now follows the damon_for_each_probe() loop.
-> - Split the series into one patch per overflow.
-> - Use div64_u64() instead of mul_u64_u64_div_u64(), which can raise a
->   #DE on x86_64, as Sashiko reported.
+> Skip instead of fail when fewer than 40 snapshots were collected, since
+> an early exit of access_memory in repeat mode is most likely an
+> environment issue such as an OOM kill, not a DAMON failure.
 
-Thank you for this series.  However, you didn't reply to my comments on v3.
-You ignored my reposting sequence suggestion that I replied to v2.  If you do
-so again from the next time, I will IGNORE the patch series.
+Makes sense to me.
 
-Patches look good to me.  For the series,
-
-Reviewed-by: SJ Park <sj@kernel.org>
-
-I will add this patch to damon.git for-next tree [1] after 7.5-rc1 release.  I
-might make a few minor commit messges if it looks needed.  So, no action from
-your side is needed for now.
-
-[1] https://origin.kernel.org/doc/html/next/mm/damon/maintainer-profile.html#key-cycle-dates
-
+Reviewed-by: Aveline Noir <jm5905938@gmail.com>
 
 Thanks,
-SJ
-
-[...]
+Aveline Noir
