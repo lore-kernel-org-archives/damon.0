@@ -1,56 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237022;
-	b=PIND1XLTqrKYOOLVFpBKbJZJp6Qd7+UM+bpnxqWMSjuviar4eJrF9EHHg+IlmmbWS8M2
-	 wygS64mvL4fbQIEw48zWSmSF8Ry4YCWNxXzHoylIHhj497jA+Y0oXUR41DFP6fcX+0mAu
-	 seRcns8Wto/9YPMFoLewKx7Ze3roJw/Bq78+6goOWlzVKhIMKqtRiY39PC/CIgaRvsiA/
-	 UmAiyCxkWxkHYT/RDFQdYailkoXxBSaEEI4yywqxmvk4+Ft9rSTmMjLfFo+5s5FqtWfeC
-	 HsULTZcTdcGECTVjByoYB1I6yUouio7PISYQcD+u+HWzsN/saAa0nxbj7cknEES5+tw==
+	t=1797261507;
+	b=N6ei4PYUzEMiJdx7n1WBYWM0bi1XsSzyIqXBDl/WwB/5cyZ92O8SeJiHZZF9Isj2s7ab
+	 Kkt5WqMeCSTe8wTAD6cB8S+YsXu1fgNnow1seokw35V0Kss58TG1ZKWLOt92CFKptkWbr
+	 tj3EcVi754DUtHpPR7Iq5F08z9Cng1j5fZCvEhkrVaztFewWuVDN/kqQb6xnH/jfC7Cip
+	 +w8SGeTYFM7y4L7EAfGEs9Gotsh24HJ93vKZWKb6r+w6KlV63OUQYWlOHoOI9FVEJddxW
+	 Wt9qo6+XMX+QtpZLyEd0/mnEdoLfCTGhJSIXe57+DYVbyOGgktI6D6PS+mdLwRD/fqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237022;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=h0I4YO/AOnvy55UGROQCUJvcs1MuA3ohuEyQJXxidEs=;
-	b=3SktvmH7BudskWOostuQiso6gsFNWGHXsMLg04pCvGqdfCVEPS4XTfDsYvLKNRi/jZAU
-	 USiMMvJgraIamaUgNBjZ1ZLfAxndb7irZAXxNSpY+kbQFiBIOquWoob/nCRbDlZb+yQCQ
-	 4sZOZIUMbRFgHk271qYteAD3uyOEnc3Kit1EomK3d96iYuZgyKl74Jy54MpxZmY5ipZDR
-	 moHpDl3v7AANMXNAhYEK3JPHQ6oKWCpGXbX/ACQqnG1HsAO/xjLiLM1o7gRIgIvQxp2gs
-	 2PRIwLaFax5W8K8KlFKEJcVtch7ijFwwfDw1DsmVISWd3wgiFy9rUOz4t431VKfIMCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797261507;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=W7MdLVDmeeixi9KH9h8LrpgsRbhGm4sFh+oEKseq2CY=;
+	b=Hp4JgtuBL7SRehEXI+60K6pUgHSiGL1B+DWmhrK4lQwhB8eMnhVuHGDPa0TMsxXbajNH
+	 lqqALlzxQCa7rm4ywomR0z7JLzJORPVOzxw1DTivH+R1GEsfvW8LOPAk88gCLf+4rvPUk
+	 vRTzxniX5mWC6KtsXT41eWe7aggsvBCTrhp8QSSIz197xB/20jbVde+88LwJ7gBro7bxj
+	 rgxfQf7CqXiivLe2xJ6em6mMLBUDIcnZ7y5mF/nZWtjmHDPw/NVcI7XqAeek3aPRnwssh
+	 lFDrlyZz0EYm1+PU8A1okPmkR90K+Enf2NZqbWFZ0zilvgqqpZgIgkQ2NwS9ROyApMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=anWgaFTn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+sjbAKp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 601FC606A32E
-	for <damon@lists.linux.dev>; Mon, 14 Dec 2026 08:30:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31DEA606A32F;
+	Mon, 14 Dec 2026 15:18:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=anWgaFTn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CAAE1F01563;
-	Mon, 14 Dec 2026 08:30:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+sjbAKp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 976EF1F01566;
+	Mon, 14 Dec 2026 15:18:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797237022;
-	bh=h0I4YO/AOnvy55UGROQCUJvcs1MuA3ohuEyQJXxidEs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=anWgaFTnu4iyinU7qoYITt0SMIPiqKjQpvu4g/sbXu/24q6kqUx5moDPff+AZscIC
-	 8p+lWloAPVmCGHGPB8uMggbpzHrObaMJRvEkb1H7nwlmpsC7B9hcEsRbQQ1MicDmUW
-	 IpWjpkjFWv5wxm6LQhyaSPBEdZDp5ZbKABtzx1RlpbEzf5m7LhtpgOBFfb5BX4V96G
-	 TcgrexoIaftfolXBmchBawI6eJH96RF86qDpT/UGZL+ZZLMUwHTRb7JKdePG5SwIWx
-	 AlF59saZAZarQVIGLUZb0Xblj4t3QnpALE8m5UAQ9+5EemAPlp393a+T8sgic/b9V/
-	 2lJ2WqdMfyP0w==
-Message-ID: <sashiko-outbox-268107@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 0/5] mm/damon/core: fix 32-bit overflow in monitoring
- calculations
-Reply-To: sashiko-reviews@lists.linux.dev
-To: liujinlong176@163.com
-Cc: damon@lists.linux.dev
-In-Reply-To: <20261214081643.3788770-1-liujinlong176@163.com>
-References: <20261214081643.3788770-1-liujinlong176@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797261506;
+	bh=W7MdLVDmeeixi9KH9h8LrpgsRbhGm4sFh+oEKseq2CY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=J+sjbAKpGB4XU5xkENmr7U7fdFFL2wvrJaL3WUA19tr8If51aYHYeeqcTbZc1Qo8S
+	 BjiCxEiT6SLw+uOHGzRBq0cNE0U0iqlB4Ehe7w1ZBsn09S1A8KDjLuhw/duciUrBa/
+	 ysHchTxQm3o6Td07oLZwaPZBdDO5Is9VzBRBC2XI/Jcvt1+2jGRbOReHnVDx1APd4L
+	 a8gZ8L8FOmmQNbagcXvi4ikbb6ZmhYfHz7nh1+ggi/0taAC5dqqG+3mApRoiVSEIKY
+	 NEDppxzvRObOFxyQ8ZeeAX9TA0JGlA17xnZ2ocaW6OaB3bRvYjNOfcXtaIf3OZ1r5E
+	 snFxmAVdLCGiA==
+From: SJ Park <sj@kernel.org>
+To: Enze Li <lienze@kylinos.cn>
+Cc: SJ Park <sj@kernel.org>,
+	shuah@kernel.org,
+	damon@lists.linux.dev,
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH 0/2] selftests/damon: add support for 32-bit systems
+Date: Mon, 14 Dec 2026 07:18:18 -0800
+Message-ID: <20261214151819.95903-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <4cf65a09-5e3b-4082-89e4-06549436ac27@kylinos.cn>
+References: 
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -60,16 +61,33 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 08:30:21 +0000
+Content-Transfer-Encoding: 8bit
 
-Sashiko has finished reviewing this 5-patch series:
+On Mon, 14 Dec 2026 16:21:52 +0800 Enze Li <lienze@kylinos.cn> wrote:
 
-- Patches 1 and 3-5: no issues found.
-- Patch 2 ("mm/damon/core: fix 32-bit overflow in intervals score"): 1
-  potential issue (1 Medium)
+> Hi SJ,
+> 
+> On Sat, Dec 12 2026 at 9:06:20 AM -0800, SJ Park wrote:
+> > Hello Enze,
+> > 
+> > On Sat, 12 Dec 2026 16:31:24 +0800 Enze Li <lienze@kylinos.cn> wrote:
+> [...]
+> > 
+> > Looks good overall but I left a few comments for minor things.  Please address
+> > those.
+> > 
+> [...]
+> 
+> Thank you for the review.  All comments are addressed in v2 [1],
+> including the ulong_max conversion and the Fixes tags.
 
-A detailed review has been sent as a separate reply to patch 2.
+Thank you Enze.  Nevertheless, from the next time, please reply to comments and
+share your revision plan before posting the new version.  And wait more time
+before posting the new version, so that others can comment if they have any
+opinion.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214081643.3788=
-770-1-liujinlong176@163.com
+
+Thanks,
+SJ
+
+[...]
