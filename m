@@ -1,47 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797236248;
-	b=qAM0r42eTMc5blLYaFh0uuPHHCAeSX47v62+iurF2jTL2VIdwU53OyhjHpuDVoHcolr0
-	 1x4ZVfeupMN9b3kXeG5NKujIgS7STIIHkkUk9ELbZ2cCDQjX56TnPIt0cnfNdgMzM0sVy
-	 hJK0MDFKWae+MBZLrdnkFZEMFTzpomU0ntH9QJyqqrkZsH+zM5x7mbXjX5sdejOF5Wc/C
-	 pfAUNY6EgqgIGx+0IEv38ZL0kOdXd5d5QQgIianDrjkfrO9eL9Y+llhCpVJgkBSdLl0Cn
-	 fP2Oxut6Dh2xMOm1GY6esdMRARc5RIIvfTsHdMZC6Fkwyb09P40NonLqzDUR1DfLkVA==
+	t=1797236261;
+	b=5eirVYRIl3idB38rutd1qI6xbvJOVviUi7o4qxo1lXtLujEGptT2Kn+UuhDFgjBD8OFM
+	 Y4UPSupUgDT2pDFdvblcXm1U84rzW08kiRMIWc37YJjPDAZ4NJJPVXsZiQtW2nmM9oIHj
+	 pBf0slWeHsSiwJMcpRCWmd8giUzK/ErN88OBxStF2A1N0g39CsqI3oRCWpYxcfsHu20DN
+	 1aQXDHZvhiTyYvRU8Prrt4b7p9NeFXzdasBq+6sU0xJrHmtS2ZUIR38PyDyrXN2qrKcqB
+	 ZRe/+JwRpxJbJmhIyNShGjIpCuKZvSsbUTguZ8KwW7usjR782lFgDWlYHaGSolnDdLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797236248;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797236261;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=R6NDap8U7Eax4vSTnUzuNrCpmCMrvj4wp4mfrfWHeRA=;
-	b=oN3EU9/Tu3hQwph11dxcDaVV5F/Kn290K1L+iVIRDTvZXv5uVauMo/GC1GkLkCC6Xzs4
-	 9WlqwegggI6z4ep1J0WvTqVBd++mhnJH5SPMn+skUdNdDAb0uslkVmjb7g6/GNkLg9Wwd
-	 WO5co9KX4w9tG8P4Y6Ro7j6CcS1iI+Z4tcX4+QMNvSLQQnnTpiOgfzBLQGHx5aTMhrbFY
-	 O/o7wluwNEx8VDQ2bRL4I53qjmY8eUO6djF8o9AWh4PqsTGqc4XtEGP5iGZ+kxExG6pYv
-	 XpFtJdrp9phQCyBceaxl9dfjTB3SzKDSTo1F+mh7Qdi1N9bNYS+wojxALOJVY0J4AaA==
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=Gw4R5kquwVo6hoMTJfgVGufEl/xedUMxcopLvXSY0NA=;
+	b=i4MPMJddtNG3GceVGjHJI0lKwFwWxnXtRPH0P8kWrxQW36l67CG9VjNwYe7WTI2WnMQm
+	 IDCUEGeSMYMzAElIY01ZpATMwfKqbFAYT0XvheJoX0eN84GUrlQ7Zi2ZjWDh3kJvMfB4G
+	 p0k/T+3VpW8iV/0ShDRQvitIEiL5QdLpG7A56JZbeFLTe9SG0YSPAm+L0Gr8ox6HKeYZI
+	 9jWAGIDrApluuUE9/9G8fTXYerxk+D6pVEyZCMEpvOVi3OYuRbW9vm5gU8XTexajhGCbE
+	 fhBBvtFyxKJV6vF+K0SFG19g0qhxqliYQy3Mcmmnd7lZDNLTNalpjHtu4+eR92Id0pA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Lt7gRNhZ;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="Ha/MChqC";
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D01606A33A
-	for <damon@lists.linux.dev>; Mon, 14 Dec 2026 08:17:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82D01606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A70B606A330
+	for <damon@lists.linux.dev>; Mon, 14 Dec 2026 08:17:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A70B606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Lt7gRNhZ
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Ha/MChqC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=R6
-	NDap8U7Eax4vSTnUzuNrCpmCMrvj4wp4mfrfWHeRA=; b=Lt7gRNhZzxlAQv9OdF
-	xVJXOmfZ+SzA1cP0DuoGvP8c6uYgDCkU3YJBhlGAxet5TZWentFUjxS6NViXfEwU
-	og6np86tcLPYtnxyFq3QcHzNgwf/cWY7l7D9aUijQmSICWo5HbTKzQtMg6gqEIBF
-	vAfcnoLeuUMFARkP6oXPhZQ9s=
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Gw
+	4R5kquwVo6hoMTJfgVGufEl/xedUMxcopLvXSY0NA=; b=Ha/MChqCv9p6jMH5Vm
+	sh4jnyVyMTu0OmCZDoSg37csNlaKMap8ljBoPvTWslAxVve9vTvGBuSR+DWA7G2j
+	ws/jRCfDYHxK9x2HN7bS+lNpyRQYwey9jUZr847UcMGf30ckn9sqQCPM473PTQHP
+	FI1oKafDDXcaU5Efv8JU1Qr5I=
 Received: from localhost.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgAX5pnrpR9r914XLw--.51307S2;
-	Mon, 14 Dec 2026 16:16:45 +0800 (CST)
+	by gzsmtp4 (Coremail) with SMTP id PygvCgAX5pnrpR9r914XLw--.51307S7;
+	Mon, 14 Dec 2026 16:16:46 +0800 (CST)
 From: liujinlong176@163.com
 To: SeongJae Park <sj@kernel.org>
 Cc: Andrew Morton <akpm@linux-foundation.org>,
@@ -50,10 +51,12 @@ Cc: Andrew Morton <akpm@linux-foundation.org>,
 	Enze Li <enze.li@linux.dev>,
 	Aveline Noir <jm5905938@gmail.com>,
 	liujinlong <liujinlong@kylinos.cn>
-Subject: [PATCH v4 0/5] mm/damon/core: fix 32-bit overflow in monitoring calculations
-Date: Mon, 14 Dec 2026 16:16:38 +0800
-Message-Id: <20261214081643.3788770-1-liujinlong176@163.com>
+Subject: [PATCH v4 5/5] mm/damon/core: fix 32-bit overflow in probe_hits weighted average
+Date: Mon, 14 Dec 2026 16:16:43 +0800
+Message-Id: <20261214081643.3788770-6-liujinlong176@163.com>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261214081643.3788770-1-liujinlong176@163.com>
+References: <20261214081643.3788770-1-liujinlong176@163.com>
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -64,63 +67,47 @@ List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgAX5pnrpR9r914XLw--.51307S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7WFy7KFW7Aw18WrWDJw13Arb_yoW8KF48pF
-	WfKrn8tr4DJ3W3X39avay7ZF1YyF95Ja1rWFZxK3yrAF4Yv3ZruFWI93WrCasrCr9rtF1S
-	qwnrX39ruayqq3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j773kUUUUU=
-X-CM-SenderInfo: xolxyxxqor0wqrxwqiywtou0bp/xtbC6A1HWmsfpe2Y0AAA3M
+X-CM-TRANSID:PygvCgAX5pnrpR9r914XLw--.51307S7
+X-Coremail-Antispam: 1Uf129KBjvJXoW7AFyxCr18JF18CFW5tF13Jwb_yoW8JFyDpF
+	n3t34YqF43KFy7Za48Aa45Xr1FyrW3GrnxZFZakw17J3Z8Ww1j9FyxKa1Ykw1kJrZ2vaya
+	vr97WryDGF92vFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jsTmhUUUUU=
+X-CM-SenderInfo: xolxyxxqor0wqrxwqiywtou0bp/xtbC5w5HWmsfpe7SQwAA3a
 
 From: liujinlong <liujinlong@kylinos.cn>
 
-Several monitoring calculations in mm/damon/core.c multiply values in
-unsigned long, which is 32 bits on 32-bit architectures.  The products
-overflow with the default parameters, producing incorrect results for
-region age tracking, interval auto-tuning, and the weighted averages
-computed when merging regions.
+damon_merge_two_regions() computes the size-weighted average of the
+probe_hits of the two regions being merged.  probe_hits is an unsigned
+char, but the multiplication with the region size is done in unsigned
+long, so on 32-bit systems the product overflows once a region is larger
+than about 17 MB when probe_hits is at its maximum of 255.
 
-The five fixes are independent, but address the same class of 32-bit
-overflow.  The divisions use div64_u64() and div64_u64_rem(), which
-32-bit builds can link, and the intervals score is calculated in the way
-mult_frac() does, so that no intermediate product needs to exceed 64
-bits on both 32-bit and 64-bit builds.
+The merged region then has wrong probe hit counts for the DAMOS filters
+to work on.
 
-liujinlong (5):
-  mm/damon/core: fix 32-bit overflow in age conversion
-  mm/damon/core: fix 32-bit overflow in intervals score
-  mm/damon/core: fix 32-bit overflow in nr_accesses weighted average
-  mm/damon/core: fix 32-bit overflow in age weighted average
-  mm/damon/core: fix 32-bit overflow in probe_hits weighted average
+Use div64_u64() with u64 intermediates for the calculation.
 
- mm/damon/core.c | 35 +++++++++++++++++++++++------------
- 1 file changed, 23 insertions(+), 12 deletions(-)
-
+Fixes: 57c6332f2548 ("mm/damon/core: introduce damon_region->probe_hits")
+Signed-off-by: liujinlong <liujinlong@kylinos.cn>
 ---
+ mm/damon/core.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Changes in v4:
-- Fix the two 64-bit overflows in the intervals score that Sashiko and
-  Aveline Noir reported.  The target access events and the score are
-  calculated in the way mult_frac() does, by splitting the division into
-  the quotient and the remainder, so that neither
-  max_access_events * goal_bp nor access_events * 10000 is calculated.
-- Add the changelogs of all previous revisions.
-
-Changes in v3:
-- Rebase onto the latest mm-new, as Enze Li and SeongJae Park asked.  The
-  region merge patch now follows the damon_for_each_probe() loop.
-- Split the series into one patch per overflow.
-- Use div64_u64() instead of mul_u64_u64_div_u64(), which can raise a
-  #DE on x86_64, as Sashiko reported.
-
-Changes in v2:
-- Use div_u64 and mul_u64_u64_div_u64 in damon_get_intervals_score()
-  instead of raw division and mult_frac to avoid 32-bit linking errors.
-- Add missing Fixes tag for the age calculation in patch 2.
-
-v3: https://lore.kernel.org/all/20261211030914.2026084-1-liujinlong176@163.com/
-v2: https://lore.kernel.org/all/20261210024934.1501204-1-liujinlong176@163.com/
-v1: https://lore.kernel.org/all/20261210015604.1486685-1-liujinlong176@163.com/
-
+diff --git a/mm/damon/core.c b/mm/damon/core.c
+index 51917d8c1e78..c4d06f6fc78b 100644
+--- a/mm/damon/core.c
++++ b/mm/damon/core.c
+@@ -3724,8 +3724,8 @@ static void damon_merge_two_regions(struct damon_ctx *ctx,
+ 
+ 	i = 0;
+ 	damon_for_each_probe(p, ctx) {
+-		l->probe_hits[i] = (l->probe_hits[i] * sz_l + r->probe_hits[i]
+-				* sz_r) / (sz_l + sz_r);
++		l->probe_hits[i] = div64_u64((u64)l->probe_hits[i] * sz_l +
++				(u64)r->probe_hits[i] * sz_r, sz_l + sz_r);
+ 		++i;
+ 	}
+ 	damon_verify_merge_two_regions(l, r);
 -- 
 2.25.1
 
