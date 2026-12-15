@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797298824;
-	b=B91pVKOaQ4dTtS4ZIXtWj7b9Km9MXY2lKNvJsWQgPoCqBAtmhAt5eW4a9xhHOPC4XYP1
-	 qYg7mzL5q7Fx8kLauSSpe043EGyIfgdPJuCY8+eXu/RR4x9ByVIWY5apbUaLv+WocGMUB
-	 z9ubyPmpQzKJVa5b7nNdGjvCWcGiw6LUKpt/2BDhnppMCClZd5bme1GX+cCOFNY+A1bpG
-	 /qvJ7uQaNu+S0tVfiAcCceXodUH8zm0s8s2/9A8qTFQE6GEGeN7s20OHxLift7JdphEMk
-	 QOIkbnuhHpvVXzgB1omm87jOdjAA8gpi2ylWE85ogH/CCB5E4ja8REm8B+KCjsTJqDQ==
+	t=1797300570;
+	b=1yoWLlZe7vxD+P/TUJi5yFGXTCzJyt88a6KMHuTgpgHMYGwDDt+O2GEvsknYw/MDDa5Z
+	 QZIyo2b6waNrcZ7iuzaScBAtFjGz34ShZCCs1lbofjdnFH5uDZGV2DzBzOEbrMboD/4ET
+	 wcMkZKMsCdxPq+blHTGXO8ikeBdVfa2/YOTEqQfG8rheROgjcKwXnu9qWHsRflLvBED8g
+	 QnRwHnbW5/qqLIEBh9CwLu89EnNNk7fpPpfS4XlOProj9Io84bAa0/tO+2h79NWM1ipH9
+	 bZ9st5ooWAGDaKcV3yy1s8mtuaBEo2NRjLmo8nSnXd3LWJZuBnloesgI8038vMpABxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797298824;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=sI1QUicnywPokyoykQhrZ7r4X1wYG/J2n7EG6XVUq/I=;
-	b=MfP+8Z07U+ERGizXO0gDm5zgJYUe2TpxFupkjtQbo4D7jstTzs7Q0Fxnx5popfNUGrUl
-	 aM/TxO78GR5OyJ+q2e5jGF8JGDSQFajAZvYGv7w0TqvptMLr1uPTR84LH8320x+1mRP/y
-	 92Lfm3VT1Lybn87qQoeHNrSS3Z7AVGK8PE/DgpBloPgh5SlleQ/8c9pCd+boMGSERq5K5
-	 V/bCPBvQIxvYZIxGFYgfcS6AqlCl7qKD/N+PXMxqNqGHfsGUldUCWM0Gt/d4jyNZtPBAe
-	 WV93dl1M+qkNQ39GFNL7/wbLY2X7sD/HxcXJOOQNtOkdKr+oVrwkOGshuYMNjdtYjWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797300570;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=VYkyiPrnzuaNEIO6mNp23Zu9QHG9CunxH4ygfxh8flw=;
+	b=QtVgQD7GPR7aiQT1ycTd1oTx1Ohu7xTa53gwuezFEUZXBzvrSbHwqxl+UOCj8IXDGWwD
+	 +5ru8t7JlEHvrszE3ZIcLKOI8rdSlm2RsqZqBv2ht2iw9OTrLooA2V5sUGUNAciKtDnI/
+	 CnNaG0epDlE26UFClYWicGCjxuNlwhg//j10o/sFVer0s09OPjl57k6caAZjXzpUzq8RV
+	 z4Sz/F+NoabICM1bVlhkLWJVgGVZGp3PkxDVvo+PZsF9N0K5kh4UwKlF80ZD/9TuqW19W
+	 igRJUjQi8IslJqgKqYfi59oF3aoOY93a1V8u2F1F1OC1WUBjOicbv7nSM3HWiS+WIag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=B8wooHKL;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YuWlK9Pq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07423606A31D
-	for <damon@lists.linux.dev>; Tue, 15 Dec 2026 01:40:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07423606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDD58606A31D
+	for <damon@lists.linux.dev>; Tue, 15 Dec 2026 02:09:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=B8wooHKL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=sI
-	1QUicnywPokyoykQhrZ7r4X1wYG/J2n7EG6XVUq/I=; b=B8wooHKLp/PxgI76uu
-	AVhnzJXsIS+r/E+MK913nZyAQlaxcmwvRMLvhGknqg9xG7p4ax6fxZ+nDmitAlaV
-	5dRKhzstrNInx0pOfGLYgDY38qYaiEhxPJLefSlBWh0MNcCzl7bannTK30fwzFYR
-	jsyMlHH4iRUYEMsEqZb15uuTg=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD33zBkmiBrQpqlPw--.51825S2;
-	Tue, 15 Dec 2026 09:39:49 +0800 (CST)
-From: liujinlong <liujinlong176@163.com>
-To: SJ Park <sj@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YuWlK9Pq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B0AB1F00936;
+	Tue, 15 Dec 2026 02:09:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797300569;
+	bh=VYkyiPrnzuaNEIO6mNp23Zu9QHG9CunxH4ygfxh8flw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=YuWlK9Pqdddn5JCiiJw5w91fdKAEzWAhGwQoyi9ej8IQBmuvRklxSLYRARAluJCuq
+	 0DgFHEXu+dRD2Kq5cgmEJw5KZk9c8Rc6Gdhgm5YakJ0yZfuHkAMAwTZqDJnRewLeBa
+	 Kf9S/F2y+IqKO39aoNkFPtTG9xRESwY0aLIXoOZjbdWOnWCyjG8x/tG12g4p9ztC2c
+	 8fALTtlrxrPgSj5dHH5NdvlxiRS0xUR0gEzQZltbeb4YTbNRJMdCTSacjopsx7VESc
+	 qITAALz476uNr/FlUP1P9UXawtmUW+mtQRe6YVkiaqpWSK+tugIWKH0E8ccDnwchGl
+	 WsIseTEKZQHiw==
+From: SJ Park <sj@kernel.org>
+To: liujinlong <liujinlong176@163.com>
+Cc: SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
 	damon@lists.linux.dev,
 	linux-mm@kvack.org,
 	Enze Li <enze.li@linux.dev>,
 	Aveline Noir <jm5905938@gmail.com>
 Subject: Re: [PATCH v4 0/5] mm/damon/core: fix 32-bit overflow in monitoring calculations
-Date: Tue, 15 Dec 2026 09:39:37 +0800
-Message-Id: <20261215013937.215619-1-liujinlong176@163.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261214154801.98979-1-sj@kernel.org>
+Date: Mon, 14 Dec 2026 18:09:22 -0800
+Message-ID: <20261215020922.88065-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261215013937.215619-1-liujinlong176@163.com>
 References: 
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
@@ -66,44 +63,39 @@ List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD33zBkmiBrQpqlPw--.51825S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tFyUAw43Ww4fuFy7Zr4xZwb_yoW8Xry7pF
-	ZYgw1rAw48Jr1fKrn7Zw48Xa4jq3s5G345Xrn0q39xCw15WFyIvr1UKw1j9a4xCrsrtw15
-	Kw42qas5Za4UZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UI2N_UUUUU=
-X-CM-SenderInfo: xolxyxxqor0wqrxwqiywtou0bp/xtbC5wWitWsgmmXvKgAA3E
 
-Hello SJ,
+Hello liujinlong,
 
-Thank you for your review and for picking up this series.
+On Tue, 15 Dec 2026 09:39:37 +0800 liujinlong <liujinlong176@163.com> wrote:
 
-I sincerely apologize for not replying to your comments on v3 and for
-ignoring your reposting sequence suggestion from v2.  I did carefully
-read your comments and incorporated them into the patches, but I failed
-to reply to them point by point before sending the new version.  I
-wrongly assumed that addressing the comments in the code was sufficient
-and did not give you the opportunity to review my responses first.
+[...]
+> This was entirely my mistake.
 
-This was entirely my mistake.  Going forward, I will reply to every
-review comment before sending a new revision, and strictly follow the
-reposting sequence you described, to give you proper time to review.
-I apologize again for the inconvenience this has caused.
+No worry, everyone makes mistakes and learns from those.  Thank you for
+accepting my humble suggestions.
 
-For reference, your v2 and v3 comments were all addressed in v4 --
-patches split one bug per fix, rebased onto latest mm-new, mult_frac()-
-style calculation restored for the intervals score, and complete
-changelogs added.  I should have replied to each one explicitly rather
-than silently incorporating the changes.
+Let me give you one more suggestion, though.  Please do not [1] "top-post" when
+replying.
 
-Regarding the Sashiko finding on damon_get_intervals_score() (overflow
-when target_access_events is 1 and score * 10000 wraps), I agree with
-your assessment that it is not a blocker for this patch.  I will send a
-follow-up patch that returns 20000 early once score >= 2, as you and
-Sashiko suggested.
+[...]
+> Regarding the Sashiko finding on damon_get_intervals_score() (overflow
+> when target_access_events is 1 and score * 10000 wraps), I agree with
+> your assessment that it is not a blocker for this patch.  I will send a
+> follow-up patch that returns 20000 early once score >= 2, as you and
+> Sashiko suggested.
 
-Thank you again for your time, guidance, and patience.  I truly
-appreciate it.
+Sounds good.
 
-Best regards,
-liujinlong
+> 
+> Thank you again for your time, guidance, and patience.  I truly
+> appreciate it.
 
+You're welcome.  Looking forward to your next patches.
+
+[1] https://subspace.kernel.org/etiquette.html#do-not-top-post-when-replying
+
+
+Thanks,
+SJ
+
+[...]
