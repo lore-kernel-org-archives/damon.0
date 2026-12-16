@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433828;
-	b=q8x6zoCgNf9mI+Ed2WtN5f0wMiZe7RW9A4rc/A+5XnPR83Ks2zdMG2eWlt/dKDiZDtg5
-	 fgbpEdnaEVnd7svc6w903trZMhX+xPOg4z6Ixg82tpH84/rJ9IBI3F3G6xKhmifW8xP7Z
-	 FqqfdwFtTuGAGDSIzhKWQNPWamFAY2xPIIrWT6ING8qO3crAaCqVd9wKt3zJHCQyJ4mEZ
-	 sJsq+mYh0GZ9PzUHGImKDmlQQXWfyolx0+X1zoTBPDUFlC0Yc9pDRHb+NzTFdj5p8lc0n
-	 w7AmCcBgUNu1CA3E1+FfRf2pHTGnN6ckZkqDaWwH4CMxAa2ZQJj/sVKuTruzm05aCPg==
+	t=1797433861;
+	b=KfO/lf4UG2PKqBybWY+o8ks3kn2Cb1BTMXE3OZVByazmarPnFV+IwfMahgrfW0dCylPi
+	 3x1Edx1HS7sukzlfFvW5aSlaqHzVOdRPbsfSWG117PRT9zpqlOMAcgZwYbpyLQ0btQBev
+	 qU6xspUqex6GvEswL4hFgbtHJG7g0nsbDTXdgKPs2O4phKbCeGuUR1MWbRLIIsE/2ewB1
+	 3y/NPdH6u8nufzwvMnKzdN5cLsNMwD+vak0NIuPxFQo9W2ks8xD8GOz/TCPxWsPVycwHp
+	 z4mruwcQS3AZiDdCR7VXD8mkhUp63WD7WytRi285cqmK4it3xDg5NR5F1BA3kNRjnCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433828;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=LHjtrFnxPIwJYaM7oFtJjw+bWQpS1IydvDBkJAVLv/4=;
-	b=wopbp4Gsj2yU4qV9Oog98sLoTAcJu/MXgc3MoPr/91pArHFe+PD8kPKsLkrugFsm20fG
-	 eGfm4+F3RqhzRmgzcxjZLBSDlHSvFhwmY7jU8KEacpIKScE6X81cNqqOtZT2kvBmVm/L8
-	 en+vhjFm6m+e8n3Wopa1wPTsZnGMCgZCB9DxMYS9BzZB0IKuk0emz2aRFk4yEN2RB+eE+
-	 WpGSqNkW4uD0gaYq/NgIX8hM/gcmBKXBXIwyZR9988slkhb9gveg5gJzj7Ludbm+3K5/B
-	 v0pbU9PoL26d/hj92ojI12991JGf9wKMKTptIbFLdFd4S1whUMzstrcZMhmCIGWJp6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433861;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Nu+6fxDKOEj/2Em7afNpynyQeBsUj0ie8XI4IInQcDw=;
+	b=d04Z/U8LWTEM5sMtLZ2ohxoGA9LupkXEBcWrKFllegfWNyCggVo7J12n+KU6MhyJOiY6
+	 V/k9vQtZZrTlYrZjXoSUIjHZOFWDxseaudIyFI7eCi9la+UQKinXkhq0XmqUcdGZ+gpiP
+	 tOZw54/Nt6pk2TohOM4qBwnOAxNVDhwTkdvB0ek7PXtIjIHT20gU06hQapFQRkuBpy0pv
+	 x9mwII5P2E5n/5nOaZig1iqWkLQwfJdkRC7zeFJtWHJyu+F5rvnun4YhJ4j/2nw9l7IZ8
+	 SqP4Umodn6bd7lZvjdTYZPWB5gBeEpE2TGzGuOiPGa+fRpuOs/mLCXonGGIIW1ZpqBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HV3hYYD9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jiFoQJgU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13ECD606A329
-	for <damon@lists.linux.dev>; Wed, 16 Dec 2026 15:10:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32EAA606A320;
+	Wed, 16 Dec 2026 15:11:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HV3hYYD9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC2961F01565;
-	Wed, 16 Dec 2026 15:10:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jiFoQJgU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3DEC1F01568;
+	Wed, 16 Dec 2026 15:11:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797433827;
-	bh=LHjtrFnxPIwJYaM7oFtJjw+bWQpS1IydvDBkJAVLv/4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HV3hYYD9j2lNyKTP7/iAhFRszFJgv4w/0TYbLy0jF3/UvpbG47oD22leM3OFVPMzh
-	 OHtzsJ0fYTC7E6hj++5ZTi8cKfUHxxtCrUQ7UhL1TujA3nO6QTme01aNooGMhgPVw7
-	 j7zkZkQLA8ZhU2xtWGNLfF/L3fDQceJHviXF4cnFZAy9uBWdh8QhX7e+3yakeRziFI
-	 H7KzO2jVoHZN0BHACe2xe4VK0iBL5HjzCtSCyfnxu373/zAU60wxadZ6ISfffh2l7l
-	 HhOVDIM5bfk9G8sHOJVv3v/R+B6JmiP/ssoFp/K3xuHhEHpkORasq6dPBcj4QkGgsZ
-	 bbOCNXCsKALIA==
-Message-ID: <sashiko-outbox-273276@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 6.18.y] mm/damon/core: do not update stat for core
- filter rejecting region
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "SJ Park" <sj@kernel.org>
-Cc: damon@lists.linux.dev
-In-Reply-To: <20261216150457.96628-1-sj@kernel.org>
-References: <2026121610-untoasted-duh-f658@gregkh>
- <20261216150457.96628-1-sj@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797433861;
+	bh=Nu+6fxDKOEj/2Em7afNpynyQeBsUj0ie8XI4IInQcDw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=jiFoQJgUPg0xL6g1NMZRbRC97egRkTBT0HML6XmBWxYf3hluNflIZnQgmigX3KCrS
+	 nnslTN0ZDxxGSMRgygUFy8+/eFJHNTDr1fs2iV/mQFrEZD3FcYRJCH6hC8PKD3DXsR
+	 WmOftw+8K8VzoamNgDouygnJNNRR7pgCGpl180P2tRS8H8P8aaWqNR86NRMoVNgi0k
+	 CQ00zSiOOgW/vTAXztjOmdu0tSEBMhznMIoE0cIExFEDaGBEHQyvi1cx/uvBWy5+eV
+	 icaY9IaxqE01XigDKk0QxeKCQgokqguclsM46epi6c4ZGIBYTrmNfzYo5UmXL1/raE
+	 TagfUmqJ/imCA==
+From: SJ Park <sj@kernel.org>
+To: stable@vger.kernel.org
+Cc: SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	damon@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org
+Subject: [PATCH 6.6.y] mm/damon/core: do not update stat for core filter rejecting region
+Date: Wed, 16 Dec 2026 07:10:47 -0800
+Message-ID: <20261216151048.119837-1-sj@kernel.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <2026121611-trend-undocked-a1e4@gregkh>
+References: <2026121611-trend-undocked-a1e4@gregkh>
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -61,35 +61,59 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 15:10:27 +0000
+Content-Transfer-Encoding: 8bit
 
-> damos_apply_scheme() update stats for regions that were unable to apply
-> the scheme due to the quota.  Those are counted as tried and failed.  It
-> doesn't update stats for regions that were rejected by DAMOS core filters.
-> Those are counted as not tried at all.
->=20
-> However, the DAMOS quota-driven failure is handled before DAMOS core
-> filters.  Regions that would be rejected by the core filter can, hence, be
-> accounted as tried and failed.  As a result, users could show confusing
-> stat changes.
->=20
-> Fix by handling core filters before quotas.
->=20
-> The user impact is not critical.  No crash or leak happens.  Only the
-> DAMOS stat could occasionally move in an unexpected way.
->=20
-> Link: https://patch.msgid.link/20261129185631.89391-1-sj@kernel.org
-> Fixes: ab9bda001b68 ("mm/damon/core: introduce address range type damos f=
-ilter")
-> Closes: https://sashiko.dev/#/bug/linux-9c51890e-a25c-4534-afab-ef33f22a9=
-557
-> (cherry picked from commit 3bf51e1c8407258d5560bd0be4d480f26697a6d9)
-> Signed-off-by: SJ Park <sj@kernel.org>
-> Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
-> Signed-off-by: SJ Park <sj@kernel.org>
+damos_apply_scheme() update stats for regions that were unable to apply
+the scheme due to the quota.  Those are counted as tried and failed.  It
+doesn't update stats for regions that were rejected by DAMOS core filters.
+Those are counted as not tried at all.
 
-Sashiko has reviewed this patch and found no issues.
+However, the DAMOS quota-driven failure is handled before DAMOS core
+filters.  Regions that would be rejected by the core filter can, hence, be
+accounted as tried and failed.  As a result, users could show confusing
+stat changes.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216150457.9662=
-8-1-sj@kernel.org?part=3D1
+Fix by handling core filters before quotas.
+
+The user impact is not critical.  No crash or leak happens.  Only the
+DAMOS stat could occasionally move in an unexpected way.
+
+Link: https://patch.msgid.link/20261129185631.89391-1-sj@kernel.org
+Fixes: ab9bda001b68 ("mm/damon/core: introduce address range type damos filter")
+Closes: https://sashiko.dev/#/bug/linux-9c51890e-a25c-4534-afab-ef33f22a9557
+(cherry picked from commit 3bf51e1c8407258d5560bd0be4d480f26697a6d9)
+Signed-off-by: SJ Park <sj@kernel.org>
+Signed-off-by: Andrew Morton <akpm@linux-foundation.org>
+Signed-off-by: SJ Park <sj@kernel.org>
+Cc: <stable@vger.kernel.org> # 6.6.x
+---
+ mm/damon/core.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/mm/damon/core.c b/mm/damon/core.c
+index d5959c1a2478d..dde6ebe93da4a 100644
+--- a/mm/damon/core.c
++++ b/mm/damon/core.c
+@@ -1005,6 +1005,9 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
+ 	int err = 0;
+ 
+ 	if (c->ops.apply_scheme) {
++		if (damos_filter_out(c, t, r, s))
++			return;
++		sz = damon_sz_region(r);
+ 		if (quota->esz && quota->charged_sz + sz > quota->esz) {
+ 			sz = ALIGN_DOWN(quota->esz - quota->charged_sz,
+ 					DAMON_MIN_REGION);
+@@ -1013,8 +1016,6 @@ static void damos_apply_scheme(struct damon_ctx *c, struct damon_target *t,
+ 			if (damon_split_region_at(t, r, sz))
+ 				goto update_stat;
+ 		}
+-		if (damos_filter_out(c, t, r, s))
+-			return;
+ 		sz = damon_sz_region(r);
+ 		ktime_get_coarse_ts64(&begin);
+ 		if (c->callback.before_damos_apply)
+
+base-commit: 84d5497a8410b6acf5d583acf01ab96f78128d82
+-- 
+2.47.3
