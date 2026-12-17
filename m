@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797541964;
-	b=wbJRnZ33b66aaKdcSqOiJw8IuWh1XlNc32f8gZqBkRJVxLGIKygE4jfljEslpidoA58i
-	 pNJ6PbpX4oqgtijLVp0PzbcXcYTeioc2iyRXMwESdBR5bTks8gg3TbLUfgH0UTm2yMg8m
-	 F/kikoVka4So+3GEumYri6D/0X+sKFMy6guR+CjjZAv9Z0VAPGofqbkQ7YiiksVU2tAA+
-	 I4dpPSpduoYB55hx6+qcipVNccY3vzi2LzF+IOGAxXcPT+TPt+Oh4KT0WMJeOCaahp7vY
-	 avX40lS2TiisfOml0TGAq4BrYGuhco44CfpBHkJFIZ/suzQYPz3By+fLeCEH1QSobig==
+	t=1797541981;
+	b=jcfhuxmbrH2dnUGaWVG2LKlZMn1nrgUbae5P9+tgjDJHAQo2QwomscOaee0gk3VZo2iw
+	 H4Xj1cVOBaLFjrBCzXvcCJSgYve/AKDjRpUotUtf4CDbqeduj18K7QK7C9M0HYRmaVNa6
+	 ggecJ8yRJufTm2aHjesAkPIqfdwnlOenAHNMPzPs/oC6MXu+x7hLj+5R32OtQBiASAL1E
+	 S2mqIqOaiXLt4i5uoRbblMNCc0oefhSFdbadkUDSqZ4DcxqELE0HS0PRDRkSIVFzZHqoi
+	 isY+kLHMdsWpQ5RPvriXm3uCDAP4droFICutcd4d3ouRul7KyXSMpAttvd+sGfNdOjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797541964;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797541981;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=jloLUcukkwx2dGUQsDuqvSKHOlLu8Y2w8mvCtxaahLY=;
-	b=ZSfbjxBlUxKHFim2TfqzB9M6Sh370mdbialNZFbEpKFVXQ6/Ex7aTHeXcM9ndDTCm1zK
-	 ZrkGm3TmF7NiQLRxUUgDzrdy6vBb5YHlq3GgcXanla3P8p3TJbUzbtcA1QsftQbfM5a2K
-	 E+p+Ncbn5PeNs2/9h36OHfvXYBexvwFWgTaVUoP8vCeQTf87ZqB7YWb3+V8yz7F5NFPjn
-	 hOK7FBnUrVRLLygD8ehe+ojuVTJgO/LVfeE+bzxsZePti45v5q9R4Vf0g9udutN77QvCU
-	 eW4RF+bl7j8DY3GPNEBKP5KushXSZbhkGTi49pa53VGHy+nxNlyAntXD2U3CrqwdMsA==
+	bh=7lTvVWiE6IGDjM/XD0zqEOrYLuukonQNr5VeK3rA+kg=;
+	b=ZRectcCrLtYORpValI36HLPiN5L5GBaA619q9DvUmTdhMP2lkNU63IRViP3DGGmMgipH
+	 j3Ksf2TRrSmxMhLoBDJXURIuVgAsBE87x3Cmeehws+iHzrbSn7//p3yv+CR20B1NDaAZw
+	 LD2bx2P1gKCKF9oQYUdhYB2ufVg0aUGamQIw4oTLF88kWHbcY4u+4dYsYyXQHpf3oUWBS
+	 oFbPmIGjDhsT73bfMf0+oqhUJGZsKPvQQsQu20M4ynkjeQIgYCcnRvvsDUgL4eiK5PyAa
+	 IrXH/eNArk1Vl7I5+Ms6aR2tDsSslh5C4GjWq9cl305LYj4jNVTtObTPTfbiF3TqJeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSIQI3OQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iI5J4krv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7047F606A31D
-	for <damon@lists.linux.dev>; Thu, 17 Dec 2026 21:12:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7427606A32F
+	for <damon@lists.linux.dev>; Thu, 17 Dec 2026 21:13:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VSIQI3OQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95F2F1F000D9;
-	Thu, 17 Dec 2026 21:12:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iI5J4krv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEF971F000DA;
+	Thu, 17 Dec 2026 21:13:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797541964;
-	bh=jloLUcukkwx2dGUQsDuqvSKHOlLu8Y2w8mvCtxaahLY=;
+	s=k20260515; t=1797541981;
+	bh=7lTvVWiE6IGDjM/XD0zqEOrYLuukonQNr5VeK3rA+kg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VSIQI3OQQDv8c0g1FBBSKvnPYA3s7FfFaR7s/XBow6HNx0P5wPhr8WSi4DHbjugHB
-	 Fy9xT2KWMtfj7W6DnoGEMM/e8+B7BGTo5a9GmUn/ymPXfsK+MrFBsg7ADmJnIKZUeq
-	 hboXYnYJvrtCqktg0N0GCBq/tCVWDwOQMvROXKwDJrPNNPM/FKp5QiPHUAPjQ1UvLE
-	 yX7I3TP+4SCLXLttqXu//v7sDVbece5TqOxv/XRgmssnc00YNReyA2DcvYQpzVut9l
-	 9In0/UROjWohXyhP5M1mDgdhiaxFQviWdTVJoWwhH3kJYvTdxaGbhNh+mblkH2PzOP
-	 k1UVateOpVs4A==
-Message-ID: <sashiko-outbox-276226@kernel.org>
+	b=iI5J4krvpVrw86zqbYC030TWbQKqhp+XIBOBoVHkaF+JK/4GPq4aCLJrOix9kzKbz
+	 YbY/MZruNx7Dj0JdZoqMa/CJYzc1osdKPYrPpuPzS+YyPn+vmm5MhD1blr2wqAIhom
+	 nnHFOgjmA+u58mg0mkX9EvW2x9dTx5ablwMyul0z9m4UVZ+cC7R0m+oZL29UcSayxs
+	 zD3iwI+v5S84ikOCgDRvs2FqAeAQb/EAsnmDF9tvUo0qEDbnsr3F/C3EYtkDs3zHCA
+	 LIzqa32/38tXweacyJIVjTdZon0Suorlufd6L65p8S6lxDKWrL8MiQAcDd6m/s3Yen
+	 lRwYOTkkQsRxw==
+Message-ID: <sashiko-outbox-276227@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH v5 6/6] mm/damon/sysfs: arm and disarm hw_sample
- perf producers
+Subject: Re: [RFC PATCH v5 2/6] mm/damon: add hardware-sampled memory access
+ reports
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Ravi Jonnalagadda" <ravis.opensrc@gmail.com>, sj@kernel.org, akpm@linux-foundation.org, dave@stgolabs.net
 Cc: damon@lists.linux.dev, linux-mm@kvack.org, gourry@gourry.net, rientjes@google.com, weixugc@google.com, corbet@lwn.net, bijan311@gmail.com, ajayjoshi@micron.com, honggyu.kim@sk.com, yunjeong.mun@sk.com, akinobu.mita@gmail.com, lianux.mm@gmail.com, kunwu.chan@gmail.com, jic23@kernel.org
-In-Reply-To: <20261217210002.42911-7-ravis.opensrc@gmail.com>
+In-Reply-To: <20261217210002.42911-3-ravis.opensrc@gmail.com>
 References: <20261217210002.42911-1-ravis.opensrc@gmail.com>
- <20261217210002.42911-7-ravis.opensrc@gmail.com>
+ <20261217210002.42911-3-ravis.opensrc@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: damon@lists.linux.dev
@@ -61,259 +61,211 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 17 Dec 2026 21:12:43 +0000
+Date: Thu, 17 Dec 2026 21:13:00 +0000
 
-Thank you for your contribution! Sashiko AI review found 7 potential
+Thank you for your contribution! Sashiko AI review found 5 potential
 issues to consider:
-- [High] mm/damon: recursive cpus_read_lock() and AB-BA deadlock in
-  damon_perf_producer_arm()
-- [Medium] mm/damon: NMI cacheline bouncing and unbatched atomics in
-  perf producer
-- [Medium] mm/damon: missing perf capability and LSM checks in
-  producer_state_store()
-- [Medium] mm/damon: unvalidated perf_event type aliases kprobe/uprobe
-  user pointers
-- [Medium] mm/damon: global damon_sysfs_lock held across submit and perf
-  arm/disarm
-- [Medium] mm/damon: order-5 kzalloc_node() per-CPU ring allocation in
-  dps_alloc_rings()
-- [Low] mm/damon/sysfs: unlocked reads in report_type_show() and
-  producer_state_show()
+- [Medium] mm/damon: hw_sample truncates physical addresses >=3D 4 GiB on
+  32-bit PAE
+- [Medium] mm/damon: unpacked struct damon_report doubles boot alloc and
+  cachelines
+- [Low] mm/damon: struct damon_report adds unused write-only metadata
+  fields
+- [Low] mm/damon: unchecked multiplication overflow in
+  damon_pa_filter_match()
+- [Low] mm/damon: leak ctx, probe, filter on KUNIT_ASSERT in paddr KUnit
+  test
 --
 
-commit e5e244cfa68c8e5d1e43445c6dd802e64643f6a8
+commit b2accb022f8665eae18cfdc93699ae116ba0cf1d
 Author: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 
-mm/damon/sysfs: arm and disarm hw_sample perf producers
+mm/damon: add hardware-sampled memory access reports
 
-This commit allows selecting hw_sample in report_type_store() and wires
-producer_state_store() to arm and disarm perf producers under
-damon_sysfs_lock.  It also disarms perf producers on release and rejects
-nr_producers resizes while any hw_sample producer is armed.
+This commit adds the DAMON_REPORT_TYPE_HW_SAMPLE report type, optional
+producer ID and sample metadata fields on struct damon_report, and
+producer-filtered whole-region physical address matching for paddr
+probes, along with a paddr KUnit test.
 
-> diff --git a/mm/damon/sysfs.c b/mm/damon/sysfs.c
-> index 1c6f5981c086e..b1293424a5f60 100644
-> --- a/mm/damon/sysfs.c
-> +++ b/mm/damon/sysfs.c
-> @@ -3452,18 +3452,23 @@ static ssize_t report_type_store(struct kobject *=
-kobj,
->  	ssize_t ret =3D -EINVAL;
->  	int i;
-> =20
-> +	if (!mutex_trylock(&damon_sysfs_lock))
-> +		return -EBUSY;
-> +	if (producer->enabled) {
-> +		mutex_unlock(&damon_sysfs_lock);
-> +		return -EBUSY;
-> +	}
->  	for (i =3D 0; i < ARRAY_SIZE(damon_sysfs_report_type_names); i++) {
->  		const struct damon_sysfs_report_type_name *type_name;
-> =20
->  		type_name =3D &damon_sysfs_report_type_names[i];
->  		if (sysfs_streq(buf, type_name->name)) {
-> -			if (type_name->type !=3D DAMON_REPORT_TYPE_USER_REPORT)
-> -				break;
->  			producer->report_type =3D type_name->type;
->  			ret =3D count;
->  			break;
->  		}
->  	}
-> +	mutex_unlock(&damon_sysfs_lock);
->  	return ret;
->  }
+> diff --git a/include/linux/damon.h b/include/linux/damon.h
+> index 93adff192b2ab..fd439ef2de92d 100644
+> --- a/include/linux/damon.h
+> +++ b/include/linux/damon.h
+
+[ ... ]
+
+> @@ -830,10 +832,20 @@ enum damon_report_type {
+>   *
+>   * @type:	Type of the report.
+>   * @addr_range:	The address range of the memory to report for.
+> + * @size:	Access byte size when known (0 when unknown).
+> + * @producer_id:	Monotonic producer identifier (0 when untagged).
+> + * @cpu:	CPU of the sample (0 when unavailable).
+> + * @tid:	Thread ID of the sample (0 when unavailable).
+> + * @is_write:	True if the sample is known to describe a store.
+>   */
+>  struct damon_report {
+>  	enum damon_report_type type;
+>  	struct damon_addr_range addr_range;
+> +	unsigned long size;
+> +	u64 producer_id;
+> +	unsigned int cpu;
+> +	pid_t tid;
+> +	bool is_write;
+>  /* private: */
+>  	/* when this report is generated */
+>  	unsigned long jiffies;
+
+[Severity: Medium]
+Can struct damon_report be packed to avoid doubling the boot-time
+allocation and splitting entries across cachelines?
+
+On 64-bit kernels, the new fields leave padding after type, is_write,
+and seq, growing struct damon_report from 40 to 72 bytes.  That pushes
+the unconditional 1000-entry kmalloc_objs() allocation in damon_init()
+from 64 KiB (order-4) to 128 KiB (order-5), and places type and seq on
+different 64-byte cachelines so every slot iteration in
+damon_report_exist_for_producer() touches two cachelines.
+
+Reordering the fields to remove the padding holes fits struct
+damon_report into 64 bytes, keeping the queue within order-4 and one
+cacheline per entry (or 40 bytes if the unused metadata fields are
+dropped).
+
+[ ... ]
+
+> diff --git a/mm/damon/core.c b/mm/damon/core.c
+> index 911d7737c7b5b..c458b88c16544 100644
+> --- a/mm/damon/core.c
+> +++ b/mm/damon/core.c
+
+[ ... ]
+
+> @@ -2736,6 +2739,11 @@ int damon_submit_report(struct damon_report *repor=
+t)
+>  	dst_report->type =3D report->type;
+>  	dst_report->addr_range =3D report->addr_range;
+>  	dst_report->jiffies =3D report->jiffies;
+> +	dst_report->size =3D report->size;
+> +	dst_report->producer_id =3D report->producer_id;
+> +	dst_report->cpu =3D report->cpu;
+> +	dst_report->tid =3D report->tid;
+> +	dst_report->is_write =3D report->is_write;
+>  	raw_write_seqcount_end(&dst_report->seq);
+>  	atomic_set_release(&queue->tail, (int)next_tail);
+>  	/* cmpxchg is known to be faster than xchg */
 
 [Severity: Low]
-Can report_type_show() race with report_type_store() and return a spurious
--EINVAL?
+Are size, cpu, tid, and is_write on struct damon_report read anywhere?
 
-Now that report_type_store() can toggle between user_report and hw_sample
-under damon_sysfs_lock, report_type_show() still reads producer->report_type
-on each loop iteration without damon_sysfs_lock or READ_ONCE().  A concurre=
-nt
-transition from hw_sample to user_report can miss both entries and fall
-through to -EINVAL, in addition to a KCSAN data race.
+damon_report_exist_for_producer() only reads type, addr_range, jiffies,
+and producer_id, so copying these four fields inside the seqcount
+section of damon_submit_report() is write-only and inflates the
+boot-allocated report queue before any consumer uses them.
 
-Similarly, producer_state_show() reads producer->enabled without
-damon_sysfs_lock or READ_ONCE() while producer_state_store() updates it und=
-er
-the lock.
+[ ... ]
 
-> @@ -3482,27 +3487,46 @@ static ssize_t producer_state_store(struct kobjec=
-t *kobj,
->  	struct damon_sysfs_producer *producer =3D container_of(kobj,
->  			struct damon_sysfs_producer, kobj);
->  	struct damon_report report =3D {};
-> -	int err;
-> +	int err =3D 0;
+> diff --git a/mm/damon/paddr.c b/mm/damon/paddr.c
+> index b544665c6cfbf..015f5b0d6f3b2 100644
+> --- a/mm/damon/paddr.c
+> +++ b/mm/damon/paddr.c
+
+[ ... ]
+
+> @@ -218,11 +219,37 @@ static bool damon_pa_filter_match(struct damon_filt=
+er *filter,
+>  			matched =3D damon_folio_young(folio) =3D=3D false;
+>  		break;
+>  	case DAMON_FILTER_TYPE_REPORT_MADE:
+> -		addr_range.start =3D damon_pa_core_addr(pa, ctx->addr_unit);
+> -		addr_range.end =3D addr_range.start + 1;
+> -		matched =3D damon_report_exist(filter->report_type, &addr_range,
+> +		if (filter->report_type =3D=3D DAMON_REPORT_TYPE_HW_SAMPLE) {
+> +			if (r) {
+> +				phys_addr_t r_start, r_end;
 > +
-> +	if (!mutex_trylock(&damon_sysfs_lock))
-> +		return -EBUSY;
-> =20
->  	if (sysfs_streq(buf, "on")) {
-> -		producer->enabled =3D true;
-> +		if (producer->report_type =3D=3D DAMON_REPORT_TYPE_HW_SAMPLE) {
-> +			struct damon_perf_producer_cfg *cfg =3D
-> +				&producer->perf_event->cfg;
-> +
-> +			if (producer->enabled || producer->perf)
-> +				err =3D -EBUSY;
-> +			else
-> +				err =3D damon_perf_producer_arm(&producer->perf,
-> +							      cfg,
-> +							      producer->producer_id);
+> +				r_start =3D damon_phys_addr(r->ar.start,
+> +							  ctx->addr_unit);
+> +				r_end =3D damon_phys_addr(r->ar.end,
+> +							ctx->addr_unit);
 
-[Severity: High]
-Can arming an hw_sample producer recursively acquire cpu_hotplug_lock and
-trigger an ABBA deadlock?
+[Severity: Low]
+Can damon_phys_addr() overflow when computing r_start and r_end here?
 
-dps_validate_cfg() does not restrict cfg->type, so userspace can stage a
-PERF_TYPE_SOFTWARE, PERF_TYPE_TRACEPOINT, or PERF_ATTACH_SCHED_CB event.
-damon_perf_producer_arm() holds cpus_read_lock() across
-perf_event_create_kernel_counter() (and perf_event_release_kernel() when
-PERF_PMU_CAP_NO_INTERRUPT is set), which re-enters the non-recursive
-cpu_hotplug_lock via static_key_enable()/static_key_slow_inc():
+When sizeof(phys_addr_t) =3D=3D sizeof(unsigned long), damon_phys_addr()
+computes (phys_addr_t)addr * addr_unit without overflow checking or
+saturation.  On a 32-bit kernel without CONFIG_PHYS_ADDR_T_64BIT, a
+region ending at 4 GiB with addr_unit =3D SZ_4K (r->ar.end =3D 0x100000)
+wraps r_end to 0, hitting addr_range.end <=3D addr_range.start and
+dropping matches for the region (or matching unconditionally when
+filter->matching is false).
 
-CPU0                                  CPU1
-----                                  ----
-damon_perf_producer_arm()
-  cpus_read_lock()
-  perf_event_create_kernel_counter()
-    perf_trace_init()
-      mutex_lock(&event_mutex)
-                                      cpu_down()
-                                        cpus_write_lock()
-      tracepoint_probe_register()
-        static_key_enable()
-          cpus_read_lock()            <-- self-deadlock
+Using check_mul_overflow() to reject start overflow and saturate end to
+ULONG_MAX avoids the wraparound.
 
-This also creates ABBA lock-ordering inversions between cpu_hotplug_lock and
-event_mutex, tracepoints_mutex, and perf_sched_mutex.
-perf_event_create_kernel_counter() already serializes against CPU hotplug v=
-ia
-cpuctx->ctx.mutex and cpuctx->online, so perf_event_create_kernel_counter()
-and perf_event_release_kernel() should not be called under cpus_read_lock().
+> +				if (r_start >=3D ULONG_MAX)
+> +					return !filter->matching;
+> +				addr_range.start =3D r_start;
+> +				addr_range.end =3D min_t(phys_addr_t, r_end,
+> +						       ULONG_MAX);
+> +				if (addr_range.end <=3D addr_range.start)
+> +					return !filter->matching;
 
 [Severity: Medium]
-Does arming an hw_sample producer bypass perf capability,
-sysctl_perf_event_paranoid, and LSM checks?
+Does reusing struct damon_addr_range (unsigned long) break hw_sample
+matching for physical memory at or above 4 GiB on 32-bit PAE/LPAE
+kernels?
 
-damon_perf_producer_arm() sets PERF_SAMPLE_PHYS_ADDR with user-controlled
-exclude_kernel and calls perf_event_create_kernel_counter().  Unlike
-perf_event_open(2), that internal helper skips security_perf_event_open(),
-perf_allow_kernel(), and perf_allow_cpu(), allowing a process with write
-access to DAMON sysfs to create system-wide kernel-address perf counters
-without CAP_PERFMON, CAP_SYS_ADMIN, or SELinux perf_event permissions.
+On 32-bit kernels with CONFIG_PHYS_ADDR_T_64BIT, struct damon_report
+cannot store 64-bit physical byte addresses in addr_range.  Here,
+regions with r_start >=3D ULONG_MAX return !filter->matching, so positive
+filters miss all matches above 4 GiB and inverted filters (matching =3D=3D
+false) match every region above 4 GiB, while regions straddling 4 GiB
+are truncated at ULONG_MAX.
 
-Enforcing security_perf_event_open(PERF_SECURITY_OPEN), perf_allow_kernel(),
-and perf_allow_cpu() before creating the counters would match
-perf_event_open(2).
+[ ... ]
 
-[Severity: Medium]
-Can staging a dynamic kprobe or uprobe PMU type cause
-perf_event_create_kernel_counter() to dereference perf_event/config1 as a
-user pointer?
-
-dps_validate_cfg() does not validate cfg->type, and dps_init_attr() copies
-type and config1 verbatim into struct perf_event_attr.  When cfg->type
-matches the kprobe or uprobe PMU, perf_kprobe_init() and perf_uprobe_init()
-pass the union-aliased config1 value to strndup_user() in the current task.
-
-Besides the confused-deputy user pointer dereference, this faults user memo=
-ry
-and performs VFS lookups while holding damon_sysfs_lock, cpus_read_lock(),
-and pmus_srcu, allowing a slow or userfaultfd-backed address to stall CPU
-hotplug and all DAMON sysfs operations.  dps_validate_cfg() should validate
-cfg->type and reject non-hardware or probe PMUs before arming.
-
-[Severity: Medium]
-Does dps_alloc_rings() intentionally request an order-5 (128 KiB) physically
-contiguous allocation per CPU?
-
-In struct dps_ring, entries[4096] is 65536 bytes on 64-bit, and the trailing
-head, tail, hwm, and dropped fields push sizeof(struct dps_ring) to 65560
-bytes.  dps_alloc_rings() allocates each per-CPU ring with kzalloc_node()
-under damon_sysfs_lock and cpus_read_lock(), rounding up to order 5 (above
-PAGE_ALLOC_COSTLY_ORDER), wasting ~64 KiB per CPU and risking direct
-compaction stalls or -ENOMEM on fragmented systems.
-
-Since struct dps_ring is never DMA-mapped, using kvzalloc_node()/kvfree() (=
-or
-keeping the total struct size within 64 KiB) avoids order-5 allocations and
-halves memory consumption.
-
-[Severity: Medium]
-Will cross-CPU NMI atomics and false sharing in struct damon_perf_producer
-and struct dps_ring hurt multi-core sampling scalability?
-
-struct damon_perf_producer packs submit_ok, submit_busy, submit_inval,
-no_addr, and no_ring contiguously on shared cachelines, and
-dps_perf_overflow() executes atomic_long_inc(&p->no_addr) directly from
-NMI/IRQ context whenever a sample lacks a physical address, bouncing that
-cacheline across all active CPUs.
-
-dps_drain_one_cpu() also performs an unbatched atomic_long_inc() on
-submit_ok, submit_busy, or submit_inval for every drained entry instead of
-accumulating locally per CPU pass.  In struct dps_ring, NMI-written head,
-hwm, and dropped share a 64-byte cacheline with worker-written tail, causing
-false sharing between the sampling CPU and the drain worker.
-
-> +			if (!err)
-> +				producer->enabled =3D true;
-> +		} else {
-> +			producer->enabled =3D true;
-> +		}
->  	} else if (sysfs_streq(buf, "off")) {
-> +		damon_perf_producer_disarm(&producer->perf);
->  		producer->enabled =3D false;
->  	} else if (sysfs_streq(buf, "submit")) {
-> -		if (!producer->enabled)
-> -			return -EINVAL;
-> -		if (producer->report_type !=3D DAMON_REPORT_TYPE_USER_REPORT)
-> -			return -EINVAL;
-> -		report.type =3D DAMON_REPORT_TYPE_USER_REPORT;
-> -		report.producer_id =3D producer->producer_id;
-> -		report.addr_range =3D producer->addr_range;
-> -		err =3D damon_submit_report(&report);
-> -		if (err)
-> -			return err;
-> +		if (!producer->enabled ||
-> +		    producer->report_type !=3D DAMON_REPORT_TYPE_USER_REPORT) {
-> +			err =3D -EINVAL;
-> +		} else {
-> +			report.type =3D DAMON_REPORT_TYPE_USER_REPORT;
-> +			report.producer_id =3D producer->producer_id;
-> +			report.addr_range =3D producer->addr_range;
-> +			err =3D damon_submit_report(&report);
-> +		}
->  	} else {
-> -		return -EINVAL;
-> +		err =3D -EINVAL;
->  	}
-> -	return count;
-> +
-> +	mutex_unlock(&damon_sysfs_lock);
-> +	return err ? err : count;
+> diff --git a/mm/damon/tests/paddr-kunit.h b/mm/damon/tests/paddr-kunit.h
+> index 0f17c819e1410..6617f15ab751f 100644
+> --- a/mm/damon/tests/paddr-kunit.h
+> +++ b/mm/damon/tests/paddr-kunit.h
+> @@ -31,9 +31,114 @@ static void damon_test_pa_addr_over_4g(struct kunit *=
+test)
+>  #endif
 >  }
+> =20
+> +static void damon_test_pa_hw_sample_filter(struct kunit *test)
+> +{
+> +	struct damon_ctx *ctx =3D damon_new_ctx();
+> +	struct damon_probe *probe;
+> +	struct damon_filter *filter;
 
-[Severity: Medium]
-Does holding the global damon_sysfs_lock across submit and perf arm/disarm
-cause avoidable -EBUSY failures and stalls across unrelated DAMON sysfs
-operations?
+[ ... ]
 
-producer_state_store() previously handled submit without damon_sysfs_lock,
-relying on damon_submit_report()'s internal lock.  Acquiring damon_sysfs_lo=
-ck
-via mutex_trylock() now causes user_report submissions to fail with -EBUSY
-whenever any kdamond holds the global lock for blocking state_store()
-commands or periodic damon_sysfs_repeat_call_fn() refreshes.
+> +	KUNIT_ASSERT_NOT_NULL(test, ctx);
+> +	ctx->addr_unit =3D SZ_4K;
+> +	ctx->attrs.sample_interval =3D 1000000;
+> +
+> +	probe =3D damon_new_probe();
+> +	KUNIT_ASSERT_NOT_NULL(test, probe);
+> +	filter =3D damon_new_filter(DAMON_FILTER_TYPE_REPORT_MADE, true, true);
+> +	KUNIT_ASSERT_NOT_NULL(test, filter);
+> +	filter->report_type =3D DAMON_REPORT_TYPE_HW_SAMPLE;
+> +	damon_add_filter(probe, filter);
+> +	damon_add_probe(ctx, probe);
+> +
+> +	KUNIT_ASSERT_EQ(test, damon_submit_report(&report), 0);
 
-Conversely, holding damon_sysfs_lock across damon_perf_producer_arm() and
-damon_perf_producer_disarm() stalls unrelated DAMON sysfs handlers with
--EBUSY for the full duration of per-CPU perf event IPIs, ring allocations,
-cancel_delayed_work_sync(), and ring drains.  Using per-producer
-synchronization for state transitions and perf setup/teardown would avoid
-contending with unrelated kdamond sysfs operations.
+[Severity: Low]
+Can these KUNIT_ASSERT_* checks leak ctx, probe, and filter?
+
+KUNIT_ASSERT_* aborts the test immediately without reaching
+damon_destroy_ctx(ctx) at the end of damon_test_pa_hw_sample_filter().
+If probe or filter allocation fails, or if damon_submit_report()
+returns -EBUSY under contention, the already-allocated objects are
+leaked.  Registering cleanup with kunit_add_action_or_reset() would
+free them on assertion failure as well.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261217210002.4291=
-1-1-ravis.opensrc@gmail.com?part=3D6
+1-1-ravis.opensrc@gmail.com?part=3D2
