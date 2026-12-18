@@ -1,70 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797572922;
-	b=Nvf26qDdVaPvv1Qa1DtpFtdZ94e0dTwys+gjbKviNRc+FagsRE98NW7wG0HkU4NAbCaj
-	 t9oVolUyC+JMRnAbPIv1FzrPR9DvB66chtePKdAydzIoGS3t/LbWBirNL2RuL4GzTWNHR
-	 B8fc179JzHYddKfv5ivYW29+49s4Y8hbQLyLAWqc7tMY4hXr1kiKQeFKVVP8wKzh3HVz6
-	 yldV4RL2HdZxtqHpLMBIlSnIM5rEXomJkXr6SHm3emkF44PK34cuFArV1MEyhUqWXnJiE
-	 NaBf+oD3vulTovDqytLpCdamGd5NTkBKoq38ciADTbCzv6eAXWLYeSxrXgzeL1+iaRg==
+	t=1797576093;
+	b=FgLK9NrOQQRJB91+64HTGcJVhb6m9b9U2tm/MLdLDYJwjwTWtAajqGiMRDp4Dn0TcgcU
+	 Qn2QavrVBi2yZmWlt9gOnzj8771Jdm+lGo7aKGkJcqGWxY1Ef4QaIEtTm6s8ikKA5q6tK
+	 VV4BxgU8vGffH9C1gpRO80LIeHD2vKnWEKi5FJJybRAn77hU3oGsnoKkjBHdk7w95tyv/
+	 PidMgdgsrAtg8N+hpHUAr4teTk6zqkChprw2mdzMh2AWvzJotrvrV+6CBdTyDU7az/Ubx
+	 NfCMKO/eA7bAb/O6P3aadKUwoWrU009riJKC9VwM+1YXnKF99zHWTGEJUkoNomQYkDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797572922;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=qvSISy0x6QThfKxaaWAEjzb3enmfXFYhL3hY+wU5KiY=;
-	b=Ej3U8Smd6Sk6p992IXusiDIrtEfzSeb+DKNFWYoJHIRe61HUZGrWb1e2U7+k6zzhaGcd
-	 mx1LjyptcKi9GMLcG8dWdBJyNlAK6x425NKPuBfuRNXaO+SVL/qJFd0/4QMzTP3piPMD7
-	 5zC9qadNuc5cymAiaMjx7ALBnar0IAax/znVpi7kum6oVRIYwG+akliC10O9K2WSlHg4z
-	 PHqL6X/mp95pNaP8p4Hl84ViPhK14A22gUMZYSOALZY1JBhnByyQLb+KuRfkqTp2M5beo
-	 4oUzpIUuyPSmBvvYB8NFwJu0EtDwFFbEHj1sUSXzQBiaxF9UwFk1JUFlU/LfYtWStRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797576093;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Nq1Eo2zNKsDpkHSdiK+yK5DXY1qlp3euPKWC+GoYL+U=;
+	b=clUI42CFRYoVViqCYzlL03RegNlC+i7gs4eOUr9CM6/yzbSjFAkTaKIHbqFHGn8HlBoQ
+	 nNY65/xiaABOvS5WpNqHmTgrk0N//qt1B8Ovs53ik+gtOfwGWu0fT9D5pWYN8lQp9LVdg
+	 DhxCR0R88Z9GBfA06m4Gc2kE3mlFbbv55PE7v+EcvCr7LEJuQl9eXIUcm8PxOEdtX/4xR
+	 rjgoQxcTALybCjzE/M7L09kDZBAfYEmBHvh/o/geM4DCYqUDEaPa9ADRZFP07D9OXtd6z
+	 QhiWDaVoj2rTiZDL8AXSmgjpaWRvjisudpBcOtmQgNd13sD7+1mrX4HusYQOfLUoM+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WKnB/JJW";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V7sXWYWS;
+	arc=none smtp.remote-ip=74.125.224.133
+Received: from mail-yx2-f5.google.com (mail-yx2-f5.google.com [74.125.224.133])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A723606A32C;
-	Fri, 18 Dec 2026 05:48:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A3EB606A685
+	for <damon@lists.linux.dev>; Fri, 18 Dec 2026 06:41:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A3EB606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WKnB/JJW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4F0C1F000D9;
-	Fri, 18 Dec 2026 05:48:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797572922;
-	bh=qvSISy0x6QThfKxaaWAEjzb3enmfXFYhL3hY+wU5KiY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WKnB/JJW2xa58dDcWoZiHriHN1lpwe8RWhmHuZyzabJTsvZtD1GfioxLtZaPlth6e
-	 nzLtXcBUjXuBXmiokz5OpAiMWQmgEtDCf4dN1yUeqe122oW+CWxFuT4pFfX/ZObSwa
-	 jz6LQmc8hPzss1kNzk7oLT+Es/Cixb0Sx/RUvIaHh7DpFb7AEnO4wzXJoyhDRleAs6
-	 AjsGgXG9LzBeFxW2bUlORzqXwiUNs0zRqE31j2zHloJw2VQo2Yewq8rxqcuZrNCfqt
-	 ovfbLr2J1a/XDqxvkAac0g3EdnOryNypcHenM7ngwp+Cte1LY7sBFe5BGlE2tqS3ND
-	 LEFRzgdWlL3XA==
-From: SJ Park <sj@kernel.org>
-To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-Cc: SJ Park <sj@kernel.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V7sXWYWS
+Received: by mail-yx2-f5.google.com with SMTP id 956f58d0204a3-67ec6215f4bso589542d50.0
+        for <damon@lists.linux.dev>; Thu, 17 Dec 2026 22:41:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797576092; x=1798180892; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Nq1Eo2zNKsDpkHSdiK+yK5DXY1qlp3euPKWC+GoYL+U=;
+        b=V7sXWYWSlyX4AkJ2h9wpG2DhYHpecabG8hXoWOJ921O2hEHj7Gd4VPhsh+TeFZePAJ
+         LekOsbYA8bGEXehUydnasZKINzktWJaCm/4EQI0PLbA1ougV0Y4jRD6C1znlsxskD6Hl
+         28UkzKRmScOnTjxg2NQmJOAxEEn+oQu9kDCtgAOR9o4p6xO4w4qoJQf66/yB/fgWvIAj
+         hNk6ZwqoQdmz1GdCzUupdh8PJiFtlHzv1aafGj6rmK0ebF+OJ3TlCwrXFUsbtSFd3e6N
+         cupZvwei2wo68hF0DKDlqxpAqxhN0ivCf+3YvkC1069IFM1zDVvWEXfuM3BaVju84GrM
+         RfSQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797576092; x=1798180892;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Nq1Eo2zNKsDpkHSdiK+yK5DXY1qlp3euPKWC+GoYL+U=;
+        b=Z18b1YpFJcCFzKPyeuijIUwZhJCYoFPs5BKCHSurU6C+lTHF06zHuzkZE0gLkWuQ44
+         xowo71POtnLvJfipIzni3NTOTzRc4yK2GXmKxfEaHnST4WrQKC+ajcUPNK4zHntYK2U9
+         aWgWg1hXhHUrDF0bEZAuxcZoRzSMkNT1Zt+aNdsrPIAViY0yhkkGJwRbOEIOTamA0pGm
+         6sghKIjXpIoMkvKx0nsmeICOnQ+csRCIlNGun/W1bHZ583Hzj9NDGYao4zDzPCs0+PLj
+         uInSkiqteAqs0OIbliFmFMwR0nmSL39IoZHsyeo7OifgrhGwoVNqHUN8Esro+YPD3/VV
+         aUFw==
+X-Forwarded-Encrypted: i=1; AL+hErExrNYZ0d8sC4wKYlhP0ret+X+oYr3IBk9NWHpGljbCO29i+LnlH19o32PW7rRMfIZJKhygbQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFH2EjqWsAIKOjAB4gICfQrEKFQ0AsySNg/7PgYlKF4YWnezG1Y
+	VNgCJCCI4hLFLX44EYTaC568YuDKCWDyhWXy/nc/dg42MGJFharA5aqkH64EcfHjew==
+X-Gm-Gg: AZFdTZfWyml/fuuSJCa3fVOxhEoU6mY1SrvYsGw8cZG13SQKNQIqAW0T0v6VkxZ1Uu7
+	sJ39DZ24ORZWORQlalrzQN/PxV/h30w+RORZMSRy/kM7sgsU4Nvx3UtnzmsZrB1SIqg5H5f5V8s
+	Ca9YUOwM1UuVSfBaKPNfGjnCznWXtTck5TJyxXfBTQSgS7qdOw9Xy93sx5aJbSHd3/SAvJePP8z
+	anpGLfyyalsBQCQ3TPLYyo3fLR4vfYZg4vbQVjqEW5YvT6vtQb2VS3cjjhYoE0c4bGAI6JYDWIv
+	aPD04BkMmqU/GnT0Yy+C4GnrCY/YxvGqxYxhx1MMaRITrDwHneMGEb3QP3trFeEbRu8wrwl0XlP
+	gkj2bwhH4+KbxTEhNJ4Bq9CNpRDXHrsbsad1WdcuCS0g38K3kjat3PWQDyeBCawrcb62bnLaHmy
+	W0/yPJos1Y04Ok9WuKASUpUWAWaPqbM+NdqTby42haip1niSvf1MgNCYGFpLDs6sYRq1hDUPLFX
+	Hp1QOU6rxkUjEdyYspx/JtHr4jzXdHDvrXJFmD8Dj7EnJBcLNHX1rbIRPbCV3RvkUXYcjS/ZoSz
+	WqblHP3EE2pDxS7sB53pvTjDcQELFj2xebf6AsT2aCIBNssCHdrWQoywu/Dmlm3nwzFxmbNZX/I
+	VStDUwtJlMDVwuPF/Jw==
+X-Received: by 2002:a05:690e:4009:b0:67e:c98e:f866 with SMTP id 956f58d0204a3-680bd5c3657mr1470261d50.57.1797576091908;
+        Thu, 17 Dec 2026 22:41:31 -0800 (PST)
+Received: from localhost.localdomain ([2600:1700:4577:1050:3035:1ebf:d76a:711f])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-68095361b1dsm4278351d50.6.2026.12.17.22.41.30
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 17 Dec 2026 22:41:31 -0800 (PST)
+From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+To: SJ Park <sj@kernel.org>
+Cc: Ravi Jonnalagadda <ravis.opensrc@gmail.com>,
 	akpm@linux-foundation.org,
-	dave@stgolabs.net,
 	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	gourry@gourry.net,
-	rientjes@google.com,
-	weixugc@google.com,
-	corbet@lwn.net,
-	bijan311@gmail.com,
-	ajayjoshi@micron.com,
-	honggyu.kim@sk.com,
-	yunjeong.mun@sk.com,
-	akinobu.mita@gmail.com,
-	lianux.mm@gmail.com,
-	kunwu.chan@gmail.com,
-	jic23@kernel.org
-Subject: Re: [RFC PATCH v5 0/6] mm/damon: PMU-agnostic hardware-sampled producer
-Date: Thu, 17 Dec 2026 21:48:24 -0800
-Message-ID: <20261218054825.184609-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261217210002.42911-1-ravis.opensrc@gmail.com>
-References: 
+	linux-mm@kvack.org
+Subject: Re: [PATCH] mm/damon/core: apply probe_hits_wsum filters to node_eligible_mem_bp
+Date: Thu, 17 Dec 2026 22:41:28 -0800
+Message-ID: <20261218064128.52616-1-ravis.opensrc@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261218050622.184076-1-sj@kernel.org>
+References: <20261217205833.42732-1-ravis.opensrc@gmail.com> <20261218050622.184076-1-sj@kernel.org>
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -76,91 +102,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hello Ravi,
+That makes sense. I scoped v1 to probe_hits_wsum only, as that was
+the immediate blocker for probe-weighted schemes.
 
-On Thu, 17 Dec 2026 12:59:56 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
-
-> This RFC lets DAMON consume hardware-sampled physical memory accesses
-> via DAMON's report queue and probe interface to drive physical-address
-> DAMOS schemes.  Following v4 [1] and SeongJae Park's suggestion to
-
-Please update the name.
-
-> prototype alongside milestone 2 [6], it rebases onto the global report
-> queue and reports/producers/ [3] on sj/damon/next.  Patches 3, 5, and 6
-> build on Akinobu Mita's perf probe proposal [2].  Patch 1 fixes a
-> lock-free publication race in damon_submit_report() and
-> damon_report_exist() so timestamps follow publication order, readers
-> start on completed slots, and slot fields are snapshotted inside the
-> seqcount retry loop.
-
-Thank you for continuing this.  I will skip detailed review at the moment,
-since this is still an RFC and the report system can still able to be changed
-_a lot_ until the milestone 2 completion.  I'd rather focus on completing the
-mileston 2 for now.
-
-> 
-> Questions for reviewers: what blocks this from moving from RFC to
-> PATCH and merging to mm-new?
-
-In my humble perspective, the midlestone 2 completion is one of the clear
-blockers.
-
-> - Does reports/producers/<N>/ align with the direction for hardware
->   perf samplers in DAMON (overflow producers now, Perf-AUX later)?
-
-Yes, I believe so.  That's the direction I'm aiming for, and gonna confirm with
-milestone 2.  Because I skipped detailed review of each patch, I didn't check
-the detailed interface, though.  Also still many things are up in the air until
-the milestone 2 completion.  So cannot surely say something for now.  Hopefully
-more things will be clearer by the time of the milestone 2 completion.
-
-> - Is any ABI naming or shape change needed before this freezes?
-
-Again, I didn't review this series in detail, and therefore I don't really
-understand the interface for now.  Adding a patch for usage.rst update would be
-useful for faster high level review of the interface.
-
-But in the high level, I'd suggest not freezing anything before the milestone 2
-is completed.
-
-[...]
-> Reference sysfs configuration (working mode):
-> 
->   D=/sys/kernel/mm/damon/admin/reports/producers/0
->   echo hw_sample > $D/report_type
->   echo 1 > $D/perf_event/type
->   echo 5 > $D/perf_event/config
->   echo 1009 > $D/perf_event/sample_period
->   echo 1 > $D/perf_event/sample_phys_addr
->   echo on > $D/producer_state
-
-I think the overall direction of this interface makes sense.
-
-I'd prefer more human readable values for type and config file inputs.  I'd
-like sample_period file to self-explain the unit by its name.  I'm not very
-sure what sample_phys_addr file is for, with only this snippet.
-
-> 
-> QEMU 2-NUMA run, reference implementation/test harness [7]:
-> 
->   Sample source              DAMON consumes        Action
->   -------------------------  --------------------  ----------------------
->   PERF_COUNT_SW_PAGE_        hw_sample reports,    Hot pages migrate to
->   FAULTS_MIN (perf PA)       probe_hits_wsum       near node per
->                              filter                node_eligible_mem_bp
->                                                    target; cold retained
->   Wrong filter_producer_id   Reports ignored       Zero migration
-> 
-> Bare-metal hardware PMU runs and live CPU hotplug remain pending.
-> 
-> Once the shape is frozen, we will share references for automatic
-> tiering built on this producer.
-
-Looking forward to that.  I will try to prioritize milestone 2 completion.
-
+I will fix this in v2 by applying the probe_hits_wsum and age_ms
+core filters, skipping only addr and target, and update the docs
+and KUnit test accordingly.
 
 Thanks,
-SJ
-
-[...]
+Ravi
