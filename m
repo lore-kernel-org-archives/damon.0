@@ -1,58 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797571592;
-	b=KYYGcBtxxCYDNPNLzPHTI2vQ/w3FlB8mLP/2vVph3NFV1Mgv4z1ji6iNijw1r+mKTKPi
-	 i6kj9YccQ0sQj6yQI5SKbhYXKtgKrw0q8irFUMgyQ+R1q4G6NTDW7V0G+dWcpmicwNfJk
-	 KvUWos8r0ufaeR3qxmQKslF38k+PfxnPUTUMrHVGO6r4KAL+hom5eI9UDISAL9lczu5M5
-	 c/R1zdDNm9Fl1WhrdHCx/CHhf6kfgr0CYK6mkwHUpgc41fchKkRrCeQng/w0j4gUNV4AA
-	 0HfZmP7Apg/Q5oXF9oYp12f4gxaDLVL1MT7tswN/LGs5jVF8xeMR609nDAX8VDZ2oWQ==
+	t=1797572922;
+	b=Nvf26qDdVaPvv1Qa1DtpFtdZ94e0dTwys+gjbKviNRc+FagsRE98NW7wG0HkU4NAbCaj
+	 t9oVolUyC+JMRnAbPIv1FzrPR9DvB66chtePKdAydzIoGS3t/LbWBirNL2RuL4GzTWNHR
+	 B8fc179JzHYddKfv5ivYW29+49s4Y8hbQLyLAWqc7tMY4hXr1kiKQeFKVVP8wKzh3HVz6
+	 yldV4RL2HdZxtqHpLMBIlSnIM5rEXomJkXr6SHm3emkF44PK34cuFArV1MEyhUqWXnJiE
+	 NaBf+oD3vulTovDqytLpCdamGd5NTkBKoq38ciADTbCzv6eAXWLYeSxrXgzeL1+iaRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797571592;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797572922;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=lUgJRAYVRFzz89FKjFQ224JtRYdwERg6Oc2k6XoJbKo=;
-	b=VyvfkX1eFnaA8LoAUXnHNIzmez6s7UCefynn+8eO31sefSnHt17INSFnNFIOuDa/m9AE
-	 g/xJKbF8QpWUdEiTV6e19BcSsquQN1ALvSw2SQprPTe9ANA8wiWGCcnG0ZraCCLdfY1AR
-	 CoZ5nvXJBFO7rT2ZoxFB6kL6KbkSCzOVypqq/ytH6cg4SL/CmsZK2plgS4GSzR6R7KyxN
-	 28yzdZwRIy/W68YYO0c68qO2KSgwDDrjmxiwX1TLAGXTPCAXsoKGXJ11S4JG7VcB3l8JI
-	 BMBhJUR2grolhCAFivYGKxuuPs8NA0+++VrlbVWTZ8ZC+rVdflEwcShEYMv514bmpiQ==
+	bh=qvSISy0x6QThfKxaaWAEjzb3enmfXFYhL3hY+wU5KiY=;
+	b=Ej3U8Smd6Sk6p992IXusiDIrtEfzSeb+DKNFWYoJHIRe61HUZGrWb1e2U7+k6zzhaGcd
+	 mx1LjyptcKi9GMLcG8dWdBJyNlAK6x425NKPuBfuRNXaO+SVL/qJFd0/4QMzTP3piPMD7
+	 5zC9qadNuc5cymAiaMjx7ALBnar0IAax/znVpi7kum6oVRIYwG+akliC10O9K2WSlHg4z
+	 PHqL6X/mp95pNaP8p4Hl84ViPhK14A22gUMZYSOALZY1JBhnByyQLb+KuRfkqTp2M5beo
+	 4oUzpIUuyPSmBvvYB8NFwJu0EtDwFFbEHj1sUSXzQBiaxF9UwFk1JUFlU/LfYtWStRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bXwFCXsG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WKnB/JJW";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C37F606A31D;
-	Fri, 18 Dec 2026 05:26:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A723606A32C;
+	Fri, 18 Dec 2026 05:48:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bXwFCXsG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 928751F000DA;
-	Fri, 18 Dec 2026 05:26:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WKnB/JJW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4F0C1F000D9;
+	Fri, 18 Dec 2026 05:48:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797571591;
-	bh=lUgJRAYVRFzz89FKjFQ224JtRYdwERg6Oc2k6XoJbKo=;
+	s=k20260515; t=1797572922;
+	bh=qvSISy0x6QThfKxaaWAEjzb3enmfXFYhL3hY+wU5KiY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bXwFCXsGMEVEMW1qLO+cAjnyumI5eFbintg1vqEmueZknIh9zLsnRImY0rF73jWkt
-	 haN2cBhtKOvDerOmrITsUNzaOSK20Np8UCcOc9Tn7SvjTk1xUDke18+RYqkitSWfMx
-	 ynzfOdICpnNR4oT77OlHbVs0pHz0P+vUtJFFBcpBIUF+E9drLrmaFFXcsMgdf0k9xX
-	 lJbKiNMpWiIogoKYujYDjY8rrm0VMen7l0DYFvD5l9Np/RSyecqvaNdw9jFASo2sZs
-	 fj3QMykQGSMirKrCsNH/yWboaRqpIkcUnE4dR0SpV32LnmOaT0gI4Wz79I3Eb8hbFy
-	 wHh1R+WLZO1Eg==
+	b=WKnB/JJW2xa58dDcWoZiHriHN1lpwe8RWhmHuZyzabJTsvZtD1GfioxLtZaPlth6e
+	 nzLtXcBUjXuBXmiokz5OpAiMWQmgEtDCf4dN1yUeqe122oW+CWxFuT4pFfX/ZObSwa
+	 jz6LQmc8hPzss1kNzk7oLT+Es/Cixb0Sx/RUvIaHh7DpFb7AEnO4wzXJoyhDRleAs6
+	 AjsGgXG9LzBeFxW2bUlORzqXwiUNs0zRqE31j2zHloJw2VQo2Yewq8rxqcuZrNCfqt
+	 ovfbLr2J1a/XDqxvkAac0g3EdnOryNypcHenM7ngwp+Cte1LY7sBFe5BGlE2tqS3ND
+	 LEFRzgdWlL3XA==
 From: SJ Park <sj@kernel.org>
 To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 Cc: SJ Park <sj@kernel.org>,
 	akpm@linux-foundation.org,
+	dave@stgolabs.net,
 	damon@lists.linux.dev,
 	linux-mm@kvack.org,
-	rostedt@goodmis.org,
+	linux-kernel@vger.kernel.org,
+	gourry@gourry.net,
+	rientjes@google.com,
+	weixugc@google.com,
+	corbet@lwn.net,
+	bijan311@gmail.com,
+	ajayjoshi@micron.com,
+	honggyu.kim@sk.com,
+	yunjeong.mun@sk.com,
+	akinobu.mita@gmail.com,
+	lianux.mm@gmail.com,
 	kunwu.chan@gmail.com,
-	linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] mm/damon/core: add damos_quota_goal tracepoint
-Date: Thu, 17 Dec 2026 21:26:24 -0800
-Message-ID: <20261218052624.184380-1-sj@kernel.org>
+	jic23@kernel.org
+Subject: Re: [RFC PATCH v5 0/6] mm/damon: PMU-agnostic hardware-sampled producer
+Date: Thu, 17 Dec 2026 21:48:24 -0800
+Message-ID: <20261218054825.184609-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261217205838.42752-1-ravis.opensrc@gmail.com>
+In-Reply-To: <20261217210002.42911-1-ravis.opensrc@gmail.com>
 References: 
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
@@ -67,70 +78,86 @@ Content-Transfer-Encoding: 8bit
 
 Hello Ravi,
 
-On Thu, 17 Dec 2026 12:58:38 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
+On Thu, 17 Dec 2026 12:59:56 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
 
-> With the temporal goal tuner, the effective size quota only tells
-> whether a quota goal is met.  It does not tell how close the goal's
-> current value is to its target value.  User-space tools that adjust
-> goals at runtime need that to know whether a change has settled, and the
-> current value of a DAMON-measured metric such as node_eligible_mem_bp is
-> not exposed by any other interface.
+> This RFC lets DAMON consume hardware-sampled physical memory accesses
+> via DAMON's report queue and probe interface to drive physical-address
+> DAMOS schemes.  Following v4 [1] and SeongJae Park's suggestion to
 
-The problem description makes sense to me.
+Please update the name.
+
+> prototype alongside milestone 2 [6], it rebases onto the global report
+> queue and reports/producers/ [3] on sj/damon/next.  Patches 3, 5, and 6
+> build on Akinobu Mita's perf probe proposal [2].  Patch 1 fixes a
+> lock-free publication race in damon_submit_report() and
+> damon_report_exist() so timestamps follow publication order, readers
+> start on completed slots, and slot fields are snapshotted inside the
+> seqcount retry loop.
+
+Thank you for continuing this.  I will skip detailed review at the moment,
+since this is still an RFC and the report system can still able to be changed
+_a lot_ until the milestone 2 completion.  I'd rather focus on completing the
+mileston 2 for now.
 
 > 
-> Add a tracepoint emitted for each quota-goal evaluation, carrying
-> context_idx, scheme_idx, goal_idx (matching sysfs goals/<G>), the goal's
-> metric, target_value and current_value, the node id for node metrics,
-> and the memcg id for memcg metrics.
+> Questions for reviewers: what blocks this from moving from RFC to
+> PATCH and merging to mm-new?
 
-But, do we really need to provide metric, target value, node id, and memcg id?
-The user already knows those except memcg id since they set those values on
-their own.  They can know those for the given trace, based on the traced
-context/scheme/goal indices.
+In my humble perspective, the midlestone 2 completion is one of the clear
+blockers.
 
-They ain't know memcg id, but they know for what memcg the goal is, since they
-set it via the memcg path.  So, I think that is also not really needed to be
-traced.
+> - Does reports/producers/<N>/ align with the direction for hardware
+>   perf samplers in DAMON (overflow producers now, Perf-AUX later)?
 
-So, can we drop the unnecessary trace values?  I guess that will make the
-tracing slightly lighter, and more stable.  I believe it makes it more stable
-because we don't need to worry about future extension of goal structure for
-additional fields.
+Yes, I believe so.  That's the direction I'm aiming for, and gonna confirm with
+milestone 2.  Because I skipped detailed review of each patch, I didn't check
+the detailed interface, though.  Also still many things are up in the air until
+the milestone 2 completion.  So cannot surely say something for now.  Hopefully
+more things will be clearer by the time of the milestone 2 completion.
 
-> The current value is the one used
-> for the score, after complement handling.  The node id is NUMA_NO_NODE
-> and the memcg id is zero for metrics that do not use them.  context_idx
-> is zero, as for the other DAMOS tracepoints.
+> - Is any ABI naming or shape change needed before this freezes?
+
+Again, I didn't review this series in detail, and therefore I don't really
+understand the interface for now.  Adding a patch for usage.rst update would be
+useful for faster high level review of the interface.
+
+But in the high level, I'd suggest not freezing anything before the milestone 2
+is completed.
+
+[...]
+> Reference sysfs configuration (working mode):
 > 
-> Suggested-by: SeongJae Park <sj@kernel.org>
+>   D=/sys/kernel/mm/damon/admin/reports/producers/0
+>   echo hw_sample > $D/report_type
+>   echo 1 > $D/perf_event/type
+>   echo 5 > $D/perf_event/config
+>   echo 1009 > $D/perf_event/sample_period
+>   echo 1 > $D/perf_event/sample_phys_addr
+>   echo on > $D/producer_state
 
-The name should be updated.
+I think the overall direction of this interface makes sense.
 
-[...]
-> --- a/include/trace/events/damon.h
-> +++ b/include/trace/events/damon.h
-> @@ -74,6 +74,43 @@ TRACE_EVENT(damos_esz,
->  			__entry->esz)
->  );
->  
-> +/* Per quota-goal evaluation. */
+I'd prefer more human readable values for type and config file inputs.  I'd
+like sample_period file to self-explain the unit by its name.  I'm not very
+sure what sample_phys_addr file is for, with only this snippet.
 
-Do we really need the above comment?  If not, let's drop.
+> 
+> QEMU 2-NUMA run, reference implementation/test harness [7]:
+> 
+>   Sample source              DAMON consumes        Action
+>   -------------------------  --------------------  ----------------------
+>   PERF_COUNT_SW_PAGE_        hw_sample reports,    Hot pages migrate to
+>   FAULTS_MIN (perf PA)       probe_hits_wsum       near node per
+>                              filter                node_eligible_mem_bp
+>                                                    target; cold retained
+>   Wrong filter_producer_id   Reports ignored       Zero migration
+> 
+> Bare-metal hardware PMU runs and live CPU hotplug remain pending.
+> 
+> Once the shape is frozen, we will share references for automatic
+> tiering built on this producer.
 
-[...]
-> +	    TP_printk("ctx_idx=%u scheme_idx=%u goal_idx=%u metric=%u nid=%d memcg_id=%llu target_value=%lu current_value=%lu",
-
-Please wrap the string for 80 characters limit.  I know it is fine to exceed
-80 characters for strings.  But because we already did such wrapping for
-damos_stat_after_apply_interval, let's make it consistent.
-
-[...]
-> +	trace_damos_quota_goal(cidx, sidx, goal_idx, goal->metric, nid,
-> +			       memcg_id, goal->target_value,
-> +			       goal->current_value);
-
-As Steven suggested, let's use trace_call__damos_quota_goal().
+Looking forward to that.  I will try to prioritize milestone 2 completion.
 
 
 Thanks,
