@@ -1,97 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797576108;
-	b=Dq+defBVVbXq/deDkzwdfzCkmLS0Dsh4lk5Ka9ue7wAlBQIE7Lr+9CjSpuJvda4GTEU3
-	 LTJJfXTp1o6BIXzAC4P701wMuby8OqgxIQM49k78xczzKSd/FUBGXhbC+owza7eYfIH4c
-	 Tg1LnjofcsC8SYGFZiHRzO+eBBteudbvKZ4U7UXVzUE18BzKpBXQbvcfF7zWrFkiIOZVe
-	 zBMFkpVNGusoCYoC5NBQgBJQIaTCbbjZ+spn2Uk6mS6d+Dt1cTpuZdfLdynaIp7xCTe6V
-	 g6ombBZ0wgqPk+LtJlGTscN0HXh2Lb0vcIuNJ1Ju8RapV6QGoUDtHjY+dlzM1A9fTng==
+	t=1797583812;
+	b=sF8WFKkZiNuLYum8TyD/XGt/zd2tDx4H7ZijPrIp/KXsoNXlcu95hN/9rBYu1ZF2yZIw
+	 4iB9hw5zW4PWozU4KJxZ6Pyn6RXQBlvo/nQFAYMjNLhuZTJPlO5HZ+DSrp17a6rmuKa/i
+	 c2m4EaujwGel1vPQBENRJ8FxGJxWgTu9W+EqEVn1kh0VFYSxPXGkD5u5gcC/ytpUA0Fyw
+	 y36Rqoizv9wl5hOiejHiq7m7fI3dzJozI2oevgGMDsMWf/JhyLCMAvF7v3B8s0N/YsYrB
+	 /6LCI0DAc6LYYaZRUiKcQcu74OXjjuUm+qtQ29qP0y3D9WiRhXdhvzmpnOHIu9p2t7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797576108;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Mm6kqgyOzkTtsRZgWdLK6iE+xSuqyqtTniE1v1RVJh0=;
-	b=OZvEQiTWNHTHdrYVdLUDzq+hyCSJUK2ct8U1TKSKOyclexLC+FEYA637K57bRvi5HTlD
-	 LxxnuuqhXKBMtNdZKRt0TrIEBmXV48gAF4eBWhUO2Oc0dw2yiJMDm4oM83EgVDp5vHnqb
-	 VUadsbxnBK5ucE1mfq6k2Z6U/z/RuOySPgggnJDIi+TsQxgEd9csWmhTpGFBB6R9ZsOMn
-	 EMTCva6cg9gtW8JKpwgKTkVyWwMBU+iV0vpoTgbhMznVVQDzcKQfjoOYoJQUrp/hSRlWJ
-	 Gsyb/B9kmWOrkQVhLmvZFHEGskThx03wPqbTmz0U3uzef5yY7UdpNc6tm2e12q3mF0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797583812;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
+	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=cgmX0x0nCEcVvMWRabrtdvug/mMezY/ydapkgDvPHek=;
+	b=qDc260kaQ3IAciOa39/86pdb0e9UPMCCrOckZsfuriQA2KejVzCMaTAOew2sz6JBqfA8
+	 Tiy9fQzi1kqUuU6oztjFvxATSBOorjnIXGN1u7p/UurGck2cvZVgxlFaqm8eOiNCOBgw6
+	 RejbGtIIqOTWOFilr8aHIb6H5JfBGF1i1SNLgUo2g5HaHF4ouDLmwsSs61UEEe4Njkmip
+	 nFGtgwy7RB/+wrVUCoUGQECp1tym90AIKPpM4INspcHD8rox35W8yiUfK24FIcngLfCPC
+	 92njhqAeZ3AmKbWb3iddPh+FLvL/TUP9sMxkX7mJo84PPMZ2Q/UmaWXkr0u+jK24pUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LjdTJKSu;
-	arc=none smtp.remote-ip=74.125.224.137
-Received: from mail-yx2-f9.google.com (mail-yx2-f9.google.com [74.125.224.137])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1503606A32D
-	for <damon@lists.linux.dev>; Fri, 18 Dec 2026 06:41:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1503606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LjdTJKSu
-Received: by mail-yx2-f9.google.com with SMTP id 00721157ae682-8b4d009162bso3795387b3.1
-        for <damon@lists.linux.dev>; Thu, 17 Dec 2026 22:41:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797576107; x=1798180907; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Mm6kqgyOzkTtsRZgWdLK6iE+xSuqyqtTniE1v1RVJh0=;
-        b=LjdTJKSu+jX9AOJfB5zwdq5IaxbLpmNoNcw/dfZByIuTxoZwVIZsIx8VFIuhuneowd
-         wS4L37RDWKL1QyA6/fC4VBca8GA9mKBFz499v5RHcFA1ThAea23lHYNBfSaB8FTESL6F
-         PElIXqSXYUVDMNGjsKXIDq1VBjMxj18LmrTSzRTiaEnyH2Y1jNPXTmZ3ZSYIMVPyMaWi
-         cRzFthnKQZCq5EFyqyC1qT50mEjkWMksi02uuepimp864/zrue1rqS+aQWUC3rrsOm2c
-         EVsf+qUcAPWgWfTqXoOkIdzP4TEhg1HgQAub6MvDoqp8LUMb/0Oa1lIt4KsaUS555pmZ
-         hPqg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797576107; x=1798180907;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Mm6kqgyOzkTtsRZgWdLK6iE+xSuqyqtTniE1v1RVJh0=;
-        b=KsXIQYd1ed+IZl1MZgb4MTjkp2oBvEMfIpjtiqz+ZekxH+TAPAXkQ5tInlzYa9MGGL
-         iHPSjkv498aTT/Xi144AFU3oPbNkGICjiwCVr/koco+01WKzTPwK+I1wDjTJZ8NK+y0S
-         TLSmq6zInh1sEuG1DsioExkZzQB9tzqAF9AE2C9qyisay0M+cKndEm8So98bKx/lp0sm
-         knsEnIo9Sh4zeV1H0dx6Tm/kcCjnRM+s5ZNbsXSFbfr/w96MVtMzX6o5/QfRnK0gOyxf
-         /Bossuf6h9zhWODUCegPThfbi/3IBtMVDMw3Il+I8INGhH77l7QW6XxCpD+SDKgUwMUS
-         0KYg==
-X-Forwarded-Encrypted: i=1; AL+hErG55Bzu6jHKzR+YGCJg+grvRsbGQjxD9nuW4XlIo+GoMa8d/4E3yDunNPLmV916X0YITdNhDg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHuS9NGLsHjLBJpEKjuyLFnpr0dSm/F/IduB0QLrXl+8TZ5dMgK
-	UMJg/zj39fl0RSbV4gg7ZhmK+gXO0H7SOmIRGRbmO/s7RIggMN29HT8=
-X-Gm-Gg: AZFdTZcnqIQb3BMBrXZqihSmJopxhg8L1EfMJ9VUg506YBS4hBj3nAOawzgMGYiZXAx
-	fwuZ1dLL+Pd9iwvQxt0c9/Qw0d05QAVFhloaEgqS8iLsu/JacdsqDoEwmu/1JURuMcw5G8hoENZ
-	O/0jiM03IHy1dZDzACgiJAzy/rZEPzAVJ/I+clzwi0kYKmmm9CPQPmHkjxj29feCKgs5sWAznvq
-	ZMG3J9PW8YOBl8KuKcdYnCkEPWTmA99qQJaWfuACJxYQLJzuaKXw31wt/nlUIAb37uFi289uvMS
-	T0dp1ZsqUQSAUUaOsaoyiZTjE673fY4Alolrgq9KI/gRJaiUqphN4ViCN1z6t9hkmFmnYhFH50B
-	YkHh5iTrjD+4bmeFx7FPdWINmr6fnmiSjrboiwhflPTSggblJ12gIy0+0TLpqOtOuI2kPt9PP28
-	pS30vcHMBszuNoyWhT63AJ1LdiDsNXwBTJ7nheyzraqVVxo+5Fpi2OX0iU1LNRxVtpVytgWwJpd
-	Xw0+gVlSdVxF1E1XWQyLzs942aEqswBVjO/1BidpdwxvYVZgRUCy9NUT1SXH6OOBzg9nZOLEcA3
-	QJkIRY+grWvzsyG8Rl30dvTY6BpyXHHuT91BTJLne2U4Z+gJYrASSnGiyKnNZ0r+OHQjrJDm0kw
-	x33QyV6Ym1x7Et8El4g==
-X-Received: by 2002:a05:690c:1e:b0:8b3:be52:9836 with SMTP id 00721157ae682-8b7d8a0b081mr19431207b3.54.1797576107195;
-        Thu, 17 Dec 2026 22:41:47 -0800 (PST)
-Received: from localhost.localdomain ([2600:1700:4577:1050:3035:1ebf:d76a:711f])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8433958sm49789557b3.11.2026.12.17.22.41.45
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 22:41:46 -0800 (PST)
-From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-To: SJ Park <sj@kernel.org>
-Cc: Ravi Jonnalagadda <ravis.opensrc@gmail.com>,
-	akpm@linux-foundation.org,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH 4/4] mm/damon: add KUnit tests for report rejection and queue behavior
-Date: Thu, 17 Dec 2026 22:41:44 -0800
-Message-ID: <20261218064144.52697-1-ravis.opensrc@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261218023731.183145-1-sj@kernel.org>
-References: <20261217205845.42772-1-ravis.opensrc@gmail.com> <20261217205845.42772-5-ravis.opensrc@gmail.com> <20261218023731.183145-1-sj@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B90606A32D
+	for <damon@lists.linux.dev>; Fri, 18 Dec 2026 08:50:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37B90606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 0396c556fac011f19a56ed5b684f684d-20261218
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:5c243409-c3a9-4c56-bbaa-2ae60211d293,IP:10,
+	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:10
+X-CID-INFO: VERSION:1.3.19,REQID:5c243409-c3a9-4c56-bbaa-2ae60211d293,IP:10,UR
+	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
+	elease,TS:10
+X-CID-META: VersionHash:7db8b62,CLOUDID:adf614e8513113d62fdbd49f6ac8020a,BulkI
+	D:261215171216SDZEQX7Z,BulkQuantity:12,SF:17|19|64|66|78|80|81|82|83|102|1
+	27|153|841|865|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil,R
+	T:nil,Bulk:40,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP
+	:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_OBB,TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 0396c556fac011f19a56ed5b684f684d-20261218
+X-User: lienze@kylinos.cn
+Received: from [172.30.70.81] [(39.156.73.11)] by mailgw.kylinos.cn
+	(envelope-from <lienze@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
+	with ESMTP id 280328345; Fri, 18 Dec 2026 16:50:02 +0800
+Message-ID: <abd1914a-afc8-4582-8c41-8d2dab62a396@kylinos.cn>
+Date: Fri, 18 Dec 2026 16:49:48 +0800
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -101,13 +66,57 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] selftests/damon: skip drgn-dependent tests when drgn is
+ missing
+To: SJ Park <sj@kernel.org>
+Cc: shuah@kernel.org, damon@lists.linux.dev, linux-mm@kvack.org,
+ linux-kselftest@vger.kernel.org
+References: <20261217145457.170728-1-sj@kernel.org>
+Content-Language: en-US
+From: Enze Li <lienze@kylinos.cn>
+In-Reply-To: <20261217145457.170728-1-sj@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Thank you for the review. As mentioned in my replies to patches 1
-and 2, I will drop those patches, and trim the nr_dropped and
-range-rejection KUnit tests accordingly, keeping the
-queue-behavior tests including the held-lock -EBUSY check. I will
-also take better care with the indentation and use plain tab
-indentation in v2.
+On Thu, Dec 17 2026 at 6:54:57 AM -0800, SJ Park wrote:
+> On Thu, 17 Dec 2026 21:33:03 +0800 Enze Li <lienze@kylinos.cn> wrote:
+> 
+[...]
+> 
+> Thank you for clarifying, Enze.  But what I am suggesting is changing the drgn
+> error handlings.  E.g.,
+> 
+> '''
+> --- a/tools/testing/selftests/damon/sysfs_no_op_commit_break.py
+> +++ b/tools/testing/selftests/damon/sysfs_no_op_commit_break.py
+> @@ -51,7 +51,7 @@ def main():
+>              dump_damon_status_dict(kdamonds.kdamonds[0].pid)
+>          if err is not None:
+>              print('before-commit status dump failed: %s' % err)
+> -            exit(1)
+> +            exit(_damon_sysfs.ksft_skip)
+> 
+>          kdamonds.kdamonds[0].commit()
+> 
+> @@ -59,7 +59,7 @@ def main():
+>              dump_damon_status_dict(kdamonds.kdamonds[0].pid)
+>          if err is not None:
+>              print('after-commit status dump failed: %s' % err)
+> -            exit(1)
+> +            exit(_damon_sysfs.ksft_skip)
+> 
+>          if before_commit_status != after_commit_status:
+>              print(f'before: {json.dumps(before_commit_status, indent=2)}')
+> '''
+> 
+[...]
 
-Ravi
+You're right, I tried your approach and it behaves the same, with a
+small diff.  I'll use it in v2.
+
+Regarding sashiko's point about 'which' being unavailable on minimal
+systems, I'll fix that in a separate patch to keep this one focursed.
+
+Thanks,
+Enze
