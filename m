@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797560188;
-	b=Y91b2C83m7NETF/rKW3e0VHfdn5Hm/dGucU8DnK+5AvYVAPwG9PeqbhHSc5qjB0HDzts
-	 nBJsKoqEY5misNTw8ikyu8IQ/+CGEyqpRgBaUewTFuwdePPNx47lLb4B8+3C1B9CQ60fA
-	 sIscOcJTYsBvXtsX01DnQ89L+T8xshq6gwEim8aGZ53FjP8ax6pWxNRMWlmSumi7WytFw
-	 AnwVzVe0F/ZHKK/bW7fBvoWKNTmwYwZPEuYvWKbY8ngAQIvn42MuncCpoqRJmB6l+NWTZ
-	 nmV7nTxBovKJT+tVSagM2RR2Fo86tAaCSsG2cU/jcLxuMRXHZHkNBLjeqfortNmEsSg==
+	t=1797560541;
+	b=5Uqmtp8YCoHtuOqqXujS1pm2ZpIHDB3VhEez9C61RpkOsaqezneond8gJHw6x3Wn57JP
+	 EAuLefa97k+sZCCRRRs5PpAbwRNTYMxOrNDvkTnBJDFWK3Dinf1PNQjKkM8WzUNFVdi6E
+	 4Y92WBYULYqld9wHEssvQrZdCncxun58c3jGsdf3MMOBrM/3YHJjEjIQ4LLDO1aaUDTEb
+	 oOTbsc+i5xjETJYvflgm9IB7CPiQLngvPNz4YqlLUZQ8iuYIKwPbFcl6M/lUioqhMZNu1
+	 n4ykcAyFt1mEk1Ah+9dlNpf4C+vatBG8Smv02V3o/ZgEQIviWRV52Y2OyD7xeudXMqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797560188;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797560541;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=zIlAJ0YOQHQzd4AaNqWvbYaYB99+eocWRyZzIy8kQ5g=;
-	b=rNG3RfGYJnpOwRCI3jyY7WzZFPyvu55QxQ1GGfOFg2omQj7GVh7hmt85dJjiPTJUNSx2
-	 IpYPpMpe3Tap0DZ0NDpWaFNrlWyvYeBQQ5ajec8Iss2JO50qLbtJpZcsMI6Nta9Qd+vwe
-	 P4FAna9DPl8Z+m/SDnrA0vAsZKPLxg2s5x+Z6HeRo6tOJiwZhn3H4RLswfCnh8Ojkw5iu
-	 eCVJrlPi84akOnxkX88jVcLLuRtqItDaM36IHc0gCdb2WSHJg6heBkj0cLseGxYbhCw7a
-	 wgm1HzbnuI3LM5pfYS3jU3SzlMnqSWKrRCTmBw+VONNSHQjV5T3//AGi6f7IgHsAcfw==
+	bh=6UfE6azOnRj+Pg91RpkWr8Y7omb4XghaK90FT46TVTw=;
+	b=nWVVs6g9sXfTbk9HmHoOvz+fYBSz/cBdxdSjsluI9CU8bH5j22Bws0hQk4sLsxr2jddk
+	 EAeopXkKfH41D58nzxWeCCQP2RMrzCErchIGDyg39q3FmUfOwzm1ujohbPXim7OF0TeUM
+	 6V/On/AX+dzIpBgjaHy2Ud7ECH43SvdaE+4t9R8EzgEJ5aAolmuB7rPvt9Z4YRSfOBZe2
+	 tEfALAI8gSlwKUnEXhtPVKYkiinTecP3delwT1pKrSsKR0gjKqfWjIrxv2bHlrXIBCdOt
+	 DWzFlhV6Il+2fELuL3L8yhd/R7g54DkeOLtEEypgnau/vbkMpgX4Lvs9bFNccLi5YKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EZjk7t90;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lpKruJ6l;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 179F6606A31D;
-	Fri, 18 Dec 2026 02:16:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 222D8606A31D;
+	Fri, 18 Dec 2026 02:22:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EZjk7t90
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F41C1F000D9;
-	Fri, 18 Dec 2026 02:16:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lpKruJ6l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88E5B1F000D9;
+	Fri, 18 Dec 2026 02:22:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797560187;
-	bh=zIlAJ0YOQHQzd4AaNqWvbYaYB99+eocWRyZzIy8kQ5g=;
+	s=k20260515; t=1797560540;
+	bh=6UfE6azOnRj+Pg91RpkWr8Y7omb4XghaK90FT46TVTw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EZjk7t90XcyAyNR0k1WuWudoxzJC38M+XEKi3s2lEKLbz2o5mahZ3mTGKNltYL4wu
-	 olIZiV/x2R6trAWS/JlmlI1cpNX6u63KzlnpPHj2ZkByXoF0glygBwl7r312BX+kYd
-	 JcCK/RurmrxGqDo97cB1DSzYj8jmr+ULlddseaqKPE3pibf1/2qIq+6bya2YXErQp9
-	 0U76K7mEjp5yEcHQMLHkMyNZ+VxAvI6zw7EgO75VybNfGvs/ACg1WExMyn4JsjPAjC
-	 K2smOhmeV2NzoH8sNrSL64Kew9UVVyOvxMfhZYnPQo0kWd8iv4H4/E6w74LCA8gzW6
-	 b7qc3lNBOw5Gg==
+	b=lpKruJ6ldfKY2AFhXR9AWM7IBqsC56YzGkfgv5jvitegASUBYQfyoaoZMBHmTNKEf
+	 SYRxVR6wA1KAcUdL/4vm18iHn/EiZeH4xMv8pVVT+1H2OUplM4zlZaq9/ZW7AlSYMs
+	 DETo7r89xwXpsZDf4ZDdKy1+JqvUi4uNEjCODKb+AceAtzGBMGhOVofd6zZin137PN
+	 rx7X8cVUvdqZg282SYZAbBT9pZdVwnmKOyWrRTvjecWhYwQkJBTrhBcZ70yZl0jpsq
+	 UCFkZFmdDukKNxDcTj2o9i73DIKzJtp0gqAQpsv3lQ7QMr8tYVrQO8ubp4Kza1PvgV
+	 BWfew1/RriTug==
 From: SJ Park <sj@kernel.org>
 To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 Cc: SJ Park <sj@kernel.org>,
@@ -46,11 +46,11 @@ Cc: SJ Park <sj@kernel.org>,
 	damon@lists.linux.dev,
 	linux-mm@kvack.org,
 	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH 2/4] mm/damon: reject empty and inverted report ranges
-Date: Thu, 17 Dec 2026 18:16:20 -0800
-Message-ID: <20261218021620.182725-1-sj@kernel.org>
+Subject: Re: [PATCH 3/4] mm/damon: factor report queue helpers behind an explicit queue argument
+Date: Thu, 17 Dec 2026 18:22:13 -0800
+Message-ID: <20261218022213.182914-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261217205845.42772-3-ravis.opensrc@gmail.com>
+In-Reply-To: <20261217205845.42772-4-ravis.opensrc@gmail.com>
 References: 
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
@@ -65,37 +65,71 @@ Content-Transfer-Encoding: 8bit
 
 Hello Ravi,
 
+On Thu, 17 Dec 2026 12:58:44 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
 
-Thank you for this patch.
+> Report submission and lookup currently operate directly on the global
+> damon_report_queue instance.  Unit tests need to exercise queue
+> ordering, wraparound, and busy accounting without disturbing active
+> producers on the global queue.
+> 
+> Extract damon_report_queue_submit() and damon_report_queue_exist()
+> helpers that accept a struct damon_report_queue pointer, and implement
+> damon_submit_report() and damon_report_exist() as wrappers around the
+> global queue with no behavior change.
 
-On Thu, 17 Dec 2026 12:58:43 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
-
-> Report submission accepts ranges whose end is not greater than their
-> start.  These do not describe a nonempty interval, yet consume queue
-> entries.  The manual sysfs producer does not validate their ordering.
-
-But, I find it is hard to think about what real problem it can cause.
-
-Sane users ain't pass such inputs after all.  Even they do that, DAMON will
-serve those as requested, without a problem.
+I like this change overall, thank you Ravi.
 
 > 
-> Reject such reports with -EINVAL before stamping their time or taking
-> the queue lock.  A range starting at zero with a greater end remains
-> valid; this check does not validate physical address resolution.
+> Signed-off-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
+> ---
+>  mm/damon/core.c | 60 +++++++++++++++++++++++++++++--------------------
+>  1 file changed, 36 insertions(+), 24 deletions(-)
 > 
-> Update the DAMON sysfs selftest so submitting from an untouched [0, 0)
-> producer, an equal [start, start) range, or an inverted range is
-> expected to fail, and verify submission succeeds once addr_start <
-> addr_end is set.
+> diff --git a/mm/damon/core.c b/mm/damon/core.c
+> index 9e3dfbc54753..6f098a60860c 100644
+> --- a/mm/damon/core.c
+> +++ b/mm/damon/core.c
+> @@ -2365,23 +2365,14 @@ struct damon_report_queue {
+>  
+>  static struct damon_report_queue damon_report_queue;
+>  
+> -/**
+> - * damon_submit_report() - Enqueue a given report to DAMON internal buffer.
+> - * @report:	The report to enqueue.
+> - *
+> - * This function can be called from any context including the NMI context.
+> - *
+> - * Return: 0 on success, negative error code otherwise.
+> - */
+> -int damon_submit_report(struct damon_report *report)
+> +static int damon_report_queue_submit(struct damon_report_queue *queue,
+> +				     struct damon_report *report)
 
-I believe this is nice for the user experience.  But for users having sysfs
-write permission, that level of user experience is not really needed in my
-humble opinion.  Meanwhile, once we add this kind of behavior, we will need to
-keep supporting it for long time.  I'm in favor of keeping the current behavior
-as-is, for code simplicity.
+I feel like I might not be able to quickly find the difference and the relation
+between this and its wrapper based on only the names.
 
-Please enlighten me know if I'm missing something.
+What about __damon_submit_report(), or damon_submit_report_to() ?
+
+[...]
+> -/**
+> - * damon_report_exist() - Find if a report of a given condition exists.
+> - *
+> - * @report_type:	Type of the report.
+> - * @addr_range:		Address range of the report.
+> - * @jiffies_old:	Oldest jiffies to find the report for.
+> - *
+> - * Returns true if the report is found, false otherwise.
+> - */
+> -bool damon_report_exist(enum damon_report_type report_type,
+> -		struct damon_addr_range *addr_range, unsigned long jiffies_old)
+> +static bool damon_report_queue_exist(struct damon_report_queue *queue,
+> +				     enum damon_report_type report_type,
+> +				     struct damon_addr_range *addr_range,
+> +				     unsigned long jiffies_old)
+
+Ditto.  How about __damon_report_exist() or damon_report_exist_in() ?
+
+Other than those, looks good to me.
 
 
 Thanks,
