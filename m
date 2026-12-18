@@ -1,62 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797583812;
-	b=sF8WFKkZiNuLYum8TyD/XGt/zd2tDx4H7ZijPrIp/KXsoNXlcu95hN/9rBYu1ZF2yZIw
-	 4iB9hw5zW4PWozU4KJxZ6Pyn6RXQBlvo/nQFAYMjNLhuZTJPlO5HZ+DSrp17a6rmuKa/i
-	 c2m4EaujwGel1vPQBENRJ8FxGJxWgTu9W+EqEVn1kh0VFYSxPXGkD5u5gcC/ytpUA0Fyw
-	 y36Rqoizv9wl5hOiejHiq7m7fI3dzJozI2oevgGMDsMWf/JhyLCMAvF7v3B8s0N/YsYrB
-	 /6LCI0DAc6LYYaZRUiKcQcu74OXjjuUm+qtQ29qP0y3D9WiRhXdhvzmpnOHIu9p2t7g==
+	t=1797598403;
+	b=mHvHNJuT7xnYyZ47KCKE7r5GLoZgbZblGnIZ9TS7ZhyVjLUSQfbiJWq8BzAwue9AnSM9
+	 filAANNAzVPH0aDqLax6og+KkVg0691trxVoBBAkcNpRSUS27o7YeFn0mX7LdKcoCeFHY
+	 /cWvM5DlGInUXe6yT9N9pCt1hkvMt6aOGqShuJkKjnVTaxuAcKOlBPZd8XbAKL1tuUOk4
+	 UCGg07F/bpkrgkqDvGudh5Ucw78mri5X1gNPi++M6zhKaCLMWGfk1q/JMWegYiN7mX71w
+	 FoNXH79P5q4p2eo7FT9CI2NtKolVmFZnFMFeDr7kJOKAzAFnSywq9c/UU8rBmqKGvYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797583812;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:X-CID-META:
-	 X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=cgmX0x0nCEcVvMWRabrtdvug/mMezY/ydapkgDvPHek=;
-	b=qDc260kaQ3IAciOa39/86pdb0e9UPMCCrOckZsfuriQA2KejVzCMaTAOew2sz6JBqfA8
-	 Tiy9fQzi1kqUuU6oztjFvxATSBOorjnIXGN1u7p/UurGck2cvZVgxlFaqm8eOiNCOBgw6
-	 RejbGtIIqOTWOFilr8aHIb6H5JfBGF1i1SNLgUo2g5HaHF4ouDLmwsSs61UEEe4Njkmip
-	 nFGtgwy7RB/+wrVUCoUGQECp1tym90AIKPpM4INspcHD8rox35W8yiUfK24FIcngLfCPC
-	 92njhqAeZ3AmKbWb3iddPh+FLvL/TUP9sMxkX7mJo84PPMZ2Q/UmaWXkr0u+jK24pUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598403;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=ryWlpdTNfJSRtxPqlS4SYjeV43VatPtOj590QH0tKNo=;
+	b=PatnNiroh+mQxXEba9x8GoNRMNd0T3oppBS+6eZUVgACt6gdYudjDPtYwZIWART/fT6y
+	 QOSx8nfNC/XpscIaQZCkBkFIDh6fEGEY/IpdDWBRoYGlBJRDda4fof03dLo6epu0DOmrs
+	 ozSBNh4+dazwhec8NA+ocm4xczVs3nV0gFpmjlduwDMuhe7BxPUgfLWHWVomIbjoNyL/O
+	 zXOlgX7h1a0SYxMnqo8OMv18HvBCvgIethEPA5KvbVGsRTV4OdIUMCdZgHgTtTO5NxLmd
+	 9HmLR9tZkc8nZpyut47uGOg0y+oJiqUgt43qvxq7yt2nARl2hejUIPGDcnsBscBeQSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GcHY44so;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B90606A32D
-	for <damon@lists.linux.dev>; Fri, 18 Dec 2026 08:50:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37B90606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 0396c556fac011f19a56ed5b684f684d-20261218
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:5c243409-c3a9-4c56-bbaa-2ae60211d293,IP:10,
-	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:10
-X-CID-INFO: VERSION:1.3.19,REQID:5c243409-c3a9-4c56-bbaa-2ae60211d293,IP:10,UR
-	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
-	elease,TS:10
-X-CID-META: VersionHash:7db8b62,CLOUDID:adf614e8513113d62fdbd49f6ac8020a,BulkI
-	D:261215171216SDZEQX7Z,BulkQuantity:12,SF:17|19|64|66|78|80|81|82|83|102|1
-	27|153|841|865|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil,R
-	T:nil,Bulk:40,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP
-	:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_FAS,TF_CID_SPAM_FSD,TF_CID_SPAM_OBB,TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 0396c556fac011f19a56ed5b684f684d-20261218
-X-User: lienze@kylinos.cn
-Received: from [172.30.70.81] [(39.156.73.11)] by mailgw.kylinos.cn
-	(envelope-from <lienze@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
-	with ESMTP id 280328345; Fri, 18 Dec 2026 16:50:02 +0800
-Message-ID: <abd1914a-afc8-4582-8c41-8d2dab62a396@kylinos.cn>
-Date: Fri, 18 Dec 2026 16:49:48 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E0DE606A6BE;
+	Fri, 18 Dec 2026 12:53:23 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GcHY44so
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5283E1F000DA;
+	Fri, 18 Dec 2026 12:53:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797598403;
+	bh=ryWlpdTNfJSRtxPqlS4SYjeV43VatPtOj590QH0tKNo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=GcHY44soT2N710iLoC0+93I6BMmrv9ZlXr6SnEUSc26Ab/ycCH6y7dPGQALCcEqfO
+	 XIUMN8uxnQ3lXqeutbtY+A2tCp79k5m49f9cO4MVjMHT94VWhyLte0qbt7OJvNLprf
+	 Itrd3Jmnd4BeR04ZJpzGAyfXFuwzBGcPlR94iGahzfGwe1Lb2a/Inra5xrStw7DxwW
+	 BwFOK3XKKTxA3E8qPCjAXiv3xco73O4G4v2acYhFRLvPVv4ypeFyGWtlyZFGbdyh9r
+	 qXggjkev4SNgG8VN6rnI9gpbRFruwOKe5DH4grLlK3kALJ74IEWF4znVcZGGGSfQsa
+	 g11X09wVR6Tkg==
+From: Sasha Levin <sashal@kernel.org>
+To: stable@vger.kernel.org
+Cc: Sasha Levin <sashal@kernel.org>,
+	SJ Park <sj@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	damon@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org
+Subject: Re: [PATCH 6.18.y] mm/damon/core: do not update stat for core filter rejecting region
+Date: Fri, 18 Dec 2026 07:52:38 -0500
+Message-ID: <2026-12-17-1-daily-reply-0020@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261216150457.96628-1-sj@kernel.org>
+References: <20261216150457.96628-1-sj@kernel.org>
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -66,57 +62,13 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] selftests/damon: skip drgn-dependent tests when drgn is
- missing
-To: SJ Park <sj@kernel.org>
-Cc: shuah@kernel.org, damon@lists.linux.dev, linux-mm@kvack.org,
- linux-kselftest@vger.kernel.org
-References: <20261217145457.170728-1-sj@kernel.org>
-Content-Language: en-US
-From: Enze Li <lienze@kylinos.cn>
-In-Reply-To: <20261217145457.170728-1-sj@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17 2026 at 6:54:57 AM -0800, SJ Park wrote:
-> On Thu, 17 Dec 2026 21:33:03 +0800 Enze Li <lienze@kylinos.cn> wrote:
-> 
-[...]
-> 
-> Thank you for clarifying, Enze.  But what I am suggesting is changing the drgn
-> error handlings.  E.g.,
-> 
-> '''
-> --- a/tools/testing/selftests/damon/sysfs_no_op_commit_break.py
-> +++ b/tools/testing/selftests/damon/sysfs_no_op_commit_break.py
-> @@ -51,7 +51,7 @@ def main():
->              dump_damon_status_dict(kdamonds.kdamonds[0].pid)
->          if err is not None:
->              print('before-commit status dump failed: %s' % err)
-> -            exit(1)
-> +            exit(_damon_sysfs.ksft_skip)
-> 
->          kdamonds.kdamonds[0].commit()
-> 
-> @@ -59,7 +59,7 @@ def main():
->              dump_damon_status_dict(kdamonds.kdamonds[0].pid)
->          if err is not None:
->              print('after-commit status dump failed: %s' % err)
-> -            exit(1)
-> +            exit(_damon_sysfs.ksft_skip)
-> 
->          if before_commit_status != after_commit_status:
->              print(f'before: {json.dumps(before_commit_status, indent=2)}')
-> '''
-> 
-[...]
+> [PATCH 6.18.y] mm/damon/core: do not update stat for core filter rejecting region
 
-You're right, I tried your approach and it behaves the same, with a
-small diff.  I'll use it in v2.
+Queued for 6.18, thanks. I added the upstream commit line; the mail only
+carries the cherry-pick line.
 
-Regarding sashiko's point about 'which' being unavailable on minimal
-systems, I'll fix that in a separate patch to keep this one focursed.
-
+-- 
 Thanks,
-Enze
+Sasha
