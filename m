@@ -1,85 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.198
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797616397;
-	b=VktC1ca8C5EXkE9GkCdFFg9EYSk7shG1TmQpmp4CTh8qfLDKHWq6evRjpUB7ChE6ORXu
-	 ky+vmZoQ+qjfOMEEp3AGiCdcnoy76fMVqRjEDVT/7VRX01JD9269V/8CGyBl6iEC6OfdG
-	 1ye9dOjBB2OlwPYKty0lGn2NnpOMXacuET/HzC66ZCAVGEJaMytma/IRLQ+3n73Y9M2cu
-	 Z4SF6cxgaalEhSWwbXNdJoSE8PoB56/6JpncUReGF4YBdTilVOx77SU6NxMPpk3tCsJ1+
-	 rpXTqNhV8Dc8LHzYQUvXdir8PkQ3ktdtxo6No5mygZcGPkdpumsLMFpizISZp08v2LA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797616397;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Subject:From:Date:Message-Id:
-	 To:Cc:In-Reply-To:References:X-Mailer;
-	bh=QBgN7zdrzF9l9AexttwnLLvixCX2IASXPHqgSTj3UQU=;
-	b=C0Iab+BN8a+J4P2cDPhrH9oI5oprH2LuQswQLgbcbQ5AzrpxarCRYtyLtbLvv+hqOdBP
-	 O+wmajI98UP6NkfGBugq8XHeGQGmQZXZokknsCRNnl3Mu7GCWMeGsvmrNykTbEioHkfQZ
-	 3Kg9HZt0lZ9OgudpUIV2rZmJ246IKy8X85CUPKh5EuydYB40JO0h5+NqOzv49Y27eCJrz
-	 84ugVWIKB79J8rq5cYJqBOxPBgfwx1CXr8LR4uweADStu8WwBUDSOx58R/6mgR54MAJBI
-	 kalefqW32a9G0VhRAJ7kdeEvgsE8q30gKlH13oHg8qgiFEsjocn3tHsLUV3S84dx2Wg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hTLrrFxY;
-	arc=none smtp.remote-ip=74.125.227.198
-Received: from mail-pi2-f6.google.com (mail-pi2-f6.google.com [74.125.227.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797654112;
+	b=EZaXjYdEceCBofGfFWwSmTopKhm2tReucsUt8sQ/0U/oD0NCR+ZGP83wGxDJDzaBZbYw
+	 NBk67U/ptHoP4zCaUsH9PRnKLYp1psO65aj9YJwcCG7XtxpIWxAKS6D6Wpd7oUaAILHjh
+	 T5mxefzz4PtzbX8CiFyK0XUjo5GCTohHtlspZ4gampYI7tYQht5TvNvYyLSuQzNMhR+HU
+	 jez5DJxgbwleLEIwzgAYWVg0C6A9IYxwy0W9Mnr+RH5+Gdo7sL/3dnh2ZIlBOBWXgtyO8
+	 K/Kybn2Uqhim9rArdTHgERwn7Ka0F3AL38X/E+0MQmGInf4CuFDKTbcjSvsQUVKEsNg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797654112;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=MD+j75fqqrG8rGhs4+nNcTJZKoJLEHrtnBEXmaIY+j4=;
+	b=yPltG+ckNB35HHobCRQDuLhDBWPWMldPTTHCh6T+D7OmHPHKtrKNv8NIDcYWtXw/BHMp
+	 ul+U3fRp64Q6sUpu6kGlBH9ZjcdEX8F8aFI0lTZVl53oRCmyr2GcPZMpCfis95jFE0SlS
+	 s2g0Q+e9exs9r8akkp49EHDmK0p/usTnu2g9/R7GDXjK4SYfwj3WjjfNRFUsAh6uF3CZv
+	 WnMXDXTir2bX1DKjBRiVLGLeItSYPhcBWiDk0WBjH8Cb2vL17ThTu94Mw5K8vaHrK8d58
+	 947yvTOkwyIlAkejhGGakaanLuKwXUPpnCt8pxgk14HRw96UNkSD0Ab4N6PI8UjpXSw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDRjukML;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EA29606A32D;
+	Sat, 19 Dec 2026 04:21:52 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDRjukML
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797654112;
+	b=yorZjaqpRQ8fU0wvBi/kh/qjLzk1G7Y0ixIcNCFkiK2P2tqm/ZN7nM26EKs7xRMHEox4
+	 AqZvVSLnUg8gSgJEFb/Ab0nR7OSPDCTnILjKBk702skP2noN9zf6XM4Kc1hUbMusl6O0i
+	 Vo+RwS3cPrqWo/6MIS87bm/TqglD/viUZQ+nZBlL61y+UWCg/M8YSfN5mMoOnYL/xYyNR
+	 SzrRcQiaIvRZREey67jclrvEDE46p2flTcxtOUherteb6iMyRxXiIV8LsmU74PJTNuTO/
+	 qknAJrS/zHPPp5FJ37Hx/PXauMcaIwB8ssWyaKcwmW/3QbcD+0YydiCCesN1jFoFChQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797654112;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=MD+j75fqqrG8rGhs4+nNcTJZKoJLEHrtnBEXmaIY+j4=;
+	b=DGgJzBEFa8SFFGDpb7eEGdr0dXg3BQgj5jAHCtN2mFhdchiVOggjD16BKDS93OCQm3yo
+	 1dRVBjk/dhDLSBD4RbwpCbgT9yTfwAyj2/MsL2g5vAGGI0TGwdBU1zGr7Xsy3D9BWJPSk
+	 jCsxi/MwCU1wU0umTeQmfZpeDTQmlrMWTdjZryp/L3gO0WT2cpC9mlGq7Z6eHYCWr7LZP
+	 orOMI5dGMy3ZVXeyz/Q+88Qb1YolH08q6g33ZvvYr/RMPcIvzx0J+Lm6mxG68okbN7jTQ
+	 0Wqo8hoBCk407IgljgoOKOefQbz9RPbO42NM9UgzIsRPxoHPemhYvC5DP9ttUbOCsdw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 210F0606A333
-	for <damon@lists.linux.dev>; Fri, 18 Dec 2026 17:53:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 210F0606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hTLrrFxY
-Received: by mail-pi2-f6.google.com with SMTP id 41be03b00d2f7-ce3e6d57868so1151363a12.1
-        for <damon@lists.linux.dev>; Fri, 18 Dec 2026 09:53:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797616396; x=1798221196; darn=lists.linux.dev;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=QBgN7zdrzF9l9AexttwnLLvixCX2IASXPHqgSTj3UQU=;
-        b=hTLrrFxYk8q18jHkxXjr0TjB06hdchALxGFsUPxknR5LxzHQQF9A58PhmR/mzETKLH
-         2ML0wiaYPGnVyY6nodueb02zr4Eu+/LwU1alM+0eHL2VGVWbajlf/Cc5f3cuEu5WmyE5
-         jCjMeGA/Jk0C1ewyIu9UBkKH51TGBRxhuIDQzjB6Q2DQ3lLkcSSu1AJ+NT3rE6qFT3J4
-         goPhFOdpUchcHXhHtZgDvBqY71Y3PYhp9hzZYSqJot01X2RT5aACyshfBeaIuesfsaC8
-         egrv8Mm3BC/jvGYZlXi6hatDMrbxU3PI5yd0L+GZon0v+LlmLdhmMruez9FSXdxMIVsJ
-         LuNg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797616396; x=1798221196;
-        h=references:in-reply-to:cc:to:message-id:date:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QBgN7zdrzF9l9AexttwnLLvixCX2IASXPHqgSTj3UQU=;
-        b=AzYnB/S/dfZnOGmN3ilFHihiQQkO5sBuZdy+6oQmPezx13LRGrT4yh4Kb3FY1QOCYy
-         5GjX0hG9utrxb5MCJvN2V4pwmwLvAKag+PvSz9cnKmkZiAhdYIHd8r49teN/q/1PV78N
-         7NSELzHKxFiXr5rfZMVTAzq6ZLYJiO8sg2zsJTVTWL5sOiaWDSVhI9P56x9e9cpH2Nb8
-         mE7oWNjLi1KnnwN17WAH9LqVOcHHQHvLfucKRFQnYYqzpe+1VLeSN1TJHuigr+4ZR9vI
-         VtHKZOodJqudZ/r3sq8H0wLNvng8lc84mqrnodhqNARZLGCe5rt6AqXe5sl4fLwmA7bH
-         FF3A==
-X-Gm-Message-State: AB4q+uGHFMfvmPt0ue5N5cPWQClrST0/fgJOo3D0D9R9YIxQFThClujV
-	RlT645O3eYHvg04NXL8PCpwr+1d0Pvnv7NrEeStEU+YFKuOnmiwSeEFw
-X-Gm-Gg: AZFdTZfQSmbOsGZ43mMP2FuBerZ6ibsrv+ucLmpLFDEdpfskPjb42ZmEt4iNWmsqlGj
-	P77r/XZn5N/3a5KDWuc/yNeukBSD+/b1SNynaPBFBcGpyyHoc1wExhcBi1Z0Gadb633Xlb7JuLs
-	aC0a9T3MeX/qwWXpfSKQKuNZ9bXhLXTz0KQX+4yf0K3QVF3Y3kJkVp35Jp1Odf6QrWOLEh41ZPB
-	WJteZvry/N1o2ygmAcgBQ+7iuhf3ZSPkTiRmvzhy8Z796kcRZ2y2wItX93z5QG06vTXc2q4phiQ
-	h2nBshqSreebzBmZ0pbMekUvX6Sng/bRMZWo5F99JDvjRRUAVASFxhZdeanmrEMuniwPvdAOYt1
-	KvBd7+RStK81uz5C1x0XTL7/Ms+Qr8skf4MAuOwwJXN9EmnH0D6I1FfPx9tCR/4UC6rmAWSJkQu
-	pxAM84bG+Hc3rJC7J0ABiEX6pSbbM9M7Us81/DTGRlSIFYnpwgGF7dnE1MImRUvief6CZ0be2Jt
-	ddMPUaFnQEhLGPgd6WXPutdOrwOxxmqeFRJgsDdUMwa5iihSCn95LDqqHNas/ulEBuQFiPBhfwB
-	dmfQUNdztkE7RkS66RZemDDGxrw1TAopTZ8ikwaL4RciEOmN/u7GEdExAjUFWzisLgavhQ0VjP3
-	SzkptsHa3Px+PJ8monaT4l7T6rmbImc+CncDG2zLPAPxEN5cIVaUXYfbEDzcKprsqjqOpAfQ4fQ
-	Hf6YorVCxw4IzYNQWO0l5ly8wOYL9+l+glYUZ+gw==
-X-Received: by 2002:a05:6a00:8c4:b0:8f0:6731:1975 with SMTP id d2e1a72fcca58-8f22c5729e6mr3152207b3a.14.1797616396309;
-        Fri, 18 Dec 2026 09:53:16 -0800 (PST)
-Received: from [192.168.50.20] (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a1af6bbsm11600259b3a.38.2026.12.18.09.53.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 09:53:15 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 593BC1F000D9;
+	Sat, 19 Dec 2026 04:21:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797654111;
+	bh=MD+j75fqqrG8rGhs4+nNcTJZKoJLEHrtnBEXmaIY+j4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=kDRjukMLMVL8Hv8xSLTFqikBkM8ISNj//RxdPxb3Sx6YA6t9bggOpkaZy68bIqwkY
+	 oN3gCIkl7+JNbbvWJJKm1vVu0PJHqzdLChl05y/m4syC/LJkUAR8FARJ/O8maWS6tU
+	 1LoTBcs5gee4rNlRg6z6TpGsvhFpH/PaS44/Q8oOu0e7hbfK1lMQQ5tBYQIDnI3lEE
+	 jplkpc7LsTvAfN3w5PEQiJ+NEFTKMPdLI6tOgy51dkzCm6wppgM46AJCRFj6Po/G/R
+	 o7s9wxkcnQvsETzO1cjlFdGwT8+r3yCQjjJv/b8pslDX5IEG/wXegr+WvBonXqepQx
+	 Ecdwpp47skWmQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 81F16556B7;
+	Sat, 19 Dec 2026 04:21:50 +0000 (UTC)
+From: Arijit Desai via B4 Relay <devnull+arijit.desai.crusoe.ai@kernel.org>
+Subject: [PATCH RFC 0/2] mm: count repeated pageout swap-ins in memory PSI
+ under MGLRU
+Date: Sat, 19 Dec 2026 04:21:39 +0000
+Message-Id: <20261219-psi6-2p-v1-0-4b87777e7d23@crusoe.ai>
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -91,45 +86,117 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [BUG] sched/numa: GPF in task_numa_group after disabling
- memory tiering
-From: Aveline Noir <jm5905938@gmail.com>
-Date: Sat, 19 Dec 2026 04:51:16 +1100
-Message-Id: <179761627632.1326392.17995499648514288394.b4-reply@b4>
-To: samera liu <liusamera@gmail.com>
-Cc: damon@lists.linux.dev, david@kernel.org, linux-kernel@vger.kernel.org, 
- linux-mm@kvack.org, mgorman@suse.de, peterz@infradead.org, 
- SJ Park <sj@kernel.org>, ying.huang@linux.alibaba.com
-In-Reply-To: <CAPPqa9=dxMs-v82Ywu2aM_HOV6Ji+RH+OB4V69TH5r7BTz+T2w@mail.gmail.com>
-References: <CAPPqa9=kRy7uJhAeMC+3G23nPgEfaf1+Fr4xEip=fh0bQffhUA@mail.gmail.com>
- <20261217050948.160703-1-sj@kernel.org>
- <CAPPqa9=dxMs-v82Ywu2aM_HOV6Ji+RH+OB4V69TH5r7BTz+T2w@mail.gmail.com>
+X-B4-Tracking: v=1; b=H4sIAFMGJmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0NL3YLiTDNdowJd02TLVBODRLOklFRDJaDqgqLUtMwKsEnRSkFuzkq
+ xEMHi0qSs1OQSkBlKtbUADAaFC3AAAAA=
+X-Change-ID: 20261219-psi6-2p-5c9e40a6bde1
+To: Andrew Morton <akpm@linux-foundation.org>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+ Baoquan He <baoquan.he@linux.dev>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Lorenzo Stoakes <ljs@kernel.org>, Pedro Falcato <pfalcato@suse.de>
+Cc: Aveline Noir <jm5905938@gmail.com>, Kairui Song <kasong@tencent.com>, 
+ Johannes Weiner <hannes@cmpxchg.org>, Yu Zhao <yuzhao@google.com>, 
+ SeongJae Park <sj@kernel.org>, Yuanchu Xie <yuanchu@google.com>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Barry Song <baohua@kernel.org>, 
+ Suren Baghdasaryan <surenb@google.com>, damon@lists.linux.dev, 
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+ Arijit Desai <arijit.desai@crusoe.ai>
 X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797654110; l=3494;
+ i=arijit.desai@crusoe.ai; s=20261130; h=from:subject:message-id;
+ bh=ZSOysMvL9rfG6L3nRco2RkAufkdBO7ue+irWXc0HAi0=;
+ b=uf56R6Wwqul/qTOMdb4BTpJgaY6YBD7yTICnevJ33StaZZnt953iJFBIkyhDzCoN1JKFV1jQZ
+ IEa+XCqB4O7D2JlqbA8VIROb3cpxfJKsvagoRpQa94gzunKsGrThJ8U
+X-Developer-Key: i=arijit.desai@crusoe.ai; a=ed25519;
+ pk=fhZ7RksdC2CoJKc9JE6T3wo7VKQBq4PybPWqWa0K248=
+X-Endpoint-Received: by B4 Relay for arijit.desai@crusoe.ai/20261130 with
+ auth_id=1704
+X-Original-From: Arijit Desai <arijit.desai@crusoe.ai>
+Reply-To: arijit.desai@crusoe.ai
 
-Hi Samera,
+When a page is paged out again and again by MADV_PAGEOUT or DAMOS
+pageout, the classic LRU counts its second and later swap-ins in
+memory PSI.  MGLRU counts none of them.  So a DAMOS quota goal on
+some_mem_psi_us never fires under MGLRU, and PSI-based controllers
+do not see the pressure.
 
-On Thu, 17 Dec 2026 19:22:59 +0800 samera liu wrote:
+This series makes MGLRU behave like the classic LRU here: the first
+swap-in is not counted, later ones are.  It is based on mm-unstable
+with MGLRU-FG v9.
 
-> I'll try to reproduce this using
-> move_pages() on an unmodified upstream kernel and report back with the
-> results.
+  1. mm/damon/paddr: keep the workingset classification on pageout.
+     A fixup for FG v9: DAMOS paddr pageout cleared the workingset
+     bit that MADV_PAGEOUT keeps.  Both now share one helper.
 
-I had a quick look with AI assistance and it reproduces on mainline
-(b83b037f934e) in QEMU with a CPU-less slow-tier node: numa_balancing=3
-until the slow-tier pages are scanned, switch to 1, move_pages() them to
-DRAM, then read them.
+  2. mm/mglru: count repeated pageout swap-ins in memory PSI.
+     A recently refaulted anon folio with no refs gets one ref, much
+     as the classic LRU activates recent refaults; this swap-in is
+     not counted.  At the next pageout, that ref keeps the workingset
+     classification, so the next swap-in is counted.
 
-  Oops: general protection fault, probably for non-canonical address 0xccccccccccccd2c4
-  RIP: 0010:task_numa_fault+0x7f8/0xfb0
+Results (16-vCPU VMs, 62 GiB RAM, 16 GiB swap file, zswap off)
 
-Your analysis holds here, task_numa_fault() only checks cpupid_valid() for
-slow-tier nodes, so the stale access time gets used as a cpupid on DRAM.
+wsprobe: page out a 256 MiB slice of a 4 GiB working set, touch it
+again, 3 rounds.  PSI coverage = PSI time / swap-in wait time
+(~0.45 means fully counted):
 
-BTW the first access after the move needs to be a read, for a write goes
-through wp_page_reuse(), which resets the cpupid first.
+      path            MGLRU base   MGLRU + series   classic
+      madvise         0/0/0        0/.46/.47        0/.47/.49
+      madvise (read)  -            0/.49/.48        -
+      DAMOS vaddr     0/0/0        0/.47/.49        0/.48/.44
+      DAMOS paddr     0/0/0        .48/.48/.49      .48/.44/.41
+      DAMON_RECLAIM   0/0/0        .16/.34/.48      .37/.43/.46
 
-Checking cpupid_valid() for top-tier nodes too fixes it here. Happy to
-send a patch if you haven't started on one :)
+DAMOS paddr counts round 1 on both LRUs because it keeps paging out
+the slice while the workload uses it.
 
-Thanks,
-Aveline Noir
+Redis (10 GiB data set, memtier at ~64k ops/s, DAMOS vaddr with a
+quota goal on some_mem_psi_us):
+
+                      MGLRU base   MGLRU + series (2 runs)
+      PSI             0 ms         1.1-1.3 s
+      swap-ins        542k         23k-76k
+      paged out       104 GiB      1.4-3.1 GiB
+      worst p99       0.86 ms      0.47-0.59 ms
+
+Normal reclaim without DAMON (anon sweep in an 8 GiB cgroup, 9 runs
+per kernel): no difference.  Both kernels are bimodal (~1,000 s or
+~1,850 s per run).  A file-backed sweep is unchanged.
+
+Rejected alternatives:
+  - Counting the refaulting swap-in itself: counts the first swap-in.
+  - Keeping workingset only for young folios: a read-only refault
+    lands in the oldest generation, so Redis stayed at PSI ~0.
+  - Crediting only faults that read the page: swap readahead serves
+    about 7 of 8 swap-ins, so almost nothing is counted.
+
+Open questions:
+  - Patch 2 also gives a ref to readahead neighbours the task may
+    never touch.  The classic LRU goes further and activates them.
+    Is one ref acceptable?
+  - If the LRU ages between pageout and refault, neither LRU counts
+    the swap-in.  That is the shared recency rule, not this series.
+
+---
+Arijit Desai (2):
+      mm/damon/paddr: keep the workingset classification on pageout
+      mm/mglru: count repeated pageout swap-ins in memory PSI
+
+ include/linux/mm_inline.h | 29 +++++++++++++++++++++++++++++
+ mm/damon/paddr.c          | 11 +++++++++--
+ mm/madvise.c              | 18 ++----------------
+ mm/workingset.c           |  7 +++++++
+ 4 files changed, 47 insertions(+), 18 deletions(-)
+---
+base-commit: 0e0e2f5d12322892964a2717c1b63ab239d6ec71
+change-id: 20261219-psi6-2p-5c9e40a6bde1
+
+Best regards,
+--  
+Arijit Desai <arijit.desai@crusoe.ai>
+
+
