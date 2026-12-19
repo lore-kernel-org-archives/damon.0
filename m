@@ -1,66 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.203
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797675825;
-	b=QmcN1OCepDjMHu7l/qOWgKhVPvd/KmePtxawDG+Y055i3FfQkIPeXfXKCD60mYtGFeLU
-	 v/MMio5ob/dYJpq1OCHQij5QxY5D9i/Js+MZ+IKE4jbpf64JMXMtzWYEPLP6UUb7WNK5Z
-	 w6YRCymaLi5Yn+uPeNgovJKRjdau3wI3CkVKiAA6vK5s9MFj2iZ8Uv0JqNsXjKz+gSwZK
-	 hoG4fGd8UwYBYDLt14++OhXefWe/jexuApjiM6YpMkTGE7h8s9NCP3Myq520aEF3QyB/N
-	 afNsQMiuGr7dXiy3p/Nm8Bfx3cWK+pIAq7SRhrj1K1uqzokxmPSXhGTgkRgg+rXXYDg==
+	t=1797697499;
+	b=RV4IqsKJAh8vm4anweTvp608BAlHuuUIA26/IlHZpIG0FREJITs2D+Ya8y3vH4nBpuIO
+	 PV2Tg+Xy5yg2Ng1wnM7Ga5JMo2kO80/VKnBRvaB47igwSP+IeSEdk/m9smIwEElLDqcIS
+	 EdrYbYGCcmdV7RSVQ+vOgZaTDQbtj3sm2O3+lyCskTrQ9nujsWIrpI0f44eemaH+ah7le
+	 ODvnakvQjoaldCDYX3Ly8toLV5p445eJq9dv+NDV9I2nUtKDF7FmCjsKg9WiWymOZaWwd
+	 bzTQM4enQet668Imrwzi7lu5MtG4jDKRnAtK+iCVKX7qEjbLigh2PhU147qAVq2BEQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797675825;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=iQ+Nj0Le0tGZJm7/wgzTl7byz/KJQ5EGpsvmLsfKYxU=;
-	b=D4r11PW13ozv6rTrnO2fNa9btYGvAWHT8E91MkYppGOWJzacG5oLM6ahU1axBhnP6poI
-	 59qnLX523WHMBJCyHG/JKUddZtpLCMfevuvNwGNKGieL7xCVtVnAPfOT7no284DP/kQO9
-	 lCRgdrE0H+rFKI4w/EAZRKNGLmWBvMwHjY3jXwYspMO6NCE0dktNxDBPDimbdd8GYRcJb
-	 PHK10jAJUtIGgANg9GTutGFcGM2txR4NKykDT7tp1CRH6m89tXY04ExlfQVM2qQ6MXUgS
-	 letAT7aDcKBNZJza0hasBiaP4/289StPENn8n13++8Q4Yg/4/Frne0VCxI8sEeHdxrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797697499;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Subject:From:Date:Message-Id:
+	 To:Cc:In-Reply-To:References:X-Mailer;
+	bh=1WhKvMUtr3qDO7Xf9ocu1wzl7Odz5WSZ3bBvzq99Q6Y=;
+	b=UGPG06Qz/z9/noP2r5urEjpfwUdc7nY86GLftMYGh3XJm2CaWmZMrqg5/2If27PlijWS
+	 1HPcd/1qYb3rnQMJj7FHSIKW3PLRYFIn+3YtlncAHdZaWVgcpXN8E9ZooDcraAz2k1dpf
+	 AgyXNjB5izxYkjUqXRdZ+XDuMelxWy6LYtednpjD14B0mVKFF73r2FLvEAqUarXiW+eNz
+	 tGJlDZHc8WYpkbUMSqW1GaDibi7RJp2sTfCbZmEQOaHbbtQukKwhikQZZcMzG27KZnsIr
+	 IvGVwL23Gcrv56x0PyeSItLfNFQETUY640sr5rmtk5HbEngXvYnfLXwhJ+AHjARvp1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=moBSFtF6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fIOwHGEm;
+	arc=none smtp.remote-ip=74.125.227.203
+Received: from mail-pi2-f11.google.com (mail-pi2-f11.google.com [74.125.227.203])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EC5F606A32F
-	for <damon@lists.linux.dev>; Sat, 19 Dec 2026 10:23:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EED5A606A333
+	for <damon@lists.linux.dev>; Sat, 19 Dec 2026 16:24:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EED5A606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=moBSFtF6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8444C1F000D9;
-	Sat, 19 Dec 2026 10:23:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797675824;
-	bh=iQ+Nj0Le0tGZJm7/wgzTl7byz/KJQ5EGpsvmLsfKYxU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=moBSFtF6S6LX2ZgnH4GKovupE/HTbr26VBRhodiktN0MPy8I8LbyRttFZCJoxDbfF
-	 NKDYKisfRz7g4UeukIJVWnB79DvpVa5skj2hJzQWUzWzSVm59Q9aNsPDwhZqm77M/0
-	 nZ093csGi8qRKmyhvq80/zYE9AxQ+Ae9tiodX9Nrt1kbQuAGS6H+kqsabDYoBUPEJ0
-	 kCZsCcphlWkiSUu/2ncxnRsVBVYirJN4k/YI/XaJQG4Y8AN3o16s7Lcd42Aamw8BwT
-	 olR3SU+aaya5hw+x2/rB19q9oZa6czm1NGPIHBzOlaOnMsKnX0sCDo7BrHH5bb+SZi
-	 pUR2FQTCm0PgQ==
-Message-ID: <sashiko-outbox-279339@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] mm/mglru: clear the idle flag on folio accesses
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aveline Noir" <jm5905938@gmail.com>, "Andrew Morton" <akpm@linux-foundation.org>
-Cc: "Axel Rasmussen" <axelrasmussen@google.com>, "Barry Song" <baohua@kernel.org>, "Baolin
- Wang" <baolin.wang@linux.alibaba.com>, "Baoquan He" <baoquan.he@linux.dev>, "Brian
- Geffon" <bgeffon@google.com>, damon@lists.linux.dev, "David Hildenbrand" <david@kernel.org>, "Johannes
- Weiner" <hannes@cmpxchg.org>, =?utf-8?b?SmFuIEFsZXhhbmRlciBTdGVmZmVucyAo?=
- =?utf-8?b?aGVmdGlnKQ==?= <heftig@archlinux.org>, "Kairui Song" <kasong@tencent.com>, "Liam
- R. Howlett" <liam@infradead.org>, "Lian Wang" <lianux.mm@gmail.com>, linux-mm@kvack.org, "Michal
- Hocko" <mhocko@kernel.org>, "Michal Hocko" <mhocko@suse.com>, "Oleksandr
- Natalenko" <oleksandr@natalenko.name>, "Qi Zheng" <qi.zheng@linux.dev>, "Mike
- Rapoport" <rppt@kernel.org>, "Kairui Song" <ryncsn@gmail.com>, "Shakeel
- Butt" <shakeel.butt@linux.dev>, "SJ Park" <sj@kernel.org>, "Steven Barrett" <steven@liquorix.net>, "Suleiman
- Souhlal" <suleiman@google.com>, "Vlastimil Babka" <vbabka@kernel.org>, "Wei
- Xu" <weixugc@google.com>, "Yuanchu Xie" <yuanchu@google.com>, "Yu Zhao" <yuzhao@google.com>
-In-Reply-To: <20261219-mm-mglru-clear-idle-v2-1-a582530ed932@gmail.com>
-References: <20261219-mm-mglru-clear-idle-v2-1-a582530ed932@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fIOwHGEm
+Received: by mail-pi2-f11.google.com with SMTP id 41be03b00d2f7-ce17beaecd3so879238a12.1
+        for <damon@lists.linux.dev>; Sat, 19 Dec 2026 08:24:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797697498; x=1798302298; darn=lists.linux.dev;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=1WhKvMUtr3qDO7Xf9ocu1wzl7Odz5WSZ3bBvzq99Q6Y=;
+        b=fIOwHGEmzLSK5pSvIGfGcTe4Nat9/1+Qt1R6S9Rg3bfG75VUbEL2g6I4XA8V0o10vx
+         5oWLG+Ox/k4sdXh8OBpUN0FeMh1b1TzDXgvKBo7osK2cTPg4EqDk8W6w4N+gHZZ0WmfX
+         UNuEygZS14gK+fUBnvZcRfgA8lut7L+6H5jy0ys0m40ZYHg/xLKJYXnYg/RQ+kHIFLLm
+         J1fuBqvT2RoEAGeRgUxAJuq1/Yt1WCnsGz+PAll5Vl46eQ5Tad9UmIdAeI944Cb9N1Bt
+         zxvZNLtQr9CpCeaTqtUyIa6cXobp4XVeG6EZ7acudpIWeQDZAi38BaboWEH0z9iey3aZ
+         G+BQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797697498; x=1798302298;
+        h=references:in-reply-to:cc:to:message-id:date:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1WhKvMUtr3qDO7Xf9ocu1wzl7Odz5WSZ3bBvzq99Q6Y=;
+        b=RiAGn+HzbzJAdh8qMa97i23EfBU+nWOWUZvM4swy9F/spZpzIEmuKMZu8gYeMjSxZa
+         ur+AjOPOMfdwxs3E6LILvDjFGVR6wpT2XZ7wSE5Ikx9rAxOtNdV6iOzTHbH+vgudpoXT
+         tJmR0yBb+W2fYYrgJ12sI8QIb8O05n1l4nnFmSNTKk4K2O5NGNw8ivQXA5G6nTFNpfCt
+         rTn54Liyho367eAdEsVE+Si6of9UpL2mXoV2S5F+pbkavZdT3zc9Eh1Oz8+oTA4lNamm
+         hMaLvzFug97oCN7vZQSZqimCKmIqYzNre7SdBZcRPx25jN2o7x1OvaENPJ1l+kL9nXWt
+         YenQ==
+X-Gm-Message-State: AB4q+uEYa58gwm2MQaxWiBsAK9wWXwqsJiI9dgmgzhAtSaIO39Wltm8s
+	7q+wpdEkSfwRK2xoccHkCXciw1SFetBNBcRzVi1i27qLPQAZP3/CPGk3
+X-Gm-Gg: AZFdTZczzCLT3nbTO/c6Sss93x1ytS7K0bYsOGIi3c3VQSl6K2K5nQL7ke1Z//pHShH
+	ARGZKuRSBAXxDS0i3VG5525VL7gef9ZqgFD5lbb45Q/8jSXoFc2gsxUUDW+y1pHUcHa2MCkyxjN
+	NNB6Q1ZQa5CBTjl+7wymqYijTjTRxvQu3R6jC0Q53A63/9/4II1dEssjmNwFqtCQ438VwTYdVw0
+	i6Ka/J10aHH1ajyhY9CP329UUzb+AF9x1Hfs7WcdFL3SAkJ0Vk86YUJF4sImUy++JQ0HxHJvNKa
+	egkwb9HxjBZoLYJsyLiTVPm01iFg5oPfbbmMGe7HRanJLxmsasuWNR8OCeLHO9rusJM4MRyExwm
+	KnJHyTiDAwFu3o1Igmr8hIKEHUU0vUIKixuwy1FTtz92ydV+YemYD48PuO3CAHtOcS7cUVSGPr3
+	b/F/lfnY6Qn/gXWj99oMi+vsxNM6bdmJzZNtZWJ3S5zYU2GImeg/8/7HsgO5SQ1Bpl6V8iRHFq3
+	yZ6x+tvk2FO9+ZFWJ4e+e9AxeUiz8rg9C0LAgoAbjypR555OdQOfF87M9ccdJ0+6cJXulQt6T3w
+	XICGYqczzxQrkSuKKz4v2mC0/Ofl0EoYKGeKe7ZMQw/8f8TFEsKPZLwWwZhtOoppxVBpLX5LShO
+	LGre5/hMKI/PwOX6vFj8kkMdzKvOJU8dXDu25ZTFC/ZRpfSACxfscF+Dwo6L8JpgSb/kVfy4Cuc
+	Ki+4Z7bSxcZrtP7EwH9l4b1vTgGUgcMCc=
+X-Received: by 2002:a17:90a:e18d:b0:3b0:9a1b:b708 with SMTP id 98e67ed59e1d1-3b9b6a8ab8fmr1620293a91.62.1797697497812;
+        Sat, 19 Dec 2026 08:24:57 -0800 (PST)
+Received: from localhost (n106-71-19-159.sun21.vic.optusnet.com.au. [106.71.19.159])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b98c4e290bsm5244901a91.2.2026.12.19.08.24.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 08:24:57 -0800 (PST)
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -70,81 +89,45 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 10:23:43 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: MGLRU: memory PSI misses swap-ins of repeatedly paged-out
+ memory
+From: Aveline Noir <jm5905938@gmail.com>
+Date: Sun, 20 Dec 2026 03:21:52 +1100
+Message-Id: <179769731253.6.16826453572775898066.b4-reply@b4>
+To: Arijit Desai <arijit.desai@crusoe.ai>
+Cc: damon@lists.linux.dev, hannes@cmpxchg.org, 
+ Kairui Song <kasong@tencent.com>, linux-mm@kvack.org, ryncsn@gmail.com, 
+ sj@kernel.org, yuzhao@google.com
+In-Reply-To: <CAFb32_Ax-zueaN69FuMF26KUnw2sJePDzXaCm1T2LgMP0SoOaA@mail.gmail.com>
+References: <CAFb32_CnxpWywxFYmhH5BZqxx1CoYZ9XmJtDWqyyCm5TsN6dUg@mail.gmail.com>
+ <179681450814.135692.1840946302951004101.b4-reply@b4>
+ <179683307705.459353.15076767731974111661.b4-reply@b4>
+ <CAFb32_DRLVQL-nfzvQjWfz+=5XSnvW2WmKM8LG4CKKVujUzAMw@mail.gmail.com>
+ <179683654190.630058.17035695178112558014.b4-reply@b4>
+ <CAFb32_Ax-zueaN69FuMF26KUnw2sJePDzXaCm1T2LgMP0SoOaA@mail.gmail.com>
+X-Mailer: b4 0.16.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm/mglru: 32-bit page_ext lookup inside folio->flags
-  try_cmpxchg() loops
---
+Hi Arijit,
 
-commit da7603580376277b78c59f787713de0888d23de8
-Author: Aveline Noir <jm5905938@gmail.com>
+On Fri, 18 Dec 2026 20:24:44 -0800 Arijit Desai wrote:
 
-mm/mglru: clear the idle flag on folio accesses
+> If you have time, could you try it on your setup?
 
-This commit clears the page idle flag on MGLRU folio accesses in
-folio_inc_lru_refs() and folio_inc_lru_refs_walk(), as well as in
-folio_mark_accessed() for unevictable folios.
+I got the same results with MADV_PAGEOUT and DAMOS vaddr. I did notice
+a couple of things though.
 
-> diff --git a/mm/vmscan.c b/mm/vmscan.c
-> index 6dd70ee192253..b7542c7591aa4 100644
-> --- a/mm/vmscan.c
-> +++ b/mm/vmscan.c
-> @@ -856,6 +856,17 @@ enum folio_references {
->   * LRU_REFS_WORKINGSET independently to make full use of tiering.
->   */
-> =20
-> +static inline void lru_clear_idle_flags(struct folio *folio, unsigned lo=
-ng *flags)
-> +{
-> +#if defined(CONFIG_PAGE_IDLE_FLAG) && defined(CONFIG_64BIT)
-> +	*flags &=3D ~BIT(PG_idle);
-> +#else
-> +	/* On 32-bit, the idle bit is stored in page_ext. */
-> +	if (folio_test_idle(folio))
-> +		folio_clear_idle(folio);
-> +#endif
-> +}
-> +
->  /**
->   * folio_inc_lru_refs - Update the folio's LRU refs and lazily promote i=
-t.
->   * @folio: The folio being accessed.
-> @@ -929,6 +940,7 @@ void folio_inc_lru_refs(struct folio *folio, unsigned=
- int flags)
->  		lru_set_refs_flags(&new_flags, refs);
->  		if (gen !=3D old_gen)
->  			lru_set_gen_flags(&new_flags, gen);
-> +		lru_clear_idle_flags(folio, &new_flags);
->  		if (new_flags =3D=3D old_flags)
->  			break;
->  	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
-> @@ -1071,6 +1083,7 @@ static int folio_inc_lru_refs_walk(struct folio *fo=
-lio, struct lruvec *lruvec,
->  			*new_refs =3D min(refs, LRU_REFS_MAX);
->  			lru_set_refs_flags(&new_flags, *new_refs);
->  		}
-> +		lru_clear_idle_flags(folio, &new_flags);
->  		if (new_flags =3D=3D old_flags)
->  			break;
->  	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
+One aging walk before the first MADV_PAGEOUT gave most folios a ref,
+so PSI counted even their first swap-in.
 
-[Severity: Low]
-Should the 32-bit page_ext idle clear be hoisted out of the try_cmpxchg()
-loops?
+For the readahead test, I read the first four of every eight pages
+and used MADV_COLD on just those four. I used DAMOS paddr to reclaim
+the swap cache after each MADV_PAGEOUT. On the second pass, only
+readahead of the other four pages triggered PSI. With readahead
+disabled just for the first pass, PSI stayed at zero on the second.
 
-On 32-bit builds with CONFIG_PAGE_IDLE_FLAG and CONFIG_LRU_GEN, the idle bit
-lives in struct page_ext rather than folio->flags.  folio_test_idle() and
-folio_clear_idle() therefore perform out-of-line page_ext_get()/page_ext_pu=
-t()
-RCU lookups without modifying *flags.
+I also hit the x86_64_defconfig build failure with patch 1 alone.
 
-Running them inside the try_cmpxchg() loops widens the cmpxchg window (also
-extending the page table lock hold time in folio_inc_lru_refs_walk()) and
-repeats the lookups on every retry.  Hoisting the 32-bit clear outside the
-retry loops runs it once per call while keeping the 64-bit mask inside.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-mm-mglru-c=
-lear-idle-v2-1-a582530ed932@gmail.com?part=3D1
+Thanks,
+Aveline Noir
