@@ -1,99 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797654297;
-	b=d1uQXu0NiDi/SWKZdlJrWZ8tcVlbecM7enmfpffrBDWCQVbYGstoSzFOp+uR3j74CHkl
-	 a13pd/NTNbe0WU2FuBAUzKGhZsAHE0BWPxC4/2b0Qux+sReovcCLADPW7qypf0Rl41pJj
-	 8EMG/X9z59L1oCjeSq+gx8R7hufW9Xzju5bIwSDdE+3Z0id1p5KjsJRANPvW0cab5IHV7
-	 6hRwX2u58AHtetEO5L/RvbdALCqnCHdRHmjLOWa7JUBd7zOrbvI62fE59S9lYddXLeUfL
-	 EEimmT1s468rfjfB/VK/NusgZODoz+iXgrR3V61HvaImvK4YLk+gQzI14tWktuPJIxg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797654297;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=HJMjMOT2SJeCnbUwEjg1mpJPmx5LVxvoMDjf+auyiSw=;
-	b=JGRV32p3LckDy7LhNusHWIBfNePPXP36/fx54FWjDgQx8VcDgRNZYCyrcKB4j0pKkDwK
-	 8bnMYgQom+TK5lfKSmCScSuBi7Ex8s6NS2OjUbC9U1+4K00twwQ7qJrBapX6ikix7ZSW6
-	 fUWPcyWUs0Mqai7Ewro6P4pU7tiZsHFZLf4m0ACHHPwRnS9OD3hrRPeicJJKkVMtkCiuW
-	 oEDUP+5s0AI4l5qkBLgMi9cNaiqWkiOtKE/A9zKBLtTHzE7sWR5HJEcwxkpz4f+A+6H4Y
-	 52pqDBtGLbucMQ8MXrSFE51Zz75aSvV3VvjceCI2qx6/okHJRvs/f+5mv8vhsa8t4Xg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=crusoe.ai;
-	spf=pass smtp.mailfrom=crusoe.ai;
-	dkim=pass header.d=crusoe.ai header.i=@crusoe.ai header.a=rsa-sha256 header.s=google header.b=COZLS9wC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
-Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797654588;
+	b=lYSZBZfQcLB9OwvzS0e2A0LyK1yySh013iBzXa7JQY6iKjgIakPrBYIj4LMA5gbQZrH9
+	 qcstKO09P2xHHtOSMKESJhhqsk+SXyc+Jo5U5459o8FaFmw/dAp20PiX9HOW9X2bgNSwB
+	 gtkoHLjthuzgbudNNWpf13GZbMusuzQGT2RL3dM3bS4xSapndNS9eOabDihwzbxY3zjy3
+	 nt9fDNCyfLcyeRGK+M4SziZzOIKP/uUGL3zKlbkFtnuQUeQNVML41wvzOFRESLkvo3JOq
+	 tmC8tbWWL5SFoHucXjEH7Y5djWgXCzyNh/cg52IwLAYisx4B31Zyz5kQN62YjZlYtiA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797654588;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=wes2hkc6II13xz/X2bYoRNTHUQswCvFeqImvQXFoeGY=;
+	b=H2z+fKJvRRVJB6iwaT4uDq6/1m6U5GGtrMFp/9OBinC+WtQRuX+MVH2rfzhIQV+/aQYD
+	 4cmXPXjFhIZvsuOZ0480IMbLXqq9wOpPcV8nwzCtpDqJuVq9sEAy46JTGNkCgD82rs+oE
+	 9CUyukBd9xJY1IhoCwdbruOYPweyq6aefWh3WDB2uBFkERhMIltiDGy9clje+jkBzRPMe
+	 y/NLxE19mwqGn2+03hyl2OcbJF167t0MGgwmxPIQV1SBV6HdDY2E1boRw2/R8qmA7NH00
+	 kT4YfBu8ifcRCOmwccd5kqtRTXZJOaJ6szNQ//uisIZVKb9e7BWtpFCzBxCVPRm9LdQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JfhykuzR;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D022C606A331
-	for <damon@lists.linux.dev>; Sat, 19 Dec 2026 04:24:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D022C606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=crusoe.ai
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=crusoe.ai
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAAB4606A32D
+	for <damon@lists.linux.dev>; Sat, 19 Dec 2026 04:29:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=crusoe.ai header.i=@crusoe.ai header.a=rsa-sha256 header.s=google header.b=COZLS9wC
-Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c568849c81so1446623e87.0
-        for <damon@lists.linux.dev>; Fri, 18 Dec 2026 20:24:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797654295; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LbRcVoOvDdmiJrPgk224rXznKzYmh9CNi2Bj9Q6vfwh/cvc/jKPZpG7aKkFbNdpphs
-         6Of6c8MIxtZ96eVetXtTBdsrS4JmLRJgg1J9XpPbg6+Ra5Nqae38d1e9mJXzjeZySgAd
-         blU1Z7nmXw1RKeQfOXQ+JO8AxVqH3UVsFEoJPV8YhRVV/3GrOpL8tvqw+EBu3L5LTEfL
-         36wfWzo5F/9tgd3qvdn2zZOK5rpZeoxLr4/dOiczkqxbmBREbQmXPkI7uUiPV5FpUCef
-         OANZDuiBpbKlSqTgF2uJMJ5A1xDNvuVfGlUMLSGvuNt72Zvxy29C85ahxZTJ5LtCC1q8
-         5fUg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=HJMjMOT2SJeCnbUwEjg1mpJPmx5LVxvoMDjf+auyiSw=;
-        fh=0uL8UjY8n9wgon4Adtslz2Cv5GdGiuEX5Cj5iSwxzdU=;
-        b=rn89r6vucy2ZPQloZTapg31jdEAtoyoaBAA4YfvAN+UXj8dT03b89+cZsBEZgNdzyF
-         p1f29JKBecKN/zuB1GDE6+n54xVedTwXFD89A2EskSm+iPn18UdBTBO2p80jOeeMXSTO
-         35HIb/JucgAaonW6XMtyDYUSF97VYMKQqkNy5l2ITABbph4FGxLmh5ZjIucMTRrArbbH
-         l/+A6iz8Gk2Vb5YPoiWmcyZBzesG6pGy8NM+3QJ21EGwXbl3QZF7vaGS3KwvyPwbgKrA
-         G66VbX+DaQPRjU6BtqT9jcLMUUPY83OuwDZ89U6lyLjGWgD1k+2I6MuXmwEYvb7u+3Vf
-         kfYA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=crusoe.ai; s=google; t=1797654295; x=1798259095; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HJMjMOT2SJeCnbUwEjg1mpJPmx5LVxvoMDjf+auyiSw=;
-        b=COZLS9wC6U2OhIL2UQJX593tGMjZV7YIy8OUahS6m4gVnSltJSEMZ5uo/3ZzSgVIlb
-         +GL/hu+TpF/4ItOtDqUkVM2XaGcduWw0WxNeJM1kW6+P6+vu/jEc/vLUsXh0PHm4vp2A
-         VYJgnPk9grLnpPg+f6xxV7mpExocBBTZQ/YtsoYVp4vjaWX1sMB7ikO7emrCkW01txCZ
-         S+icqW/6IcPmRugNZ7zb/HOPV+INgADJbgvlYtCyuNL6sc75OUs/yNo4haWQ3mT/8B5B
-         e71OiwzUajrN3iIzCIqrMUCcNcppuHEQs0gcKl5AxaTzXX1Cj7ulPdjvznCcoQVIO1eh
-         6Jfg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797654295; x=1798259095;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HJMjMOT2SJeCnbUwEjg1mpJPmx5LVxvoMDjf+auyiSw=;
-        b=KLVN0G+4/PvzZc4Ch3TM/YwWn39kdlQghPoab2KUhP1PWcQQM4y7pM9IvmBneX1SRq
-         LcdjgJoyOn40WD3143N6afTkRe/HGmBEXuoDKKpuaCOaTIW0TlH17SKyYbJabrk6Gr+D
-         c/VgI79Jla7CtA0GVfZ+iSg7x0eRcXOHpMwHaM7LoGYel7wKDuFU4xWGmya/wawvrfhS
-         cH3OCTC8tzIu39QPk2Hg7I1AwXHpX0kqgsX6w03gU0TtY0T9tXVwQJTTiK56LxhEjC7l
-         Igfo4BrAGrIwICURhvm+Xd+LXBV+/uKbxX8HOnpN3NsqBBHtbxPxImI7EZqr7YYL43AK
-         M1dA==
-X-Gm-Message-State: AB4q+uExaQ/fSGfaiWYwghGC0b1XeWPhDs6NTTZ3OqM7z3aJjuBJzM3S
-	F8UEaOJWONg1M/XP/DsP4pMLIl7+GzB6+BKif6Ia/oVr241rUu8MzBdWpG0RF37FOaFg9WQZvkL
-	+n5qwEnrrIw9LApQKR6BazJfbjr6tHIwL+enz1ngJPg==
-X-Gm-Gg: AZFdTZdhneTGJ5QYOgxZVOOfnUWMfIaI2FSmil2uk12J4A68BOoeMJQdVZZHTKW8J7H
-	uzIzKH3LDOkAHCyDZAk8MnAOlRMAHiwOszK0Phnfco3YE1kNwyyNLUONYQ1vNXjItYI/ejxiC/d
-	2xbyFE4UN8JsH2t0MGuJiANEgG2sRHvD+1qyNBFzJJP8C9aUWIwla5YXmwmeY3PP4lVE8hxHc67
-	iApgE/iKppZzcOtHSKBEeAThnrom6uhXVIm57WfVSzCzHnAUW9do30vwCPDYd5azKA2f8LLGa/F
-	YmpSQRcdITThisWca254afLMTiJrpeKMnzSR5HyF3RnhClbX0QKf/7qyzxA7OOPR9qLaoUnMavH
-	KYqJOIQ80NmRruSLtOlrqs5Fnhq+iBEFDCjwSrlgC3TwBEYSzCDOqPWRglyc=
-X-Received: by 2002:ac2:4e05:0:b0:5c3:a802:4056 with SMTP id
- 2adb3069b0e04-5c580a38a0cmr80144e87.35.1797654295055; Fri, 18 Dec 2026
- 20:24:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JfhykuzR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EB031F000D9;
+	Sat, 19 Dec 2026 04:29:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797654588;
+	bh=wes2hkc6II13xz/X2bYoRNTHUQswCvFeqImvQXFoeGY=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=JfhykuzRLEOyvX5DBHW805zhI1+zrB4LzGa8XUE/cyR8VsV3Gt03CE+VyN/GKm4O6
+	 TmRbYYGzR6h1rmQ80T6Jtwux2CbFaCT3riF8ZTe+vWZk3KrJD2Tk8Vw2Z4CcJ0Ku2i
+	 DxTgr/NXT/nPPO6jwthTocwb7D27mzsLG2k9sdBC5aWQc1LqcH1dnqnCJdyvWWtI89
+	 dtezxaJ83piz7m+vCuZ+ia5OSrkETF/426CkCA3qO53o+icWvYl8bblcHDijbkco1W
+	 C8fFfSHtK3yNsrZ6UATbp15Xg/r0PpsTJ1jRXsZl14m3PjWtOnSq2DxNXwC78QFUq3
+	 ANidt0Myp3XQg==
+Message-ID: <sashiko-outbox-278990@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFC 1/2] mm/damon/paddr: keep the workingset
+ classification on pageout
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Arijit Desai" <arijit.desai@crusoe.ai>, "Andrew Morton" <akpm@linux-foundation.org>, "David
+ Hildenbrand" <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, "Vlastimil
+ Babka" <vbabka@kernel.org>, "Mike Rapoport" <rppt@kernel.org>, "Michal
+ Hocko" <mhocko@suse.com>, "Qi Zheng" <qi.zheng@linux.dev>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Baoquan
+ He" <baoquan.he@linux.dev>, "Baolin Wang" <baolin.wang@linux.alibaba.com>, "Lorenzo
+ Stoakes" <ljs@kernel.org>, "Pedro Falcato" <pfalcato@suse.de>
+Cc: "Aveline Noir" <jm5905938@gmail.com>, "Kairui Song" <kasong@tencent.com>, "Johannes
+ Weiner" <hannes@cmpxchg.org>, "Yu Zhao" <yuzhao@google.com>, "SeongJae Park" <sj@kernel.org>, "Yuanchu
+ Xie" <yuanchu@google.com>, "Axel Rasmussen" <axelrasmussen@google.com>, "Barry
+ Song" <baohua@kernel.org>, "Suren Baghdasaryan" <surenb@google.com>, damon@lists.linux.dev, linux-mm@kvack.org
+In-Reply-To: <20261219-psi6-2p-v1-1-4b87777e7d23@crusoe.ai>
+References: <20261219-psi6-2p-v1-0-4b87777e7d23@crusoe.ai>
+ <20261219-psi6-2p-v1-1-4b87777e7d23@crusoe.ai>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -103,55 +69,91 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <CAFb32_CnxpWywxFYmhH5BZqxx1CoYZ9XmJtDWqyyCm5TsN6dUg@mail.gmail.com>
- <179681450814.135692.1840946302951004101.b4-reply@b4> <179683307705.459353.15076767731974111661.b4-reply@b4>
- <CAFb32_DRLVQL-nfzvQjWfz+=5XSnvW2WmKM8LG4CKKVujUzAMw@mail.gmail.com> <179683654190.630058.17035695178112558014.b4-reply@b4>
-In-Reply-To: <179683654190.630058.17035695178112558014.b4-reply@b4>
-From: Arijit Desai <arijit.desai@crusoe.ai>
-Date: Fri, 18 Dec 2026 20:24:44 -0800
-X-Gm-Features: Aa3M54oWJEgZahhpT7rsYERuK2EV9Ad9o17YjAPbJu4T0FV4s2woZBPNmDo6E3Q
-Message-ID: <CAFb32_Ax-zueaN69FuMF26KUnw2sJePDzXaCm1T2LgMP0SoOaA@mail.gmail.com>
-Subject: Re: MGLRU: memory PSI misses swap-ins of repeatedly paged-out memory
-To: Aveline Noir <jm5905938@gmail.com>
-Cc: damon@lists.linux.dev, hannes@cmpxchg.org, 
-	Kairui Song <kasong@tencent.com>, linux-mm@kvack.org, ryncsn@gmail.com, sj@kernel.org, 
-	yuzhao@google.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Sat, 19 Dec 2026 04:29:46 +0000
 
-Hi Aveline,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] mm: build failure under !CONFIG_LRU_GEN in
+  folio_pageout_cap_refs()
+- [Low] mm/damon: missing Fixes trailer for commit 65e4e46b5c31
+--
 
-I sent the patch you asked for as an RFC on mm-unstable with FG v9:
+commit 82baa63f7db83572d4600ab47d496924328e26f7
+Author: Arijit Desai <arijit.desai@crusoe.ai>
 
-https://lore.kernel.org/all/20261219-psi6-2p-v1-0-4b87777e7d23@crusoe.ai/
-
-If you have time, could you try it on your setup?  It applies with:
-
-  b4 am 20261219-psi6-2p-v1-0-4b87777e7d23@crusoe.ai
-
-In my tests, MGLRU now counts the second and later swap-ins of
-repeatedly paged-out memory in PSI, as the classic LRU does, and a
-DAMOS PSI quota goal works on Redis. I would be glad to hear if it
-behaves differently for you.
-
-Thanks,
-Arijit
-
-On Wed, Dec 9, 2026 at 9:18=E2=80=AFAM Aveline Noir <jm5905938@gmail.com> w=
-rote:
+> mm/damon/paddr: keep the workingset classification on pageout
 >
-> Hi Arijit,
+> damon_pa_pageout() clears all LRU refs before isolating a folio.
+> Under MGLRU this also drops the workingset classification, which
+> MADV_PAGEOUT keeps on purpose so that the folio's next swap-in is
+> counted in memory PSI.
 >
-> On Wed, 09 Dec 2026 08:32:39 -0800 Arijit Desai wrote:
+> Move the madvise refs cap into a shared helper,
+> folio_pageout_cap_refs(), and use it on both paths.  The classic LRU
+> is unchanged.
 >
-> > Happy to turn it into a patch, and to share the diff and test.
->
-> Sounds good, go for it :) One thing: FG v9 is in mm-unstable now and
-> it drops lru_gen_is_active() (active is refs-based there), so you may
-> want to base it on that.
->
-> I'll do the DAMON active filter part, and happy to test your patch
-> when it's ready.
->
-> Thanks,
-> Aveline Noir
+> Link: https://patch.msgid.link/20261209-mglru-fg-v9-12-9a20fce0c70d@tence=
+nt.com
+> Signed-off-by: Arijit Desai <arijit.desai@crusoe.ai>
+
+[Severity: Low]
+This fixes the regression in damon_pa_pageout() where
+folio_clear_lru_refs() started dropping the workingset classification
+under MGLRU.  Should this include:
+
+  Fixes: 65e4e46b5c31 ("mm/damon: convert to LRU refs based operations for =
+MGLRU")
+
+> diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
+> index 01cc4da50da9f..ee00883455483 100644
+> --- a/include/linux/mm_inline.h
+> +++ b/include/linux/mm_inline.h
+> @@ -341,6 +341,27 @@ static __always_inline bool folio_test_workingset(co=
+nst struct folio *folio)
+>  	return lru_refs_is_workingset(folio_lru_refs(folio));
+>  }
+> =20
+> +/**
+> + * folio_pageout_cap_refs - Cap the refs of an isolated folio before pag=
+eout.
+> + * @folio: the folio, isolated from the LRU
+> + *
+> + * For MGLRU, drop refs below LRU_REFS_WORKINGSET and cap the rest at it=
+: the
+> + * caller suggests the folio is cold, so the eviction shadow should not =
+record
+> + * its hotness in the high tier counters, but the workingset classificat=
+ion is
+> + * preserved for memory PSI.
+> + */
+> +static inline void folio_pageout_cap_refs(struct folio *folio)
+> +{
+> +	unsigned int refs;
+> +
+> +	if (!lru_gen_enabled())
+> +		return;
+> +
+> +	refs =3D folio_lru_refs(folio);
+> +	__folio_set_lru_refs(folio, lru_refs_is_workingset(refs) ?
+> +			     LRU_REFS_WORKINGSET : 0);
+> +}
+> +
+>  #ifdef CONFIG_LRU_GEN
+>  static inline bool lru_refs_is_active(unsigned int refs)
+>  {
+
+[Severity: High]
+Does this break the build when CONFIG_LRU_GEN is disabled?
+
+The !CONFIG_LRU_GEN stub for lru_gen_enabled() is defined later in
+include/linux/mm_inline.h, so building with CONFIG_LRU_GEN=3Dn fails with
+an implicit declaration of lru_gen_enabled() followed by a conflicting
+static declaration.
+
+Moving folio_pageout_cap_refs() below the #endif /* CONFIG_LRU_GEN */
+block alongside folio_clear_lru_refs() would make lru_gen_enabled()
+visible in both configurations.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-psi6-2p-v1=
+-0-4b87777e7d23@crusoe.ai?part=3D1
