@@ -1,83 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797795466;
-	b=pyKphFVEZmLc4HR39VqMLz/TeXmPWhhr/gV32vtnjxibM/R2K8Es1OGrkcrmxZiDgQsx
-	 JXOhQEGpR7gLrkKQTe0VcmBh1CzXHokuM7TGjp8U33JVcEw/mYLpOVNPCcjzD0fXSaQh6
-	 XJ9iuPO962oVTRKFyjiLx43kYPQJfD4UzfaWXuSnW9ykBEDH60d+HYvD7liFTBGZ8YPXH
-	 FnldYd06OwH1mVv4hToYzPX6HdidiTl7jYnlaa8b4wVCkkcNjfA8eM2H15X9RiBmaNMPC
-	 +A0pvf6fKOgfND2KNsQ0p43InrVGTJqwzHBX+Hu4EW7idTIeVz9Pi9imNFPwny7UrJQ==
+	t=1797795469;
+	b=mKAGvfTVRC/84latB+erIM8lp4NEleaV/R0oRjdeu145r6er/QrSTZOAqlpM7CtLl9O2
+	 Fj8Q1Bxw9Qx76KAowVmmXL77guaB3MH0bwc3U4lTp8KNaBeKEQ0h+gb2Q3xeJbYVMumYW
+	 leycrlpVI2f/dV+oyRhyW4uKhg5C7a7U5ylqZxDNaVztF+zM0T98diIxGXEXLHNCp8WLN
+	 O6zVn3377l0311TZJZ7NeJBBBU44yI6o0q4uIwLgQS8GBHstsa91TBl5reI48BHMrkx8r
+	 niWb51iTvgfCTKS8+b8M65+QFel1hFMmiiXhOikmWxmDWFhRrytIPgS3G+452pGflcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797795466;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797795469;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=hnijPCAG3sCfhR8G3mq2Vc5mrVJZguD22fmiERrVXsU=;
-	b=yAtUHmToMGEO+uUul9k4pQ1923B8qTALsUVtt4emNfd3KZnn6XdUXieZatXoDxWzX/Z3
-	 3qbjYFXJEF7N0/Ha8Wgjd5tEZO7WJ88vNlmlqWyQiXlfcpK8+lLn84I/z2EWGauUmzoIQ
-	 DF3TbYKtG20FdA1FqgXNipQKwBAt5dbHve7pp0kqaLnu/sVvAEdf2wetyFmz2XI/OeVfF
-	 d1RxOtFTf7Wl7Hs1WryaF6bA8Tx7PpiR46DQxnZ89BPZu8nnmoNZGW6p8XcT+EeolT4yv
-	 zLmF26n4EAK00vLqRqjCFDhzkjc3kTfnIvGt6nh1vjiG37lWQoumKCylRGMGYSwYKZA==
+	bh=HCfMMYqypx248yNaa0UbGofXLoh1TkZu0xkdjhAZou0=;
+	b=ZW5r0o8ZZQWXTqmMGWgGehLhBpBZdqL55KK8h556qNHdiTTcxwOfjHV31G/CovMpGDsR
+	 QnKgA1f+nQ2m48/FWCWPRYJLhTp4+IA2Wv8709IolyK2j485Aoy8xdSCI4+bCkIqOhceh
+	 /7dqUu1fsveNBgMM8JjlMAmHbL/Kbycnj96O3AL2rZIVoPuFMFkcK9YrHbm6x9ur7lTkF
+	 20jRbaN+qvtp++q21cfUqRlcodOIARRh5nK2OgydC9pqxhm4/OYJ7uaXc/GxNE3DKy1WU
+	 Y4mb//3yYpV0u0pHMBmVaABaMye3vl5ei+9oc2QK3bvmQuSu9cCNJ82RLn2lp5Fb5PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QIYxQwUi;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0FXFfRJA;
 	arc=none smtp.remote-ip=74.125.224.138
 Received: from mail-yx2-f10.google.com (mail-yx2-f10.google.com [74.125.224.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2FDE606A332
-	for <damon@lists.linux.dev>; Sun, 20 Dec 2026 19:37:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2FDE606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6802606A338
+	for <damon@lists.linux.dev>; Sun, 20 Dec 2026 19:37:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6802606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QIYxQwUi
-Received: by mail-yx2-f10.google.com with SMTP id 956f58d0204a3-679b4ca950fso848838d50.1
-        for <damon@lists.linux.dev>; Sun, 20 Dec 2026 11:37:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0FXFfRJA
+Received: by mail-yx2-f10.google.com with SMTP id 956f58d0204a3-680a94ee145so109015d50.1
+        for <damon@lists.linux.dev>; Sun, 20 Dec 2026 11:37:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797795465; x=1798400265; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797795468; x=1798400268; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hnijPCAG3sCfhR8G3mq2Vc5mrVJZguD22fmiERrVXsU=;
-        b=QIYxQwUiZCIG/zpDm0kHPnmYqO6KIwH/GrrlOPThIgcUygV603DkR3fUjzmBmfyiw8
-         uQJxNIdiy+Kdra2YbQBWfetTRL1VplhQDm5oR69SQdEokYt8lFPImw8ylkpCNMBziCP5
-         tBA09lgxoVnvaf1k2xNVQx5gMau9NSYdAXhKk5v9OZi/zRlbtOpXNOqorRHc4CLCCvbT
-         AoxgSbmZQMm4tx4EZ2BdcIiKvp9FsbWipX+oYNTv+YZtBRj+GSwXp3txpovpBY8vozwh
-         kcOtpV0TLAwvpsBOeOoG/zu0HhfVYlOy7Qb++jjE8zUmR5NaoKF1GZ+GBWZprmV3wTOh
-         RfJA==
+        bh=HCfMMYqypx248yNaa0UbGofXLoh1TkZu0xkdjhAZou0=;
+        b=0FXFfRJAjRXLWxGY8xYYiGOl2wDZYYNwk8A5Yfwuk8VRbkKGxTGCM/lN7PKE5g5Cxy
+         vWaNpMxCla55jerdn6BTZHrt4zs8zFHghIeinjpNqe9T1Uhd4j5OaWiXq6MqlUE0dl1z
+         e3tRuawlh3ApRTFx22gUvvIfOec5IerU1/eCp5JWGuICpGMVBVa80t9FYqK1NZvpjG9L
+         8zRDTAD+KG/jAH4vTOZ8duIgA5a3vs8w1NLS+/eNzf3gHMS+P3Wj/429WgFYVSlmCfly
+         FQVsP/KPOpJ2546MieTMZsLesuojUVZ1ejswePYXzcZDKe9+Tltm+9KnOqRcEC72mvFE
+         3K9w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797795465; x=1798400265;
+        d=1e100.net; s=20260707; t=1797795468; x=1798400268;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hnijPCAG3sCfhR8G3mq2Vc5mrVJZguD22fmiERrVXsU=;
-        b=knj5HXIoZCbKhFP3uAxujtsdzXigEEyYkE+eHSyN0tC+rFHENqDrQx+GaEMuxzn5R/
-         Hy/niwdV9MvKSAjE4Ks9nRMdlWrN+MdNYrWfcPrcq5aJzT42Y/tFgsiFlFcGNpmYUYf4
-         IF+g7Ja6PVQjmttPvoPE165qHFNa7PPCVMBShmzd2jXpuw92cT9YVn6LfJmafWDdlFk5
-         SFFKabTFoJbGTD5qDU0uSw2SQR5aiazW9ZcIc+Pew52XOXpoqVBSxIk95caIhIwl/rnb
-         fvN8Zx5lSdsEVr9yfQW76ELm1dRMWQNU61zl19FlZ1lopQ/iVNdRJ9NsLZtad4HOwZDt
-         SJFg==
-X-Gm-Message-State: AB4q+uGzJTODdUviWvJTwkmL/n19CX1fYTeM7i6fI1uF0LlB/V3XgFYk
-	fWY2ga4ebdVXMdH1ri287MVgPGvKOtgMJrq88kHmMc1cGI2MeUttqfw=
-X-Gm-Gg: AZFdTZcYApN3tEd1/LOzDoD96G82RGnZeYBuMtJ1G5mzDpx3SKdVSWLEorzyQhRzX8Z
-	Ond896xk1WwwTcVbxnIuFP2BMZKW4ruvM6rS1zmlSmoGePu1NDLpKIz3ckHOxWjRRqlVZSYFblh
-	ifD0FOOHDkMVIrHKvmj/s8EihVfMXSD9dCpwvpZP1rLN6+eTJAdtpLbkxovcdcPIq2G2SEBRfaW
-	cLayyeZJtGdE9An2KBcUgf956+ISuBNd8RFapOXFygIsMrfMMdIUh8GbSVVpICtqNK+FJouw8Fv
-	5i4lDoibPjFwh7iLfmBbKh2dbAktqr+SCHPq2VJ/USdG/7T2CXoEwtIniW8WivgkjUdH2ECNluZ
-	5QpDG7pesALymdOUzXcZjY88RWSqr4ngSAFKarBoJh+T18xh7UMKWG3QV77gkyx9+5eZYHKvK2D
-	IoCdku+GTyVvIe0PbS0AiT7sWhNp2Ob2cmkhsk0RX/dm8gL3solBd6sGDX6cXSjOaX9CWmH3ijD
-	RnqR/i/TfFPxXqOP+44BDh2aYCFOGPQL7l8Fd6F5IcYVDQ2TxDULLjh84hvW4SDCR5mjjWRw3pO
-	5VbbJ5Kdi8TChnvkXiCNO5BuMLv7p49dFIBjkP5XeIDpWX8FdbCRaLR2+Dfy81dlyHYBxDfH5iy
-	RFbvxQvK2MFdk/kV83g==
-X-Received: by 2002:a05:690e:1407:b0:67e:98f7:209 with SMTP id 956f58d0204a3-681d9edb726mr1421417d50.39.1797795464927;
-        Sun, 20 Dec 2026 11:37:44 -0800 (PST)
+        bh=HCfMMYqypx248yNaa0UbGofXLoh1TkZu0xkdjhAZou0=;
+        b=JioDxwemdIImiSmmwL6mNXEOM0r3mpWMF0ScA3K0t0McAzEocdAMZIeCeDOtvlBpzF
+         AH5P6xso1JztPH5vJTRC7UuPmBxckoeRtyVxmz7sjvhFaj9q+73EbCf2Pq9ftAmA4Q1P
+         h7ngIMd1eFNZnkTiira6UltnxC1sWJ6guW+C8lIokHo7dNOfN56/oc4sdvkwRcHnWrBG
+         SKZM8iIqZOaxneYz3fASeHA2xKDdjTIu71xjtCHNd/GLQnXSMJcWKkhSqkF3fbc2/Xin
+         ChuB9zXHH1NzJMa04Uox19HgG3oIyn8UiBVoQ578xz7dW5EU8lkd484ZauK48ahHRlJT
+         oqHQ==
+X-Gm-Message-State: AB4q+uEz3ZS+ZNdFF9A6O8QpoZuCOvEbaR2X+r4ykwNoBPTvKg29lnsn
+	rWaSX5YxBFYJGwQf22yVwqw8L8D3hFTodhgXOxreD7os0qeYaPltzX8=
+X-Gm-Gg: AZFdTZd/6cn1L8wDp17eO6cyJeaUN0/dgUkBudXJqIK8qO0Yz0cjxZWhWsX7rV45d0z
+	gHZV2XQTxiMkuIt5hTZu96T++WyfFeffvt45klDmC3/M1ntd43LxbZWEVSXzStsbXC0/JIXONlj
+	ah5Pz1bnpFtNTOBK4hshM2ysPGz6C0dRdVPxJV6fKaNdIQ/8ysa3M/F3fyjFmUFcUtaI3iiemv0
+	MAKpY+Y0ZMprn5Zg+L+R0fhRxV3Vhfn+10egLYhzKvrvoEpusrbdBb8NPEoLtBsSfJglaSO4ElJ
+	nJaod32uWsOmafkxwwRV3WOuae//brRT/Ku/Au5tBYkRc1vo+Hpb8s78rt9U0BabWfZFaNw3U2K
+	j1f9JgdvCtfdFlXHYekqZg6YmXhXbErRhfwRWeVETV8GV5GrcYnE+WBsQeKv7MC1vVDF35c2xrz
+	korRMPaBzSJLoeSwKi9QNjbnuZbbhEdGAji1Bnv2QrfzMA8ItoFOvKLNo/Jm/qB8dZYydppxzxC
+	iq+R9qpiWA86T9nOAFt0JYUwZTZWcAqH8zDrLLbRLKH7SzwstwpJR5fCG/mzBimydfvaN7vbIxH
+	s091GmQB+gAvPW8d0FJEeGK27vi9kDHZkKJHD0/LV1qF1Tgz0Bjjfo1XWm8vlIEqUowhcUTf9pG
+	YoLj0gaKfHUgUVkorqQ==
+X-Received: by 2002:a05:690e:458b:20b0:680:c48e:4ccf with SMTP id 956f58d0204a3-681da762bdcmr707478d50.31.1797795467588;
+        Sun, 20 Dec 2026 11:37:47 -0800 (PST)
 Received: from localhost.localdomain ([2600:1700:4577:1050:7817:66f8:a09f:a372])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94bdc0bsm1933359d50.13.2026.12.20.11.37.42
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681d94bdc0bsm1933359d50.13.2026.12.20.11.37.45
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 20 Dec 2026 11:37:44 -0800 (PST)
+        Sun, 20 Dec 2026 11:37:47 -0800 (PST)
 From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 To: sj@kernel.org,
 	akpm@linux-foundation.org,
@@ -98,9 +98,9 @@ Cc: damon@lists.linux.dev,
 	kunwu.chan@gmail.com,
 	jic23@kernel.org,
 	Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-Subject: [RFC PATCH v6 3/9] perf/core: add a kernel counter for physical address sampling
-Date: Sun, 20 Dec 2026 11:37:27 -0800
-Message-ID: <20261220193733.65292-4-ravis.opensrc@gmail.com>
+Subject: [RFC PATCH v6 4/9] mm/damon: add perf physical address sample producer
+Date: Sun, 20 Dec 2026 11:37:28 -0800
+Message-ID: <20261220193733.65292-5-ravis.opensrc@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261220193733.65292-1-ravis.opensrc@gmail.com>
 References: <20261217210002.42911-1-ravis.opensrc@gmail.com>
@@ -116,261 +116,1086 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Userspace normally opens perf events with
-perf_event_open(). That path checks permissions
-and validates the event attributes.
+Collect hardware or software perf samples and feed
+physical addresses to the DAMON report queue.
 
-A kernel consumer may instead receive numeric
-attributes through sysfs and create events in
-the kernel. It must not bypass those checks.
+Samples are queued without sleeping in overflow
+context:
+- collect overflow samples in per-CPU rings
+- allocate rings for all possible CPUs, so a
+  migrated or redirected overflow still lands
+  in a ring
+- keep only the physical address per ring entry
+- submit producer-tagged page ranges from
+  process context
+- drop and count nested overflows
 
-Add a per-CPU counter helper that:
-- checks open, kernel and CPU profiling permissions
-- rejects trace probes and unsupported PMUs
-- accepts only a disabled PHYS_ADDR sampler
-- allows type, config, period or frequency,
-  precise_ip, wakeup_events of at least one,
-  exclude_kernel/hv
-- passes config1/config2 to the PMU as-is,
-  without validating their PMU-specific values
-- on the software PMU, accepts page faults only
-- resolves hybrid extended types, consults PMU filters,
-  and returns -ENOENT when the PMU filter rejects the CPU
+CPU coverage follows the selected PMU:
+- skip CPUs rejecting the event, including
+  scoped or redirected events in per-CPU mode
+- hybrid PMU subsets may reject some CPUs;
+  arming succeeds if another CPU accepts
+- in per-CPU mode, open an event when a
+  supported CPU comes online and release it
+  when it goes offline
+- single-instance mode opens one event for
+  system-wide PMUs
+- roll back opened events on other errors
+- fail if no CPU accepts the event
 
+Adapts Akinobu Mita's producer for configurable
+PMUs.  Add KUnit tests.
+
+Co-developed-by: Akinobu Mita <akinobu.mita@gmail.com>
+Signed-off-by: Akinobu Mita <akinobu.mita@gmail.com>
 Signed-off-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 ---
- include/linux/perf_event.h |   4 +
- kernel/events/core.c       | 171 ++++++++++++++++++++++++++++++++++---
- 2 files changed, 164 insertions(+), 11 deletions(-)
+ include/linux/damon.h                |  84 ++++
+ mm/damon/Kconfig                     |  21 +
+ mm/damon/Makefile                    |   1 +
+ mm/damon/perf_producer.c             | 657 +++++++++++++++++++++++++++
+ mm/damon/perf_producer.h             |  50 ++
+ mm/damon/tests/.kunitconfig          |   5 +
+ mm/damon/tests/perf-producer-kunit.h | 149 ++++++
+ 7 files changed, 967 insertions(+)
+ create mode 100644 mm/damon/perf_producer.c
+ create mode 100644 mm/damon/perf_producer.h
+ create mode 100644 mm/damon/tests/perf-producer-kunit.h
 
-diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
-index b52348eca6ef..5be012358709 100644
---- a/include/linux/perf_event.h
-+++ b/include/linux/perf_event.h
-@@ -1255,6 +1255,10 @@ perf_event_create_kernel_counter(struct perf_event_attr *attr,
- 				 perf_overflow_handler_t callback,
- 				 void *context);
+diff --git a/include/linux/damon.h b/include/linux/damon.h
+index cca4d5ac8c0c..5303a4543edf 100644
+--- a/include/linux/damon.h
++++ b/include/linux/damon.h
+@@ -6,6 +6,7 @@
+ #ifndef _DAMON_H_
+ #define _DAMON_H_
  
-+extern struct perf_event *
-+perf_event_create_kernel_phys_counter(struct perf_event_attr *attr, int cpu,
-+				perf_overflow_handler_t callback, void *context);
++#include <linux/errno.h>
+ #include <linux/math64.h>
+ #include <linux/memcontrol.h>
+ #include <linux/mutex.h>
+@@ -500,6 +501,7 @@ struct damos_filter {
+ };
+ 
+ struct damon_ctx;
++struct damon_perf_producer;
+ struct damos;
+ 
+ /**
+@@ -1279,6 +1281,88 @@ static inline unsigned long damon_sz_region(struct damon_region *r)
+ 
+ #ifdef CONFIG_DAMON
+ 
++/*
++ * perf_event_attr snapshot for a producer.  sample_period is
++ * used when freq is 0, sample_freq when freq is 1, and
++ * single_instance opens one counter for a system-wide PMU.
++ */
++struct damon_perf_producer_cfg {
++	u32 type;
++	u64 config;
++	u64 config1;
++	u64 config2;
++	u64 sample_period;
++	u64 sample_freq;
++	u32 freq;
++	u32 precise_ip;
++	u32 wakeup_events;
++	u32 exclude_kernel;
++	u32 exclude_hv;
++	u32 single_instance;
++};
 +
- extern void perf_pmu_migrate_context(struct pmu *pmu,
- 				     int src_cpu, int dst_cpu);
- extern int perf_event_read_local(struct perf_event *event, u64 *value,
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 5170f67d8aa3..cc0b0fa35fcc 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -11851,20 +11851,16 @@ static void perf_event_free_filter(struct perf_event *event)
- 	ftrace_profile_free_filter(event);
- }
- 
--/*
-- * returns true if the event is a tracepoint, or a kprobe/upprobe created
-- * with perf_event_open()
-- */
--static inline bool perf_event_is_tracing(struct perf_event *event)
-+static inline bool perf_pmu_is_tracing(struct pmu *pmu)
- {
--	if (event->pmu == &perf_tracepoint)
-+	if (pmu == &perf_tracepoint)
- 		return true;
- #ifdef CONFIG_KPROBE_EVENTS
--	if (event->pmu == &perf_kprobe)
-+	if (pmu == &perf_kprobe)
- 		return true;
- #endif
- #ifdef CONFIG_UPROBE_EVENTS
--	if (event->pmu == &perf_uprobe)
-+	if (pmu == &perf_uprobe)
- 		return true;
- #endif
- 	return false;
-@@ -11879,7 +11875,7 @@ static int __perf_event_set_bpf_prog(struct perf_event *event,
- 	if (event->state <= PERF_EVENT_STATE_REVOKED)
- 		return -ENODEV;
- 
--	if (!perf_event_is_tracing(event))
-+	if (!perf_pmu_is_tracing(event->pmu))
- 		return perf_event_set_bpf_handler(event, prog, bpf_cookie);
- 
- 	is_kprobe = event->tp_event->flags & TRACE_EVENT_FL_KPROBE;
-@@ -11945,7 +11941,7 @@ void perf_event_free_bpf_prog(struct perf_event *event)
- 	if (!event->prog)
- 		return;
- 
--	if (!perf_event_is_tracing(event)) {
-+	if (!perf_pmu_is_tracing(event->pmu)) {
- 		perf_event_free_bpf_handler(event);
- 		return;
- 	}
-@@ -12405,7 +12401,7 @@ static int perf_event_set_filter(struct perf_event *event, void __user *arg)
- 		return PTR_ERR(filter_str);
- 
- #ifdef CONFIG_EVENT_TRACING
--	if (perf_event_is_tracing(event)) {
-+	if (perf_pmu_is_tracing(event->pmu)) {
- 		ret = perf_allow_kernel();
- 		if (!ret) {
- 			struct perf_event_context *ctx = event->ctx;
-@@ -14616,6 +14612,159 @@ perf_event_create_kernel_counter(struct perf_event_attr *attr, int cpu,
- }
- EXPORT_SYMBOL_GPL(perf_event_create_kernel_counter);
- 
-+static bool perf_phys_pmu_supported(struct pmu *pmu, u64 config)
++/**
++ * struct damon_perf_producer_stats - Runtime counters for a perf producer.
++ * @submit_ok:		Reports accepted by damon_submit_report().
++ * @submit_busy:	Reports dropped on a busy report queue
++ *			(-EBUSY).
++ * @submit_inval:	Reports rejected with other errors.
++ * @no_addr:		Overflow samples with no physical address, a zero
++ *			physical address, or an address greater than
++ *			U64_MAX - PAGE_SIZE.
++ * @ring_dropped:	Samples dropped because a per-CPU ring was full or
++ *			its writer was busy with a nested overflow.
++ * @ring_hwm_max:	Peak per-CPU ring occupancy.
++ * @cpus_armed:		Attached perf events in inactive or
++ *			active state.
++ */
++struct damon_perf_producer_stats {
++	u64 submit_ok;
++	u64 submit_busy;
++	u64 submit_inval;
++	u64 no_addr;
++	u64 ring_dropped;
++	u64 ring_hwm_max;
++	int cpus_armed;
++};
++
++/*
++ * Callers serialize operations on a producer and keep it alive
++ * across get_stats().  Arm and disarm may sleep.  Release
++ * disarm needs no serialization: the perf_event child's parent
++ * reference and kernfs deactivation (draining in-progress
++ * accesses, blocking new ones) exclude racing accesses.
++ */
++#ifdef CONFIG_DAMON_PERF_SOURCE
++int damon_perf_producer_arm(struct damon_perf_producer **prod,
++			const struct damon_perf_producer_cfg *cfg,
++			u64 producer_id);
++void damon_perf_producer_disarm(struct damon_perf_producer **prod);
++int damon_perf_producer_get_stats(struct damon_perf_producer *prod,
++		struct damon_perf_producer_stats *stats);
++#else
++static inline int
++damon_perf_producer_arm(struct damon_perf_producer **prod,
++			const struct damon_perf_producer_cfg *cfg,
++			u64 producer_id)
 +{
-+	if (pmu == &perf_swevent &&
-+		config != PERF_COUNT_SW_PAGE_FAULTS &&
-+		config != PERF_COUNT_SW_PAGE_FAULTS_MIN &&
-+		config != PERF_COUNT_SW_PAGE_FAULTS_MAJ)
-+		return false;
-+	if (pmu->type == PERF_TYPE_BREAKPOINT)
-+		return false;
++	return -EOPNOTSUPP;
++}
++
++static inline void
++damon_perf_producer_disarm(struct damon_perf_producer **prod)
++{
++}
++
++static inline int
++damon_perf_producer_get_stats(struct damon_perf_producer *prod,
++		struct damon_perf_producer_stats *stats)
++{
++	memset(stats, 0, sizeof(*stats));
++	return 0;
++}
++#endif
++
+ struct damon_prep *damon_new_prep(enum damon_prep_action action);
+ void damon_add_prep(struct damon_probe *p, struct damon_prep *prep);
+ 
+diff --git a/mm/damon/Kconfig b/mm/damon/Kconfig
+index 819cc94accf5..08cc4980f305 100644
+--- a/mm/damon/Kconfig
++++ b/mm/damon/Kconfig
+@@ -153,4 +153,25 @@ config DAMON_ACMA
+ 	  min/max memory for the system and maximum memory pressure stall time
+ 	  ratio.
+ 
++config DAMON_PERF_SOURCE
++	bool "Perf hardware sample producer"
++	depends on DAMON && PERF_EVENTS
++	help
++	  This builds the perf-based hardware memory access sample producer
++	  for DAMON.  It collects physical memory access samples from
++	  configured perf events and submits them to the DAMON report queue
++	  for use with physical-address monitoring probes.
++
++config DAMON_PERF_SOURCE_KUNIT_TEST
++	bool "KUnit tests for DAMON perf sample producer" if !KUNIT_ALL_TESTS
++	depends on DAMON_PERF_SOURCE && KUNIT=y
++	default KUNIT_ALL_TESTS
++	help
++	  This builds the DAMON perf sample producer KUnit test suite.
++
++	  For more information on KUnit and unit tests in general, please refer
++	  to the KUnit documentation.
++
++	  If unsure, say N.
++
+ endmenu
+diff --git a/mm/damon/Makefile b/mm/damon/Makefile
+index 22494754f41e..0d5343afd2e8 100644
+--- a/mm/damon/Makefile
++++ b/mm/damon/Makefile
+@@ -9,3 +9,4 @@ obj-$(CONFIG_DAMON_RECLAIM)	+= modules-common.o reclaim.o
+ obj-$(CONFIG_DAMON_LRU_SORT)	+= modules-common.o lru_sort.o
+ obj-$(CONFIG_DAMON_STAT)	+= modules-common.o stat.o
+ obj-$(CONFIG_DAMON_ACMA)	+= modules-common.o acma.o
++obj-$(CONFIG_DAMON_PERF_SOURCE)	+= perf_producer.o
+diff --git a/mm/damon/perf_producer.c b/mm/damon/perf_producer.c
+new file mode 100644
+index 000000000000..94b1a41e0873
+--- /dev/null
++++ b/mm/damon/perf_producer.c
+@@ -0,0 +1,657 @@
++// SPDX-License-Identifier: GPL-2.0
++/* Collect physical memory access samples from perf for DAMON. */
++#define pr_fmt(fmt) "damon-perf-producer: " fmt
++
++#include <linux/atomic.h>
++#include <linux/cpu.h>
++#include <linux/cpumask.h>
++#include <linux/cred.h>
++#include <linux/damon.h>
++#include <linux/err.h>
++#include <linux/kernel.h>
++#include <linux/list.h>
++#include <linux/mutex.h>
++#include <linux/percpu.h>
++#include <linux/perf_event.h>
++#include <linux/rcupdate.h>
++#include <linux/sched.h>
++#include <linux/slab.h>
++#include <linux/spinlock.h>
++#include <linux/types.h>
++#include <linux/workqueue.h>
++
++#include "perf_producer.h"
++
++static u64 damon_perf_producer_sample_addr(const struct perf_sample_data *data)
++{
++	if (!(data->sample_flags & PERF_SAMPLE_PHYS_ADDR) ||
++		data->phys_addr > U64_MAX - PAGE_SIZE)
++		return 0;
++	return data->phys_addr;
++}
++
++static void damon_perf_producer_perf_overflow(
++		struct perf_event *event,
++		struct perf_sample_data *data, struct pt_regs *regs)
++{
++	struct damon_perf_producer *p = event->overflow_handler_context;
++	struct damon_perf_producer_ring *r;
++	u64 phys;
++	unsigned int head, next, tail, used;
++
++	if (!p || !p->rings)
++		return;
++
 +	/*
-+	 * perf_pmu_is_tracing() lives under CONFIG_EVENT_TRACING;
-+	 * reject trace probes by type/name so the check also
-+	 * holds without it.
++	 * Populate derived sample fields such as PERF_SAMPLE_PHYS_ADDR (for
++	 * PMUs like Intel PEBS that provide linear addresses).
 +	 */
-+	if (pmu->type == PERF_TYPE_TRACEPOINT ||
-+	    (pmu->name && (!strcmp(pmu->name, "kprobe") ||
-+			   !strcmp(pmu->name, "uprobe"))))
-+		return false;
-+	return pmu != &perf_cpu_clock && pmu != &perf_task_clock &&
-+		!pmu->setup_aux &&
-+		!(pmu->capabilities & (PERF_PMU_CAP_NO_INTERRUPT |
-+				PERF_PMU_CAP_ITRACE));
++	perf_prepare_sample(data, event, regs);
++
++	phys = damon_perf_producer_sample_addr(data);
++	if (!phys) {
++		atomic64_inc(&p->no_addr);
++		return;
++	}
++
++	r = p->rings[smp_processor_id()];
++	if (!r)
++		return;
++	if (atomic_cmpxchg_acquire(&r->writer, 0, 1)) {
++		atomic64_inc(&r->dropped);
++		return;
++	}
++	head = r->head;
++	next = (head + 1) % DAMON_PERF_PRODUCER_RING_SIZE;
++	/* Pairs with the smp_store_release(&r->tail) in the drain path. */
++	tail = smp_load_acquire(&r->tail);
++	if (next == tail) {
++		atomic64_inc(&r->dropped);
++		goto out;
++	}
++	r->phys_addrs[head] = phys;
++	/* Pairs with the smp_load_acquire(&r->head) in the drain path. */
++	smp_store_release(&r->head, next);
++
++	used = (next - tail) % DAMON_PERF_PRODUCER_RING_SIZE;
++	if (used > r->hwm)
++		WRITE_ONCE(r->hwm, used);
++out:
++	atomic_set_release(&r->writer, 0);
 +}
 +
-+/*
-+ * Disabled PHYS_ADDR sampler only, wakeup_events >= 1 (zero
-+ * can route precise samples to a nonexistent ring), and only
-+ * exclude_kernel/hv among exclude flags.  config, config1
-+ * and config2 are passed unchecked; reject other fields
-+ * perf_event_alloc() would trust.
-+ */
-+static bool perf_phys_attr_valid(struct perf_event_attr *attr)
++static unsigned long
++	damon_perf_producer_drain_one_cpu(struct damon_perf_producer *p,
++			int cpu)
 +{
-+	static_assert(sizeof(*attr) == PERF_ATTR_SIZE_VER10,
-+			"update whitelist for new perf_event_attr fields");
-+	if (attr->size != sizeof(*attr) || !attr->disabled ||
-+		attr->sample_type != PERF_SAMPLE_PHYS_ADDR ||
-+		!attr->sample_period || !attr->wakeup_events ||
-+		(!attr->freq && (attr->sample_period & (1ULL << 63))))
-+		return false;
-+	if (attr->freq &&
-+		attr->sample_freq > sysctl_perf_event_sample_rate)
-+		return false;
++	struct damon_perf_producer_ring *r = p->rings[cpu];
++	unsigned int head, tail;
++	unsigned long drained = 0;
 +
-+	return !attr->read_format && !attr->inherit && !attr->pinned &&
-+		!attr->exclusive && !attr->exclude_user &&
-+		!attr->exclude_idle && !attr->mmap && !attr->comm &&
-+		!attr->inherit_stat && !attr->enable_on_exec &&
-+		!attr->task && !attr->watermark && !attr->mmap_data &&
-+		!attr->sample_id_all && !attr->exclude_host &&
-+		!attr->exclude_guest && !attr->exclude_callchain_kernel &&
-+		!attr->exclude_callchain_user && !attr->mmap2 &&
-+		!attr->comm_exec && !attr->use_clockid &&
-+		!attr->context_switch && !attr->write_backward &&
-+		!attr->namespaces && !attr->ksymbol && !attr->bpf_event &&
-+		!attr->aux_output && !attr->cgroup && !attr->text_poke &&
-+		!attr->build_id && !attr->inherit_thread &&
-+		!attr->remove_on_exec && !attr->sigtrap &&
-+		!attr->defer_callchain && !attr->defer_output &&
-+		!attr->__reserved_1 && !attr->bp_type &&
-+		!attr->branch_sample_type && !attr->sample_regs_user &&
-+		!attr->sample_stack_user && !attr->clockid &&
-+		!attr->sample_regs_intr && !attr->aux_watermark &&
-+		!attr->sample_max_stack && !attr->aux_sample_size &&
-+		!attr->aux_action && !attr->sig_data && !attr->config3 &&
-+		!attr->config4 && !attr->sample_simd_regs_enabled &&
-+		!attr->sample_simd_pred_reg_qwords &&
-+		!attr->sample_simd_vec_reg_qwords && !attr->__reserved_2 &&
-+		!attr->__reserved_4 && !attr->sample_simd_pred_reg_intr &&
-+		!attr->sample_simd_pred_reg_user &&
-+		!attr->sample_simd_vec_reg_intr &&
-+		!attr->sample_simd_vec_reg_user;
++	if (!r)
++		return 0;
++
++	/* Pairs with the smp_store_release(&r->head) in the overflow path. */
++	head = smp_load_acquire(&r->head);
++	tail = r->tail;
++
++	while (tail != head) {
++		u64 start = round_down(r->phys_addrs[tail], PAGE_SIZE);
++		struct damon_report report = {
++			.type = DAMON_REPORT_TYPE_HW_SAMPLE,
++			.producer_id = p->producer_id,
++			.addr_range = {
++				.start = start,
++				.end = start + PAGE_SIZE,
++			},
++		};
++		int rc = damon_submit_report(&report);
++
++		if (rc == 0)
++			atomic64_inc(&p->submit_ok);
++		else if (rc == -EBUSY)
++			atomic64_inc(&p->submit_busy);
++		else
++			atomic64_inc(&p->submit_inval);
++
++		tail = (tail + 1) % DAMON_PERF_PRODUCER_RING_SIZE;
++		drained++;
++		if (!(drained % DAMON_PERF_PRODUCER_DRAIN_BATCH)) {
++			/* Pairs with the producer's acquire load of tail. */
++			smp_store_release(&r->tail, tail);
++			cond_resched();
++		}
++	}
++	/* Pairs with the smp_load_acquire(&r->tail) in the overflow path. */
++	smp_store_release(&r->tail, tail);
++	return drained;
++}
++
++static void damon_perf_producer_drain_work_fn(struct work_struct *work)
++{
++	struct damon_perf_producer *p =
++		container_of(to_delayed_work(work),
++			struct damon_perf_producer, drain_work);
++	int cpu;
++
++	for_each_possible_cpu(cpu)
++		damon_perf_producer_drain_one_cpu(p, cpu);
++
++	if (READ_ONCE(p->armed))
++		schedule_delayed_work(&p->drain_work,
++				msecs_to_jiffies(DAMON_PERF_PRODUCER_DRAIN_INTERVAL_MS));
++}
++
++static void damon_perf_producer_free_rings(struct damon_perf_producer *p)
++{
++	int cpu;
++
++	if (!p->rings)
++		return;
++	for_each_possible_cpu(cpu)
++		kvfree(p->rings[cpu]);
++	kfree(p->rings);
++	p->rings = NULL;
++}
++
++static int damon_perf_producer_alloc_rings(struct damon_perf_producer *p)
++{
++	int cpu;
++
++	p->rings = kcalloc(nr_cpu_ids, sizeof(*p->rings), GFP_KERNEL);
++	if (!p->rings)
++		return -ENOMEM;
++
++	/*
++	 * Events can migrate (single-instance or redirected),
++	 * so allocate a ring for every possible CPU.
++	 */
++	for_each_possible_cpu(cpu) {
++		p->rings[cpu] = kvzalloc_node(sizeof(*p->rings[cpu]),
++					GFP_KERNEL, cpu_to_node(cpu));
++		if (!p->rings[cpu]) {
++			damon_perf_producer_free_rings(p);
++			return -ENOMEM;
++		}
++	}
++	return 0;
++}
++
++static void damon_perf_producer_release_events(struct damon_perf_producer *p)
++{
++	int cpu;
++
++	if (!p->events)
++		goto out_free_gens;
++	for_each_possible_cpu(cpu) {
++		struct perf_event *e = p->events[cpu];
++
++		if (!e)
++			continue;
++		WRITE_ONCE(p->events[cpu], NULL);
++		perf_event_release_kernel(e);
++	}
++	kfree(p->events);
++	p->events = NULL;
++out_free_gens:
++	kfree(p->event_gens);
++	p->event_gens = NULL;
++}
++
++static int
++damon_perf_producer_validate_cfg(const struct damon_perf_producer_cfg *cfg)
++{
++	if (cfg->freq > 1 ||
++		cfg->precise_ip > 3 || cfg->exclude_kernel > 1 ||
++		cfg->exclude_hv > 1 || cfg->single_instance > 1)
++		return -EINVAL;
++	if (cfg->freq) {
++		if (!cfg->sample_freq ||
++		cfg->sample_freq > sysctl_perf_event_sample_rate)
++			return -EINVAL;
++	} else {
++		if (cfg->sample_period < DAMON_PERF_PRODUCER_MIN_SAMPLE_PERIOD ||
++		(cfg->sample_period & (1ULL << 63)))
++			return -EINVAL;
++	}
++	return 0;
++}
++
++static void damon_perf_producer_init_attr(
++		struct perf_event_attr *attr,
++		const struct damon_perf_producer_cfg *cfg)
++{
++	memset(attr, 0, sizeof(*attr));
++	attr->size = sizeof(*attr);
++	attr->type = cfg->type;
++	attr->config = cfg->config;
++	attr->config1 = cfg->config1;
++	attr->config2 = cfg->config2;
++	if (cfg->freq) {
++		attr->freq = 1;
++		attr->sample_freq = cfg->sample_freq;
++	} else {
++		attr->sample_period = cfg->sample_period;
++	}
++	attr->sample_type = PERF_SAMPLE_PHYS_ADDR;
++	attr->precise_ip = cfg->precise_ip;
++	/*
++	 * Ensure wakeup_events >= 1 with watermark = 0 so Intel PEBS does not
++	 * enable PERF_X86_EVENT_LARGE_PEBS and bypass the overflow handler
++	 * via direct perf_event_output().
++	 */
++	attr->watermark = 0;
++	attr->wakeup_events = cfg->wakeup_events ? : 1;
++	attr->exclude_kernel = cfg->exclude_kernel;
++	attr->exclude_hv = cfg->exclude_hv;
++	attr->disabled = 1;
 +}
 +
 +/*
-+ * Open a disabled per-CPU PHYS_ADDR sampler for userspace;
-+ * trace/AUX and non-fault software events are rejected.
++ * Armed producers, for CPU hotplug handling.  Callbacks run under
++ * the hotplug write lock; perf creation and release can take the
++ * read side through static keys.  Record the desired CPU set in
++ * callbacks and reconcile it in work outside hotplug locks.
++ * Reconciliation holds damon_perf_producers_lock; callbacks never
++ * take it.
++ *
++ * Perf detaches a per-CPU event when its CPU goes offline and
++ * does not reinstall it when the CPU returns, so a non-null slot
++ * is not proof of attachment after an offline/online cycle that
++ * the desired mask coalesces.  The offline callback therefore
++ * also bumps a per-CPU generation; an event records the
++ * generation it was opened in, and reconciliation replaces a
++ * wanted event from an older generation.
 + */
-+struct perf_event *
-+perf_event_create_kernel_phys_counter(struct perf_event_attr *attr, int cpu,
-+				perf_overflow_handler_t callback,
-+				void *context)
++static LIST_HEAD(damon_perf_producers);
++static DEFINE_MUTEX(damon_perf_producers_lock);
++static DEFINE_MUTEX(damon_perf_producer_cpuhp_lock);
++static bool damon_perf_producer_cpuhp_registered;
++static cpumask_t damon_perf_producer_desired_cpus;
++static cpumask_t damon_perf_producer_reconcile_cpus;
++static DEFINE_SPINLOCK(damon_perf_producer_desired_lock);
++static DEFINE_PER_CPU(unsigned int, damon_perf_producer_cpu_gen);
++
++static void damon_perf_producer_reconcile_work_fn(struct work_struct *work);
++static DECLARE_WORK(damon_perf_producer_reconcile_work,
++		damon_perf_producer_reconcile_work_fn);
++
++static bool damon_perf_producer_cpu_desired(int cpu, unsigned int *gen)
++{
++	bool desired;
++
++	spin_lock(&damon_perf_producer_desired_lock);
++	desired = cpumask_test_cpu(cpu, &damon_perf_producer_desired_cpus);
++	*gen = per_cpu(damon_perf_producer_cpu_gen, cpu);
++	spin_unlock(&damon_perf_producer_desired_lock);
++	return desired;
++}
++
++static unsigned int damon_perf_producer_cpu_generation(int cpu)
++{
++	unsigned int gen;
++
++	spin_lock(&damon_perf_producer_desired_lock);
++	gen = per_cpu(damon_perf_producer_cpu_gen, cpu);
++	spin_unlock(&damon_perf_producer_desired_lock);
++	return gen;
++}
++
++/*
++ * Open one disabled event for @cpu.  Scoped or redirected
++ * events are rejected in per-CPU mode.  A CPU that hotplug no
++ * longer wants is skipped: opening it now could create an
++ * event perf is about to detach, in the current generation.
++ */
++static int damon_perf_producer_open_one(struct damon_perf_producer *p,
++					int cpu)
 +{
 +	struct perf_event *event;
-+	struct pmu *pmu;
-+	bool extended_type = false;
-+	u32 type;
-+	int err;
++	unsigned int gen;
 +
-+	if (!attr || !callback || (unsigned int)cpu >= nr_cpu_ids ||
-+		!perf_phys_attr_valid(attr))
-+		return ERR_PTR(-EINVAL);
-+
-+	err = security_perf_event_open(PERF_SECURITY_OPEN);
-+	if (!err)
-+		err = perf_allow_kernel();
-+	if (!err)
-+		err = perf_allow_cpu();
-+	if (err)
-+		return ERR_PTR(err);
-+
-+	type = attr->type;
-+	if (type == PERF_TYPE_HARDWARE || type == PERF_TYPE_HW_CACHE) {
-+		type = attr->config >> PERF_PMU_TYPE_SHIFT;
-+		if (!type)
-+			type = PERF_TYPE_RAW;
-+		else
-+			extended_type = true;
-+	}
-+
-+	guard(srcu)(&pmus_srcu);
-+	scoped_guard (rcu)
-+		pmu = idr_find(&pmu_idr, type);
-+	if ((extended_type || type >= PERF_TYPE_MAX) && !pmu)
-+		return ERR_PTR(-ENOENT);
-+	if (pmu && !perf_phys_pmu_supported(pmu, attr->config))
-+		return ERR_PTR(-EOPNOTSUPP);
-+	/*
-+	 * An explicitly selected PMU, by type or by the extended type
-+	 * encoded in config for a hybrid PMU, must not be armed on a
-+	 * CPU its filter rejects: perf would create the event but
-+	 * never schedule it there.
-+	 */
-+	if (pmu && (attr->type == type || extended_type) &&
-+		pmu->filter && pmu->filter(pmu, cpu))
-+		return ERR_PTR(-ENOENT);
-+
-+	event = perf_event_create_kernel_counter(attr, cpu, NULL, callback,
-+						context);
++	if (!damon_perf_producer_cpu_desired(cpu, &gen))
++		return -ENODEV;
++	event = perf_event_create_kernel_phys_counter(
++			&p->attr, cpu,
++			damon_perf_producer_perf_overflow, p);
 +	if (IS_ERR(event))
-+		return event;
-+
-+	/*
-+	 * Recheck the PMU perf actually attached, which can differ
-+	 * from the resolved one after forwarding or fallback.
-+	 */
-+	if (!perf_phys_pmu_supported(event->pmu, event->attr.config)) {
++		return PTR_ERR(event);
++	if (!p->single_instance &&
++		(READ_ONCE(event->cpu) != cpu ||
++		(event->event_caps & PERF_EV_CAP_READ_SCOPE))) {
 +		perf_event_release_kernel(event);
-+		return ERR_PTR(-EOPNOTSUPP);
++		return -EOPNOTSUPP;
 +	}
-+	if (extended_type && event->pmu != pmu) {
-+		perf_event_release_kernel(event);
-+		return ERR_PTR(-ENOENT);
-+	}
-+	if (event->pmu->filter && event->cpu >= 0 &&
-+		event->pmu->filter(event->pmu, event->cpu)) {
-+		perf_event_release_kernel(event);
-+		return ERR_PTR(-ENOENT);
-+	}
-+
-+	return event;
++	p->event_gens[cpu] = gen;
++	WRITE_ONCE(p->events[cpu], event);
++	return 0;
 +}
 +
- static void __perf_pmu_remove(struct perf_event_context *ctx, struct pmu *pmu,
- 			      struct list_head *events)
- {
++static bool damon_perf_producer_skip_err(int err)
++{
++	return err == -ENOENT || err == -ENODEV || err == -EINVAL ||
++		err == -EOPNOTSUPP;
++}
++
++static int damon_perf_producer_open_events(struct damon_perf_producer *p)
++{
++	int cpu, count = 0, err = -ENODEV;
++	bool invalid = false, unsupported = false;
++
++	/*
++	 * Open on CPUs online at scan time.  Hotplug
++	 * reconciliation after list insertion catches CPUs that
++	 * change state meanwhile.
++	 */
++	for_each_possible_cpu(cpu) {
++		if (!cpu_online(cpu))
++			continue;
++		err = damon_perf_producer_open_one(p, cpu);
++		if (err) {
++			if (err == -EINVAL)
++				invalid = true;
++			else if (err == -EOPNOTSUPP)
++				unsupported = true;
++			else if (!damon_perf_producer_skip_err(err))
++				return err;
++			continue;
++		}
++		count++;
++		if (p->single_instance)
++			break;
++	}
++	if (count)
++		return count;
++	if (invalid)
++		return -EINVAL;
++	if (unsupported)
++		return -EOPNOTSUPP;
++	return err;
++}
++
++static void damon_perf_producer_reconcile_one(struct damon_perf_producer *p,
++		const cpumask_t *desired)
++{
++	int cpu;
++
++	if (p->single_instance)
++		return;
++	for_each_possible_cpu(cpu) {
++		struct perf_event *event = READ_ONCE(p->events[cpu]);
++		bool want = cpumask_test_cpu(cpu, desired);
++
++		/*
++		 * A wanted event from before the CPU's last offline
++		 * transition was detached by perf and will not be
++		 * reinstalled; replace it instead of keeping a
++		 * pointer that enable would only mark inactive.
++		 */
++		if (want && event &&
++		    p->event_gens[cpu] !=
++		    damon_perf_producer_cpu_generation(cpu)) {
++			WRITE_ONCE(p->events[cpu], NULL);
++			perf_event_release_kernel(event);
++			event = NULL;
++		}
++		if (want && !event) {
++			const struct cred *old_cred;
++			unsigned int gen;
++			int err;
++
++			/* Reopen under the arming writer's credentials. */
++			old_cred = override_creds(p->cred);
++			err = damon_perf_producer_open_one(p, cpu);
++			revert_creds(old_cred);
++			if (err) {
++				if (!damon_perf_producer_skip_err(err))
++					pr_warn_ratelimited("producer %llu: cpu %d open failed %d\n",
++						(unsigned long long)p->producer_id,
++						cpu, err);
++				continue;
++			}
++			perf_event_enable(p->events[cpu]);
++			/*
++			 * A transition that landed while opening may
++			 * have detached the new event again; run once
++			 * more so the generation check above replaces
++			 * it instead of leaving silent coverage loss.
++			 */
++			if (!damon_perf_producer_cpu_desired(cpu, &gen) ||
++			    gen != p->event_gens[cpu])
++				schedule_work(&damon_perf_producer_reconcile_work);
++		} else if (!want && event) {
++			WRITE_ONCE(p->events[cpu], NULL);
++			perf_event_release_kernel(event);
++		}
++	}
++}
++
++static void damon_perf_producer_reconcile_work_fn(struct work_struct *work)
++{
++	struct damon_perf_producer *p;
++
++	spin_lock(&damon_perf_producer_desired_lock);
++	cpumask_copy(&damon_perf_producer_reconcile_cpus,
++			&damon_perf_producer_desired_cpus);
++	spin_unlock(&damon_perf_producer_desired_lock);
++
++	mutex_lock(&damon_perf_producers_lock);
++	list_for_each_entry(p, &damon_perf_producers, list)
++		damon_perf_producer_reconcile_one(p,
++				&damon_perf_producer_reconcile_cpus);
++	mutex_unlock(&damon_perf_producers_lock);
++}
++
++
++static int damon_perf_producer_cpu_online(unsigned int cpu)
++{
++	spin_lock(&damon_perf_producer_desired_lock);
++	cpumask_set_cpu(cpu, &damon_perf_producer_desired_cpus);
++	spin_unlock(&damon_perf_producer_desired_lock);
++	schedule_work(&damon_perf_producer_reconcile_work);
++	return 0;
++}
++
++static int damon_perf_producer_cpu_offline(unsigned int cpu)
++{
++	spin_lock(&damon_perf_producer_desired_lock);
++	cpumask_clear_cpu(cpu, &damon_perf_producer_desired_cpus);
++	per_cpu(damon_perf_producer_cpu_gen, cpu)++;
++	spin_unlock(&damon_perf_producer_desired_lock);
++	schedule_work(&damon_perf_producer_reconcile_work);
++	return 0;
++}
++
++static int damon_perf_producer_register_cpuhp(void)
++{
++	int err = 0;
++
++	/*
++	 * Registration invokes the online callback for online CPUs,
++	 * recording them in the desired set.
++	 */
++	mutex_lock(&damon_perf_producer_cpuhp_lock);
++	if (!damon_perf_producer_cpuhp_registered) {
++		err = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
++					"mm/damon:perf-producer:online",
++					damon_perf_producer_cpu_online,
++					damon_perf_producer_cpu_offline);
++		if (err > 0)
++			err = 0;
++		if (!err)
++			damon_perf_producer_cpuhp_registered = true;
++	}
++	mutex_unlock(&damon_perf_producer_cpuhp_lock);
++	return err;
++}
++
++int damon_perf_producer_arm(struct damon_perf_producer **prod,
++			const struct damon_perf_producer_cfg *cfg,
++			u64 producer_id)
++{
++	struct damon_perf_producer *p;
++	int cpu, armed, err;
++
++	if (*prod)
++		return -EBUSY;
++
++	err = damon_perf_producer_validate_cfg(cfg);
++	if (err)
++		return err;
++
++	p = kzalloc_obj(*p, GFP_KERNEL);
++	if (!p)
++		return -ENOMEM;
++
++	p->producer_id = producer_id;
++	p->cred = get_current_cred();
++	p->single_instance = !!cfg->single_instance;
++	damon_perf_producer_init_attr(&p->attr, cfg);
++	INIT_DELAYED_WORK(&p->drain_work, damon_perf_producer_drain_work_fn);
++
++	p->events = kcalloc(nr_cpu_ids, sizeof(*p->events), GFP_KERNEL);
++	if (!p->events) {
++		err = -ENOMEM;
++		goto err_free_p;
++	}
++	p->event_gens = kcalloc(nr_cpu_ids, sizeof(*p->event_gens),
++				GFP_KERNEL);
++	if (!p->event_gens) {
++		err = -ENOMEM;
++		goto err_release;
++	}
++
++	err = damon_perf_producer_alloc_rings(p);
++	if (err)
++		goto err_release;
++	err = damon_perf_producer_register_cpuhp();
++	if (err)
++		goto err_release;
++	/*
++	 * Open outside CPU hotplug locks: perf creation can take
++	 * the hotplug read lock through static keys.  Reconciliation
++	 * after list insertion catches CPUs that changed state
++	 * while opening.
++	 */
++	armed = damon_perf_producer_open_events(p);
++	if (armed < 0) {
++		err = armed;
++		goto err_release;
++	}
++	WRITE_ONCE(p->armed, true);
++	for_each_possible_cpu(cpu) {
++		if (p->events[cpu])
++			perf_event_enable(p->events[cpu]);
++	}
++	mutex_lock(&damon_perf_producers_lock);
++	list_add(&p->list, &damon_perf_producers);
++	mutex_unlock(&damon_perf_producers_lock);
++	schedule_work(&damon_perf_producer_reconcile_work);
++	schedule_delayed_work(&p->drain_work,
++			msecs_to_jiffies(DAMON_PERF_PRODUCER_DRAIN_INTERVAL_MS));
++
++	*prod = p;
++	pr_debug("producer %llu armed on %d CPUs (type=%u config=0x%llx)\n",
++		(unsigned long long)producer_id, armed, cfg->type,
++		(unsigned long long)cfg->config);
++	return 0;
++
++err_release:
++	damon_perf_producer_release_events(p);
++	/* Quiesce in-flight overflow handlers before freeing. */
++	synchronize_rcu();
++	damon_perf_producer_free_rings(p);
++err_free_p:
++	put_cred(p->cred);
++	kfree(p);
++	return err;
++}
++
++void damon_perf_producer_disarm(struct damon_perf_producer **prod)
++{
++	struct damon_perf_producer *p = *prod;
++	int cpu;
++
++	if (!p)
++		return;
++	*prod = NULL;
++	WRITE_ONCE(p->armed, false);
++	/*
++	 * List removal under lock excludes reconciliation, which
++	 * holds the lock while creating and releasing events.
++	 * Stats serialize explicit disarm via damon_sysfs_lock;
++	 * release disarm cannot race stats (kobject/kernfs lifetime).
++	 */
++	mutex_lock(&damon_perf_producers_lock);
++	list_del(&p->list);
++	mutex_unlock(&damon_perf_producers_lock);
++	damon_perf_producer_release_events(p);
++	/*
++	 * Release removes events from their contexts, but an
++	 * overflow handler may already be running (software
++	 * events under rcu_read_lock(), hardware in NMI).
++	 * Wait a grace period before draining/freeing rings.
++	 */
++	synchronize_rcu();
++	/* Stop drain work before the final drain and freeing. */
++	disable_delayed_work_sync(&p->drain_work);
++	if (p->rings) {
++		for_each_possible_cpu(cpu)
++			damon_perf_producer_drain_one_cpu(p, cpu);
++		damon_perf_producer_free_rings(p);
++	}
++	put_cred(p->cred);
++	kfree(p);
++}
++
++int damon_perf_producer_get_stats(struct damon_perf_producer *prod,
++		struct damon_perf_producer_stats *stats)
++{
++	int cpu;
++
++	memset(stats, 0, sizeof(*stats));
++	if (!prod)
++		return 0;
++	/*
++	 * Trylock against hotplug reconciliation so damon_sysfs_lock
++	 * holders never block behind it.  Caller keeps @prod alive.
++	 */
++	if (!mutex_trylock(&damon_perf_producers_lock))
++		return -EBUSY;
++	stats->submit_ok = atomic64_read(&prod->submit_ok);
++	stats->submit_busy = atomic64_read(&prod->submit_busy);
++	stats->submit_inval = atomic64_read(&prod->submit_inval);
++	stats->no_addr = atomic64_read(&prod->no_addr);
++	if (prod->events) {
++		for_each_possible_cpu(cpu) {
++			struct perf_event *e = READ_ONCE(prod->events[cpu]);
++
++			/*
++			 * A detached event can be inactive after a
++			 * hotplug cycle or a failed single-instance
++			 * migration; count only attached events.
++			 */
++			if (e && READ_ONCE(e->state) >= PERF_EVENT_STATE_INACTIVE &&
++			    (READ_ONCE(e->attach_state) & PERF_ATTACH_CONTEXT))
++				stats->cpus_armed++;
++		}
++	}
++	if (!prod->rings)
++		goto out_unlock;
++	for_each_possible_cpu(cpu) {
++		struct damon_perf_producer_ring *r = prod->rings[cpu];
++		unsigned int hwm;
++
++		if (!r)
++			continue;
++		hwm = READ_ONCE(r->hwm);
++		stats->ring_dropped += atomic64_read(&r->dropped);
++		if (hwm > stats->ring_hwm_max)
++			stats->ring_hwm_max = hwm;
++	}
++out_unlock:
++	mutex_unlock(&damon_perf_producers_lock);
++	return 0;
++}
++
++#include "tests/perf-producer-kunit.h"
+diff --git a/mm/damon/perf_producer.h b/mm/damon/perf_producer.h
+new file mode 100644
+index 000000000000..6d4c609b137d
+--- /dev/null
++++ b/mm/damon/perf_producer.h
+@@ -0,0 +1,50 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#ifndef _DAMON_PERF_PRODUCER_H
++#define _DAMON_PERF_PRODUCER_H
++
++#include <linux/atomic.h>
++#include <linux/cache.h>
++#include <linux/cpumask.h>
++#include <linux/cred.h>
++#include <linux/damon.h>
++#include <linux/list.h>
++#include <linux/perf_event.h>
++#include <linux/types.h>
++#include <linux/workqueue.h>
++
++#define DAMON_PERF_PRODUCER_RING_SIZE		4096
++#define DAMON_PERF_PRODUCER_DRAIN_BATCH		256
++#define DAMON_PERF_PRODUCER_DRAIN_INTERVAL_MS	20
++#define DAMON_PERF_PRODUCER_MIN_SAMPLE_PERIOD	1000ULL
++
++/*
++ * Each CPU publishes entries to its own ring. Nested overflows drop the
++ * new sample while its writer is busy. drain_work consumes published slots.
++ */
++struct damon_perf_producer_ring {
++	u64 phys_addrs[DAMON_PERF_PRODUCER_RING_SIZE];
++	unsigned int head;
++	unsigned int hwm;
++	atomic_t writer;
++	atomic64_t dropped;
++	unsigned int tail ____cacheline_aligned_in_smp;
++};
++
++struct damon_perf_producer {
++	struct list_head list;
++	u64 producer_id;
++	struct perf_event_attr attr;
++	const struct cred *cred;
++	struct perf_event **events;
++	unsigned int *event_gens;
++	struct damon_perf_producer_ring **rings;
++	struct delayed_work drain_work;
++	bool armed;
++	bool single_instance;
++	atomic64_t submit_ok;
++	atomic64_t submit_busy;
++	atomic64_t submit_inval;
++	atomic64_t no_addr;
++};
++
++#endif /* _DAMON_PERF_PRODUCER_H */
+diff --git a/mm/damon/tests/.kunitconfig b/mm/damon/tests/.kunitconfig
+index 9279f0c82be7..743e61f68775 100644
+--- a/mm/damon/tests/.kunitconfig
++++ b/mm/damon/tests/.kunitconfig
+@@ -18,5 +18,10 @@ CONFIG_SYSFS=y
+ CONFIG_DAMON_SYSFS=y
+ CONFIG_DAMON_SYSFS_KUNIT_TEST=y
+ 
++# for DAMON perf sample producer
++CONFIG_PERF_EVENTS=y
++CONFIG_DAMON_PERF_SOURCE=y
++CONFIG_DAMON_PERF_SOURCE_KUNIT_TEST=y
++
+ # enable DAMON_DEBUG_SANITY to catch any bug
+ CONFIG_DAMON_DEBUG_SANITY=y
+diff --git a/mm/damon/tests/perf-producer-kunit.h b/mm/damon/tests/perf-producer-kunit.h
+new file mode 100644
+index 000000000000..17383c1b2724
+--- /dev/null
++++ b/mm/damon/tests/perf-producer-kunit.h
+@@ -0,0 +1,149 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * DAMON Perf Sample Producer Unit Tests
++ */
++
++#ifdef CONFIG_DAMON_PERF_SOURCE_KUNIT_TEST
++
++#ifndef _DAMON_PERF_PRODUCER_TEST_H
++#define _DAMON_PERF_PRODUCER_TEST_H
++
++#include <kunit/test.h>
++
++static void damon_perf_producer_test_validate_cfg(struct kunit *test)
++{
++	struct damon_perf_producer_cfg cfg = {
++		.sample_period = DAMON_PERF_PRODUCER_MIN_SAMPLE_PERIOD,
++	};
++
++	KUNIT_EXPECT_EQ(test, damon_perf_producer_validate_cfg(&cfg), 0);
++
++	/* Period rails: minimum and the reserved top bit. */
++	cfg.sample_period = DAMON_PERF_PRODUCER_MIN_SAMPLE_PERIOD - 1;
++	KUNIT_EXPECT_EQ(test, damon_perf_producer_validate_cfg(&cfg),
++			-EINVAL);
++	cfg.sample_period = (1ULL << 63) | 1000;
++	KUNIT_EXPECT_EQ(test, damon_perf_producer_validate_cfg(&cfg),
++			-EINVAL);
++	cfg.sample_period = (1ULL << 63) - 1;
++	KUNIT_EXPECT_EQ(test, damon_perf_producer_validate_cfg(&cfg), 0);
++
++	/* Boolean and precise_ip rails. */
++	cfg.freq = 2;
++	KUNIT_EXPECT_EQ(test, damon_perf_producer_validate_cfg(&cfg),
++			-EINVAL);
++	cfg.freq = 0;
++	cfg.precise_ip = 4;
++	KUNIT_EXPECT_EQ(test, damon_perf_producer_validate_cfg(&cfg),
++			-EINVAL);
++	cfg.precise_ip = 3;
++	cfg.exclude_kernel = 2;
++	KUNIT_EXPECT_EQ(test, damon_perf_producer_validate_cfg(&cfg),
++			-EINVAL);
++	cfg.exclude_kernel = 1;
++	cfg.exclude_hv = 2;
++	KUNIT_EXPECT_EQ(test, damon_perf_producer_validate_cfg(&cfg),
++			-EINVAL);
++	cfg.exclude_hv = 1;
++	cfg.single_instance = 2;
++	KUNIT_EXPECT_EQ(test, damon_perf_producer_validate_cfg(&cfg),
++			-EINVAL);
++	cfg.single_instance = 1;
++	KUNIT_EXPECT_EQ(test, damon_perf_producer_validate_cfg(&cfg), 0);
++
++	/* Frequency mode ignores the period, bounds the frequency. */
++	cfg.freq = 1;
++	cfg.sample_period = 0;
++	cfg.sample_freq = 0;
++	KUNIT_EXPECT_EQ(test, damon_perf_producer_validate_cfg(&cfg),
++			-EINVAL);
++	cfg.sample_freq = sysctl_perf_event_sample_rate;
++	KUNIT_EXPECT_EQ(test, damon_perf_producer_validate_cfg(&cfg), 0);
++	cfg.sample_freq = sysctl_perf_event_sample_rate + 1;
++	KUNIT_EXPECT_EQ(test, damon_perf_producer_validate_cfg(&cfg),
++			-EINVAL);
++}
++
++static void damon_perf_producer_test_init_attr(struct kunit *test)
++{
++	struct damon_perf_producer_cfg cfg = {
++		.type = PERF_TYPE_SOFTWARE,
++		.config = PERF_COUNT_SW_PAGE_FAULTS_MIN,
++		.sample_period = 1009,
++		.precise_ip = 2,
++		.exclude_kernel = 1,
++	};
++	struct perf_event_attr attr;
++
++	damon_perf_producer_init_attr(&attr, &cfg);
++	KUNIT_EXPECT_EQ(test, attr.size, (u32)sizeof(attr));
++	KUNIT_EXPECT_EQ(test, attr.type, (u32)PERF_TYPE_SOFTWARE);
++	KUNIT_EXPECT_EQ(test, attr.sample_period, 1009ULL);
++	KUNIT_EXPECT_EQ(test, attr.sample_type,
++			(u64)PERF_SAMPLE_PHYS_ADDR);
++	KUNIT_EXPECT_EQ(test, (unsigned int)attr.precise_ip, 2U);
++	KUNIT_EXPECT_EQ(test, (unsigned int)attr.exclude_kernel, 1U);
++	KUNIT_EXPECT_EQ(test, (unsigned int)attr.disabled, 1U);
++	KUNIT_EXPECT_EQ(test, (unsigned int)attr.watermark, 0U);
++	/* Zero wakeup_events arms as one sample per wakeup. */
++	KUNIT_EXPECT_EQ(test, attr.wakeup_events, 1U);
++
++	cfg.freq = 1;
++	cfg.sample_freq = 100;
++	cfg.wakeup_events = 7;
++	damon_perf_producer_init_attr(&attr, &cfg);
++	KUNIT_EXPECT_EQ(test, (unsigned int)attr.freq, 1U);
++	KUNIT_EXPECT_EQ(test, attr.sample_freq, 100ULL);
++	KUNIT_EXPECT_EQ(test, attr.wakeup_events, 7U);
++}
++
++static void damon_perf_producer_test_helpers(struct kunit *test)
++{
++	struct perf_sample_data data = {};
++
++	/* Only the per-CPU skip errors are skipped. */
++	KUNIT_EXPECT_TRUE(test, damon_perf_producer_skip_err(-ENOENT));
++	KUNIT_EXPECT_TRUE(test, damon_perf_producer_skip_err(-ENODEV));
++	KUNIT_EXPECT_TRUE(test, damon_perf_producer_skip_err(-EINVAL));
++	KUNIT_EXPECT_TRUE(test,
++			damon_perf_producer_skip_err(-EOPNOTSUPP));
++	KUNIT_EXPECT_FALSE(test, damon_perf_producer_skip_err(-EPERM));
++	KUNIT_EXPECT_FALSE(test, damon_perf_producer_skip_err(-EACCES));
++	KUNIT_EXPECT_FALSE(test, damon_perf_producer_skip_err(-ENOMEM));
++	KUNIT_EXPECT_FALSE(test, damon_perf_producer_skip_err(-EBUSY));
++
++	/* Samples need a usable physical address. */
++	data.phys_addr = PAGE_SIZE;
++	KUNIT_EXPECT_EQ(test, damon_perf_producer_sample_addr(&data),
++			0ULL);
++	data.sample_flags = PERF_SAMPLE_PHYS_ADDR;
++	KUNIT_EXPECT_EQ(test, damon_perf_producer_sample_addr(&data),
++			(u64)PAGE_SIZE);
++	data.phys_addr = 0;
++	KUNIT_EXPECT_EQ(test, damon_perf_producer_sample_addr(&data),
++			0ULL);
++	data.phys_addr = U64_MAX - PAGE_SIZE + 1;
++	KUNIT_EXPECT_EQ(test, damon_perf_producer_sample_addr(&data),
++			0ULL);
++	data.phys_addr = U64_MAX - PAGE_SIZE;
++	KUNIT_EXPECT_EQ(test, damon_perf_producer_sample_addr(&data),
++			U64_MAX - PAGE_SIZE);
++}
++
++static struct kunit_case damon_perf_producer_test_cases[] = {
++	KUNIT_CASE(damon_perf_producer_test_validate_cfg),
++	KUNIT_CASE(damon_perf_producer_test_init_attr),
++	KUNIT_CASE(damon_perf_producer_test_helpers),
++	{},
++};
++
++static struct kunit_suite damon_perf_producer_test_suite = {
++	.name = "damon-perf-producer",
++	.test_cases = damon_perf_producer_test_cases,
++};
++
++kunit_test_suite(damon_perf_producer_test_suite);
++
++#endif /* _DAMON_PERF_PRODUCER_TEST_H */
++
++#endif /* CONFIG_DAMON_PERF_SOURCE_KUNIT_TEST */
