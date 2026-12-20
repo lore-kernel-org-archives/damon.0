@@ -1,77 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.214
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797699157;
-	b=JEqv+BpETKkHm7DfgP+HFy6r3xRWIHL7Y8APhyC557XKmFIv377N/ELYp6MopbhkAJHY
-	 z7wdQ35rPGEwqqUxGpnQNT22MBGzs3s7wWii+30ojseEBWOGzvDIEOy6fV48qWm8xDdDW
-	 laU164DW+QPGW3+jGo/Yv5xX2ZTtRjBVdMovrc3qQMXSO8kdWA7mAe8xgq/6ZrLPZLbKL
-	 0Il7XfZYOFqJ8IPcckzOfzubkAyqty1RjvTte4zV3ChWSd/JStBrEJvspV4cH8aivlQmn
-	 dBVf80tytuMzEh7Tu9Wp9sClzYozHUuTwJ3vKDJPb7E2ml7VWfn2YtQCMWzZh05QmwQ==
+	t=1797762565;
+	b=ndx4Evw5ogGzomme6WTVldf4nW2NcAfx62EQddxVsMppafksXNE38iF5mVUs9AZ9B8bA
+	 wVfZrwQaA2w06+oLpeKKOutUsRdppuuZU6mrwbKWiWBlRMq/2SifF3W1V9x4N/VVX5QFp
+	 h+TC31UGlBHSsgid6klNUgGtQLaOhrFocJ3x95Nm+/BXxyQfqEA/npCmf9rd1wHHqe+dE
+	 MqgYa6tBANuEW1tcOj8y7Ty+Fa4sqLpw+sXHldzwjALjq79Y+A6f9KCEZtgqmrVrIx+6y
+	 fy0w8WEbzYoTxwrcgVTJJ3yylYKW3GwEf4QUEt4wWNg4/2+VoYX1o8voN3RNeLIAHbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797699157;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6Of32U8M+EI7MxXg+Y26TOlsKCYZPmrAPgtlZ5ITcPw=;
-	b=AL+vEphkbpO9dKrgDZxbvvprgW2lss2Lau6Uz23EjRI7H91colY+JnnD8dIt6tC14R3X
-	 TuI6eNtXyF5ZNSRpyAD62HM0JudDY36qhnRfiRZUWJFMQ9+AksBujK1x7562rXufAfkGl
-	 rK1DLLph8jFil0NFJ5u5IUGFNGmYTE0Pqt4kszm48VyWyqNSINgWuyo9REdc5pA/3gfWF
-	 1cCrO+pthAWRibkO1RH25/g3bJfRn2K15I/q6B7J81sp4/5udOSVZ34fzWK1cElvpb//M
-	 oylw6h6tJsM1shomdzduer/HCd5kT4bj6LxkJsSKQwB1oL+Laa78noNJ20MXYfMSmPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797762565;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Oc6AcrXQv9hhQcFjfq+8jpHWUTBIeHiMbp/V/H+X1qc=;
+	b=jlt7kr3RFVTqyo8kZxbjpoKTg4GLJ0QI40ECm+WxF04DmjVGaqDeZeaLifjL9Az2troh
+	 EcCE9DyD5psLj/NmaYYjVWmGy4x45bCJB/CkQA3In28ornNTaf29IZiEIVS4ivZcEKTDI
+	 3vnDIHHkotf/o/ZZrR8dh3Xt8Vwwp2kOLDOgyCUY2HFQ48YK1nzkJkSNUPMHjeA8rFGaN
+	 5lINKJ6iN4Q58of/4TiNm9m2z358qiqE9f2DXfCm2Ddt+cn//afL5ZSKjgj/N0oI1eEBC
+	 RJ6Iavz17vO95fGHS0yo+KOFo3HrdgeXX2SnROwHH9HAPhTcdffcn+C/Z4QJb+Z/fhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUDhL1S2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vzkKy5E+;
+	arc=none smtp.remote-ip=91.218.175.214
+Received: from mta0.migadu.com (out-214.mta0.migadu.com [91.218.175.214])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9EBF606A32F;
-	Sat, 19 Dec 2026 16:52:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEB8C606A339
+	for <damon@lists.linux.dev>; Sun, 20 Dec 2026 10:29:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEB8C606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUDhL1S2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFF841F000D9;
-	Sat, 19 Dec 2026 16:52:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797699156;
-	bh=6Of32U8M+EI7MxXg+Y26TOlsKCYZPmrAPgtlZ5ITcPw=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=CUDhL1S2TKlvc1/TiJJwBcxVj7G+rpE4VQHzegGHTK9f6CcLkM5qZzV0tQEQPbZJR
-	 6uQ1Eh1P7FlpewV0TtVxkHGeAdF0iSrH4XeU31ZvK9LOkfKblm67QcQC3tAJDKtEQD
-	 6xyG07ij2B3ANBBdJemWxQNNfAppIFwhSar98OXwTaZ0K/JbExshLTIrt3B/Lc3xty
-	 QDIqX4S6zghO7fmSEmU7ZUOPLMh36OOmsFxwcIMvWz2NDlh7xfULSAr+6DccGOhjNO
-	 lnRKcRwF4Mcf1DSYES9gorJ+sfn6vlkgDCnBSaiPTQ/uSOGHiGj8YHp7cZBmv6Wm9L
-	 MA8z4MxjPWwQw==
-From: SJ Park <sj@kernel.org>
-To: Arijit Desai via B4 Relay <devnull+arijit.desai.crusoe.ai@kernel.org>
-Cc: SJ Park <sj@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Qi Zheng <qi.zheng@linux.dev>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Pedro Falcato <pfalcato@suse.de>,
-	Aveline Noir <jm5905938@gmail.com>,
-	Kairui Song <kasong@tencent.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Yu Zhao <yuzhao@google.com>,
-	Yuanchu Xie <yuanchu@google.com>,
-	Axel Rasmussen <axelrasmussen@google.com>,
-	Barry Song <baohua@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Arijit Desai <arijit.desai@crusoe.ai>
-Subject: Re: [PATCH RFC 1/2] mm/damon/paddr: keep the workingset classification on pageout
-Date: Sat, 19 Dec 2026 08:52:28 -0800
-Message-ID: <20261219165229.104046-1-sj@kernel.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261219-psi6-2p-v1-1-4b87777e7d23@crusoe.ai>
-References: 
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vzkKy5E+
+X-Envelope-To: damon@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=fJ9+mLvB5hkf7JscA5AgoBgplhajwvMqftin71Geu8w=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797762561; v=1; x=1798367361;
+ b=vzkKy5E+VmA8xCOVVXuuoUo7C49NvyQGFakZ2coRjLaw4sgBWUDchkcg02vPu3rc3jC1QG5V
+ doKYjBfCaPea5US7+4MGoi/puWd3r+cvnRkN5QU0o/uMQPJ4IF1bb9vUkmLszgZgeOsu1VhOE/I
+ kA5EfP81iGw0xmKJEG2YxDNE=
+X-Envelope-To: damon@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id d2501ba63a2c3c7e;
+	Sun, 20 Dec 2026 10:29:21 +0000
+X-Mizu-Trace-ID: d2501ba63a2c3c7e
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <2816793f-104f-4366-9fab-7cdc82941781@linux.dev>
+Date: Sun, 20 Dec 2026 18:29:11 +0800
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -81,36 +58,55 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] mm/mglru: clear the idle flag on folio accesses
+To: Aveline Noir <jm5905938@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Axel Rasmussen <axelrasmussen@google.com>, Barry Song
+ <baohua@kernel.org>, Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Baoquan He <baoquan.he@linux.dev>, Brian Geffon <bgeffon@google.com>,
+ damon@lists.linux.dev, David Hildenbrand <david@kernel.org>,
+ Johannes Weiner <hannes@cmpxchg.org>,
+ "Jan Alexander Steffens (heftig)" <heftig@archlinux.org>,
+ Kairui Song <kasong@tencent.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Lian Wang <lianux.mm@gmail.com>, linux-kernel@vger.kernel.org,
+ linux-mm@kvack.org, Michal Hocko <mhocko@kernel.org>,
+ Michal Hocko <mhocko@suse.com>,
+ Oleksandr Natalenko <oleksandr@natalenko.name>, Qi Zheng
+ <qi.zheng@linux.dev>, Mike Rapoport <rppt@kernel.org>,
+ Kairui Song <ryncsn@gmail.com>, sashiko-bot@kernel.org,
+ sashiko-reviews@lists.linux.dev, Shakeel Butt <shakeel.butt@linux.dev>,
+ SJ Park <sj@kernel.org>, Steven Barrett <steven@liquorix.net>,
+ Suleiman Souhlal <suleiman@google.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Wei Xu <weixugc@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Yu Zhao <yuzhao@google.com>
+References: <20261219-mm-mglru-clear-idle-v2-1-a582530ed932@gmail.com>
+From: Ridong Chen <ridong.chen@linux.dev>
+In-Reply-To: <20261219-mm-mglru-clear-idle-v2-1-a582530ed932@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hello Arijit,
 
-On Sat, 19 Dec 2026 04:21:40 +0000 Arijit Desai via B4 Relay <devnull+arijit.desai.crusoe.ai@kernel.org> wrote:
 
-> From: Arijit Desai <arijit.desai@crusoe.ai>
+On 12/19/2026 6:10 PM, Aveline Noir wrote:
+> With MGLRU, folio_mark_accessed() returns right after updating the LRU
+> refs and never clears the idle flag. A buffered read of an unmapped
+> file folio leaves no young PTE either, so page idle tracking and DAMON
+> paddr monitoring miss the access.
 > 
-> damon_pa_pageout() clears all LRU refs before isolating a folio.
-> Under MGLRU this also drops the workingset classification, which
-> MADV_PAGEOUT keeps on purpose so that the folio's next swap-in is
-> counted in memory PSI.
-
-Nice fincing, thank you for sharing this.
-
+> The page table walker and look-around also clear the young bit in PTEs
+> without clearing the idle flag. Clear it in folio_inc_lru_refs() and
+> folio_inc_lru_refs_walk() to cover them all, and in
+> folio_mark_accessed() for unevictable folios, which skip the refs update.
 > 
-> Move the madvise refs cap into a shared helper,
-> folio_pageout_cap_refs(), and use it on both paths.  The classic LRU
-> is unchanged.
+> Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
 
-Seems the code is quite simple.  I feel like it might not deserve a helper for
-only two use cases.  How about open-coding it instead?  It could reduce the
-size of the change, and also isolate the change into DAMON.
+Nit: ac35a4902374 only covers the folio_mark_accessed() part. The
+look-around and the page table walker were added later by
+018ee47f1489 ("mm: multi-gen LRU: exploit locality in rmap") and
+bd74fdaea146 ("mm: multi-gen LRU: support page table walks"). Maybe
+add Fixes tags for them as well?
+-- 
+Best regards
+Ridong
 
-Also, it seems the patch 2 of this series is not really dependent to this
-patch.  Could you please separate this patch from the series?  It would also be
-helpful for cleaner patches routing.
-
-
-Thanks,
-SJ
-
-[...]
