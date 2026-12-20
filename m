@@ -1,98 +1,96 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797795434;
-	b=EkGlEmPo5IOHtGqp244bAadL6/5FjmfuYjb8fnRCcAyUySKkDuMbQraSQ0GkBhw7W+ox
-	 UDPK3emPCNVV1QO/yUU1ftqUSnuujCgXKiUGWHL4d+Dz5Vfu3Ltkm9AvEfbzdDO4IYh5r
-	 0ndzMW8m+dMCGFpWx21kXpGegQh2GImKMCW2PPtR4+ea9f2rHzoS2aIgPaWoqQ0m9pSiZ
-	 b7EqH37kxarQUZh3pvQufUWmYbYqW2cx3L0V3denGYdr1YwLlLRNwMM5EFky0o374dpD5
-	 CFU7DLCFC+EVzr2w/rPn7CXdCU04qsOhCB3LgSstjMvZ3SYueZT/BDgR0EfBOGi+6Dg==
+	t=1797795438;
+	b=oXQbccReId4l3QxbfdB6G/Jib8YUpGge2P0ynKLek3jrAkMBMkv7KRxbr9qjwnXi9NcH
+	 GVHf36iibG9VURYacHkUo5ahC3Kdyn65jW4g7dwf98oKXtTF76agBERsGXe92IjsWLZhg
+	 C5unrzwQLddfVBNGx5HTgRbNjylgCRodDzE7uNcVs2XJSBePLMoEnXl2WYJJZbDvy81UP
+	 at7xNKVe2mzKlJCoTS7+TexNZhXglz2yNBTVFuuV2kzZvqVParUaUjdIXzW3SnZUA0go8
+	 4KWz66QP7pz6sKsphc5lxBKPf5gklslIOHOG5n3doCS33xLgyiqkvkRIvi9P6CWuy8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797795434;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797795438;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=5LDISCm2oll78fbrAI0sxTQQ7hrrD5F2siiR7xedoik=;
-	b=T3CswRIWX1DefGEBBXH6Nc02x3iNHHXaqk8wAqHbmy6lDDjW92sWgHgI/BN9VmgWO4xX
-	 lpatzP9rYJRRn97e1b7HEbk0uxmWLw11XQXpY2KkRJKN13A30CpewpH3v/yjiTRWo1O8W
-	 qSargjvNSofZxJ+dXQR5rY4QovA/uyt4ydRgwyLst6HqWzGL/sR14XZamu0uDFLdKzM5v
-	 t8IoQHOxAU28yIKSClj+fMydOrYVWyV5FIDQXKpg6Aqoz8igTpEzxtm/sLMw9NquzsgKr
-	 waN+vHALcptxVlbSm4CZkYGg/CrsjYeiQX5BamACEkheJXsnqHNfiQYQVcx+zZr3e6A==
+	bh=prn4s8p16iAGBev9Ue49eaNXoKppQMfQDw4FJPV3f8A=;
+	b=ghDdft1QJuJUR+mSi5UQqwFwSG6RVSsLzX5H2Jywk0mNst9yC0FRFq8EqqGhOE0nouGU
+	 c3Fuhp0n5QwGizu0XHbLB61sBe/hg+47pm1fsKoisiaSXe/pWRCSdN7KZcN50Q4bfESJ8
+	 yaCVvnjiWODMcM/XOXFC/JUTOVGNAwcmzRr65diZA8rwrSWURQq0y8ErJ8PmZdO+L4JHR
+	 RknHoK24SKCqSo0kUYXzcJp4hnJmdlwnKZn77mSlccydDVGP/L8Y/pqkBLThbMKgPNxq3
+	 vnjpmC5+WG44E7BWPkg8yx+QQvX9aFLmxYoJRe4D8S906MLh95PRACMYryNcZLd/FEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="F/X1MI7O";
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=twwWIXxK;
 	arc=none smtp.remote-ip=74.125.224.132
 Received: from mail-yx2-f4.google.com (mail-yx2-f4.google.com [74.125.224.132])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 702B2606A332
-	for <damon@lists.linux.dev>; Sun, 20 Dec 2026 19:37:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 702B2606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C47EA606A31A
+	for <damon@lists.linux.dev>; Sun, 20 Dec 2026 19:37:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C47EA606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=F/X1MI7O
-Received: by mail-yx2-f4.google.com with SMTP id 00721157ae682-8b8e373b9e4so3208377b3.0
-        for <damon@lists.linux.dev>; Sun, 20 Dec 2026 11:37:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=twwWIXxK
+Received: by mail-yx2-f4.google.com with SMTP id 956f58d0204a3-681d79e0330so444233d50.0
+        for <damon@lists.linux.dev>; Sun, 20 Dec 2026 11:37:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797795433; x=1798400233; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797795437; x=1798400237; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5LDISCm2oll78fbrAI0sxTQQ7hrrD5F2siiR7xedoik=;
-        b=F/X1MI7OFDTSaO57pQBDh+5d2GOh4CNNiH6+2S51zI+Z3te/UY4VQwg5gG+4S6wI4K
-         IsYsQYZhkC5F48YChZatM6KcCLDPzC5WJRtE/7BgFRmUTgqEAH2VbWSGbotbF0bmsWRP
-         PxoxwLlcPBKm4rJiLiWPo1NlWHkFoyPEbUUS+w0GxlLqtBmQyYVeqoJI24qz6BjmXJxt
-         bk3cBwXbgXOuW1GgYlEFdftm4ojDjg8QGW9T+/X/zxTAJarV61PX4n12zRAUCA6ERkVr
-         3xoe9Mf0oBrxUu3s5Y0YLLLVqvDK3gLQAO7dLnTE7M4DZpqblgCshMsNcRkiRxOYHQtu
-         xGkA==
+        bh=prn4s8p16iAGBev9Ue49eaNXoKppQMfQDw4FJPV3f8A=;
+        b=twwWIXxK9iN1lSdsfeY1FaSgQDXWiLECrurOxb71Bxg5Mc265yR9YqFenfpqi/uL6c
+         VoT1tW4SkON5xfndoH+znadDALjbDXuw+vfttegCeaXdgtYTVdkuSIqrD27VoblpsIHW
+         /5aUx2ImBiJpLk7S8PmikG0Z5r+WZnzHPQbMfUwirtYoW9TKZnso5LyZQ1U0iHJZuEZZ
+         bzQMhSiT8kYVDOFu7C1UQh83gOC+oyx8V9o4MNIujq8fbT/O6Z3vcDKNTB76S7ulWw8w
+         s/wWnhuzChITLx3cauYxVjbpYl0ss336VKUxZk6ZCl1ENDbVV3WmqnG67u+39/SR3dTm
+         k6Vw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797795433; x=1798400233;
+        d=1e100.net; s=20260707; t=1797795437; x=1798400237;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5LDISCm2oll78fbrAI0sxTQQ7hrrD5F2siiR7xedoik=;
-        b=DsL21egGI/F+Syei9aytWDdVBcue05WOtxa03jbLA1rR9hQMfcTYrzvWqh4RbpMlRJ
-         ON9RKnSoIKPuHBIITPl5gMmKpyaRj5AnEfC7Qha7tK6iT5d51269vPm63kfgikWJzsUz
-         Pqxf1nYn0W6vTkmqdax9RwlVZkYmvf45N8KPzfenuoOqQ0k+bSwkBKzTSNnYu2Wh8mJl
-         FubQI2Fm+7NGYwvlOVQoThdD9zaNdtiwFolqrq7gTgbnOr+sdfuiZ4Y5h2oI32i69k8A
-         Lj0GQ5Ds7KNJQmKCGKnWsjyKa7S513Uk6tqvjKTpozUAWFu11r8zNJWGMny+sVZjL1S7
-         YXVw==
-X-Gm-Message-State: AB4q+uGP/Oe+xJVBgsUmtOmUZSMaJhlG+DsrX58bRtPCb7XASn3+dubb
-	mTKGREKw0xof59jeY25YfoN1Tsm5fdyWhPNMGszYDxnnXnFIs5XDTJw=
-X-Gm-Gg: AZFdTZdHS18/2sUqIJLxnGRYBuRGOgT2z1WoEjaU5naHno6L4F+9wkutuhoYS41wDSZ
-	sPBSo7pTPlJ4AefJN2Y8OQKGM03F7wGpmFiNWK5wLINiPTEyWJx1ep26BR8uyFQbY2SP1XGUcJM
-	ved06sqB/C9KlXyFu8bpDgN5jP9xOhxEd1juFniYuAzWNHuBCpZ2sI6WpDGdxvXp1HNlydaIbbC
-	iVzz4BLnR1sDHSXi2fW2GVSU8kAioCM8b9G5HP8Qp1Co/1NmmMDA+9eszsWN/e/llkc4FZXD7am
-	421UE/mNQFHFAOo3RtiHzNl59sHAqxPdjXlrAzi6xvCtaGSfj2ULSO1U6XOAURmundxxBMH9ozb
-	N94IOs73URR64KoV3Z7N1mWFXJbaMXkn+/ZEpruIak6EP2gzAieOwurxLvUEivszkTS2aSkJLKr
-	DrID+akKCwOxwh+994GhTAqkWDUG1TAZRKriZTaZQIChf2UUPkD/RINkCINJep/0VxDx2Jbm9Gu
-	L5DOTV+CDJeN+XRoKxctSNW5zlgEiVqMXyH578WlMEFxI+Fk1n0qJrX0sWazS5ohUJcEBo3z8Ed
-	ZeBAb7FUtrrfvv2FSFET5Aq/U1Dv4uSPhFWr3L0s49RwVew9GQm55BY+GhCzEX05U7meR6xq5yu
-	WCloFdQAwoNla3F80bQ==
-X-Received: by 2002:a05:690c:e1c7:10b0:890:c0ab:2303 with SMTP id 00721157ae682-8b8e4d9cf1dmr10052767b3.21.1797795433541;
-        Sun, 20 Dec 2026 11:37:13 -0800 (PST)
+        bh=prn4s8p16iAGBev9Ue49eaNXoKppQMfQDw4FJPV3f8A=;
+        b=XqqzWH0M1kYBE83y6X177JBya0YxoBY667WcQDPjMcfm37vB0pOO7EnWDTEu7SFwQI
+         YWNuH0dp1JIJW1r6/RVQUQ65n0cQZKuONxW3ZKLAWh+FlEs6kGr6aKLurO5iBLr91YCA
+         SV0LVRNI8IPqrqxoH3THZafvwHey/G7jJHH+paTW/31/7F3VggbBuACl0+W7r5PQWNZo
+         P++/iOLpW+9hlDl4SrBtfuCN9sM3JUpXfv4CruCKSnQlP0k/DuCKhzILDZ0yLkBgzYlM
+         GX2dkcUfBQmp8VqOv38a+zENq//pyha+BXw8tyfDj8YrXMJzFLjzCWUVWsdzlhHWkVhH
+         Y2Jw==
+X-Gm-Message-State: AB4q+uEL6MsCGNUWLL9m9xZsTObsXBa4In2D2ICaxwI1derehjqyAlaw
+	ZmuuCfvhgnQBkAoFqLhLusmN62VlsTNDpDKITl1YRfCIoD7KM7w1B2Q=
+X-Gm-Gg: AZFdTZdgZ6Eo6uta1NT7qzx6FhvJNWJvnG/VMzLlMvh3DhpxB7Mt+7FNl+ldJfdk6ok
+	kpX8WNr8lwpvGTADqKvrpab7NMcF14IdX8AlIozyNkL3d+LVKjKjmL72gnJTxIaqlLx++FyzzVS
+	zpzoE9YLZwBD3WciGl/e62FCZPgKAt185gkGiTeviOMAjfKNz1XmBRGih4/DjynX97JM0ipTl7Z
+	MqJ6mb/THWBFWd42bTV+0aWfaqzq8/Bd5dPreF5erMWcQgHeyZuZ362zDReiTqVYmc/5PCiQtYJ
+	2LvCRqNPvTwcoELk3+6xXJyUgRQNAZ9PnOQ9MdYoPnhGbz/VhQ77V5iXFZMAIBIOWpN3fTOzNwi
+	viVXmKpnXyTmLGXwKG6m1Ji1sWQApAT6nN9mYMekDhkF4gjh0dAAdhovLt/lAG9OrsujEj+U1y3
+	gR+hQJfc/gbGsd52pjWB4i+bgfgvBs/WOMpjD2h4d1/bX9PH5YQ8JIfIG5Ty+mykTaKaGr5S8IB
+	7H27U0R1B1EF1rpsgo+NuHB3jQ75+kFQK5SD9YQriPMnmsbWs+cuLew6r4hKZPPy8U4t32Ck8B5
+	Wuk4/PNuMkJ/U7BD4FFeVhseVrtBLEEx0pdzjKnNNIEhyRdO7MqSjlWbjy4I6JX/vWj+yOpUGaA
+	Aw7b7kNAS7Vzz4jttvao6/pap4vD4aW8H0WqtY3Nm
+X-Received: by 2002:a05:690e:1090:10b0:680:490a:482 with SMTP id 956f58d0204a3-681d996a607mr907438d50.7.1797795436916;
+        Sun, 20 Dec 2026 11:37:16 -0800 (PST)
 Received: from localhost.localdomain ([2600:1700:4577:1050:7817:66f8:a09f:a372])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8eea7dddbsm16907907b3.22.2026.12.20.11.37.10
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681e6d0e23fsm1226029d50.14.2026.12.20.11.37.15
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 20 Dec 2026 11:37:12 -0800 (PST)
+        Sun, 20 Dec 2026 11:37:16 -0800 (PST)
 From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 To: sj@kernel.org,
 	akpm@linux-foundation.org
 Cc: damon@lists.linux.dev,
 	linux-mm@kvack.org,
-	rostedt@goodmis.org,
-	kunwu.chan@gmail.com,
-	linux-trace-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
 	Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-Subject: [PATCH v3] mm/damon/core: add damos_quota_goal tracepoint
-Date: Sun, 20 Dec 2026 11:37:09 -0800
-Message-ID: <20261220193709.65224-1-ravis.opensrc@gmail.com>
+Subject: [PATCH v3 0/2] mm/damon: factor report queue helpers and tests
+Date: Sun, 20 Dec 2026 11:37:11 -0800
+Message-ID: <20261220193713.65239-1-ravis.opensrc@gmail.com>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261217205838.42752-1-ravis.opensrc@gmail.com>
-References: <20261217205838.42752-1-ravis.opensrc@gmail.com>
+In-Reply-To: <20261217205845.42772-1-ravis.opensrc@gmail.com>
+References: <20261217205845.42772-1-ravis.opensrc@gmail.com>
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -104,175 +102,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-With the temporal goal tuner, the effective size quota only tells
-whether a quota goal is met.  It does not tell how close the goal's
-current value is to its target value.  User-space tools that adjust
-goals at runtime need that to know whether a change has settled, and
-the live current value of a DAMON-measured metric such as
-node_eligible_mem_bp is not read back through sysfs;
-goals/<G>/current_value only stages user_input values.
+This series factors the report queue helpers behind an
+explicit queue argument. KUnit tests can then exercise a
+private queue without disturbing live producers.
 
-Add a tracepoint emitted for each quota-goal evaluation, carrying
-context_idx, scheme_idx, goal_idx (matching sysfs goals/<G>), and the
-goal's current_value.  The current value is the one used for the score,
-after complement handling.  context_idx is zero, as for the other DAMOS
-tracepoints.  The indices let user-space tools associate the value with
-the goal configuration they supplied.
+A v2 was prepared but not posted, so the changes below
+are listed from v1:
+- Drop the nr_dropped ABI. User-space producers receive
+  -EBUSY and can count failed submissions themselves.
+- Drop empty and inverted range rejection. Input
+  validation remains the producer's responsibility.
+- Rename the helpers to damon_submit_report_to() and
+  damon_report_exist_in(), as suggested in review.
+- Trim the KUnit tests to queue behavior, including the
+  held-lock -EBUSY case, and use plain tabs.
 
-Document the tracepoint in the usage guide,
-including its fields and current_value units.
+This series is based on damon/next. It should be applied
+before the hardware-sampled producer RFC, which extends
+these explicit-queue helpers with producer matching and
+replaces damon_report_exist() with
+damon_report_exist_for_producer().
 
-Suggested-by: SJ Park <sj@kernel.org>
-Signed-off-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
----
-Changes from v2:
-- Drop metric, target_value, nid and memcg_id. Keep the
-  context, scheme and goal indices and current_value; users
-  know the dropped values from their settings.
-- Use trace_call__damos_quota_goal() under the enabled check,
-  as Steven Rostedt suggested.
-- Drop the redundant comment and wrap TP_printk.
- Documentation/admin-guide/mm/damon/usage.rst | 37 +++++++++++++++++---
- include/trace/events/damon.h                 | 26 ++++++++++++++
- mm/damon/core.c                              | 19 ++++++++++
- 3 files changed, 77 insertions(+), 5 deletions(-)
+Ravi Jonnalagadda (2):
+  mm/damon: factor report queue helpers behind an explicit queue
+    argument
+  mm/damon: add KUnit tests for report queue behavior
 
-diff --git a/Documentation/admin-guide/mm/damon/usage.rst b/Documentation/admin-guide/mm/damon/usage.rst
-index 3258139dc1a9..7a906c3d28b5 100644
---- a/Documentation/admin-guide/mm/damon/usage.rst
-+++ b/Documentation/admin-guide/mm/damon/usage.rst
-@@ -1077,8 +1077,9 @@ Tracepoints for Monitoring Results
- Users can get the monitoring results via the :ref:`tried_regions
- <sysfs_schemes_tried_regions>`.  The interface is useful for getting a
- snapshot, but it could be inefficient for fully recording all the monitoring
--results.  For the purpose, two trace points, namely ``damon:damon_aggregated``
--and ``damon:damos_before_apply``, are provided.  ``damon:damon_aggregated``
-+results.  For the purpose, trace points such as
-+``damon:damon_aggregated`` and ``damon:damos_before_apply`` are
-+provided.  ``damon:damon_aggregated``
- provides the whole monitoring results, while ``damon:damos_before_apply``
- provides the monitoring results for regions that each DAMON-based Operation
- Scheme (:ref:`DAMOS <damon_design_damos>`) is gonna be applied.  Hence,
-@@ -1091,9 +1092,7 @@ While the monitoring is turned on, you could record the tracepoint events and
- show results using tracepoint supporting tools like ``perf``.  For example::
- 
-     # echo on > kdamonds/0/state
--    # perf record -e damon:damon_aggregated &
--    # sleep 5
--    # kill -9 $(pidof perf)
-+    # perf record -a -e damon:damon_aggregated -- sleep 5
-     # echo off > kdamonds/0/state
-     # perf script
-     kdamond.0 46568 [027] 79357.842179: damon:damon_aggregated: target_id=0 nr_regions=11 122509119488-135708762112: 0 864
-@@ -1123,3 +1122,31 @@ fields are as usual.  It shows the index of the DAMON context (``ctx_idx=X``)
- of the scheme in the list of the contexts of the context's kdamond, the index
- of the scheme (``scheme_idx=X``) in the list of the schemes of the context, in
- addition to the output of ``damon_aggregated`` tracepoint.
-+
-+Another tracepoint, ``damon:damos_quota_goal``, reports quota
-+goal evaluation for schemes with automatic quota tuning
-+goals. It is emitted once per goal each time the scheme's
-+quota score is evaluated, for example::
-+
-+    # perf record -a -e damon:damos_quota_goal -- sleep 5
-+    # perf script
-+    kdamond.0 46568 [027] 79357.842179: damon:damos_quota_goal: ctx_idx=0 scheme_idx=0 goal_idx=0 current_value=5731
-+    [...]
-+
-+``ctx_idx`` is the index of the DAMON context (currently
-+always 0), ``scheme_idx`` is the index of the scheme in the
-+context, and ``goal_idx`` is the index of the goal in the
-+scheme, matching the ``goals/<G>`` sysfs directory the goal
-+was configured through. ``current_value`` is the goal's
-+current value as used for the score, after complement
-+handling, in the units of the goal's metric: basis points
-+for the ``*_bp`` metrics, microseconds for
-+``some_mem_psi_us``, and the user-supplied unit for
-+``user_input``. Comparing ``current_value`` with the
-+goal's configured ``target_value`` over time shows how
-+close the goal is to its target and whether a runtime
-+change to the goal has settled, which the effective quota
-+alone does not show. In particular, the live current value
-+of a DAMON-measured metric such as ``node_eligible_mem_bp``
-+is not read back through sysfs; ``goals/<G>/current_value``
-+only stages ``user_input`` values.
-diff --git a/include/trace/events/damon.h b/include/trace/events/damon.h
-index 4dfc9467ea4b..adaea64f647c 100644
---- a/include/trace/events/damon.h
-+++ b/include/trace/events/damon.h
-@@ -74,6 +74,32 @@ TRACE_EVENT(damos_esz,
- 			__entry->esz)
- );
- 
-+TRACE_EVENT(damos_quota_goal,
-+
-+	TP_PROTO(unsigned int context_idx, unsigned int scheme_idx,
-+		unsigned int goal_idx, unsigned long current_value),
-+
-+	TP_ARGS(context_idx, scheme_idx, goal_idx, current_value),
-+
-+	TP_STRUCT__entry(
-+		__field(unsigned int, context_idx)
-+		__field(unsigned int, scheme_idx)
-+		__field(unsigned int, goal_idx)
-+		__field(unsigned long, current_value)
-+	),
-+
-+	TP_fast_assign(
-+		__entry->context_idx = context_idx;
-+		__entry->scheme_idx = scheme_idx;
-+		__entry->goal_idx = goal_idx;
-+		__entry->current_value = current_value;
-+	),
-+
-+	TP_printk("ctx_idx=%u scheme_idx=%u goal_idx=%u current_value=%lu",
-+			__entry->context_idx, __entry->scheme_idx,
-+			__entry->goal_idx, __entry->current_value)
-+);
-+
- TRACE_EVENT_CONDITION(damos_before_apply,
- 
- 	TP_PROTO(unsigned int context_idx, unsigned int scheme_idx,
-diff --git a/mm/damon/core.c b/mm/damon/core.c
-index 5077eaf32a34..120a91fda46f 100644
---- a/mm/damon/core.c
-+++ b/mm/damon/core.c
-@@ -3906,19 +3906,38 @@ static void damos_set_quota_goal_current_value(struct damon_ctx *c,
- 		goal->current_value = 0;
- }
- 
-+static void damos_trace_quota_goal(struct damon_ctx *c, struct damos *s,
-+		unsigned int goal_idx, struct damos_quota_goal *goal)
-+{
-+	unsigned int cidx = 0, sidx = 0;
-+	struct damos *siter;
-+
-+	damon_for_each_scheme(siter, c) {
-+		if (siter == s)
-+			break;
-+		sidx++;
-+	}
-+	trace_call__damos_quota_goal(cidx, sidx, goal_idx,
-+			goal->current_value);
-+}
-+
- /* Return the highest score since it makes schemes least aggressive */
- static unsigned long damos_quota_score(struct damon_ctx *c, struct damos *s)
- {
- 	struct damos_quota_goal *goal;
- 	struct damos_quota *quota = &s->quota;
- 	unsigned long highest_score = 0;
-+	unsigned int goal_idx = 0;
- 
- 	damos_for_each_quota_goal(goal, quota) {
- 		damos_set_quota_goal_current_value(c, s, goal);
-+		if (trace_damos_quota_goal_enabled())
-+			damos_trace_quota_goal(c, s, goal_idx, goal);
- 		highest_score = max(highest_score,
- 				damos_ratio_bp_uncapped(
- 					goal->current_value,
- 					goal->target_value));
-+		goal_idx++;
- 	}
- 
- 	return highest_score;
+ mm/damon/core.c             | 48 ++++++++++++++++++++++---------------
+ mm/damon/tests/core-kunit.h | 44 ++++++++++++++++++++++++++++++++++
+ 2 files changed, 73 insertions(+), 19 deletions(-)
+
