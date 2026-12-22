@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.127
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.99
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797929787;
-	b=WHDiSk60miNJWJZes/tXl06sLu3IkiCZ2Hfh0pwsdVlpr6wRBN0JOQy+bQvhPkX6NdQY
-	 P1yxgaAHKpsk1dJAxu+iamiWPNX6jODqzEKfN0gcavaxyU0SF00lO9H0msNBPlYq8q/ki
-	 GE33oWMF49WSdF0Cm4+XAEu6vlZFfPwtjmcaWORDjSZhqAI/m7C5aH1/cMA73zY6wEArV
-	 gDMX49t4IT0zf3+Jkc/AIzivQarf47RsXj/HvP659fusKUZXAUB6ZLaMMkYB1O3AWZeV5
-	 hVN1/tVU4OcfVQL8Pg7etWE3ly5w9NsstCcDWNuPRl8UMZUcNWhRi9hgraZQ1hREbTw==
+	t=1797929792;
+	b=UVT2WuU6e7IO3t5Z/AL0s8tP5yaguj96a5+u7fKiViIyYUKQQit5NCP6uBG4Pn+L47lq
+	 5q+AXEkMRSR3bNdjqgOKHv4SewoGdVV9qX9sV1YbfM+57dpMWpSfUHmgHaG0IsmJ+ZCaT
+	 3Jox0zovIBgNmqnmZU2kNmfQ7WG4m7T+vY9KRItWO7eMflVylYcqnefAfeXmjQz/8ecVT
+	 fcOy1wWboRbcbSghSK3Xx72rBBUCGWHOgFullxp13DK73ySaCLHCMyuLDeoWZE5N1RNOQ
+	 wYIHroOqcfzezUnJ6qAlfDy9nq01iebnYnWyN1EWeACQoMerDunhhkZUOXtARiwkB7A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797929787;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797929792;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
@@ -25,57 +25,57 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=WRQ5nxDiQbldH9cfhKsiP+Oc1K2vGOCS7TxGGZim2Xg=;
-	b=JtYGXRi9z5YPCsEYopeLs1lYBm0Ok4/hxD6RuWw15WPxg1WQoH6p0GiU1tSYFpEUVjgF
-	 q20tBth7JYVP3VEcLiQx9uh7YdZMjW6nQHTvsR/NwUxdh1zU7sPNhQ/fLhNkxEbblFNQg
-	 5GjsarSkk6Tmw3a3eaeTrQ7yhtaoIn4g31awR346fQSPbYg8HfiC6VYxrRfQ1Z9hEvkdw
-	 L1rPHpFBmGxUA5vVVZZkXTZToKwJQUylpXYSEwG3AWZluuAoc4N8ary2iGcYDcP8e7mlt
-	 VynXnXb6/CBh7lLnQE5ZUgJzs4n4F1QM1w2nBxTXsyNsnoPexbk9O22CvPyKFXfE0NQ==
+	bh=AG1UU5/I50RR9TxkqC6Mx7lWC7MGyopjkNiUEbGV8Do=;
+	b=qbNEaz9SqHW+Hmv2m2C5d5hWpvxuuzf03YU6+f1lVXZd74LwE6GU0RAEUeGAMwb5g14C
+	 YgndAOT3s5+tISPC8FZJ8c4g7vThlbZ3XTCwL4eEkqeC4n77BtUkYxKsEiZbQaOkIzbeR
+	 x3DTTELCrMsniKE893CvIBlzS6Sn6kTIpbLbSb4Pw72Vglp4tHTt/QsGp4zAf6Sa1RcsT
+	 vWmu3Kiqh9HI0LXo6BMwYGOqYY7qui4gOhGLBNwjti/67nvQoA5McgcYSGjCELar1ImRa
+	 JZVlnVsAEK+s8ql64fsfkWkXPDwK1ZuYAZFqO8gy3T0+i2FQVV6bKJsUnmIeqB1rPIQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lnu.edu.ua;
 	spf=pass smtp.mailfrom=lnu.edu.ua;
-	dkim=pass header.d=lnueduua.onmicrosoft.com header.i=@lnueduua.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-lnueduua-onmicrosoft-com header.b=Zm0I+TIS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.127
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11022127.outbound.protection.outlook.com [52.101.66.127])
+	dkim=pass header.d=lnueduua.onmicrosoft.com header.i=@lnueduua.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-lnueduua-onmicrosoft-com header.b=N8nniQVc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.99
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11022099.outbound.protection.outlook.com [52.101.66.99])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C682A606A31A
-	for <damon@lists.linux.dev>; Tue, 22 Dec 2026 08:56:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C682A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 736DA606A31A
+	for <damon@lists.linux.dev>; Tue, 22 Dec 2026 08:56:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 736DA606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lnu.edu.ua
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lnu.edu.ua
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lnueduua.onmicrosoft.com header.i=@lnueduua.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-lnueduua-onmicrosoft-com header.b=Zm0I+TIS
+	dkim=pass (1024-bit key) header.d=lnueduua.onmicrosoft.com header.i=@lnueduua.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-lnueduua-onmicrosoft-com header.b=N8nniQVc
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=p0+aKxr6sw1la5Rg0y6xjQ++7mBgi4pNMBwpR3kba+u6luEKa4/rLVqAUsNj3+00564d/PNuxyaAOnOjzHZBRaY7KrLB8pXA8QUUXUELiBig24sCH5j9rlErHv9goqzxXgtzIxXy5XY70Mh6t80EchzU5BECRuxaiWHiSMSYiZkWahzrc6YpLVxJq5lYmGsZZgQQ5Pbju+AGNqhi71Q3N6gETOgetOGGtBp+53AeC9UNLbXjlMMcxsDtA4Qf37q8AMm3v+Q1jxg6SmpaVVNPqFXvNdDsyZlqxMN1XUprE1muZ7ehHZ051XUef8OHcMkLYXM+L4CH2lvwAKJxVrqAyg==
+ b=ujhehsSlvmupFsStMv2INdQ+UwZcFz9SkfEPt6ofH5A3EeIRDEq6GYeNJwomvtSWR1DnBBgXcAAt0JTZbZQlSy4AmUdZLaM9b8l6ipV2iO7hZ120TzUddhKQdGO+SFZU7+1HIAdCQR5Kc51LqfcWlGBFzq7C4ypugBVySa5ESb1ISJs+EFKV0gocQ8cLXvAg8YfRu+yWIPkHzwFq6c29HuQs8kZNYH8zUgpkIEXVd/mQOLV34OTDrsasUBqzVQfm10IxlsnFl8ehA/wpEtIvke2m4AbhaD+JPurCxUBbkt84sj4TVimAY9b97mNbHKj3pSmnftpK/9nf+hxmkaV8yw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=WRQ5nxDiQbldH9cfhKsiP+Oc1K2vGOCS7TxGGZim2Xg=;
- b=ryuAUulXKsFtHw2b2exREfBlGKYHUKBp76ttVW5yOz9soiAOVlx+rCFYzGzOrQVyYIE/5WEnISy73cUBSBEJ2X2SVvsEYBWQNmYQzAxdaWTuI5Du2dj+KLZVljVnlOMo7jKmWl6GJv0bAneHiJrR/v4/66dYDb6/x13CIMaeHsvDiC4E10R6Ih+v1e74ZYHYEb7RAZVB+cojb4jDzzsOHYGUqsZk/kBeaknLIuPUTJ8+6LwONZwPJmoaStePeKAJJ0oJUFz2kYiKYUboPfP0Q4sdxKDAB0NGvgHD7zryMK8KKkZ5BG4HpCeXap1KrmPEjLXvX/XMxJ4GJyIYPfkLfA==
+ bh=AG1UU5/I50RR9TxkqC6Mx7lWC7MGyopjkNiUEbGV8Do=;
+ b=iZu6lyVDteae+I4tU7fhB8kagryubjnJBSiz19DImzq+S2F31lc8cP0o6XsdEs4V+tqncntk2wt+HZeujgPMjlAiDZZnwF/FBJUNJh2aHyccRxz4Ge2GfZDhZxxUYfR8T/7aMT1y4AychZx5EFfohySzFesS627jaaciYFKidBbgyE+U2Zn/8AFUi9HtnXiXWcrKBPxslXyAzSRdkzrL9YNkWnqU4nFLapHmG+KWTsPUk+RWmaGvfmuMLwHkmguiV86xhcUNx/exvc+odxbV0vbDF46lveNarWg7ySyqpuYQte6QT/Z8E3lO2V97y6gTsNEev4ZNEDJ9HR+TV18Jug==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=lnu.edu.ua; dmarc=pass action=none header.from=lnu.edu.ua;
  dkim=pass header.d=lnu.edu.ua; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=lnueduua.onmicrosoft.com; s=selector2-lnueduua-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=WRQ5nxDiQbldH9cfhKsiP+Oc1K2vGOCS7TxGGZim2Xg=;
- b=Zm0I+TISarFiKLr7ZkwGQ2mn7LzxMtUVkUVuMdNDcXHtiFkfH6oA3E0rpDObVqd7eJ/XX59p/D13Ga1RK8idKZviMJOit/TT0IupqijZBDc3FQlmz8ppIF8CIWLuiTFavXwh8jRYJjNtk2RNUrZmkyYLO8QlNy8YUl30LC7lc20=
+ bh=AG1UU5/I50RR9TxkqC6Mx7lWC7MGyopjkNiUEbGV8Do=;
+ b=N8nniQVcrLvZARFvlc7tx5JK9s2Vsn/wGkG+Wh1aeGB//sOdHDRnmzLML66KP+BJwlPZzFH2DlI1tgS/EmbdMZluO7p2b5Qx93AiobX5wNV2LMWx2OptmxpCyCHwUPp6F3LjYVqHop8W+Pd3n4ojWxbums7F4ksxDkHudu1JxTc=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=lnu.edu.ua;
 Received: from PA1P190MB2530.EURP190.PROD.OUTLOOK.COM (2603:10a6:102:4df::17)
- by GV2P190MB2729.EURP190.PROD.OUTLOOK.COM with HTTP via P2P; Tue, 22 Dec 2026
- 08:56:21 +0000
+ by VI1P190MB0639.EURP190.PROD.OUTLOOK.COM with HTTP via P2P; Tue, 22 Dec 2026
+ 08:56:27 +0000
 Received: from PA1P190MB2530.EURP190.PROD.OUTLOOK.COM
  ([fe80::ea40:e3a1:631:4d8d]) by PA1P190MB2530.EURP190.PROD.OUTLOOK.COM
  ([fe80::ea40:e3a1:631:4d8d%6]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
- 08:56:21 +0000
+ 08:56:27 +0000
 From: Maksym Shcherba <maksym.shcherba@lnu.edu.ua>
 To: sj@kernel.org
 Cc: damon@lists.linux.dev
-Subject: [PATCH damo 1/3] _damon: do not overwrite ctx in add_commit_vaddr_child_targets()
-Date: Tue, 22 Dec 2026 10:55:42 +0200
-Message-Id: <20261222085544.12172-2-maksym.shcherba@lnu.edu.ua>
+Subject: [PATCH damo 2/3] _damon: restore only modified contexts on commit failure
+Date: Tue, 22 Dec 2026 10:55:43 +0200
+Message-Id: <20261222085544.12172-3-maksym.shcherba@lnu.edu.ua>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261222085544.12172-1-maksym.shcherba@lnu.edu.ua>
 References: <20261222085544.12172-1-maksym.shcherba@lnu.edu.ua>
@@ -93,87 +93,111 @@ List-Unsubscribe: <mailto:damon+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:damon+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: PA1P190MB2530:EE_|GV2P190MB2729:EE_
+X-MS-TrafficTypeDiagnostic: PA1P190MB2530:EE_|VI1P190MB0639:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: a37231a1-46f4-4556-b22f-fde9a4500044
-request-id: d423e858-e8e0-456b-be8c-08df6009733c
-X-MS-Office365-Filtering-Correlation-Id: d423e858-e8e0-456b-be8c-08df6009733c
+client-request-id: 3392152b-6c7e-4b1a-a66d-82c3dad521ab
+request-id: 6495246b-4b6c-4b4a-d8e2-08df6009763c
+X-MS-Office365-Filtering-Correlation-Id: 6495246b-4b6c-4b4a-d8e2-08df6009763c
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|786006|19092799006|366016|23010399003|1800799024|52116014|376014|56012099006|11063799006|38350700014|18002099003|22082099003|261022075727099003|261009223027099003|261021123027099003|10067099003;
+	BCL:0;ARA:13230040|1800799024|19092799006|52116014|23010399003|786006|376014|366016|11063799006|56012099006|38350700014|22082099003|18002099003|6133799003|10067099003|261009223027099003|261028144727099003|261022075727099003|261021121427099003|261021123027099003|261022105027099003|261102123227099003|261026140227099003;
 X-Microsoft-Antispam-Message-Info:
-	ad9U2NNlPkDTYfKhUiHMaROd6y3yaoFpzC/K4nFeTTjA0fVdJWaGjv6QEY+xUiHTRbOv3VoZgxsedRO1NmEYhkre4pw8LGX60C7SFcEp69bnZP+zDgVSxdsYgfOxFWEI+3QSJnq30YQ/3x1rmfqDTsmru/R1pJSXMJb5iDtZg7i08X/HOgh9V2tt2TZFmXU+7TyH0fY7upc7tBY7Pheve3QVNmQ2BaibByikKvhkpZxCU7z8IIVtAbeLcDxx1AC2748SogSDfkn3yMefzIa3i9pwTzatGNhKa9ggYyAYv9CG2o3LrMEyCssniNCYvKAgEMEyCco9MkN9YwcYXDG6Y26zo09rYqACbDcJ/zxlS66q0GJQm3nqkzrjUFkQeoXXh3AoM+VPJuYVdNx4YAiDjRQXK8tvUx0+++wcY7InXHQk8cw6dzGfRejAxIFqCP1gAWcFod12HfngIa70HCE9ny43Zi8BQVn0yJlnlFQxHokJenv2ia6cDpUZE96QIelPCxAOqiDwMVygS3b5hnbVqyR3GbhaDcyQhAzA5JXux8lfAeA6+oqAYRuYNWpXETCNPK4LDclptyoAc+5yK6VJxZUxqurplFFmVUKl66ZXlYuF/rOTCB9kthbwedcqfgHn3dBN+BFtgiswwjif/o+K6MNDNfh00yMdL0CpWLWNpjFQsyUIFHDIM8fCo+TCljvRdsKn1TYtK0FP8ay8/vV9RgiWiYg9Qy3Rmw/5vw75MZA=
+	i/VnAkJn1crb/E8cRyA3iRXYQnjPClRYA2gptTyzQLgnSTqX6Z/cje/WwubXLdlLhxOSnP4YBp96Yxoikr5qirxAebOj7Fp4GiSgDqtg81Lvha57Rg3944muSiaYLWDxoNmdx4bRiAxmUYG+dcW4VpmtxBrU9/otu+HRdLGENVoXm8CmyYBk/T1QmPM+X+d6Dm4atToiLyr8TBDc5bPElx9+uRbDDrMeZGrQ0T0o4rxNDC3pSexYkTUDJCpmuZt/MaP+cjNIr9hx6Irmaegy+DA31/MXW7bou3pU8XofPJ8bjVjawyBhu7JyBVaAgBZ04Bs2SyBqccDqsnw+PZWU92lRF0dPJuW0BPYBT3CU7gah+IL4yaN/4N0ldaxxJrHSx5+LJPiSscGlxcjeCM5r9P5/DxEoSVyoUzGRgRfslcyWh4h+fyixaHFPunZdC/1CvtUWRtvKETfPBptRVCKzbVjxsAstymt9EmssSr51FzNQfogdKMmPsoXUMiPqE/OgwJ0aCcfdQH1SjY66n4WqVHl2KlhlT+4F8WUtbJGjDQPzfEkLyRCJaABYKlBIbJMHIikMowzPPt54DPx0YujroZp84x942bUKo4tHMt5qBF08TZtNkj+DFKS0lu7fgs1PmxQZL959ASBTVOiV7z5aft7lsRmWEj0n1OHPwxMv/0vXMWeF7Y9dM3zkqSoYXRd5tHvjDEhfsqx6PLSm2vUu9Xk7bLFCR5nrmghNyX7HV6Y=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(786006)(19092799006)(366016)(23010399003)(1800799024)(52116014)(376014)(56012099006)(11063799006)(38350700014)(18002099003)(22082099003)(261022075727099003)(261009223027099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1102;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(19092799006)(52116014)(23010399003)(786006)(376014)(366016)(11063799006)(56012099006)(38350700014)(22082099003)(18002099003)(6133799003)(10067099003)(261009223027099003)(261028144727099003)(261022075727099003)(261021121427099003)(261021123027099003)(261022105027099003)(261102123227099003)(261026140227099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?3Ah1rl/eG2Lv/N8OaaNX275FxvyZCYVo1REYrJkJu7bz8nsBEgLr9d5unZfQ?=
- =?us-ascii?Q?uKFzFZXgBcLMO26uo7LDUjDKTWbDPAtIVd4aQsYasj7/BB2iDQum73T7p6qX?=
- =?us-ascii?Q?TwOkAhNGzBBoMm9NW+S+hLvS0kIfocPLQcdLypgoiBM0vb4kAy8ZrqTIe9VL?=
- =?us-ascii?Q?lAlvDhxGlW9UrfaSlnwSHoz952MGQ0TfzpE3Lu4mahdqR4suh0DBg1HfWZUT?=
- =?us-ascii?Q?5HA/KnwAWLWjGXnfkx61LaSKHM5WpvNUQvGG5JAznU6J7YLL2uvbKwAevQ8S?=
- =?us-ascii?Q?pbYDEg79sTSW3f4EwIq7mtJAb5itdMKKHeaF3d0fAo2j4FnSfzI0rMJL8/Mh?=
- =?us-ascii?Q?HW+Qq5P9kVoVdOak9i7rMnwANU9amAFFGtM3OHpKojyxJzdfIE5CH48l8CiW?=
- =?us-ascii?Q?hteDxIFWZhKma8iZVJ7CaVmKANPoeTVJcfYaAWmONC9SfTyg414AcdOa4Z5P?=
- =?us-ascii?Q?bR6o4UTm5QAzb/qjQ/ka76u/VHHPKK0fHyW91jHRmlJRC1z7YlGS3AMpx9kj?=
- =?us-ascii?Q?dy1/uR2NgQcIFn6W1W0Q50gvMcz+8sMDhSY0U1x5c5RqMo/Ps+s70CoicRXg?=
- =?us-ascii?Q?Xs+MZDuFc9nzz1wHGwLg7BP80cUTGgQ6yE4361sauAFOzccgsS7QQrFI0PbK?=
- =?us-ascii?Q?5Sx0QZXuaTN5vOFYAcsZMRIZCTdKEsjM0sHSK0HaLH1VOfOGQ6mRbSXjclRn?=
- =?us-ascii?Q?aRMvsLuVSAU+dQlq2M+YfYyILKbHPKYcIEhrtVivCg0X3Nj152kM4XhWU9Z+?=
- =?us-ascii?Q?NSCw9biskCZk1JS8RRkwi3bCJ1W0wGkEeBDfoMkifPoKhfJ6RZ6CIbOETDjq?=
- =?us-ascii?Q?FNGve/3JYF2/RRo4xmTDYQJNDou3YgzUcchBp8DkCdkkIzDfxQfPV+2Jxv3X?=
- =?us-ascii?Q?Vs7WHdLYEe21BIl5MWU9QCcP/FcSsav4/3Mw1H8NjXct9TLBb6erlbPeKboU?=
- =?us-ascii?Q?anQ7i4xT51s8OgNCvh08UVhI4q8YU4CnTJMtbh+sedOcF2SyJ5JQtZ6lDO5W?=
- =?us-ascii?Q?S0IY082Avu/SHZ0+KuoyBeJBGHfCaZLLbO7OmwFZ7IAD1/ws0ZPpu7HpVRhX?=
- =?us-ascii?Q?m19+EgOGJ2dNPptaCfxCxovJBkQ3ww7p5fqq4VzBdkXayaOES+mpN70M9mIF?=
- =?us-ascii?Q?gzXEFnX79cN+ng91IYladf/W/iOcgFqeAybHaeETLMw1ef1Rp8gjXgTRTCHU?=
- =?us-ascii?Q?MtjwXmmAz9YBBGHtIQJ1S7R5RVvdA3Ui2Thy6gj/4PZqSBdc8EwKQI1fVEGG?=
- =?us-ascii?Q?CUvc5Fvo9LHC67z5137vJIlENy5hftfzAwS54ALnabaVLKPVvlOiTQCDJ3wf?=
- =?us-ascii?Q?IY7g5K5B+Xk8W1/8jd4JpXAtEjmpShb4Bme+wCET7TWBWLFf2Yl/H05gu6sJ?=
- =?us-ascii?Q?k4mTKLfYGX/tqHZW73YOV3+3hWftrYj65MjSA0ojqNAwwVWe5aJ5jOdtpEBn?=
- =?us-ascii?Q?rZ7N1YFAGZkL2V93KN59ZNSOO62+uCwTtwMXcNokby99InD5x1AmgwyJCBE2?=
- =?us-ascii?Q?HEo1HZQGRSSAJJl/DYENwPpj2E3j4r4kj6IxobNjEZT9UMJiodjbqoPdzhZT?=
- =?us-ascii?Q?kAWvmSllE+1wzigbhvnMm2nPITbzcTH5oYMCHAtHBtfA4FY3o0gDZtK5q2jU?=
- =?us-ascii?Q?xEBQonH7CMbDA+dj28leAaTYwfwkTvK1BfT4VKnVKKBKNkBYbZFWApY6TjgZ?=
- =?us-ascii?Q?RHhRUuC7zBdGfCSTZIEXeSUe4IVtNYOlASQ3I2Gc0lzCuPdNrPMOUiYY7P9S?=
- =?us-ascii?Q?nt0iJCgJ/iNyef0JBbkQaPCl9DFXT04=3D?=
+	=?us-ascii?Q?+ZYjpNTt9dsDUAUl+0GWD4NWiKt+eZ4S/zQQGRrDUBQoyUsLUY3eqF+16c4j?=
+ =?us-ascii?Q?45/HVfrz5zCwygUQ8yHNMux6xTRxE/Ob0WbmWIbSeQHKd3WT7Sa74s8aqIse?=
+ =?us-ascii?Q?lvtYDlqyh0G0VdrBRQ/AZLZASoCC8LNWT2SqOMvw9strsi2Ymn4dEM0s+UBk?=
+ =?us-ascii?Q?hyBPps0lWoMriGiVGzkxYIIJLdiwbSvw4iW80h3eNJzNMi9sHLLbT+wbvV/t?=
+ =?us-ascii?Q?wpl0eRiSOYcFWkWDaugjpnPBty5fuCsUC710nFQziUCHs8QZ0Nxztk4vp6UV?=
+ =?us-ascii?Q?/74sBE0N8HHhqFzqE0hkvVUcGrSm90LeBAg597wZntBR5cZwaY4pAElaC5JO?=
+ =?us-ascii?Q?he7EIOacHYEMWnHUzecbrhPlSdajmdBgkHWJLtemsvhRxFgg7VH64sSHd5H5?=
+ =?us-ascii?Q?w83FH+QRGe4w4UgMBuRoArNM3KLEaxjDqhxDLBUfA3uegpPYR6+RweeJYC3+?=
+ =?us-ascii?Q?JkV5SsJYapOEp50oC8G4EhpKQf51fM2tmnd0VqFhLM/BRQkp1JzSLuNZveRK?=
+ =?us-ascii?Q?MZfL4jvWEAwu9nLT9f1QxIgwsXIEKLCAW14pCLenMmpeNWUfzd/0Pm+UPrYn?=
+ =?us-ascii?Q?Dduxrc3LczD6TpD/r1UZVEWcWZI+iBYgWMbvLOS9fUlDN36cVxEY4rHm1TrO?=
+ =?us-ascii?Q?Ohszndfp9Jf/1XMuclVmbKLeJ2mDC3wvG8CihltxgWuxD07JatYbVDjvLDXJ?=
+ =?us-ascii?Q?q2CiAPAhjvLB40lx6AiKv/C3nTtzy7yb0Rv9MserLKcV0r25A2VblRzOSpOo?=
+ =?us-ascii?Q?oT9sqY85YKujEXpYMJr64v78mOYMl0TwsOo42dxWPrE5zh8uUvnikZ07Grhv?=
+ =?us-ascii?Q?PKW1f1Sra676AxfE4K3OfkBZQ6IzTuDGUUBr6PEodquBphII5XbKIsrZU0B2?=
+ =?us-ascii?Q?qHRi/5G+iAiai+7YRA6wuP4gLPd8jvWCrPp+hWl5C2cw2RFLw0pZb4H4LANB?=
+ =?us-ascii?Q?MRXOGmrchaASLIitl8qGZj3QLBE3cQYl/urLjltVg+zk8Zu8/CgU0tubRNaX?=
+ =?us-ascii?Q?oSlxhio/+XbGvjamkcm8ySnF6kGKkujPcB5raqLlgw+CR7nifnBAdK6ob86M?=
+ =?us-ascii?Q?v1kIy1xjVeTnpGdG2BBywFJFReW5eakhmFTwjn6Gh/HdFBDcXoip7vBqhP9p?=
+ =?us-ascii?Q?wERDoEifjmsc87bgqc7fRppI9D6Y68znF7/y78ITaeUSSfIrL9kufb/N8JKw?=
+ =?us-ascii?Q?ftDh6+ksabyIsnSGyZntc8rZ+PSC6TA+tTyW/3syRPgV8ZVxkTgJJLxBSnpq?=
+ =?us-ascii?Q?QXIY4nKlEb5Ah+DCnTZCntu39B51JSnmg6ZXbCNYzQgBc5Lf1QfhmLkmBKkE?=
+ =?us-ascii?Q?3sS+GZCPUSpRz09aEApDBnNqn+lmyvbR5pqRjkDWG0FXBje9U3y1gnNWzggj?=
+ =?us-ascii?Q?J3M7zscyIFEowtWisOnl2pt+Bvpm/o0yI7iatPza4Qo1dTohVG+NTD/QcTs9?=
+ =?us-ascii?Q?fJ/OmJAkcO6zOOHuvP4PLrxC0r/UgzdEWtXkweLaXpYx5v48oU4havzdCjRG?=
+ =?us-ascii?Q?D+e7Ngx7O0SsVeeq+TivOQjG+CMKiWFSOdjxSfXlIUfgyTAq0W92fi+kxZAv?=
+ =?us-ascii?Q?FNQKMEwHiLmRKNLvrDEWytDZND6dNPe7EclcqlC7WCS95MJuIl4XYDYwo0KK?=
+ =?us-ascii?Q?QUvSkpu3FAwU6LbkDidDiVopDtlOni0HlHJxC0rlWM0nCQtvTvZU2Ea6TPNR?=
+ =?us-ascii?Q?iTNjX6CEpk6s2guL4wg73DLIFFr6yQ0vByM1PcL4iD+Zx59ynMccf08+bV+j?=
+ =?us-ascii?Q?7HgWtPAma7kG7n+E8KdvV8TPfjFBcd8=3D?=
 X-OriginatorOrg: lnu.edu.ua
-X-MS-Exchange-CrossTenant-Network-Message-Id: d423e858-e8e0-456b-be8c-08df6009733c
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6495246b-4b6c-4b4a-d8e2-08df6009763c
 X-MS-Exchange-CrossTenant-AuthSource: PA1P190MB2530.EURP190.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 08:56:21.6073
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 08:56:26.5398
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 70a28522-969b-451f-bdb2-abfea3aaa5bf
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Jj5br3Uqtkum40nRbXtQpytIwoj0IwmW/D8JwP0CCQ+hs40zsMs2FfXbB61NMnnGWkxSIkLu6psHGLqI6tTINLOjHNziI6uqclgJ5xnrM9E=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2P190MB2729
+X-MS-Exchange-CrossTenant-UserPrincipalName: cMbj1h8fxlw7g63N5Ub79kD2iq2n6l3PvOkMkMJMEZbMgCuQOojjRRK8r5nMQmrMylInZKSwZqnueZ7X67p//sVrS/AF6ZxXi0WIxVqDazs=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1P190MB0639
 
-add_commit_vaddr_child_targets() overwrites the loop variable 'ctx'
-with 'kdamonds[0].contexts[0]' on every iteration, skipping other
-contexts.
+When add_vaddr_child_targets() skips a context (e.g., non-vaddr or
+fixed-region ops), it returns (False, None).  If another context
+triggers a commit that fails, add_commit_vaddr_child_targets()
+overwrites the unmodified context's targets with None during rollback.
 
-Remove the leftover assignment.
+Track and restore only contexts whose targets were modified.
 
 Fixes: ac1376bffb73 ("_damon: let add_commit_vaddr_child_targets() handle multiple kdamonds and contexts")
 Signed-off-by: Maksym Shcherba <maksym.shcherba@lnu.edu.ua>
 ---
- src/_damon.py | 1 -
- 1 file changed, 1 deletion(-)
+ src/_damon.py | 19 +++++++------------
+ 1 file changed, 7 insertions(+), 12 deletions(-)
 
 diff --git a/src/_damon.py b/src/_damon.py
-index 4150cef2..88e6ad4b 100644
+index 88e6ad4b..27dd1010 100644
 --- a/src/_damon.py
 +++ b/src/_damon.py
-@@ -2201,7 +2201,6 @@ def add_commit_vaddr_child_targets(kdamonds):
-     old_targets_list = []
+@@ -2197,23 +2197,18 @@ def add_vaddr_child_targets(ctx):
+     return changes_made, orig_targets
+ 
+ def add_commit_vaddr_child_targets(kdamonds):
+-    need_commit = False
+-    old_targets_list = []
++    ctx_old_targets = []
      for kd in kdamonds:
          for ctx in kd.contexts:
--            ctx = kdamonds[0].contexts[0]
-             need_commit_, old_targets = add_vaddr_child_targets(ctx)
-             if need_commit_ is True:
-                 need_commit = True
+-            need_commit_, old_targets = add_vaddr_child_targets(ctx)
+-            if need_commit_ is True:
+-                need_commit = True
+-            old_targets_list.append(old_targets)
+-    if not need_commit:
++            changes_made, old_targets = add_vaddr_child_targets(ctx)
++            if changes_made:
++                ctx_old_targets.append((ctx, old_targets))
++    if not ctx_old_targets:
+         return
+     err = commit(kdamonds, commit_targets_only=True)
+     if err is not None:
+-        idx = 0
+-        for kd in kdamonds:
+-            for ctx in kd.contexts:
+-                ctx.targets = old_targets_list[idx]
+-                idx += 1
++        for ctx, old_targets in ctx_old_targets:
++            ctx.targets = old_targets
+         return 'commit failed (%s)' % err
+ 
+     return None
 -- 
 2.34.1
 
