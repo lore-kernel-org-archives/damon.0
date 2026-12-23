@@ -1,96 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797986051;
-	b=0swTUOU1Tw/KUxv2/hEB1x+c9XsuHFrtmFNMdH7zNRsnWFaU0dEFHd6t5bD9UWwM+aZK
-	 pXZYtqNLCw5c/nIy+g3bgGznThTY7Yaf4Jdem76m6MzB7yDjBq6UaEACL1pEm+p6Zlikh
-	 HdhZEAdzmF3D1xjEL0jIgioqpSZ+ZqaTHlDtGS0TH1fKzvR/DROCzZ2WbhEFmxnO/GGr2
-	 8lWPTLaq68GdncYo2ioXfnxnNwXeu5ZTGBdPUbfSnO7LGK8gYsRpgR/suZfXGMjC2fnlX
-	 JdkP6go0IfWiWk6DRopMYNTDCiE/nkb2ueNJG5fyJrXgl1Em9qSc+dpWboprxiFlyqw==
+	t=1797986611;
+	b=kwEdbOgSiNnblnsiI1E2bM+R6REwTzM5eLKQzCUPFo2cEZo8R0jVF4jjG2xw4ZxnaWfg
+	 H99Rmr0EIllp/k9SgkN0MrzGgURhbICdfOGeWzJ+okW088hsvBLJPzlymQN145QbJtW6H
+	 AUhxvoi+3W/OjRqv+cXkP/46hBNSAnvExLKDW9aJrPDlreCSsAUFvKiQG0yMVZYrh34Ao
+	 pIjzbadDAFKx6j5eAcVO/afR7eI0Cr48O+hPQ95N8zIywhqH1CmNhohySCBVU040eDJ4f
+	 VSqG8HQezMPWoEtcY5re/Jea9dDNLT2nV52tSR3MjEbuknL3UPpBJh+A75INbNelZqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797986051;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797986611;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FKo5VKE5rbJHlgCwj6kQGCGymDVvPNfoPKSUwQ29YT8=;
-	b=yeou3otmjnF1H+V6RUjtskxzLpfAuMCaZ2G0MhBX6ZK9A4UhUroxpD50prnCY82l5HmA
-	 MOY1/IKanyiNp9YzduEqnobgzQl6IG6BBDC9z/NsaLhm99E1XbUKtful5t+nl9u02/y2F
-	 Z4nO/SRf8iHmCLcXjmhRiXosjkBbYs9fw9ZzekXLTXEttHpraGt8K70rq94PScYoJFwW6
-	 iiADr91FiXfIT3bYy1v5AldLkMDbUtNfZi3ne0LlZg9ufSnfH9i6aGWr4p+SFSPkqtUJc
-	 MvJnLLSJ++Mtd/MxGpMpkiyWu6uNRxYb5pXOQPHXnzNAEfaFb1rJdNv6NzgPvznlOEQ==
+	bh=pNg89XmxpsOp5xzhMyCkZmG460WPA+InyGg4qGgJSsI=;
+	b=VXH0scj4CAm0xG3NCHXDDQCRke9k2h0t+Ey0vftPdUlH1VHckVm9OOL4ZvID7OJp8Zph
+	 y6x6mRuk9csgyMP2T3rLXb7G1uqL9YTNWKomr5kJN3tpyI8K0u6SgLgOzV2riRCh3Q8gy
+	 Zn4lcP8/3AzKModJAyG/IitX7NnhBPkqcdInrCdP390em3LrlYDvbKOe02DR/3L7qfy2j
+	 vK6v4w9BbpBuheN93LLOGaWTkhCF6Y+eD6IQHd44m4sQCqO22kRqRz+1WNbocEhOVGyXJ
+	 QhD45dHOWpH7tUv/9CxMPhrAQ6ZOdWnDdpmTt0EYXWjiJg79VmKJSQj3Q99uvXRMoEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HR14us9L;
-	arc=none smtp.remote-ip=74.125.224.135
-Received: from mail-yx2-f7.google.com (mail-yx2-f7.google.com [74.125.224.135])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SdVQacyR;
+	arc=none smtp.remote-ip=74.125.224.138
+Received: from mail-yx2-f10.google.com (mail-yx2-f10.google.com [74.125.224.138])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1F8A606A31A
-	for <damon@lists.linux.dev>; Wed, 23 Dec 2026 00:34:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1F8A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69030606A333
+	for <damon@lists.linux.dev>; Wed, 23 Dec 2026 00:43:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69030606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HR14us9L
-Received: by mail-yx2-f7.google.com with SMTP id 00721157ae682-8b8ff9ba035so5457247b3.0
-        for <damon@lists.linux.dev>; Tue, 22 Dec 2026 16:34:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SdVQacyR
+Received: by mail-yx2-f10.google.com with SMTP id 00721157ae682-8b90927d41fso1363557b3.0
+        for <damon@lists.linux.dev>; Tue, 22 Dec 2026 16:43:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797986050; x=1798590850; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797986610; x=1798591410; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FKo5VKE5rbJHlgCwj6kQGCGymDVvPNfoPKSUwQ29YT8=;
-        b=HR14us9LxMJu3lIoyEbfcY6SHZVRlybFZbhplLB/v7bkguNrbRThoA/BNPNatDBFgx
-         NAKVEgeMMdEAFJcJKodQnDTe9v9tiBKiSGWCKGjCNTHqZdPNoBh0oCXMB8LoA1V2xR4L
-         6hzKhJ0+SqaySAm1KjTphiVU7CpLMCn9tL/bbcFbhncC0U+JsTmT3d1iyFdB1evUqSRe
-         g+DKsamALYAMEtlG4EwSb2uJlELVjzNVl6BglcrWUqlbN44ejfwrG1k7OYRMm7uM1fIk
-         yREx3T7NiOC0r5AXC0ROGxK14lGQmflDlhTQPEQh6ebZvWWzwxy3KCE8gVKhdX9M0Gyk
-         ewYA==
+        bh=pNg89XmxpsOp5xzhMyCkZmG460WPA+InyGg4qGgJSsI=;
+        b=SdVQacyR5o2SqMj3GM/jGSeE2/H0/2zwJ4jMqbU5GHYPhucfCte4YQA/+h8FQ70JYJ
+         mluxrPfmAKiOT/qUAtwrwQOMRzYIIiVZP8eRA71MCb8N5JJ9loE+bIhSaNqSiRfvvFI9
+         LILOEz4Xu/CQCde1UpVX1qD0Do8ghZGr8xiWWrxHErruuNLHOH4PlAnobIz2p6tTnyf1
+         wh18cK5vYkC1zxBq5lse2NiRi/njlsYzIUioo6ZxefGIzz9NwKSjrf8DmNY/S2rAgu89
+         8jkvahhevp7/lmY2K8AyQ4sYF4LUSCVcGh2ord2alYgHwc/P4sOvhpqU0Rl8ikqLFn8w
+         LH9Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797986050; x=1798590850;
+        d=1e100.net; s=20260707; t=1797986610; x=1798591410;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FKo5VKE5rbJHlgCwj6kQGCGymDVvPNfoPKSUwQ29YT8=;
-        b=PCiVWnHTyM+iqIwO7KalzFqPi3CZZ253zsQ2IlvP7mSdM8O4+OY/NY8bJzTDp53wyf
-         Ic7avw7K7q8h79O5OMMzOAy+dn/Y/fEHs8wi6L4NtRX1vxTor6cX+6Rk7iemN5lpovl1
-         EhmxqCAB7/zn1iNWjB1uArV/cxY3o64Nvf55PkXwSkcpqmke+4+Obq3dcqyErpAKubqQ
-         SpfxbMgcm1YY/+oN4qCo4SWdOzqy6zAk0hX43OHwaLxpNqG7AWaIPyc+qF6UWIcz7Vfl
-         dpJgmUbl+Y4CcLw+7Oa/bTFWoUKLPUpEBhxdgM2DSThfErUsOl3wTUzMJZCTHiO8adzk
-         AXbg==
-X-Forwarded-Encrypted: i=1; AL+hErFin4z1WIxb5yOWIfN86BBgsebruzrF8eSdbZuq3APNxR2ljWKQou7FzfvpiZSC1V1g8VNshA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEChZqqPHDNpCLcyuNw2Uyam/VK448EnxeOqXApwYlHGClASozS
-	gOsCMsMa/CMP1poL5djdAFm4b5eb/A9bTDUv2HjwKLbJ5hpVPAf3hIE=
-X-Gm-Gg: AZFdTZezeQxNMlHseYJ0fiSLpCfDxArG4lN+qiSuWwlHMT1CbnWMKoAYQfb5yF4M3MW
-	OgAfdFJSAHFcob7qTzQNV9MLMwdmThNCE+NK+km5ewP56+i8GQxsG6MWd40jTtHEQJPrc2+fIm6
-	mcDHyWafMJbcyv76T9z1z6uYef2eRPCli4WmwuTzlTHzv4OjfUIzT2SbOql8N7vK07hcCKX6Hu6
-	rkMj/ZSSQhwxstPOllSXF5FrFB2s8ChT0GUiVQsuHfexfUQiUBJxeWehFvnNxhBoYUsu82YLbko
-	wz2LzbqupPu0fGj89edrTMwfNWBmYPdOYpD5tCXn3gS06v0BouAVllj0nHlqGn3ChlOKV99pj1s
-	4L4VU5wj2XeluLKR5zv4nb3schGlrnlI5eIVpH4a5dU5paeURsg9eIAtzkIjU9xGF1OgmdJsLsv
-	p4+7ctLbPey5QeImXITEe/m85qckyrD4rT1l9Y7DFKBVFvbJBC0sPv8rAH/5TkwsHGfqpDhIvJZ
-	qT8ogdQtaAyK7CyueRgwIozCQckBDoIfEcvnsUivGr/7H0uPobsbt8k9yY5r4AoGpnuOJgY7Ela
-	xSFKikARi+tfLOpHKRIDtTaYSDo+Ls9LBpsUQZI+q5wdQ7MRaab+t36PGeIeX6MFEQLxea2ZKLu
-	Kcte57U6fe8cc2B56hQ==
-X-Received: by 2002:a05:690c:e198:20b0:8b0:b1dd:c096 with SMTP id 00721157ae682-8b9192bf303mr6926067b3.45.1797986049836;
-        Tue, 22 Dec 2026 16:34:09 -0800 (PST)
+        bh=pNg89XmxpsOp5xzhMyCkZmG460WPA+InyGg4qGgJSsI=;
+        b=wwyOlNVn0puLrM8BDgWhn2mdnzYSIh7VUIPj7hvnzsW29CTG/ycygvw8jPY3tSpJmn
+         8qU0NyrlhprJS7FMvqMXXRMUG/4bSak5dMvHwju/XFjgFF6dT5Gx8GBZCkfv7OHUON0s
+         Uoyp6qbag8GpQ/rivQHDG2ZzCE20MGYXoxqxXuMVz+ND1+5ia0CMEkkKnbPAaYcAxUEY
+         wXXYm0cYaVZO2we9ll4/Sk368GKDb+kGA/Fw/zu4/YWSJ89tMG2yUUy9RX+INpFzhNby
+         OTuXqOnDoiyjvGniuHXqazU1BJLNJL742WfKCezbebLAlySLRf2UPKO314x/K5kYATds
+         xv1A==
+X-Forwarded-Encrypted: i=1; AL+hErGbdTCXPf6DTmxZmZWH2THBUQZ2nx2Lwm8buNqYN5ae+uugcv5o7MGHStc2hKQ5CgSYvaZ/CA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uE/0vgLm3RwnVoWo3K9PxuOE9R7TQIHHleutVM34XBhJiLWP32k
+	CP1HJlc7iJA9Z0vBA864n1uBuLTHKIzfPXZvejevyEEHcmAne+ViCWU=
+X-Gm-Gg: AZFdTZdIKruqgyRYVMxRDyO/UjVdOIYetPZVn+FmTe8cEUSAyTpfxOBbFTmActzMreB
+	Sgm66hBr5hvkP9R+sqbnLGrkz5T6ZsRUaT+gPl6pbZsyNoCviWT+hqZdYaHN0pPo20Qvrb0JtnN
+	zXrWAwONI1zs1a7IYlRt0kbY7TU+Rl7XR02nS1mrhPqwGSTLXe/kd1xyyhc4O0ss+ca1JSajWrS
+	hz1bE5QgHBvb73AY7vSANMMCqZ7rSN/n5VcsGeP4Yi4BdCuZi6QiFcUXKIUFXqGTcYn9AzPJgF6
+	G3lPlC7LmDJIcKYJ8ikWMxMj0FGJzrzjWqaRCqNnrAx2Kz21dTJROVX1uHXY/9rWa80ki7bkaJn
+	tpZl8B1A4r/PnfXcfjR5ldbSn7KNu6dP5Dar9zua3PCZN/2FEyDGA+tphvKGB4EJU25/4DWYhoF
+	URmBhaQkR9qBvRzGi2zM4ObR/koCiPe+1ZiO69EIe8ZIGIknLSIvi6H35VG4CEp5guOjB0htSFi
+	BEnisrFr53Tzr8AImR9V4gutigj9qkb+YY25DIuacELppt9/v9VI/gcTan0yWJSlyPous15JMNu
+	XgbKGUtyMAayvsTi8Smi41z7IveZyJWT9uH93nw7VLFIUp0b4gMigsTALek/yRoA2ErYfaDjd9O
+	LAki5hN3vIucLPj62Kvaww5B930oLho8+Zfpjx6A=
+X-Received: by 2002:a05:690c:ec5:b0:8b4:dba5:f100 with SMTP id 00721157ae682-8b9192c0506mr12083217b3.10.1797986610440;
+        Tue, 22 Dec 2026 16:43:30 -0800 (PST)
 Received: from localhost.localdomain ([2600:1700:4577:1050:f035:d760:a593:1c71])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b8e2efc9acsm54487267b3.38.2026.12.22.16.34.07
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b900c2d880sm34816887b3.11.2026.12.22.16.43.28
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 16:34:08 -0800 (PST)
+        Tue, 22 Dec 2026 16:43:29 -0800 (PST)
 From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 To: SJ Park <sj@kernel.org>
 Cc: Ravi Jonnalagadda <ravis.opensrc@gmail.com>,
 	akpm@linux-foundation.org,
 	damon@lists.linux.dev,
-	linux-mm@kvack.org
-Subject: Re: [PATCH v2] mm/damon/core: apply non-addr/target core filters to node eligibility
-Date: Tue, 22 Dec 2026 16:34:06 -0800
-Message-ID: <20261223003406.99366-1-ravis.opensrc@gmail.com>
+	linux-mm@kvack.org,
+	rostedt@goodmis.org,
+	linux-trace-kernel@vger.kernel.org,
+	kunwu.chan@gmail.com
+Subject: Re: [PATCH v3] mm/damon/core: add damos_quota_goal tracepoint
+Date: Tue, 22 Dec 2026 16:43:27 -0800
+Message-ID: <20261223004327.99638-1-ravis.opensrc@gmail.com>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261220223325.111961-1-sj@kernel.org>
-References: <20261220193706.65209-1-ravis.opensrc@gmail.com> <20261220223325.111961-1-sj@kernel.org>
+In-Reply-To: <20261220214424.111042-1-sj@kernel.org>
+References: <20261220193709.65224-1-ravis.opensrc@gmail.com> <20261220214424.111042-1-sj@kernel.org>
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -104,52 +107,58 @@ Content-Transfer-Encoding: 8bit
 
 On Sun, 20 Dec 2026, SJ Park <sj@kernel.org> wrote:
 
->> An age_ms filter can also describe eligibility when age
->> is expressed outside the access pattern.
+>> -    # perf record -e damon:damon_aggregated &
+>> -    # sleep 5
+>> -    # kill -9 $(pidof perf)
+>> +    # perf record -a -e damon:damon_aggregated -- sleep 5
 >
-> Maybe you are trying to explain why you suggest applying core filters except
-> target and addr filters.  The intention is unclear.  I'd suggest explain why
-> the core filter should be applied except target and addr filters, in more
-> depth.
+> Looks like the above changes are not really needed?
+
+Agreed, will drop these.
 
 [...]
 
->> Operations-layer filters are excluded from
->> eligibility.
+>> +``ctx_idx`` is the index of the DAMON context (currently
+>> +always 0), ``scheme_idx`` is the index of the scheme in the
+>> +context, and
 >
-> Please explain why.
+> ctx_idx and scheme_idx are explained on damos_before_apply tracepoint
+> documentation.  I think we can simply say those are same to those of
+> damos_before_apply.
+
+Will do.
 
 [...]
 
->> Route the shared basis-point ratio and quota-score
->> calculations through overflow-safe helpers in the same
->> patch.
+>> ``goal_idx`` is the index of the goal in the
+>> +scheme, matching the ``goals/<G>`` sysfs directory the goal
+>> +was configured through. ``current_value`` is the goal's
+>> +current value as used for the score, after complement
+>> +handling, in the units of the goal's metric: basis points
+>> +for the ``*_bp`` metrics, microseconds for
+>> +``some_mem_psi_us``, and the user-supplied unit for
+>> +``user_input``. Comparing ``current_value`` with the
+>> +goal's configured ``target_value`` over time shows how
+>> +close the goal is to its target and whether a runtime
+>> +change to the goal has settled, which the effective quota
+>> +alone does not show. In particular, the live current value
+>> +of a DAMON-measured metric such as ``node_eligible_mem_bp``
+>> +is not read back through sysfs; ``goals/<G>/current_value``
+>> +only stages ``user_input`` values.
 >
-> Please don't.  Please keep a patch to make only a single change.
-
-[...]
-
->>  mm/damon/tests/.kunitconfig       |   3 +
->>  mm/damon/tests/core-kunit.h       | 240 ++++++++++++++++++++++++++++++
+> It feels like too much details, and sentences are bit long.  What about
+> something like below?
 >
-> Please split out kunit part change to another patch.
-
-[...]
-
->> +- ``node_eligible_mem_bp``: Ratio of scheme-eligible memory on the specified
->> +  node to scheme-eligible memory on all nodes, in bp (1/10,000).
->> +  Only LRU memory is counted, in both the numerator and the
->> +  denominator. Hugetlb and other non-LRU memory is excluded
->> +  from both. Eligibility follows the access pattern and core
->> +  filters other than ``addr`` and ``target``. Operations-layer
->> +  filters are excluded.
+>     ``ctx_idx`` and `scheme_idx`` are same to those for the
+>     ``damos_before_apply``.  ``goal_idx`` is the index of the goal.
+>     ``current_value`` is the goal's current metric value.
 >
-> I feel like these are too much detail.  How about simply s/ target access
-> patern-eligible/-eligible/ on the original sentence?
+> Remaining parts look good to me.
 
-Thanks, SJ. I'll keep the eligibility patch focused, move the
-arithmetic and KUnit changes into separate patches, explain why
-eligibility skips those filters, and shorten the documentation.
+Will do.
+
+Thanks, SJ. I'll leave the existing examples unchanged and
+shorten the field descriptions as suggested.
 
 Best,
 Ravi
