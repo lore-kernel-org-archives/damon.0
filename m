@@ -1,58 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797988488;
-	b=JOhBr86uBNPnVsarcjXanC7ZeonWTUJCjPEM7TYLaSXMCDSU1Ruwh1+f6FR7vPTJbdzl
-	 V77+HZMtpAD04dGHa/kFmMk3Nmh+IjL3hyHDU3AqP3dyMY48fZOW6Py5qed9gwb+h3mdq
-	 huX5AmiOsCS2ZGv9fQ2ik6l9P4oRYTCF3XY0kVmSLT9uPUOfAMjugVCvKBcVtTADTxT8X
-	 YHDyynwuuGxjHLoBts4lQMsjfGEb+PvVHRgGNMAb5liz/BLljumhj8QEzyrMAb86trBwF
-	 iMYUNPKbaZkCi0Iuq++M6G3+7HBuV1vuxBWaBcixFCV5tkOSSNCFozA+x78PVbXjKcg==
+	t=1797988597;
+	b=0/BlovJAOUW80Clogup/IDiXC8sbuX0MUg3L2WPHv8Ca71RUa+qdsM/vPiLwe6Uei7X2
+	 ClQSqYZLpBXg1Q5WQa7cyi4nfkPAH9DoqVjZxj2A6im5A3AfFBTmb8+ANBMRmtzwz2bIF
+	 U0w5mKQVXQP4WA17+i7uQ+5GBfJc4klBMJ0aoUyBXyIVjfK6A9vT89mci5NZKwq3cPT+3
+	 PQXRn3bbbAYWfm+yZqod2zrbzBaT8Oo7J8lm8kRyKHZ+2ESZmYoIx36t6RpKSADZIPh9E
+	 N7haOyzFL5vBd0ROeTzJ/vGPw3gEfcSF9G0zq4/IF9o8lhodZ4MsbBEu6u0RdxvUziA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797988488;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797988597;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=p4wl4Pb+Z1UeTlTupSccZV+tSbr3RkbeALlgmtcyeEw=;
-	b=XrVLffkomgFi1f9jK8e6AQRKMHtuoLe+0sq1emZ1qXrCUx5ClKG9KH0GDep7GakFMPJl
-	 YZeZZV0bznA4v4Z5deLq7lGoBlb7paZDJsHYQZ+hVt0gkQpICpj8/47cevE2Ufw8OhX7y
-	 MluxWbE/TlVUkm8eUG8fxXMPaZ5EnVKC5GCRGKdKtFMzQaicJXmuvPZHckU2yJoG3KY4I
-	 E0NfAG0srGChXV94csfV3nVparFefflyQ3DFx7SGE+oA8+cdbAEIxHDCR9GfA9WEcd4Vg
-	 8S9gM30KhAgO8wAVFNYYB1c22O8mmaTb45/mDI/yLaG4F54z4ZoERGWhJ91weuda7tQ==
+	bh=ozMYr0mwXKbfEul113ltWP81tDY2qoFsUyczc9exE58=;
+	b=0b5+512R2Kmt8xY6+OfqFo5Pb2BeRcC9BLpRdFyS9mWJIQiJcxyDu2ZxuEVnJ3poxdYf
+	 uEZkKBx2OSryHH1ZVC3ukz/DGkrB/fxdOY727qpw+XoGyT570X6MktVbJ5tj1qcvFms3S
+	 TD5vm+kOhA9scgD+wHhSef0UoqTNdQnqULa1Taws2Gxw0HeWYWsJVL4hTnKYuefGKPk+F
+	 B3NVM06SmPd5Gc5YLeYzDWzLvzdQKwEao3tEboKKFNLChjbODg4hvtfCgpU9xgoJJGM3N
+	 AYW7p+Ibi1pgIZOFvPh3Lp1Ce5q+W6lgjf5bWauNifsrMsdI77gwCV+iLjy0XZd5jlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KvUv5pQ5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nB64obGZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3291D606A31A;
-	Wed, 23 Dec 2026 01:14:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97421606A31A
+	for <damon@lists.linux.dev>; Wed, 23 Dec 2026 01:16:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KvUv5pQ5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F5151F000D9;
-	Wed, 23 Dec 2026 01:14:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nB64obGZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 244711F000D9;
+	Wed, 23 Dec 2026 01:16:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797988487;
-	bh=p4wl4Pb+Z1UeTlTupSccZV+tSbr3RkbeALlgmtcyeEw=;
+	s=k20260515; t=1797988597;
+	bh=ozMYr0mwXKbfEul113ltWP81tDY2qoFsUyczc9exE58=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KvUv5pQ5UFdF50xmna5frQlaXHwmk47nny1XYXWCTJ05Go+dafvkHB8eGcwMwS1md
-	 jbQJFke+3cYPlotsopV6+azv+L1k7z3U/IIHkS4f/pyaIn9glxqoA6YUEOu0yEn1wn
-	 /GrOysJ4dOZe4ItnDXt6Mkemj/8ZjGIQc8YWbkVQaon4wWMtZTRssqQW57a0DRXk5u
-	 assDd65M+ApyeJF4Avy8MIm91YZX9Gj38F7RTCDvqC/RI1lNVFM3FF+QMnGBwtqMah
-	 eO/D44INGELQ/1dSKaa58gbkxTZsDEUu3S0ojsvWKAAEnJ2ndVLpX+wzBwUWffNOVI
-	 kll34wVAfqoNw==
+	b=nB64obGZ/m4h/66hLFBBhr/qx6twetABPYEeHT3V4grQ/nFuqkVAPlU6TFe4Nbgzs
+	 ++ElqOjsFqrpMltCB8BgLOtEMLyfOUW69ZAuijStUo1RRRgRqsQXzX/p7bJPOdm2a1
+	 dba32Z6ujpbGaemx3aevk/QTmMeKUadpMT9xVGBI2BpPoBiMgdguDKw5/n+byuQo9B
+	 xE4U+Kryhqoi8yECeTOPeAG9lKvLSVhn33+sT5GsxpOrG78J6Yecz4TCTcSn58BIpU
+	 O2zNMbQ11wxVG5u45aiUdZxqiJAzpYjtTa6ErgrkHxfwjbo4nH9g5IJtqTdQY8syWo
+	 C17f0E4ip2JEw==
 From: SJ Park <sj@kernel.org>
 To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 Cc: SJ Park <sj@kernel.org>,
 	akpm@linux-foundation.org,
 	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	rostedt@goodmis.org,
-	linux-trace-kernel@vger.kernel.org,
-	kunwu.chan@gmail.com
-Subject: Re: [PATCH v3] mm/damon/core: add damos_quota_goal tracepoint
-Date: Tue, 22 Dec 2026 17:14:39 -0800
-Message-ID: <20261223011440.25745-1-sj@kernel.org>
+	linux-mm@kvack.org
+Subject: Re: [PATCH v2] mm/damon/core: apply non-addr/target core filters to node eligibility
+Date: Tue, 22 Dec 2026 17:16:29 -0800
+Message-ID: <20261223011630.30712-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261223004327.99638-1-ravis.opensrc@gmail.com>
+In-Reply-To: <20261223003406.99366-1-ravis.opensrc@gmail.com>
 References: 
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
@@ -65,13 +62,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Tue, 22 Dec 2026 16:43:27 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
+On Tue, 22 Dec 2026 16:34:06 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
 
 [...]
-> Thanks, SJ. I'll leave the existing examples unchanged and
-> shorten the field descriptions as suggested.
+> Thanks, SJ. I'll keep the eligibility patch focused, move the
+> arithmetic and KUnit changes into separate patches, explain why
+> eligibility skips those filters, and shorten the documentation.
 
-Sounds good, thank you for accepting my suggestions.  Looking forward to the
+Thank you for accepting my humblee suggestions, Ravi.  Looking forward to the
 next version!
 
 
