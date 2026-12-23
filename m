@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797988597;
-	b=0/BlovJAOUW80Clogup/IDiXC8sbuX0MUg3L2WPHv8Ca71RUa+qdsM/vPiLwe6Uei7X2
-	 ClQSqYZLpBXg1Q5WQa7cyi4nfkPAH9DoqVjZxj2A6im5A3AfFBTmb8+ANBMRmtzwz2bIF
-	 U0w5mKQVXQP4WA17+i7uQ+5GBfJc4klBMJ0aoUyBXyIVjfK6A9vT89mci5NZKwq3cPT+3
-	 PQXRn3bbbAYWfm+yZqod2zrbzBaT8Oo7J8lm8kRyKHZ+2ESZmYoIx36t6RpKSADZIPh9E
-	 N7haOyzFL5vBd0ROeTzJ/vGPw3gEfcSF9G0zq4/IF9o8lhodZ4MsbBEu6u0RdxvUziA==
+	t=1797988738;
+	b=q7UyRKzWIak4tgdkaJp5nFKXpSRA2In5CskWGBNORh2fFB9EwedstNX7hF/Msm/7rT7t
+	 6BzZjjEYB/IVXnNXsOkuMANiTb7ddjnscxI70X7NuuRWe4P7amEieyt6peu5V94yoGVq2
+	 YEmM4bDtsoCwtZV6UIiJLehdfCOGuNXoyCDgHO+E4kcywDkFz0QTJkr7Of5hMoFg8ng0s
+	 pWhHPlqqvHehRmsjkEyHZbuMnFwQg4KC95U0nBBBqMm7VMqa3298TT5d/6TRx6o1Szxk9
+	 aUgeBK97tSsWQlPAGZ8/9vR0TR3Mg2BlbrBd8yJZk+DslLHt+CZWFOcZSC5voQCOkWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797988597;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797988738;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ozMYr0mwXKbfEul113ltWP81tDY2qoFsUyczc9exE58=;
-	b=0b5+512R2Kmt8xY6+OfqFo5Pb2BeRcC9BLpRdFyS9mWJIQiJcxyDu2ZxuEVnJ3poxdYf
-	 uEZkKBx2OSryHH1ZVC3ukz/DGkrB/fxdOY727qpw+XoGyT570X6MktVbJ5tj1qcvFms3S
-	 TD5vm+kOhA9scgD+wHhSef0UoqTNdQnqULa1Taws2Gxw0HeWYWsJVL4hTnKYuefGKPk+F
-	 B3NVM06SmPd5Gc5YLeYzDWzLvzdQKwEao3tEboKKFNLChjbODg4hvtfCgpU9xgoJJGM3N
-	 AYW7p+Ibi1pgIZOFvPh3Lp1Ce5q+W6lgjf5bWauNifsrMsdI77gwCV+iLjy0XZd5jlA==
+	bh=vuNzqaLK7L8hfqgAiC8W7skuguTaKyYEswST8AInlbA=;
+	b=DuGyaTizRh6xyoaROV2jZu++3Q0lo2ydKJvIrsUUwWb1R+Z0RMYRCmHQCyRBm93sA8NN
+	 kqst8GvMnZVWCRsY9datpkuhwXdbfccQQXizCLiH7Qr0rQK2o61jvj9E4H+p/G30RrAtf
+	 5mDdah63kmboVsQEtga8E9fGXs4WzFhtganZH9fDDPANjMA1G49S5YI4iFsrGbQgomr0h
+	 m0OIeACgSrXUxQ+IMLDCVcotYHTehSJpcBU/bggpDkcrQXHvK21UZ136HT5aOj5Ea7FL9
+	 LFS7paDeBJcPI6DO4heO23iOx+TacLgT6SFkQv70fLIdnAw7VqkOpCT10Yb08ZVNNrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nB64obGZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NIgOhDIM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97421606A31A
-	for <damon@lists.linux.dev>; Wed, 23 Dec 2026 01:16:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A607606A31A;
+	Wed, 23 Dec 2026 01:18:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nB64obGZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 244711F000D9;
-	Wed, 23 Dec 2026 01:16:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NIgOhDIM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C07651F000D9;
+	Wed, 23 Dec 2026 01:18:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797988597;
-	bh=ozMYr0mwXKbfEul113ltWP81tDY2qoFsUyczc9exE58=;
+	s=k20260515; t=1797988738;
+	bh=vuNzqaLK7L8hfqgAiC8W7skuguTaKyYEswST8AInlbA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nB64obGZ/m4h/66hLFBBhr/qx6twetABPYEeHT3V4grQ/nFuqkVAPlU6TFe4Nbgzs
-	 ++ElqOjsFqrpMltCB8BgLOtEMLyfOUW69ZAuijStUo1RRRgRqsQXzX/p7bJPOdm2a1
-	 dba32Z6ujpbGaemx3aevk/QTmMeKUadpMT9xVGBI2BpPoBiMgdguDKw5/n+byuQo9B
-	 xE4U+Kryhqoi8yECeTOPeAG9lKvLSVhn33+sT5GsxpOrG78J6Yecz4TCTcSn58BIpU
-	 O2zNMbQ11wxVG5u45aiUdZxqiJAzpYjtTa6ErgrkHxfwjbo4nH9g5IJtqTdQY8syWo
-	 C17f0E4ip2JEw==
+	b=NIgOhDIManVbC1VY9nC5f0GFzbCSPYJUEonxxz6PAzCF1fHK/ZrTWOUo2/NNejzzh
+	 LtvcIyR4bcdtlpNMYRr5XBAfIBkHa1/9iVX2Pap9Kqwdf0YicOtHG+piMf39C7hneN
+	 SNZyrMrVuVDjgxAnfa+ByEez0Iz31Iy+Pj+bLzX97YQn4RLTZ6Z5xgWQe3V3fHrmHw
+	 TpC9lMVR1w1WV9eVXuRlWoQ/VxIHZ5+16fL8fasIgYuVqiiHH319F0YXB1NU729yAm
+	 YkhCkdbc4raEHIhxmJ4Ic2GUixTlV0gVM5LWnTzcrViYbaz9J3m0jcIWGnOD8F/6yW
+	 REhnyd6rYa0OA==
 From: SJ Park <sj@kernel.org>
 To: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 Cc: SJ Park <sj@kernel.org>,
 	akpm@linux-foundation.org,
 	damon@lists.linux.dev,
-	linux-mm@kvack.org
-Subject: Re: [PATCH v2] mm/damon/core: apply non-addr/target core filters to node eligibility
-Date: Tue, 22 Dec 2026 17:16:29 -0800
-Message-ID: <20261223011630.30712-1-sj@kernel.org>
+	linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH v3 0/2] mm/damon: factor report queue helpers and tests
+Date: Tue, 22 Dec 2026 17:18:35 -0800
+Message-ID: <20261223011835.49497-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261223003406.99366-1-ravis.opensrc@gmail.com>
+In-Reply-To: <20261223002607.99164-1-ravis.opensrc@gmail.com>
 References: 
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
@@ -62,15 +63,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Tue, 22 Dec 2026 16:34:06 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
+On Tue, 22 Dec 2026 16:26:07 -0800 Ravi Jonnalagadda <ravis.opensrc@gmail.com> wrote:
 
-[...]
-> Thanks, SJ. I'll keep the eligibility patch focused, move the
-> arithmetic and KUnit changes into separate patches, explain why
-> eligibility skips those filters, and shorten the documentation.
+> On Sun, 20 Dec 2026, SJ Park <sj@kernel.org> wrote:
+> 
+> > From the next time, please don't bump version number based on something that
+> > not posted.  Also don't mention unposted things at all.
+> >
+> > From the next time, please do following, too.
+> >
+> > - Post a new version as a new thread, instead of a reply to the previous
+> >   version thread.
+> > - Add full changelog for whole versions.
+> 
+> Thanks, SJ. Sorry for the versioning and threading mistakes. I'll
+> follow the posting process you outlined and verify both patches on
+> mm-new before reposting.
 
-Thank you for accepting my humblee suggestions, Ravi.  Looking forward to the
-next version!
+No worries, I understand it can be confusing sometimes, since some subsystems
+like DAMON has their own rules.  Thank you for accepting my humble suggestions.
+I will also try to make this more clearly documented.
 
 
 Thanks,
