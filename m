@@ -1,99 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.138
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797986611;
-	b=kwEdbOgSiNnblnsiI1E2bM+R6REwTzM5eLKQzCUPFo2cEZo8R0jVF4jjG2xw4ZxnaWfg
-	 H99Rmr0EIllp/k9SgkN0MrzGgURhbICdfOGeWzJ+okW088hsvBLJPzlymQN145QbJtW6H
-	 AUhxvoi+3W/OjRqv+cXkP/46hBNSAnvExLKDW9aJrPDlreCSsAUFvKiQG0yMVZYrh34Ao
-	 pIjzbadDAFKx6j5eAcVO/afR7eI0Cr48O+hPQ95N8zIywhqH1CmNhohySCBVU040eDJ4f
-	 VSqG8HQezMPWoEtcY5re/Jea9dDNLT2nV52tSR3MjEbuknL3UPpBJh+A75INbNelZqw==
+	t=1797986827;
+	b=XIwuXHf0DNzcXmDzDRvaPlvh6YffIzospzmdjNUKT6z1ivQQSr5NmFKdZUQwEld8bBVV
+	 iqAvEu636D4fJrZeCH8FnkgPs7iV1tIt8dayaphoF1eBb+pMFE1iX3YZatYq9qJ3MYOJ7
+	 5Js8Incqlk8NQA3diS9wVPJ68jrjyZ3mB+Syu0NGpng7nbBM3n/Vo29ih4+AdnQ3aGZGV
+	 ZL8AKatiHdEGwL/FMYK4wdsZNNVCLqe3FPONMQRvmeQwmdXkILmPEu8nlfQnevlnSlZj+
+	 p7LgsrtjHyWCQSXrB0YNxrAgS9G8GAJzRE18rmnzTDIouuxuVXeo9W3b10uU4U5AcHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797986611;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797986827;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=pNg89XmxpsOp5xzhMyCkZmG460WPA+InyGg4qGgJSsI=;
-	b=VXH0scj4CAm0xG3NCHXDDQCRke9k2h0t+Ey0vftPdUlH1VHckVm9OOL4ZvID7OJp8Zph
-	 y6x6mRuk9csgyMP2T3rLXb7G1uqL9YTNWKomr5kJN3tpyI8K0u6SgLgOzV2riRCh3Q8gy
-	 Zn4lcP8/3AzKModJAyG/IitX7NnhBPkqcdInrCdP390em3LrlYDvbKOe02DR/3L7qfy2j
-	 vK6v4w9BbpBuheN93LLOGaWTkhCF6Y+eD6IQHd44m4sQCqO22kRqRz+1WNbocEhOVGyXJ
-	 QhD45dHOWpH7tUv/9CxMPhrAQ6ZOdWnDdpmTt0EYXWjiJg79VmKJSQj3Q99uvXRMoEg==
+	bh=IqIy3lBLMXG5p1CJ0KIGLW6YAJt9i+kiwGLwbyLy534=;
+	b=SWKB6hQWloAs9KCtiDWtvOkoVqXr1JSL4vrHI8dKsyCod+5vszustuSPv4YL4wF8ccwf
+	 VzbhFQIvcXdJWKGSWHVSA+9WIpvYevBmApyamO5tJQ9lR3N1WDT3Cf4CtUQS5CSD7ADew
+	 WGXbstvFUG135oBd7m6HE7ZuqbKDkQ2SyTyVsEFaSk4yDsTEIEYevHBZzQ5+mB+fUPFnN
+	 soipzjbpsORmz3eegypCuUYjhC3kEc/wRvNZ63Xrq2ljF0zUT9K71HXx05WSYNQazdZZz
+	 6J+ik9JWHbvKAHhXSXVUeLsNINnN7/fGs12ZEqUPByfmbGrvly/SGVFdZll8gZd8KAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SdVQacyR;
-	arc=none smtp.remote-ip=74.125.224.138
-Received: from mail-yx2-f10.google.com (mail-yx2-f10.google.com [74.125.224.138])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KZG39Hfu;
+	arc=none smtp.remote-ip=74.125.224.139
+Received: from mail-yx2-f11.google.com (mail-yx2-f11.google.com [74.125.224.139])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69030606A333
-	for <damon@lists.linux.dev>; Wed, 23 Dec 2026 00:43:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69030606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15249606A31A
+	for <damon@lists.linux.dev>; Wed, 23 Dec 2026 00:47:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15249606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SdVQacyR
-Received: by mail-yx2-f10.google.com with SMTP id 00721157ae682-8b90927d41fso1363557b3.0
-        for <damon@lists.linux.dev>; Tue, 22 Dec 2026 16:43:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KZG39Hfu
+Received: by mail-yx2-f11.google.com with SMTP id 956f58d0204a3-681ddeef490so390620d50.1
+        for <damon@lists.linux.dev>; Tue, 22 Dec 2026 16:47:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797986610; x=1798591410; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797986826; x=1798591626; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pNg89XmxpsOp5xzhMyCkZmG460WPA+InyGg4qGgJSsI=;
-        b=SdVQacyR5o2SqMj3GM/jGSeE2/H0/2zwJ4jMqbU5GHYPhucfCte4YQA/+h8FQ70JYJ
-         mluxrPfmAKiOT/qUAtwrwQOMRzYIIiVZP8eRA71MCb8N5JJ9loE+bIhSaNqSiRfvvFI9
-         LILOEz4Xu/CQCde1UpVX1qD0Do8ghZGr8xiWWrxHErruuNLHOH4PlAnobIz2p6tTnyf1
-         wh18cK5vYkC1zxBq5lse2NiRi/njlsYzIUioo6ZxefGIzz9NwKSjrf8DmNY/S2rAgu89
-         8jkvahhevp7/lmY2K8AyQ4sYF4LUSCVcGh2ord2alYgHwc/P4sOvhpqU0Rl8ikqLFn8w
-         LH9Q==
+        bh=IqIy3lBLMXG5p1CJ0KIGLW6YAJt9i+kiwGLwbyLy534=;
+        b=KZG39Hfukl0UwohetJTWmomaWXi0861oVFOZfI8Cb+GU4aHuftAlsGaVyJQyCzebDM
+         GwiWY+TzZ9/GudFSfn/pC/tPME7fVnvN3a1YgBRqLJPPjNHUjXB2UKFea6np7y8IduLF
+         Ih8ZUxdr/rpuplyTl6QVGqtFrujjKXTu9vW64688vGfua0RqCiedWOO1x3sj6bJkY6Xx
+         maf7hTugfPkgQdPh053/xtk8Z0EXQtioL1BgyxWSoVbOsqMz8jbvkSyd9NXl5qZWhlPc
+         UCRE52BLwpDm/wok3SGy/BFQDfvSZRKntVEl2u9IhVjHOwfTEaYjmKpvkouJoEU1jLar
+         kbCg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797986610; x=1798591410;
+        d=1e100.net; s=20260707; t=1797986826; x=1798591626;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pNg89XmxpsOp5xzhMyCkZmG460WPA+InyGg4qGgJSsI=;
-        b=wwyOlNVn0puLrM8BDgWhn2mdnzYSIh7VUIPj7hvnzsW29CTG/ycygvw8jPY3tSpJmn
-         8qU0NyrlhprJS7FMvqMXXRMUG/4bSak5dMvHwju/XFjgFF6dT5Gx8GBZCkfv7OHUON0s
-         Uoyp6qbag8GpQ/rivQHDG2ZzCE20MGYXoxqxXuMVz+ND1+5ia0CMEkkKnbPAaYcAxUEY
-         wXXYm0cYaVZO2we9ll4/Sk368GKDb+kGA/Fw/zu4/YWSJ89tMG2yUUy9RX+INpFzhNby
-         OTuXqOnDoiyjvGniuHXqazU1BJLNJL742WfKCezbebLAlySLRf2UPKO314x/K5kYATds
-         xv1A==
-X-Forwarded-Encrypted: i=1; AL+hErGbdTCXPf6DTmxZmZWH2THBUQZ2nx2Lwm8buNqYN5ae+uugcv5o7MGHStc2hKQ5CgSYvaZ/CA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uE/0vgLm3RwnVoWo3K9PxuOE9R7TQIHHleutVM34XBhJiLWP32k
-	CP1HJlc7iJA9Z0vBA864n1uBuLTHKIzfPXZvejevyEEHcmAne+ViCWU=
-X-Gm-Gg: AZFdTZdIKruqgyRYVMxRDyO/UjVdOIYetPZVn+FmTe8cEUSAyTpfxOBbFTmActzMreB
-	Sgm66hBr5hvkP9R+sqbnLGrkz5T6ZsRUaT+gPl6pbZsyNoCviWT+hqZdYaHN0pPo20Qvrb0JtnN
-	zXrWAwONI1zs1a7IYlRt0kbY7TU+Rl7XR02nS1mrhPqwGSTLXe/kd1xyyhc4O0ss+ca1JSajWrS
-	hz1bE5QgHBvb73AY7vSANMMCqZ7rSN/n5VcsGeP4Yi4BdCuZi6QiFcUXKIUFXqGTcYn9AzPJgF6
-	G3lPlC7LmDJIcKYJ8ikWMxMj0FGJzrzjWqaRCqNnrAx2Kz21dTJROVX1uHXY/9rWa80ki7bkaJn
-	tpZl8B1A4r/PnfXcfjR5ldbSn7KNu6dP5Dar9zua3PCZN/2FEyDGA+tphvKGB4EJU25/4DWYhoF
-	URmBhaQkR9qBvRzGi2zM4ObR/koCiPe+1ZiO69EIe8ZIGIknLSIvi6H35VG4CEp5guOjB0htSFi
-	BEnisrFr53Tzr8AImR9V4gutigj9qkb+YY25DIuacELppt9/v9VI/gcTan0yWJSlyPous15JMNu
-	XgbKGUtyMAayvsTi8Smi41z7IveZyJWT9uH93nw7VLFIUp0b4gMigsTALek/yRoA2ErYfaDjd9O
-	LAki5hN3vIucLPj62Kvaww5B930oLho8+Zfpjx6A=
-X-Received: by 2002:a05:690c:ec5:b0:8b4:dba5:f100 with SMTP id 00721157ae682-8b9192c0506mr12083217b3.10.1797986610440;
-        Tue, 22 Dec 2026 16:43:30 -0800 (PST)
+        bh=IqIy3lBLMXG5p1CJ0KIGLW6YAJt9i+kiwGLwbyLy534=;
+        b=Nd6gjsm5TmXA+q/gTZ8YgQCEuocjy3RJO/gF2fRHe62HHDaFHb58Yk+ed0zJnpFd74
+         oK+9g1ArqhwLUieKB8iGfjz2biOfLww3bwU9k+nSy2LbZ1SAhqhYTCd0/il0ms5+8H8q
+         krIPBKpydZx0M/79z2pMM9QhGd6ZgWusuWXOYACYN5KqiHCV9aSCQdo7pUZyovbEw0BQ
+         dz4HlK0T+lkrJbOCQQwZNs2QS9xoVifqJJcNMxnrD2+Vp/BK+pQrffbR2FOhYGlb/qml
+         Vr6BZjaPjH9PlLiRSGkZ5k3+0+CmfbirDYRVoVSQJglwA+wAqiG59885ekY82vVOirRh
+         eyMw==
+X-Forwarded-Encrypted: i=1; AL+hErHqnhsmjEyrPXPGXk73YACs+C3xAGa9T6SXX8rhIGHemY7ElFX8g7UPdUnz6ZT1NrhK4/eNnA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFvtzU6ncAjUBaPMypRt8GAz9B8AeT0X/Iu4uvma1+Yg6lonmTl
+	e/0k7G69QFdteU/yLUDsqkTKdLQ0zfd+b9y6+85OI2bgXP+/6t/L0kk=
+X-Gm-Gg: AZFdTZfDgu0be8UnZ9Eo9gGbbywIfD6ATSpD6yEDcQG6ZkQS4+MimDyP9aj7ohC8Cd0
+	K7oNepRRhuNeHr1/Zz58X+4bI3JpNKkSvKeUmowDLAaJ/aWhxa/cnVGhOgzt/YYUjvWW9/3KANM
+	LXJd14khPi4roXKRdCcptreemVOOhwSQetXDX3NSZ28ckUM260702mIQz2VcRIoJz/uDKb8WhH5
+	4EPgfy5VxpMzdB8p/Low0oYAwPwQxAurJvZkJd4mQCXq3yycELATki3vwgBH+FPZoTjt9+C/N1E
+	qRtyeQgERbO5VhSe44BsZkDbPNThCpdh9sf3gzRGCon5pLj72YrfF9lb7MJG21jZbf0L35kWbZs
+	JWpQ1Aoukp7uxU+6olXCaSBLD6BlZRXv7Zypa1KS+eQTDzYeIf0r9h+L1Jse7JmYvZL7z2moZGN
+	uVkxDhh0H9dAKn9WKtisO/wZ3QMw9Az2m0AzxHI1iw7HlBVHxaVIyu3sZqXRHXJLB+ETpFq5dRn
+	ThvWWxWS5NKgZsUShqmDJeRJzMYDTMIiYh9pS3a53jgyJOMqNkb3dB6tndESIkk0GWGgxc6AHGO
+	oZs1OeSimZuw3ldzvmS3auJ8RdnwMaheUojokTAVuHq9ZPqdVBa5GJKbiR7JjI4YJzvdr3Tc3Ix
+	xmQS+a2o3Dexe/bHRhqny8RuiQm6ZTzZnH1zso8Z0
+X-Received: by 2002:a05:690e:13cc:b0:682:1116:dbe3 with SMTP id 956f58d0204a3-6821116dfeemr1448059d50.91.1797986825909;
+        Tue, 22 Dec 2026 16:47:05 -0800 (PST)
 Received: from localhost.localdomain ([2600:1700:4577:1050:f035:d760:a593:1c71])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b900c2d880sm34816887b3.11.2026.12.22.16.43.28
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-681e24219a8sm4383429d50.21.2026.12.22.16.47.03
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 16:43:29 -0800 (PST)
+        Tue, 22 Dec 2026 16:47:05 -0800 (PST)
 From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 To: SJ Park <sj@kernel.org>
 Cc: Ravi Jonnalagadda <ravis.opensrc@gmail.com>,
 	akpm@linux-foundation.org,
+	dave@stgolabs.net,
 	damon@lists.linux.dev,
 	linux-mm@kvack.org,
-	rostedt@goodmis.org,
-	linux-trace-kernel@vger.kernel.org,
-	kunwu.chan@gmail.com
-Subject: Re: [PATCH v3] mm/damon/core: add damos_quota_goal tracepoint
-Date: Tue, 22 Dec 2026 16:43:27 -0800
-Message-ID: <20261223004327.99638-1-ravis.opensrc@gmail.com>
+	linux-kernel@vger.kernel.org,
+	gourry@gourry.net,
+	rientjes@google.com,
+	weixugc@google.com,
+	corbet@lwn.net,
+	bijan311@gmail.com,
+	ajayjoshi@micron.com,
+	honggyu.kim@sk.com,
+	yunjeong.mun@sk.com,
+	akinobu.mita@gmail.com,
+	lianux.mm@gmail.com,
+	kunwu.chan@gmail.com,
+	jic23@kernel.org
+Subject: Re: [RFC PATCH v6 0/9] mm/damon: PMU-agnostic hardware-sampled producer
+Date: Tue, 22 Dec 2026 16:47:02 -0800
+Message-ID: <20261223004702.99759-1-ravis.opensrc@gmail.com>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261220214424.111042-1-sj@kernel.org>
-References: <20261220193709.65224-1-ravis.opensrc@gmail.com> <20261220214424.111042-1-sj@kernel.org>
+In-Reply-To: <20261220225447.112200-1-sj@kernel.org>
+References: <20261220193733.65292-1-ravis.opensrc@gmail.com> <20261220225447.112200-1-sj@kernel.org>
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
 List-Post: <mailto:damon@lists.linux.dev>
@@ -107,58 +118,55 @@ Content-Transfer-Encoding: 8bit
 
 On Sun, 20 Dec 2026, SJ Park <sj@kernel.org> wrote:
 
->> -    # perf record -e damon:damon_aggregated &
->> -    # sleep 5
->> -    # kill -9 $(pidof perf)
->> +    # perf record -a -e damon:damon_aggregated -- sleep 5
+>> This remains a prototype until the ABIs are explicitly
+>> indicated as frozen.
+>>
+>> Questions for review:
+>> - Does reports/producers/<P>/ align with milestone 2 for
+>>   hardware perf samplers, overflow PMUs now and Perf-AUX
+>>   later?
+>> - Should reports carry cpu/write fields for probe filtering?
+>> - How much naming should the kernel do for perf events?
 >
-> Looks like the above changes are not really needed?
+> Unfortuantely I don't have a very clear answers because everything is subject
+> to be changed at this stage.  Hopefully the milestone 2 completion will make
+> things clearer and stabilizied.
 
-Agreed, will drop these.
+Understood.
 
 [...]
 
->> +``ctx_idx`` is the index of the DAMON context (currently
->> +always 0), ``scheme_idx`` is the index of the scheme in the
->> +context, and
+>> Changes from v5 [3]:
 >
-> ctx_idx and scheme_idx are explained on damos_before_apply tracepoint
-> documentation.  I think we can simply say those are same to those of
-> damos_before_apply.
+> From the next time, please do following though.
+>
+> - Post a new version as a new thread, instead of a reply to the previous
+>   version thread.
+> - Take time (~1 day) before posting a new version after the last message on the
+>   previous version thread.
+> - Add full changelog for whole versions.
 
 Will do.
 
 [...]
 
->> ``goal_idx`` is the index of the goal in the
->> +scheme, matching the ``goals/<G>`` sysfs directory the goal
->> +was configured through. ``current_value`` is the goal's
->> +current value as used for the score, after complement
->> +handling, in the units of the goal's metric: basis points
->> +for the ``*_bp`` metrics, microseconds for
->> +``some_mem_psi_us``, and the user-supplied unit for
->> +``user_input``. Comparing ``current_value`` with the
->> +goal's configured ``target_value`` over time shows how
->> +close the goal is to its target and whether a runtime
->> +change to the goal has settled, which the effective quota
->> +alone does not show. In particular, the live current value
->> +of a DAMON-measured metric such as ``node_eligible_mem_bp``
->> +is not read back through sysfs; ``goals/<G>/current_value``
->> +only stages ``user_input`` values.
+>> Companion patches, posted separately:
+>> - node eligibility core filters v2
+>> - damos_quota_goal tracepoint v3
+>> - report queue helpers/tests v3
 >
-> It feels like too much details, and sentences are bit long.  What about
-> something like below?
->
->     ``ctx_idx`` and `scheme_idx`` are same to those for the
->     ``damos_before_apply``.  ``goal_idx`` is the index of the goal.
->     ``current_value`` is the goal's current metric value.
->
-> Remaining parts look good to me.
+> This is unnecessary information.  I'd suggest to drop.
 
-Will do.
+Will drop these.
 
-Thanks, SJ. I'll leave the existing examples unchanged and
-shorten the field descriptions as suggested.
+> I think we already aligned on the high level direction.  And apparently this
+> RFC is not changing the fact.  So I will skip reviewing details of this RFC.
+
+Understood.
+
+Thanks, SJ. I'll keep the interface provisional and follow
+up once milestone 2 gives us a clearer basis for review.
+I'll drop the companion links from the next cover.
 
 Best,
 Ravi
