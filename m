@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798219499;
-	b=z74SiJMt3gpe2wmhfEfuyGV0X+ur1KllhpxVCbU0T+iC4fDXxZ+THqOwWPK4oRoL9e4g
-	 Bj0Xxt7NI1U+7sXkNMW/+9ZBRmf2V4q4w52RI6nx5CeH0q7u3W9o+xwXOTqoqtTuEqAwR
-	 0CBNXEwYEvpQ+M76ZEIGnLJAq6xjQjS9pKXcwEo/g5ot3JjS5lQViPF67nJOHCFL4e7Mo
-	 6OkjZH/nuDEqFbN874Mggbo41v7UjJjrP/dpYgSsbx/Tk2kgW2jbRiOLz37t88EaBSoo4
-	 qSnFZqh6PHzDR0kjPol7zrA/3GC2wgAmed28D5eHK9JUoQ4JBcEzsKVkaDdZ1RDkxJg==
+	t=1798220509;
+	b=sggTnIrkXhnKVcxqgFTyZKFfEu/LCIe7CtAkDOnuPXHo6vuiTsbCpCiEJtrvZ+00MBIf
+	 FFn0aB+wyAk8z43NBtVkyURGeT38zCI/sOGe4Am2m0Yx2wz8eWol6vDiPreI6ED00JCZ/
+	 Lg3NKbJZbrvbhE+mlZoFPPP9LKndpYONzjL2bEsgnk9eHvZAI75Ib42jWmca9QrHDD4mM
+	 0/65N2noyRjnm3QDhhS0B49Bl5qxbsPKLr3zrpmdnKiN+iRIPNP3odlojnn0GBtltcwgg
+	 PY2belXp666QZBOCckjiagnx8z1Lcjn14Nlq5+ACfzjD/BnOiA1Mtq5YayNtKXBNhJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798219499;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798220509;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=6OwTuUNUVv0JECVGpKEPuFcLt/ovEdHLMx81Ox2dogY=;
-	b=5WnIwA0fY4mRgwmhgguga3zIeze5OaNme5vVQZEjB5R56OHKPVQ3SvIJxV2eKqJGZIUM
-	 hZxOyze7EoDTGQ0DGk9WG4/f7YK1EZMldGIsmigc8VVkNQbbKrueRYApmJwkWe8uYHiXC
-	 +GPla70c2bW7eUygsREYdn0/3moLXCtG3jvXc6ztu7gUnM7JD0syGtkiDNthYgg7YRciX
-	 BrcqKkdCohUhKWknCHUCTnz/ube4Gw5GsUDZ5237a/k0udsf7McVaRzxI7wsoIpzy5t7F
-	 lYyZw+yKlUiVK6kWgtIGuE6e0cKzK6lfXPEhnjSJbAsWAmbwXPY3D0xBskaGRth/VOw==
+	bh=g2uIPJLjc0PwzYeSAO0xlnOCtAYNx7zpoFBQAIaGNJ0=;
+	b=FeGL7B1zg7UMML7kq8DWz6SqS5wA1+ss9OrW6TAKLV1F3GZiokgIjnDKJDpCs97y2d0D
+	 ij6S9oVaBk4D18XXQRn/krPfBKSxopEIRCxFAYFbzm2P0smJomKCqduMscdBpIaLPnUQ5
+	 V9L+xzXgjSJxot6al7CLLDmzD2V4C2tTf751XY5zYG7e39UnyQZF5LpIDsnUE+FAyFX2O
+	 V4suDMcw1q5S0ZhIO17NtfmRVUAMDDBy8JacUwmpewpRXCrhGdWZ9tPv7zT3WaoKWp/ca
+	 8jc9kbnQWE2DFwVG62HcKth3VL1vz8JKEVkBrkZ1fEEx1n2IRCEXaf6mBwHwFyRIENg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eU4jZdgi;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dSsDXo91;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11C63606A31A;
-	Fri, 25 Dec 2026 17:24:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA0AD606A31A;
+	Fri, 25 Dec 2026 17:41:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eU4jZdgi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7839B1F000D9;
-	Fri, 25 Dec 2026 17:24:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dSsDXo91
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 982FB1F000D9;
+	Fri, 25 Dec 2026 17:41:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798219498;
-	bh=6OwTuUNUVv0JECVGpKEPuFcLt/ovEdHLMx81Ox2dogY=;
+	s=k20260515; t=1798220508;
+	bh=g2uIPJLjc0PwzYeSAO0xlnOCtAYNx7zpoFBQAIaGNJ0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=eU4jZdgiHPT+VxqXmC1ESaooxFwx95XrlEVrCbs6ZqKXbtxFFZniIeiBNKoERSPND
-	 H+cWzAgRwcYzSSJEF0YeHvFTiywyVkYm28z2x2Zqg5xZS95kla5JUj2noPZ9ashw3x
-	 1QD6+0CVKkmmX6KSdDUVgEyLwp/x7Pe9MYECrUSwAr52Zb0MKarhHhAVbVGfw8Y54Z
-	 UspoVqdJWdRwg+sq28Owq5ub0DNvh8N2f3fux5kTbGyiw2oPzu7hXoQhTQX1UPYZSR
-	 d6shEms6KehEvQOzcXROcUlRkM/UKDuyEVow0VHnII41+faZBtWkYMajn8crN2etNT
-	 gJ3iXMHL8u1Sg==
+	b=dSsDXo91WJzDNsNnBLTViyCBfQSKMt0BFe0IVoz7eWKAlmVPIGH+85v2aYn9UP+Dq
+	 mY/YsR3tbC7mddV0oDuBObotmeHVFnXkLM7WO0pdumNYNY3Ix9sfiLhyYjHqYejmBm
+	 psnvhgUB5myxcjRXZUG8MuOlAVvyP/uNzSJkpxwjMVwNn1zwRTtGbBj1dI8QSnVNCv
+	 cHbgQQcrXiyIPBdjkFKZ8hsFCOEFhGLhnYgPidoqBwRhlZYjZo1GRjYKBioFOa4xnb
+	 jFpjH1jt+PQp/xJnbJMO/mwD8f5aFJ8M1pQxHQNokw4atmre1vEbXclzyqCb7pXkMU
+	 Caj7Yf9iWwc2g==
 From: SJ Park <sj@kernel.org>
-To: Cong Nguyen <congnt264@gmail.com>
+To: kernel test robot <lkp@intel.com>
 Cc: SJ Park <sj@kernel.org>,
-	damon@lists.linux.dev,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC] mm/damon/sysfs: multiple contexts per kdamond, still wanted?
-Date: Fri, 25 Dec 2026 09:24:50 -0800
-Message-ID: <20261225172451.130483-1-sj@kernel.org>
+	oe-kbuild-all@lists.linux.dev,
+	damon@lists.linux.dev
+Subject: Re: [sj:damon-hack 204/214] Warning: mm/damon/core.c:1303 expecting prototype for damon_ctx_addr_unit(). Prototype was for damon_ctx_min_region_sz() instead
+Date: Fri, 25 Dec 2026 09:41:35 -0800
+Message-ID: <20261225174135.131585-1-sj@kernel.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261225090511.468301-1-congnt264@gmail.com>
+In-Reply-To: <20261225090034.IUgEgCuP-lkp@intel.com>
 References: 
 X-Mailing-List: damon@lists.linux.dev
 List-Id: <damon.lists.linux.dev>
@@ -62,42 +61,27 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Nguyen,
+Hello robot,
 
-On Fri, 25 Dec 2026 16:05:11 +0700 Cong Nguyen <congnt264@gmail.com> wrote:
+On Fri, 25 Dec 2026 09:04:48 +0100 kernel test robot <lkp@intel.com> wrote:
 
-> Hi SeongJae,
-
-Please use the name on the latest MAINTAINERS file.
-
+> tree:   https://git.kernel.org/pub/scm/linux/kernel/git/sj/linux.git damon-hack
+> head:   4308d78201bb47e0ee68895093e1e6400b4e7344
+> commit: f49b3b563cebd66884eb485c7e8b26cdd46b9e00 [204/214] mm/damon/api: add addr_unit and min_region_sz set/read helpers
+> config: sh-randconfig-2003-20261225 (https://download.01.org/0day-ci/archive/20261225/20261225090034.IUgEgCuP-lkp@intel.com/config)
+> compiler: sh4-linux-gcc (GCC) 11.5.0
+> reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261225/20261225090034.IUgEgCuP-lkp@intel.com/reproduce)
 > 
-> mm/damon/sysfs.c still has "TODO: support multiple contexts per kdamond"
-> and usage.rst says only one context per kdamond is supported.
+> If you fix the issue in a separate patch/commit (i.e. not just a new version of
+> the same patch/commit), kindly add following tags
+> | Reported-by: kernel test robot <lkp@intel.com>
+> | Closes: https://lore.kernel.org/oe-kbuild-all/20261225090034.IUgEgCuP-lkp@intel.com/
 > 
-> As far as I can see in the code, every damon_ctx now has its own kdamond
-> thread (ctx->kdamond), and damon_start() starts one thread per ctx.
-> Multiple kdamond directories already allow parallel monitoring with
-> different parameters, so I am not sure what N contexts under one kdamond
-> would add over N kdamonds.
+> All warnings (new ones prefixed by >>):
 > 
-> Is this TODO still something you want?
+> >> Warning: mm/damon/core.c:1303 expecting prototype for damon_ctx_addr_unit(). Prototype was for damon_ctx_min_region_sz() instead
 
-No, not for now.  I want to do that only if we find a real use case of that.
-
-> If so, I can first refactor
-> sysfs.c to be index-based instead of hardcoding contexts_arr[0] (no ABI
-> change), and then lift the nr_contexts limit in a follow-up series with
-> selftests.
-
-If the TODO was confusing you, maybe you could update the comment to clarify
-the context: This TODO is only for a case that we find real use case of
-multiple contexts per kdamond.
-
-If you'd like to, please feel free to post such a patch.  Note that I am
-holding review [1] of all unurgent patches until the end of the holidays
-season, though.
-
-[1] https://lore.kernel.org/20261223072347.65676-1-sj@kernel.org
+Thank you for finding and sharing this issue.  I fixed it on damon-hack tree.
 
 
 Thanks,
